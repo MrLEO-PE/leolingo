@@ -212,6 +212,7 @@ details.card summary{cursor:pointer;min-height:32px}
 button.zc{cursor:pointer;border-radius:8px}button.zc:hover{background:var(--grid-soft)}
 .zc i{font:400 .8rem/1.2 var(--body);font-style:normal;color:var(--muted)}.zc b{font:500 1.9rem/1.2 var(--han)}.zc.sp{min-width:.6em}
 .zinfo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:10px}
+.fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcgrid .opt{justify-content:center;text-align:center;flex-direction:column;gap:2px;min-height:64px}.opt.sel{border-color:var(--ink);background:var(--grid-soft)}.opt.fc.right{opacity:.45}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1587,66 +1588,49 @@ document.addEventListener('click', e => {
   const k = e.target.closest('[data-k]');
   if (k && $('#show') && !$('#show').hidden) { const d = k.dataset.k; RN = d === 'C' ? '' : d === 'B' ? RN.slice(0, -1) : (RN + d).slice(0, 9).replace(/^0+(?=\d)/, ''); return board(); }
 });
-// ================= cards: tap-the-answer flashcards, both directions =================
-// shortcut: progress is a simple 1/3/7/16/35-day box per word kept in P.fcb; not part of the backup file, add it there if you want it moved between phones.
-const FC = { set: 0, dir: 'mix', q: null };
-const fcSets = () => [...TRAVEL.map(c => c[0]), 'Lesson words', 'All'];
-function fcPool() {
-  const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w)) { seen.add(w); out.push({ w, en, py: py || '' }); } };
-  const s = fcSets()[FC.set], rows = n => TRAVEL[n][1].forEach(r => add(r[TCOL[lang]], r[0], X.han ? r[4] : ''));
-  const words = () => Object.values(IT).forEach(o => add(o.w, o.en, o.py));
-  if (s === 'All') { TRAVEL.forEach((_, i) => rows(i)); words(); } else if (s === 'Lesson words') words(); else rows(FC.set);
+// ================= cards: match 5 words to their English, words only =================
+// shortcut: progress is a 1/3/7/16/35-day box per word kept in P.fcb; not in the backup file, add it there to move it between phones.
+const FC = { r: null, sel: null };
+function fcPool() { // lesson words plus one-word phrasebook entries
+  const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w) && !seen.has('e' + en)) { seen.add(w); seen.add('e' + en); out.push({ w, en, py: py || '' }); } };
+  Object.values(IT).forEach(o => add(o.w, o.en, o.py));
+  TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, r[0], X.han ? r[4] : ''); }));
   return out;
 }
-function fcDeck(pool) { // due or new first, then the rest; 10 cards
-  const box = ((P.fcb = P.fcb || {})[lang] = P.fcb[lang] || {}), t = today();
+function fcDeal() { // five words: due or new first
+  const box = ((P.fcb = P.fcb || {})[lang] = P.fcb[lang] || {}), t = today(), pool = fcPool();
   const first = shuffle(pool.filter(c => !box[c.w] || isDue(box[c.w], t))), rest = shuffle(pool.filter(c => box[c.w] && !isDue(box[c.w], t)));
-  return [...first, ...rest].slice(0, 10);
+  return [...first, ...rest].slice(0, 5);
 }
-const fcTarget = c => X.han ? `<span class="hz">${esc(c.w)}</span><small class="muted">${esc(c.py)}</small>` : `<span class="wd">${esc(c.w)}</span>`;
+const fcL = c => X.han ? `<span class="hz">${esc(c.w)}</span><small class="muted">${esc(c.py)}</small>` : `<span class="wd">${esc(c.w)}</span>`;
 function cards() {
   view = 'cards'; clearInterval(timer); fb.hidden = true; pn.hidden = true; chrome();
-  const dirs = [['mix', 'Both ways'], ['fwd', X.short + ' → English'], ['rev', 'English → ' + X.short]];
-  app.innerHTML = `<div class="stack"><h2>Cards ${esc(X.short)}</h2>
-    <p class="say">Tap the right answer. Pick a set and a direction, then start. Words you miss come back sooner.</p>
-    <nav class="tabs" id="fcset">${fcSets().map((n, i) => `<button data-fcset="${i}" class="${i === FC.set ? 'on' : ''}">${esc(n)}</button>`).join('')}</nav>
-    <nav class="tabs">${dirs.map(d => `<button data-fcdir="${d[0]}" class="${d[0] === FC.dir ? 'on' : ''}">${esc(d[1])}</button>`).join('')}</nav>
-    <div class="row"><button class="btn primary" data-fcgo>Start 10 cards</button></div></div>`;
+  FC.sel = null; const set = fcDeal();
+  if (set.length < 5) { app.innerHTML = '<p class="say">Not enough words yet.</p>'; return; }
+  FC.r = { set, left: shuffle(set), right: shuffle(set), done: new Set(), miss: new Set() };
+  fcDraw();
 }
-function fcStep() {
-  const Q = FC.q, c = Q.deck[Q.i];
-  if (!c) {
-    const n = Q.total - Q.miss.length;
-    app.innerHTML = `<div class="card stack"><h2>${n} of ${Q.total} first time</h2><p class="say">${Q.miss.length ? 'Missed: ' + Q.miss.map(c => esc(c.w + ' = ' + c.en)).join('; ') : 'Clean round.'}</p><div class="row"><button class="btn primary" data-fcgo>Another 10</button><button class="btn" data-fcback>Change set</button></div></div>`;
-    FC.q = null; document.body.classList.remove('focus'); save(); return;
-  }
-  const fwd = Q.dir === 'fwd' || (Q.dir === 'mix' && Q.fl[Q.i]), pool = Q.pool;
-  const wrong = shuffle(pool.filter(o => o.w !== c.w && o.en !== c.en)).slice(0, 3), opts = shuffle([c, ...wrong]);
-  app.innerHTML = `<div class="top"><button class="btn quiet" data-fcback>Leave</button><div class="progress"><i style="width:${Math.min(100, Q.i * 100 / Q.deck.length)}%"></i></div></div>
-    <div class="stack" id="fcq"><p class="prompt">${fwd ? 'What does this mean?' : 'Which one is: ' + esc(c.en) + '?'}</p>
-    ${fwd ? `<div class="row"><button class="btn quiet" data-say="${esc(c.w)}" aria-label="Listen">&#128266;</button><div>${fcTarget(c)}</div></div>` : ''}</div>`;
-  if (fwd) say(c.w);
-  choices($('#fcq'), opts.map(o => fwd ? `<span>${esc(o.en)}</span>` : fcTarget(o)), k => opts[k] === c, ok => {
-    const box = P.fcb[lang]; box[c.w] = grade(box[c.w], ok, today());
-    if (!ok && !Q.miss.includes(c)) { Q.miss.push(c); Q.deck.push(c); Q.fl.push(!fwd); }
-    if (!fwd) say(c.w);
-    $('#fcq').insertAdjacentHTML('beforeend', `<p class="say">${esc(c.w)}${c.py ? ' (' + esc(c.py) + ')' : ''} = ${esc(c.en)}</p><div class="row"><button class="btn primary" data-fcnext>Next</button></div>`);
-  });
+function fcDraw() {
+  const R = FC.r, n = R.done.size;
+  const col = (arr, side) => arr.map((c, i) => `<button class="opt fc ${R.done.has(c.w) ? 'right' : ''}" data-fc="${side}" data-i="${i}" ${R.done.has(c.w) ? 'disabled' : ''}>${side === 'l' ? fcL(c) : `<span>${esc(c.en)}</span>`}</button>`).join('');
+  app.innerHTML = `<div class="stack"><p class="prompt">Match each ${esc(X.short)} word to its English. ${n}/5</p>
+    <div class="fcgrid"><div class="stack">${col(R.left, 'l')}</div><div class="stack">${col(R.right, 'r')}</div></div>
+    ${n === 5 ? `<p class="say">${R.miss.size ? 'Tricky: ' + [...R.miss].join(', ') : 'Clean round.'}</p><div class="row"><button class="btn primary" data-fcnext>Next 5</button></div>` : ''}</div>`;
+  if (FC.sel) { const b = app.querySelector(`[data-fc=l][data-i="${FC.sel.i}"]`); if (b) b.classList.add('sel'); }
 }
-function fcStart() {
-  const pool = fcPool(); if (pool.length < 4) return;
-  const deck = fcDeck(pool); FC.q = { total: deck.length, deck, pool, i: 0, miss: [], dir: FC.dir, fl: deck.map(() => Math.random() < .5) };
-  document.body.classList.add('focus'); fcStep();
+function fcPick(side, i) {
+  const R = FC.r; if (!R) return;
+  if (side === 'l') { FC.sel = { i }; const c = R.left[i]; say(c.w); return fcDraw(); }
+  if (!FC.sel) return;
+  const a = R.left[FC.sel.i], b = R.right[i], box = P.fcb[lang];
+  if (a.w === b.w) { R.done.add(a.w); box[a.w] = grade(box[a.w], !R.miss.has(a.w), today()); FC.sel = null; fcDraw(); if (R.done.size === 5) save(); }
+  else { R.miss.add(a.w); box[a.w] = grade(box[a.w], false, today()); const el = app.querySelector(`[data-fc=r][data-i="${i}"]`); el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 600); }
 }
 document.addEventListener('click', e => {
-  if (P.mode !== 'cards') return;
-  const t = e.target;
-  let b;
-  if ((b = t.closest('[data-fcset]'))) { FC.set = +b.dataset.fcset; cards(); }
-  else if ((b = t.closest('[data-fcdir]'))) { FC.dir = b.dataset.fcdir; cards(); }
-  else if (t.closest('[data-fcgo]')) fcStart();
-  else if (t.closest('[data-fcback]')) { FC.q = null; cards(); }
-  else if (t.closest('[data-fcnext]') && FC.q) { FC.q.i++; fcStep(); }
+  if (P.mode !== 'cards' || view !== 'cards') return;
+  const f = e.target.closest('[data-fc]');
+  if (f && !f.disabled) fcPick(f.dataset.fc, +f.dataset.i);
+  else if (e.target.closest('[data-fcnext]')) cards();
 });
 const ZH_INLINE = false;
 

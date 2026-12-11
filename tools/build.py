@@ -37,6 +37,7 @@ details.card summary{cursor:pointer;min-height:32px}
 button.zc{cursor:pointer;border-radius:8px}button.zc:hover{background:var(--grid-soft)}
 .zc i{font:400 .8rem/1.2 var(--body);font-style:normal;color:var(--muted)}.zc b{font:500 1.9rem/1.2 var(--han)}.zc.sp{min-width:.6em}
 .zinfo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:10px}
+.fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcgrid .opt{justify-content:center;text-align:center;flex-direction:column;gap:2px;min-height:64px}.opt.sel{border-color:var(--ink);background:var(--grid-soft)}.opt.fc.right{opacity:.45}
 """
 s = rd('src/base.html')
 s = sub(s, '<button data-mode="survival">Survival</button>', '<button data-mode="survival">Survival</button><button data-mode="translate">Translate</button><button data-mode="cards">Cards</button>')
