@@ -1162,6 +1162,7 @@ function home() {
     <div><h1>${X.name} from zero</h1><p>${X.intro}</p>${cta}</div>
     ${heroWord(X.hello)}
   </section>
+  ${X.han ? `<p class="say"><button class="btn quiet" data-act="nowrite" aria-pressed="${!!P.nowrite}">${P.nowrite ? 'Writing steps: off. Turn on' : 'Writing steps: on. Skip them'}</button></p>` : ''}
   <section class="today">
     <button class="tile" data-act="review" ${d ? '' : 'disabled'}><strong>Review</strong><span>${d ? d + ' due today' : n ? 'Nothing due today' : 'Opens after stop 1'}</span></button>
     ${X.gym ? `<button class="tile" data-act="gym" ${hasAudio() ? '' : 'disabled'}><strong>Tone gym</strong><span>${S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right over ' + S.tone.n + ' tones' : '20 tones, two minutes'}</span></button>`
@@ -1204,7 +1205,7 @@ function tab(i) { P.tab[lang] = Math.max(0, Math.min(X.tabs.length - 1, i)); sav
 let Q = null;
 const firstStep = id => ({ k: 'mc', id, mode: hasAudio() ? 'listen' : 'read' });
 function writeChars(id) { // skip characters that are taught as words of their own
-  return X.han ? [...new Set(id)].filter(ch => canDraw(ch) && !(id.length > 1 && IT[ch])) : [];
+  return X.han && !P.nowrite ? [...new Set(id)].filter(ch => canDraw(ch) && !(id.length > 1 && IT[ch])) : [];
 }
 const toneable = id => hasAudio() && toneOf(IT[id]) > 0;
 function lessonSteps(L) {
@@ -1481,6 +1482,7 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', reviewSteps(due()));
+  else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();
   else if (act === 'speed') speed();
   else if (act === 'next' && Q) { Q.i++; step(); }
