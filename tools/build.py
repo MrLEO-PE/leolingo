@@ -11,7 +11,7 @@ def sub(s, old, new):
     return s.replace(old, new)
 hwp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / 'tools/node_modules/hanzi-writer/dist/hanzi-writer.min.js')
 b64 = rd('data/zhpack.b64').strip()
-code = rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js')
+code = rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js')
 zt = rd('src/zhtools.js')
 CSS = """
 /* translate */
@@ -39,11 +39,11 @@ button.zc{cursor:pointer;border-radius:8px}button.zc:hover{background:var(--grid
 .zinfo{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-top:10px}
 """
 s = rd('src/base.html')
-s = sub(s, '<button data-mode="survival">Survival</button>', '<button data-mode="survival">Survival</button><button data-mode="translate">Translate</button>')
+s = sub(s, '<button data-mode="survival">Survival</button>', '<button data-mode="survival">Survival</button><button data-mode="translate">Translate</button><button data-mode="cards">Cards</button>')
 s = sub(s, '@media (prefers-reduced-motion:reduce){*{', CSS + '@media (prefers-reduced-motion:reduce){*{')
 s = sub(s, '<div class="fb" id="fb" hidden', '<div id="show" hidden></div>\n<div class="fb" id="fb" hidden')
 s = sub(s, "function render() { chrome(); P.mode === 'survival' ? survival() : home(); }",
-        "function render() { chrome(); P.mode === 'survival' ? survival() : P.mode === 'translate' ? translate() : home(); }")
+        "function render() { chrome(); P.mode === 'survival' ? survival() : P.mode === 'translate' ? translate() : P.mode === 'cards' ? cards() : home(); }")
 s = sub(s, '  <h2>Why the app works this way</h2>', '  ${backupHtml()}\n  <h2>Why the app works this way</h2>')
 def inject(base, zdata_inline):
     pre = ('const ZH_INLINE = true;\nconst ZHDATA = "' + b64 + '";\n') if zdata_inline else 'const ZH_INLINE = false;\n'
