@@ -1215,17 +1215,22 @@ const spoken = t => t.replace(/^(Leo|Her|A|B):\s*/, '').replace(/\.\.\.|…/g, '
 // Speakers: real device voices where the phone has them, otherwise one voice pitched up or down.
 // Hearing tones from many voices is what makes them stick (high-variability training).
 const MALE = /yun(xi|yang|jian|xia|feng|hao|ye|ze)|kangkang|li-?mu|\bmale|男|nam\b|minh|ardi|angelo|ruben/i;
-const SPEAKERS = [
-  { n:'Woman', e:'👩', g:'f', p:1.05, r:0.85 }, { n:'Young woman', e:'👱‍♀️', g:'f', p:1.3, r:0.95 },
-  { n:'Girl', e:'👧', g:'f', p:1.55, r:0.9 },    { n:'Grandma', e:'👵', g:'f', p:0.85, r:0.7 },
-  { n:'Man', e:'👨', g:'m', p:1, r:0.85 },       { n:'Young man', e:'🧑', g:'m', p:1.15, r:0.95 },
-  { n:'Grandpa', e:'👴', g:'m', p:0.8, r:0.7 },  { n:'Deep voice', e:'🧔', g:'m', p:0.7, r:0.8 }];
-const realMen = () => voices.filter(v => MALE.test(v.name)), realWomen = () => voices.filter(v => !MALE.test(v.name));
+// Three speakers, all at natural pitch: big pitch and speed shifts are what make phone voices sound robotic.
+const SPEAKERS = [{ n:'Woman', e:'👩', g:'f', k:0 }, { n:'Man', e:'👨', g:'m', k:0 }, { n:'Young woman', e:'👱‍♀️', g:'f', k:1 }];
+const quality = v => (/premium|enhanced|natural|neural|online/i.test(v.name) ? 4 : 0) + (/google|siri/i.test(v.name) ? 2 : 0) - (/compact|espeak/i.test(v.name) ? 3 : 0) + (v.localService === false ? 0 : 1) - (/tw/i.test(v.lang) ? 5 : 0); // Taiwan voices last: the course teaches mainland speech
+const best = a => a.slice().sort((x, y) => quality(y) - quality(x));
+const realMen = () => best(voices.filter(v => MALE.test(v.name))), realWomen = () => best(voices.filter(v => !MALE.test(v.name)));
 // who: undefined = the chosen voice setting, true = any speaker, 'f'/'m' = any speaker of that kind, or a speaker object
 function speaker(who) {
   if (who && typeof who === 'object') return who;
   const set = P.voice || 'mix', g = who === 'f' || who === 'm' ? who : who === true || set === 'mix' ? null : set;
   return pick(SPEAKERS.filter(sp => !g || sp.g === g));
+}
+// the device voice and pitch for a speaker; only a small pitch change when the phone lacks a second voice
+function voiceFor(sp) {
+  const men = realMen(), women = realWomen().length ? realWomen() : voices;
+  if (sp.g === 'm') return men.length ? { v: men[0], p: 1 } : { v: women[1] || women[0], p: 0.85 };
+  return women[sp.k] ? { v: women[sp.k], p: 1 } : { v: women[0], p: sp.k ? 1.12 : 1 };
 }
 let whoT;
 function showWho(sp) {
@@ -1241,19 +1246,17 @@ function say(text, who) {
     // shortcut: with no listed voice we still speak, letting the phone pick its default voice for this language
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); // cancelling when idle swallows the next line on iPhone
     lines.forEach((t, i) => {
-      const sp = sps[i], u = new SpeechSynthesisUtterance(t), men = realMen(), women = realWomen();
-      const pool = sp.g === 'm' && men.length ? men : women.length ? women : voices;
-      const v = pool.length ? pool[sp.n.length % pool.length] : null; // the same speaker keeps the same voice
-      if (v) u.voice = v;
-      u.lang = v ? v.lang : X.lang;
-      u.rate = sp.r;
-      u.pitch = sp.g === 'm' && !(v && MALE.test(v.name)) ? Math.max(0.1, sp.p * 0.6) : sp.p; // no male voice: pitch a female one down
+      const sp = sps[i], u = new SpeechSynthesisUtterance(t), vp = voices.length ? voiceFor(sp) : { v: null, p: 1 };
+      if (vp.v) u.voice = vp.v;
+      u.lang = vp.v ? vp.v.lang : X.lang;
+      u.rate = sp.r || 0.9;
+      u.pitch = vp.p;
       u.onstart = () => showWho(sp);
       speechSynthesis.speak(u);
     });
   } else if (ctts) {
     const V = ['buttery', 'airy', 'glassy', 'rounded'];
-    ctts.speak(lines.map((t, i) => ({ text: t, language: X.lang, voice: V[SPEAKERS.indexOf(sps[i]) % 4], rate: sps[i].r }))).catch(() => {});
+    ctts.speak(lines.map((t, i) => ({ text: t, language: X.lang, voice: V[Math.max(0, SPEAKERS.findIndex(x => x.n === sps[i].n))], rate: sps[i].r || 0.9 }))).catch(() => {});
     showWho(sps[0]);
   }
 }
@@ -1262,9 +1265,9 @@ function voicePick() {
   if (!hasAudio()) return '';
   const cur = P.voice || 'mix', men = realMen().length, n = voices.length;
   const b = (v, l) => `<button class="btn quiet" data-act="voice" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`;
-  const tip = n && !men ? ' No male voice on this phone, so men are a lowered female voice. iPhone: Settings, Accessibility, Spoken Content, Voices, Chinese, download Li-Mu. Android: Text-to-speech settings, install voice data, pick other voices.' : '';
+  const tip = n && !men ? ' No male voice on this phone yet, so the man is a slightly lowered female voice. iPhone: Settings, Accessibility, Spoken Content, Voices, Chinese, download Li-Mu. Android: Text-to-speech settings, install voice data, pick other voices.' : '';
   return `<div class="say"><p>Voices: ${b('mix', '🔀 Mixed')} ${b('f', '👩 Women')} ${b('m', '👨 Men')}</p>
-    <p class="muted"><small>Mixed is best for tones: the same word from many voices. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p></div>`;
+    <p class="muted"><small>Mixed: a woman, a man and a younger woman take turns, which trains your ear for tones. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p></div>`;
 }
 // ================= render helpers =================
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1846,7 +1849,7 @@ function convSteps() {
   return ZH_CONV[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
 }
 let Q_SP = null;
-const natural = sp => Object.assign({}, sp, { r: Math.min(1.1, sp.r + 0.2) }); // close to real speed
+const natural = sp => Object.assign({}, sp, { r: 1.05 }); // close to real speed
 
 // ---- shadowing: hear a line, say it, record, compare ----
 let SH = null;

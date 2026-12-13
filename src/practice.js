@@ -73,7 +73,7 @@ function convSteps() {
   return ZH_CONV[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
 }
 let Q_SP = null;
-const natural = sp => Object.assign({}, sp, { r: Math.min(1.1, sp.r + 0.2) }); // close to real speed
+const natural = sp => Object.assign({}, sp, { r: 1.05 }); // close to real speed
 
 // ---- shadowing: hear a line, say it, record, compare ----
 let SH = null;
