@@ -187,7 +187,10 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .pn{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1.5px solid var(--grid-soft);z-index:4}
 .pn .btn{flex:1}
 .btn[data-act=voice][aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-#who{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:99px;font:600 .95rem var(--body);z-index:20;pointer-events:none}
+.pat{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;font-size:1.2rem}.pat .blank{border-bottom:3px solid var(--seal);min-width:2.5em;text-align:center;color:var(--seal);font-weight:700}
+.chat{display:grid;gap:8px}.bub{display:grid;gap:2px;justify-items:start;text-align:left;padding:8px 12px;border-radius:14px;background:var(--sheet);border:2px solid var(--grid);max-width:88%;font:inherit;color:inherit;cursor:pointer}
+.bub.me{justify-self:end;background:var(--grid-soft);font-size:1.3rem;cursor:default}
+#who{position:fixed;top:64px;right:12px;background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:99px;font:600 .95rem var(--body);z-index:20;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1303,6 +1306,7 @@ function home() {
       : `<button class="tile" data-mode="survival"><strong>Survival words</strong><span>Browse, or cover and recall</span></button>`}
     <button class="tile" data-act="speed" ${n >= 4 ? '' : 'disabled'}><strong>Speed round</strong><span>${n < 4 ? 'Opens after stop 1' : S.best ? 'Best: ' + S.best + ' in 60 seconds' : '60 seconds, beat yourself'}</span></button>
   </section>
+  ${practiceHtml()}
   <h2>The route</h2>
   <ol class="route">${LS.map((L, i) => {
     const done = S.done.includes(i), open = done || i === next;
@@ -1352,6 +1356,7 @@ function lessonSteps(L) {
   });
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
+  if (X.han) st.push(...patSteps(X.lessons.indexOf(L)));
   st.push({ k: 'dialog', li: X.lessons.indexOf(L) });
   L.builds.forEach(b => st.push({ k: 'build', en: b[0], tiles: b[1] }));
   return st;
@@ -1382,6 +1387,7 @@ function step() {
 }
 // record the answer; a miss comes back three steps later (and resets the word in reviews)
 function answer(ok, st, note) {
+  if (!st.id && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
   if (st.id) {
     if (!(st.id in Q.first)) {
       Q.first[st.id] = ok;
@@ -1501,6 +1507,32 @@ const STEP = {
     if (hasAudio()) { const a = speaker('f'), b = speaker('m'), whos = D.lines.map(l => l[0] === 'B' ? b : a); $('#play').onclick = () => say(all, whos); }
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.querySelectorAll('.en').forEach(e => e.hidden = false); answer(ok, st); });
   },
+  pattern(st, el) {
+    const p = ZH_PATS[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
+    el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
+      <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
+    choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
+  },
+  ear(st, el) {
+    const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
+    const a = natural(speaker('f')), b = natural(speaker('m')), whos = D.lines.map(l => l[0] === 'B' ? b : a);
+    el.innerHTML = `<p class="prompt">Real speed, no text. Listen as many times as you need.</p>
+      <div class="row"><button class="btn primary" id="play">Play</button><button class="btn quiet" id="slow">Slower</button></div>
+      <div class="card" id="tr" hidden>${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div data-say="${esc(l[1])}" style="cursor:pointer">${txt(l[1], l[2])}</div><span class="en">${l[3]}</span></div>`).join('')}</div>
+      <p class="prompt">${D.q}</p>`;
+    $('#play').onclick = () => say(all, whos);
+    $('#slow').onclick = () => say(all, whos.map(w => Object.assign({}, w, { r: 0.75 })));
+    say(all, whos);
+    choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.append($('#tr')); $('#tr').hidden = false; answer(ok, st, 'Tap a line in the transcript to hear it again.'); });
+  },
+  chat(st, el) {
+    const C = ZH_CONV[st.sc], T = C.turns, them = T[st.t][0];
+    const bub = (l, me) => me ? `<div class="bub me han">${esc(l[1].join(''))}</div>`
+      : `<button class="bub" data-say="${esc(l[0])}"><span>${txt(l[0], l[1])}</span><small class="muted">${esc(l[2])}</small></button>`;
+    el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep"></div>`;
+    if (Q_SP) say(them[0], Q_SP);
+    const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
+  },
   build(st, el) {
     const sep = X.han ? '' : ' ', want = st.tiles.join('|'); let tiles = shuffle(st.tiles), got = [];
     if (tiles.join('|') === want) tiles.reverse();
@@ -1536,8 +1568,10 @@ function finish() {
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   } else {
     save();
-    app.innerHTML = `<div class="stack"><h1>Review done</h1><p class="score">${right} / ${ids.length}</p>
-      <p>right on the first try. Words you knew moved to a longer gap; the others come back tomorrow.</p>
+    const T = { review: 'Review done', mix: 'Daily mix done', pat: 'Patterns done', ear: 'Ear training done', chat: 'Conversation done' };
+    app.innerHTML = `<div class="stack"><h1>${T[Q.kind] || 'Done'}</h1><p class="score">${right} / ${ids.length}</p>
+      <p>right on the first try.${Q.kind === 'review' ? ' Words you knew moved to a longer gap; the others come back tomorrow.' : Q.kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
+      ${Q.kind === 'chat' || Q.kind === 'ear' || Q.kind === 'pat' ? `<div class="row"><button class="btn primary" data-act="${Q.kind}">Another one</button></div>` : ''}
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   }
   Q = null; view = 'end';
@@ -1560,17 +1594,18 @@ function pairPool() {
 function pairs() {
   view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
   S.pairs = S.pairs || { n: 0, ok: 0 };
-  const pool = pairPool(); let n = 0, ok = 0;
+  const pool = pairPool(), missed = []; let n = 0, ok = 0;
   const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1]}</small>`;
   const trial = () => {
     if (n === 15) {
       bumpStreak(S, today()); S.pairs.n += 15; S.pairs.ok += ok; save();
       app.innerHTML = `<div class="stack"><h1>Tone pairs done</h1><p class="score">${ok} / 15</p>
-        <p>Each word came from a different voice. Missed ones: say them aloud three times, tracing both tones with your hand.</p>
+        ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}" data-vary="1">${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
+        <p>Tap each one, say it three times tracing both tones with your hand. They will come back more often until you get them.</p>` : '<p>A clean round.</p>'}
         <div class="row"><button class="btn primary" data-act="pairs">Another 15</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
       return;
     }
-    const it = pick(pool), key = it.t.join('');
+    const it = pairPick(pool), key = it.t.join('');
     const all = []; for (let a = 1; a <= 4; a++) for (let b = 1; b <= 4; b++) if (!(a === 3 && b === 3) && '' + a + b !== key) all.push([a, b]);
     // distractors: one that changes the first tone, one the second, one random
     const d1 = all.filter(x => x[1] === it.t[1]), d2 = all.filter(x => x[0] === it.t[0]);
@@ -1581,7 +1616,7 @@ function pairs() {
       <div class="stack" id="st"><p class="prompt">Which two tones?</p><div class="row"><button class="btn" data-say="${esc(it.w)}" data-vary="1">Listen again</button><span id="res"></span></div></div>`;
     say(it.w, true);
     choices($('#st'), opts.map(lab), k => opts[k].join('') === key, good => {
-      if (good) ok++;
+      if (good) ok++; else missed.push(it); pairMark(it.w, good); save();
       $('#res').innerHTML = `<b>${good ? '✓' : '✗'}</b> ${txt(it.w, it.py)} <span class="muted">${esc(it.en)}</span>`;
       const b = document.createElement('div'); b.className = 'row';
       b.innerHTML = `<button class="btn primary" id="go">Next</button>`; $('#st').append(b);
@@ -1668,6 +1703,12 @@ document.addEventListener('click', e => {
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();
   else if (act === 'pairs') pairs();
+  else if (act === 'mix') start('mix', mixSteps());
+  else if (act === 'pat') start('pat', shuffle(pats()).slice(0, 4).flatMap(patSteps));
+  else if (act === 'ear') start('ear', earSteps(5));
+  else if (act === 'chat') start('chat', convSteps());
+  else if (act === 'shadow') shadow();
+  else if (act === 'shnext' && SH) { SH.i++; shadowLine(); }
   else if (act === 'speed') speed();
   else if (act === 'next' && Q) { Q.i++; step(); }
 });

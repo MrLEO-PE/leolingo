@@ -208,7 +208,7 @@ document.addEventListener('click', e => {
   const st = e.target.closest('[data-star]');
   if (st) { toggleCard(JSON.parse(st.dataset.star)); st.textContent = isSaved(JSON.parse(st.dataset.star).w) ? '★' : '☆'; if (TQ.cat === 'mine' && !TQ.q) fillTr(); return; }
   if (e.target.closest('#cadd')) return addCard();
-  if (e.target.closest('#chk')) { $('#chkout').textContent = 'Checking...'; return void tripCheck(); }
+  if (e.target.closest('#chk') && $('#chkout')) { $('#chkout').textContent = 'Checking...'; return void tripCheck(); }
   if (e.target.closest('[data-rec]')) return void recToggle(e.target.closest('[data-rec]'));
   if (e.target.closest('[data-playme]')) { if (REC.url) new Audio(REC.url).play(); return; }
   if (e.target.closest('[data-reply]')) { RN = ''; return board(); }

@@ -189,7 +189,10 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .pn{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1.5px solid var(--grid-soft);z-index:4}
 .pn .btn{flex:1}
 .btn[data-act=voice][aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-#who{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:99px;font:600 .95rem var(--body);z-index:20;pointer-events:none}
+.pat{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;font-size:1.2rem}.pat .blank{border-bottom:3px solid var(--seal);min-width:2.5em;text-align:center;color:var(--seal);font-weight:700}
+.chat{display:grid;gap:8px}.bub{display:grid;gap:2px;justify-items:start;text-align:left;padding:8px 12px;border-radius:14px;background:var(--sheet);border:2px solid var(--grid);max-width:88%;font:inherit;color:inherit;cursor:pointer}
+.bub.me{justify-self:end;background:var(--grid-soft);font-size:1.3rem;cursor:default}
+#who{position:fixed;top:64px;right:12px;background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:99px;font:600 .95rem var(--body);z-index:20;pointer-events:none}
 
 /* translate */
 .tr{display:flex;gap:8px;align-items:center}.tr .sr{flex:1}
@@ -1337,6 +1340,7 @@ function home() {
       : `<button class="tile" data-mode="survival"><strong>Survival words</strong><span>Browse, or cover and recall</span></button>`}
     <button class="tile" data-act="speed" ${n >= 4 ? '' : 'disabled'}><strong>Speed round</strong><span>${n < 4 ? 'Opens after stop 1' : S.best ? 'Best: ' + S.best + ' in 60 seconds' : '60 seconds, beat yourself'}</span></button>
   </section>
+  ${practiceHtml()}
   <h2>The route</h2>
   <ol class="route">${LS.map((L, i) => {
     const done = S.done.includes(i), open = done || i === next;
@@ -1713,7 +1717,7 @@ document.addEventListener('click', e => {
   const st = e.target.closest('[data-star]');
   if (st) { toggleCard(JSON.parse(st.dataset.star)); st.textContent = isSaved(JSON.parse(st.dataset.star).w) ? '★' : '☆'; if (TQ.cat === 'mine' && !TQ.q) fillTr(); return; }
   if (e.target.closest('#cadd')) return addCard();
-  if (e.target.closest('#chk')) { $('#chkout').textContent = 'Checking...'; return void tripCheck(); }
+  if (e.target.closest('#chk') && $('#chkout')) { $('#chkout').textContent = 'Checking...'; return void tripCheck(); }
   if (e.target.closest('[data-rec]')) return void recToggle(e.target.closest('[data-rec]'));
   if (e.target.closest('[data-playme]')) { if (REC.url) new Audio(REC.url).play(); return; }
   if (e.target.closest('[data-reply]')) { RN = ''; return board(); }
@@ -1767,6 +1771,145 @@ document.addEventListener('click', e => {
   if (f && !f.disabled) fcPick(f.dataset.fc, +f.dataset.i);
   else if (e.target.closest('[data-fcnext]')) cards();
 });
+// ================= talk practice: patterns, ear training, shadowing, conversations, daily mix =================
+// Pattern frames for the Mandarin stops, by stop index. '{}' is the slot. Fills: [hanzi, pinyin, the whole sentence in English].
+const ZH_PATS = [
+ { f:['{}','很','好'], s:[['妈妈','mā ma','Mum is very well.'],['我','wǒ','I am very well.'],['你','nǐ','You are very well.'],['马','mǎ','The horse is very well.']] },
+ { f:['{}','好','吗'], s:[['你','nǐ','Are you well?'],['他','tā','Is he well?'],['她','tā','Is she well?'],['妈妈','mā ma','Is mum well?']] },
+ { f:['我','不','是','{}'], s:[['马','mǎ','I am not a horse.'],['妈妈','mā ma','I am not mum.'],['他','tā','I am not him.'],['她','tā','I am not her.']] },
+ { f:['{}','个','人'], s:[['一','yí','One person'],['三','sān','Three people'],['四','sì','Four people'],['五','wǔ','Five people']] },
+ { f:['我们','是','{}','个','人'], s:[['六','liù','We are six people.'],['七','qī','We are seven people.'],['八','bā','We are eight people.'],['十','shí','We are ten people.']] },
+ { f:['我','要','{}'], s:[['喝水','hē shuǐ','I want to drink water.'],['吃饭','chī fàn','I want to eat.'],['喝茶','hē chá','I want to drink tea.'],['水','shuǐ','I want water.']] },
+ { f:['{}','多少','钱'], s:[['这个','zhè ge','How much is this one?'],['茶','chá','How much is the tea?'],['水','shuǐ','How much is the water?'],['饭','fàn','How much is the rice?']] },
+ { f:['我','喜欢','{}'], s:[['茶','chá','I like tea.'],['中国','zhōng guó','I like China.'],['你','nǐ','I like you.'],['喝茶','hē chá','I like drinking tea.']] },
+ { f:['现在','{}'], s:[['三点','sān diǎn','It is three o\'clock now.'],['三点半','sān diǎn bàn','It is half past three now.'],['十点','shí diǎn','It is ten o\'clock now.'],['六点半','liù diǎn bàn','It is half past six now.']] },
+ { f:['{}','在','哪里'], s:[['厕所','cè suǒ','Where is the toilet?'],['酒店','jiǔ diàn','Where is the hotel?'],['你','nǐ','Where are you?'],['妈妈','mā ma','Where is mum?']] },
+ { f:['我','要','{}'], s:[['两杯茶','liǎng bēi chá','I want two cups of tea.'],['一瓶水','yì píng shuǐ','I want a bottle of water.'],['三杯水','sān bēi shuǐ','I want three cups of water.'],['两个','liǎng gè','I want two of them.']] },
+ { f:['这个','是','{}','的'], s:[['我','wǒ','This is mine.'],['你','nǐ','This is yours.'],['她','tā','This is hers.'],['我朋友','wǒ péng you','This is my friend\'s.']] },
+ { f:['我','去','{}'], s:[['酒店','jiǔ diàn','I am going to the hotel.'],['北京','běi jīng','I am going to Beijing.'],['上海','shàng hǎi','I am going to Shanghai.'],['厕所','cè suǒ','I am going to the toilet.']] },
+ { f:['我','去','过','{}'], s:[['北京','běi jīng','I have been to Beijing.'],['上海','shàng hǎi','I have been to Shanghai.'],['中国','zhōng guó','I have been to China.'],['青岛','qīng dǎo','I have been to Qingdao.']] },
+ { f:['我','想','{}'], s:[['喝茶','hē chá','I would like to drink tea.'],['去北京','qù běi jīng','I would like to go to Beijing.'],['吃饭','chī fàn','I would like to eat.'],['坐这里','zuò zhè lǐ','I would like to sit here.']] },
+ { f:['我','有点','{}'], s:[['累','lèi','I am a bit tired.'],['饿','è','I am a bit hungry.'],['冷','lěng','I am a bit cold.'],['热','rè','I am a bit hot.']] },
+];
+// Conversations: a local talks, you reply by building the sentence. after = stops that must be done first.
+const ZH_CONV = [
+ { t:'At the tea shop', after:8, turns:[
+   [['你好！你要什么？','nǐ hǎo nǐ yào shén me','Hello! What would you like?'], ['I want to drink tea.',['我','要','喝','茶']]],
+   [['你也吃饭吗？','nǐ yě chī fàn ma','Are you eating too?'], ['I am not eating rice.',['我','不','吃','饭']]],
+   [['好。茶十五块。','hǎo chá shí wǔ kuài','OK. The tea is fifteen kuai.'], ['Too expensive!',['太','贵','了']]],
+   [['十块，好吗？','shí kuài hǎo ma','Ten kuai, OK?'], ['OK, thank you.',['好','谢谢']]]] },
+ { t:'A new friend', after:8, turns:[
+   [['你好！你叫什么名字？','nǐ hǎo nǐ jiào shén me míng zi','Hello! What is your name?'], ['My name is Leo.',['我','叫','Leo']]],
+   [['你是中国人吗？','nǐ shì zhōng guó rén ma','Are you Chinese?'], ['I am not Chinese.',['我','不','是','中国','人']]],
+   [['你喜欢中国吗？','nǐ xǐ huan zhōng guó ma','Do you like China?'], ['I like China a lot.',['我','很','喜欢','中国']]],
+   [['我们是朋友！','wǒ men shì péng you','We are friends!'], ['Thank you, goodbye!',['谢谢','再见']]]] },
+ { t:'In a taxi', after:16, turns:[
+   [['你好，你去哪里？','nǐ hǎo nǐ qù nǎ li','Hello, where are you going?'], ['I am going to the hotel.',['我','去','酒店']]],
+   [['你会说中文吗？','nǐ huì shuō zhōng wén ma','Can you speak Chinese?'], ['I can speak a little Chinese.',['我','会','说','一点','中文']]],
+   [['你来过武汉吗？','nǐ lái guo wǔ hàn ma','Have you been to Wuhan before?'], ['Never.',['没','来','过']]],
+   [['一共三十块。','yí gòng sān shí kuài','Thirty kuai altogether.'], ['OK, thank you, goodbye.',['好','谢谢','再见']]]] },
+ { t:'Evening at the hotel', after:16, turns:[
+   [['你好！你几点吃饭？','nǐ hǎo nǐ jǐ diǎn chī fàn','Hello! What time do you eat?'], ['I eat at seven.',['我','七','点','吃饭']]],
+   [['你饿吗？','nǐ è ma','Are you hungry?'], ['I am a bit hungry.',['我','有点','饿']]],
+   [['你想喝什么？','nǐ xiǎng hē shén me','What would you like to drink?'], ['I want two cups of tea.',['我','要','两','杯','茶']]],
+   [['我们明天去哪里？','wǒ men míng tiān qù nǎ li','Where are we going tomorrow?'], ['Tomorrow we are going to Shanghai.',['我们','明天','去','上海']]]] },
+];
+const pyOf = t => (IT[t] && IT[t].py) || '';
+const doneN = () => S.done.length;
+function allDone(n) { for (let i = 0; i < n; i++) if (!S.done.includes(i)) return false; return true; }
+const doneLessons = () => S.done.filter(i => X.lessons[i]);
+const pats = () => X.han ? doneLessons().filter(i => ZH_PATS[i]) : [];
+
+// a pattern: pick the fill that matches the English, then build the sentence with another fill
+function patSteps(li) {
+  const p = ZH_PATS[li]; if (!p) return [];
+  const a = Math.floor(Math.random() * p.s.length), b = (a + 1 + Math.floor(Math.random() * (p.s.length - 1))) % p.s.length;
+  return [{ k: 'pattern', li, fi: a }, { k: 'build', en: p.s[b][2], tiles: p.f.map(t => t === '{}' ? p.s[b][0] : t) }];
+}
+function patSentence(p, f) {
+  return { hz: p.f.join('').replace('{}', f[0]), py: p.f.map(t => t === '{}' ? f[1] : pyOf(t)).join(' ') };
+}
+function earSteps(n) { return shuffle(doneLessons()).slice(0, n || 5).map(li => ({ k: 'ear', li })); }
+function mixSteps() {
+  const ids = learned(), weak = ids.slice().sort((a, b) => (S.items[a].b || 0) - (S.items[b].b || 0)).slice(0, 8);
+  const rest = shuffle(ids.filter(id => !weak.includes(id))).slice(0, 6);
+  const st = reviewSteps([...weak, ...rest]);
+  shuffle(pats()).slice(0, 2).forEach(li => st.push(...patSteps(li)));
+  if (hasAudio()) st.push(...earSteps(1));
+  return shuffle(st);
+}
+const convOpen = () => ZH_CONV.map((c, i) => i).filter(i => allDone(ZH_CONV[i].after));
+let LASTCONV = -1;
+function convSteps() {
+  const open = convOpen(), pool = open.length > 1 ? open.filter(i => i !== LASTCONV) : open, sc = pick(pool);
+  LASTCONV = sc; Q_SP = speaker(pick(['f', 'm']));
+  return ZH_CONV[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
+}
+let Q_SP = null;
+const natural = sp => Object.assign({}, sp, { r: Math.min(1.1, sp.r + 0.2) }); // close to real speed
+
+// ---- shadowing: hear a line, say it, record, compare ----
+let SH = null;
+function shadowLines() {
+  const out = [];
+  doneLessons().forEach(li => {
+    const L = X.lessons[li];
+    L.dialog.lines.forEach(l => out.push({ w: l[1], py: l[2], en: l[3] }));
+    L.builds.forEach(b => out.push({ w: b[1].join(X.han ? '' : ' '), py: X.han ? b[1].map(pyOf).join(' ') : '', en: b[0] }));
+  });
+  return out;
+}
+function shadow() {
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  SH = { lines: shuffle(shadowLines()).slice(0, 8), i: 0 };
+  shadowLine();
+}
+function shadowLine() {
+  if (REC.url) { URL.revokeObjectURL(REC.url); REC.url = ''; }
+  if (SH.i >= SH.lines.length) {
+    S.shadow = (S.shadow || 0) + SH.lines.length; bumpStreak(S, today()); save();
+    app.innerHTML = `<div class="stack"><h1>Shadowing done</h1><p>${SH.lines.length} lines said aloud. Doing this a few minutes a day trains your mouth, not just your ears.</p>
+      <div class="row"><button class="btn primary" data-act="shadow">Another 8</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
+    return;
+  }
+  const r = SH.lines[SH.i];
+  app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="progress"><i style="width:${100 * SH.i / SH.lines.length}%"></i></div></div>
+    <div class="stack"><p class="prompt">Listen, then say it at the same time as the voice. Record yourself and compare.</p>
+    <div class="card"><div class="bigw${X.han ? ' han' : ''}">${txt(r.w, r.py)}</div><p class="muted">${esc(r.en)}</p></div>
+    <div class="row"><button class="btn" data-say="${esc(r.w)}">Listen</button><button class="btn" data-rec>Record me</button><button class="btn quiet" data-playme hidden>Play mine</button><button class="btn quiet" id="both" hidden>Voice, then me</button></div>
+    <p class="say" id="recmsg"></p>
+    <div class="row"><button class="btn primary" data-act="shnext">Next line</button></div></div>`;
+  say(r.w);
+  const both = $('#both');
+  new MutationObserver(() => { both.hidden = !REC.url; }).observe($('[data-playme]'), { attributes: true });
+  both.onclick = () => {
+    say(r.w);
+    const wait = setInterval(() => { if (!speechSynthesis.speaking) { clearInterval(wait); new Audio(REC.url).play(); } }, 200);
+  };
+}
+
+// ---- tone pairs: words you miss come back more often ----
+function pairPick(pool) {
+  const m = S.pmiss || {}, bag = [];
+  pool.forEach(it => { for (let k = 0; k <= 2 * Math.min(m[it.w] || 0, 3); k++) bag.push(it); });
+  return pick(bag);
+}
+function pairMark(w, ok) {
+  S.pmiss = S.pmiss || {};
+  if (ok) { if (S.pmiss[w] > 1) S.pmiss[w]--; else delete S.pmiss[w]; } else S.pmiss[w] = (S.pmiss[w] || 0) + 1;
+}
+
+function practiceHtml() {
+  const n = doneN(), au = hasAudio(), pn_ = pats().length, co = X.han ? convOpen().length : 0;
+  const tile = (act, on, title, sub) => `<button class="tile" data-act="${act}" ${on ? '' : 'disabled'}><strong>${title}</strong><span>${sub}</span></button>`;
+  return `<h2>Talk practice</h2><section class="today">
+    ${tile('mix', learned().length >= 8, 'Daily mix', learned().length >= 8 ? 'Weak words from every stop, plus patterns' : 'Opens after stop 2')}
+    ${X.han ? tile('pat', pn_, 'Patterns', pn_ ? `${pn_} sentence frames: swap a word, make a new sentence` : 'Opens after stop 1') : ''}
+    ${tile('ear', n && au, 'Ear training', !au ? 'Needs a voice on this phone' : n ? 'Conversations at real speed, no text' : 'Opens after stop 1')}
+    ${tile('shadow', n && au, 'Shadowing', !au ? 'Needs a voice on this phone' : n ? 'Say it with the voice, record, compare' : 'Opens after stop 1')}
+    ${X.han ? tile('chat', co, 'Conversations', co ? `${co} of ${ZH_CONV.length} open: reply to a local` : 'Opens after stop 8') : ''}
+  </section>`;
+}
 const ZH_INLINE = false;
 
 // ================= Chinese tools: character dictionary, handwriting, reader (offline) =================
@@ -1910,6 +2053,7 @@ function lessonSteps(L) {
   });
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
+  if (X.han) st.push(...patSteps(X.lessons.indexOf(L)));
   st.push({ k: 'dialog', li: X.lessons.indexOf(L) });
   L.builds.forEach(b => st.push({ k: 'build', en: b[0], tiles: b[1] }));
   return st;
@@ -1940,6 +2084,7 @@ function step() {
 }
 // record the answer; a miss comes back three steps later (and resets the word in reviews)
 function answer(ok, st, note) {
+  if (!st.id && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
   if (st.id) {
     if (!(st.id in Q.first)) {
       Q.first[st.id] = ok;
@@ -2059,6 +2204,32 @@ const STEP = {
     if (hasAudio()) { const a = speaker('f'), b = speaker('m'), whos = D.lines.map(l => l[0] === 'B' ? b : a); $('#play').onclick = () => say(all, whos); }
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.querySelectorAll('.en').forEach(e => e.hidden = false); answer(ok, st); });
   },
+  pattern(st, el) {
+    const p = ZH_PATS[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
+    el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
+      <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
+    choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
+  },
+  ear(st, el) {
+    const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
+    const a = natural(speaker('f')), b = natural(speaker('m')), whos = D.lines.map(l => l[0] === 'B' ? b : a);
+    el.innerHTML = `<p class="prompt">Real speed, no text. Listen as many times as you need.</p>
+      <div class="row"><button class="btn primary" id="play">Play</button><button class="btn quiet" id="slow">Slower</button></div>
+      <div class="card" id="tr" hidden>${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div data-say="${esc(l[1])}" style="cursor:pointer">${txt(l[1], l[2])}</div><span class="en">${l[3]}</span></div>`).join('')}</div>
+      <p class="prompt">${D.q}</p>`;
+    $('#play').onclick = () => say(all, whos);
+    $('#slow').onclick = () => say(all, whos.map(w => Object.assign({}, w, { r: 0.75 })));
+    say(all, whos);
+    choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.append($('#tr')); $('#tr').hidden = false; answer(ok, st, 'Tap a line in the transcript to hear it again.'); });
+  },
+  chat(st, el) {
+    const C = ZH_CONV[st.sc], T = C.turns, them = T[st.t][0];
+    const bub = (l, me) => me ? `<div class="bub me han">${esc(l[1].join(''))}</div>`
+      : `<button class="bub" data-say="${esc(l[0])}"><span>${txt(l[0], l[1])}</span><small class="muted">${esc(l[2])}</small></button>`;
+    el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep"></div>`;
+    if (Q_SP) say(them[0], Q_SP);
+    const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
+  },
   build(st, el) {
     const sep = X.han ? '' : ' ', want = st.tiles.join('|'); let tiles = shuffle(st.tiles), got = [];
     if (tiles.join('|') === want) tiles.reverse();
@@ -2094,8 +2265,10 @@ function finish() {
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   } else {
     save();
-    app.innerHTML = `<div class="stack"><h1>Review done</h1><p class="score">${right} / ${ids.length}</p>
-      <p>right on the first try. Words you knew moved to a longer gap; the others come back tomorrow.</p>
+    const T = { review: 'Review done', mix: 'Daily mix done', pat: 'Patterns done', ear: 'Ear training done', chat: 'Conversation done' };
+    app.innerHTML = `<div class="stack"><h1>${T[Q.kind] || 'Done'}</h1><p class="score">${right} / ${ids.length}</p>
+      <p>right on the first try.${Q.kind === 'review' ? ' Words you knew moved to a longer gap; the others come back tomorrow.' : Q.kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
+      ${Q.kind === 'chat' || Q.kind === 'ear' || Q.kind === 'pat' ? `<div class="row"><button class="btn primary" data-act="${Q.kind}">Another one</button></div>` : ''}
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   }
   Q = null; view = 'end';
@@ -2118,17 +2291,18 @@ function pairPool() {
 function pairs() {
   view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
   S.pairs = S.pairs || { n: 0, ok: 0 };
-  const pool = pairPool(); let n = 0, ok = 0;
+  const pool = pairPool(), missed = []; let n = 0, ok = 0;
   const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1]}</small>`;
   const trial = () => {
     if (n === 15) {
       bumpStreak(S, today()); S.pairs.n += 15; S.pairs.ok += ok; save();
       app.innerHTML = `<div class="stack"><h1>Tone pairs done</h1><p class="score">${ok} / 15</p>
-        <p>Each word came from a different voice. Missed ones: say them aloud three times, tracing both tones with your hand.</p>
+        ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}" data-vary="1">${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
+        <p>Tap each one, say it three times tracing both tones with your hand. They will come back more often until you get them.</p>` : '<p>A clean round.</p>'}
         <div class="row"><button class="btn primary" data-act="pairs">Another 15</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
       return;
     }
-    const it = pick(pool), key = it.t.join('');
+    const it = pairPick(pool), key = it.t.join('');
     const all = []; for (let a = 1; a <= 4; a++) for (let b = 1; b <= 4; b++) if (!(a === 3 && b === 3) && '' + a + b !== key) all.push([a, b]);
     // distractors: one that changes the first tone, one the second, one random
     const d1 = all.filter(x => x[1] === it.t[1]), d2 = all.filter(x => x[0] === it.t[0]);
@@ -2139,7 +2313,7 @@ function pairs() {
       <div class="stack" id="st"><p class="prompt">Which two tones?</p><div class="row"><button class="btn" data-say="${esc(it.w)}" data-vary="1">Listen again</button><span id="res"></span></div></div>`;
     say(it.w, true);
     choices($('#st'), opts.map(lab), k => opts[k].join('') === key, good => {
-      if (good) ok++;
+      if (good) ok++; else missed.push(it); pairMark(it.w, good); save();
       $('#res').innerHTML = `<b>${good ? '✓' : '✗'}</b> ${txt(it.w, it.py)} <span class="muted">${esc(it.en)}</span>`;
       const b = document.createElement('div'); b.className = 'row';
       b.innerHTML = `<button class="btn primary" id="go">Next</button>`; $('#st').append(b);
@@ -2226,6 +2400,12 @@ document.addEventListener('click', e => {
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();
   else if (act === 'pairs') pairs();
+  else if (act === 'mix') start('mix', mixSteps());
+  else if (act === 'pat') start('pat', shuffle(pats()).slice(0, 4).flatMap(patSteps));
+  else if (act === 'ear') start('ear', earSteps(5));
+  else if (act === 'chat') start('chat', convSteps());
+  else if (act === 'shadow') shadow();
+  else if (act === 'shnext' && SH) { SH.i++; shadowLine(); }
   else if (act === 'speed') speed();
   else if (act === 'next' && Q) { Q.i++; step(); }
 });
