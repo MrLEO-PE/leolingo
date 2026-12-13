@@ -1257,26 +1257,25 @@ function showWho(sp) {
   if (!el) { el = document.createElement('div'); el.id = 'who'; el.setAttribute('aria-live', 'polite'); document.body.append(el); }
   el.textContent = sp.e + ' ' + sp.n; el.hidden = false; clearTimeout(whoT); whoT = setTimeout(() => el.hidden = true, 1800);
 }
+// The original single voice (Leo prefers it: it sounds more authentic than mixed speakers).
+// who === true varies the voice for tone training; a { r } object only changes the speed (ear training, Slower).
 function say(text, who) {
-  const lines = [].concat(text).map(spoken), whos = [].concat(who);
-  const sps = lines.map((_, i) => speaker(Array.isArray(who) ? whos[i] : who));
+  const lines = [].concat(text).map(spoken), vary = who === true, fixed = who && typeof who === 'object' && who.r ? who.r : 0;
   if (!voices.length) loadVoices();
   if (hasSynth && (voices.length || !ctts)) {
     // shortcut: with no listed voice we still speak, letting the phone pick its default voice for this language
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); // cancelling when idle swallows the next line on iPhone
-    lines.forEach((t, i) => {
-      const sp = sps[i], u = new SpeechSynthesisUtterance(t), vp = voices.length ? voiceFor(sp) : { v: null, p: 1 };
-      if (vp.v) u.voice = vp.v;
-      u.lang = vp.v ? vp.v.lang : X.lang;
-      u.rate = sp.r || 0.9;
-      u.pitch = vp.p;
-      u.onstart = () => showWho(sp);
+    for (const t of lines) {
+      const u = new SpeechSynthesisUtterance(t), v = voices.length ? (vary ? pick(voices) : voices[0]) : null;
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : X.lang;
+      u.rate = vary ? 0.65 + Math.random() * 0.35 : fixed || 0.8;
+      u.pitch = vary ? 0.75 + Math.random() * 0.6 : 1;
       speechSynthesis.speak(u);
-    });
+    }
   } else if (ctts) {
     const V = ['buttery', 'airy', 'glassy', 'rounded'];
-    ctts.speak(lines.map((t, i) => ({ text: t, language: X.lang, voice: V[Math.max(0, SPEAKERS.findIndex(x => x.n === sps[i].n))], rate: sps[i].r || 0.9 }))).catch(() => {});
-    showWho(sps[0]);
+    ctts.speak(lines.map(t => ({ text: t, language: X.lang, voice: vary ? pick(V) : V[0], rate: fixed || 0.85 }))).catch(() => {});
   }
 }
 
@@ -1364,7 +1363,6 @@ function home() {
     <div><h1>${X.name} from zero</h1><p>${X.intro}</p>${cta}</div>
     ${heroWord(X.hello)}
   </section>
-  ${voicePick()}
   ${X.han ? `<p class="say"><button class="btn quiet" data-act="pyfade" aria-pressed="${P.pyfade !== false}">${P.pyfade === false ? 'Pinyin: always shown. Fade it on words I know' : 'Pinyin: fades on words you know (tap to show). Always show'}</button></p>` : ''}
   ${X.han ? `<p class="say"><button class="btn quiet" data-act="nowrite" aria-pressed="${!!P.nowrite}">${P.nowrite ? 'Writing steps: off. Turn on' : 'Writing steps: on. Skip them'}</button></p>` : ''}
   <section class="today">
@@ -1882,7 +1880,7 @@ function convSteps() {
   return ZH_CONV[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
 }
 let Q_SP = null;
-const natural = sp => Object.assign({}, sp, { r: 1.05 }); // close to real speed
+const natural = sp => ({ r: 1 }); // close to real speed
 
 // ---- shadowing: hear a line, say it, record, compare ----
 let SH = null;
