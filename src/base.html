@@ -190,6 +190,8 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .pat{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;font-size:1.2rem}.pat .blank{border-bottom:3px solid var(--seal);min-width:2.5em;text-align:center;color:var(--seal);font-weight:700}
 .chat{display:grid;gap:8px}.bub{display:grid;gap:2px;justify-items:start;text-align:left;padding:8px 12px;border-radius:14px;background:var(--sheet);border:2px solid var(--grid);max-width:88%;font:inherit;color:inherit;cursor:pointer}
 .bub.me{justify-self:end;background:var(--grid-soft);font-size:1.3rem;cursor:default}
+.vrow{padding:8px 0;border-top:1px solid var(--grid-soft)}.vrow .row{margin-top:4px;gap:6px}
+.btn[data-act=vset][aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 #who{position:fixed;top:64px;right:12px;background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:99px;font:600 .95rem var(--body);z-index:20;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1194,6 +1196,8 @@ function speaker(who) {
 }
 // the device voice and pitch for a speaker; only a small pitch change when the phone lacks a second voice
 function voiceFor(sp) {
+  const m = (P.vmap || {})[lang] || {}, role = sp.g === 'm' ? 'm' : sp.k ? 'y' : 'f', own = voices.find(v => v.name === m[role]);
+  if (own) return { v: own, p: 1 }; // the voice Leo picked for this role
   const men = realMen(), women = realWomen().length ? realWomen() : voices;
   if (sp.g === 'm') return men.length ? { v: men[0], p: 1 } : { v: women[1] || women[0], p: 0.85 };
   return women[sp.k] ? { v: women[sp.k], p: 1 } : { v: women[0], p: sp.k ? 1.12 : 1 };
@@ -1233,7 +1237,12 @@ function voicePick() {
   const b = (v, l) => `<button class="btn quiet" data-act="voice" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`;
   const tip = n && !men ? ' No male voice on this phone yet, so the man is a slightly lowered female voice. iPhone: Settings, Accessibility, Spoken Content, Voices, Chinese, download Li-Mu. Android: Text-to-speech settings, install voice data, pick other voices.' : '';
   return `<div class="say"><p>Voices: ${b('mix', '🔀 Mixed')} ${b('f', '👩 Women')} ${b('m', '👨 Men')}</p>
-    <p class="muted"><small>Mixed: a woman, a man and a younger woman take turns, which trains your ear for tones. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p></div>`;
+    <p class="muted"><small>Mixed: a woman, a man and a younger woman take turns, which trains your ear for tones. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p>
+    ${n ? `<details class="card"><summary>Choose who speaks (${n} voice${n > 1 ? 's' : ''} on this phone)</summary>
+      <p class="muted"><small>Tap Test to hear each voice, then set which one is the woman, the man and the young woman.</small></p>
+      ${voices.map((v, i) => { const m = (P.vmap || {})[lang] || {}, r = (k, l) => `<button class="btn quiet" data-act="vset" data-role="${k}" data-i="${i}" aria-pressed="${m[k] === v.name}">${l}</button>`;
+        return `<div class="vrow"><b>${esc(v.name)}</b> <small class="muted">${esc(v.lang)}</small><div class="row"><button class="btn" data-act="vtest" data-i="${i}">Test</button>${r('f', '👩')}${r('m', '👨')}${r('y', '👱‍♀️')}</div></div>`; }).join('')}
+      <p><button class="btn quiet" data-act="vreset">Back to automatic</button></p></details>` : ''}</div>`;
 }
 // ================= render helpers =================
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1702,6 +1711,9 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', reviewSteps(due()));
+  else if (act === 'vtest') { const v = voices[+a.dataset.i]; if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(X.hello + '，' + (X.han ? '我很好，谢谢。' : '')); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.speak(u); } }
+  else if (act === 'vset') { const v = voices[+a.dataset.i]; P.vmap = P.vmap || {}; const m = P.vmap[lang] = P.vmap[lang] || {}; m[a.dataset.role] = m[a.dataset.role] === v.name ? '' : v.name; save(); render(); const d = $('details.card'); if (d) d.open = true; }
+  else if (act === 'vreset') { if (P.vmap) delete P.vmap[lang]; save(); render(); }
   else if (act === 'voice') { P.voice = a.dataset.v; save(); render(); say(X.hello); }
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();
