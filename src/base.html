@@ -404,6 +404,18 @@ const ZH_LESSONS = [
      q:"What does B's friend like?", opts:['Drinking tea','Eating rice','Money']},
    builds:[['I have no money',['我','没有','钱']],['We also like tea',['我们','也','喜欢','茶']]],
    card:'上海 means "on the sea": 上 on, 海 sea. You can already read half of many city names on a map.'},
+ { city:'Harbin', native:"哈尔滨 Hā'ěrbīn", topic:'Time and days',
+   items:[
+    ['今天','jīn tiān','today','📅','今 is "now, this" and 天 is sky, which also means day.'],
+    ['明天','míng tiān','tomorrow','🌅','明 is the sun 日 next to the moon 月: bright. Tomorrow is the bright day to come.'],
+    ['现在','xiàn zài','now','⏱️','Both parts point at the present moment. Say it first: 现在几点?'],
+    ['点','diǎn','o\'clock (also: a dot)','🕒','A dot, and on a clock the hour: 三点 is three o\'clock. Number first, then 点.'],
+    ['半','bàn','half','➗','Goes after 点: 三点半 is half past three.'],
+    ['星期','xīng qī','week','🗓️','星 (star) + 期 (a period). Days are numbered: 星期一 Monday to 星期六 Saturday. Sunday is 星期天.']],
+   dialog:{lines:[['A','你好！现在几点？','nǐ hǎo xiàn zài jǐ diǎn','Hello! What time is it now?'],['B','现在三点半。','xiàn zài sān diǎn bàn','It is half past three.'],['A','你今天喝茶吗？','nǐ jīn tiān hē chá ma','Are you drinking tea today?'],['B','今天不喝，明天喝。','jīn tiān bù hē míng tiān hē','Not today, tomorrow.']],
+     q:'When will B drink tea?', opts:['Tomorrow','Today','At three']},
+   builds:[['What time is it now?',['现在','几','点']],['I eat at six',['我','六','点','吃饭']],['Today is Wednesday',['今天','星期','三']]],
+   card:"哈尔滨 Hā'ěrbīn is the far northern city known for its ice and snow sculpture festival every winter. Time words go before the verb: 我今天喝茶, never at the end."},
 ];
 
 const ID_LESSONS = [
@@ -981,7 +993,7 @@ const LANGS = {
   zh: { name:'中文 Mandarin', short:'中文', lang:'zh-CN', voice:/^(zh|cmn)/i, hello:'你好', lessons:ZH_LESSONS, tabs:ZH_TABS, num:hanNum, gym:ZH_GYM, han:true,
         tones:{ n:4, cls:'t', names:['light, no tone','high and flat','rising','dipping low','falling'],
           path:['M20 13h4','M5 6H39','M5 21L39 5','M5 9C14 28 22 24 39 6','M5 5L39 21'], weights:[1,2,2,3,3,4] },
-        intro:'Eight stops of about ten minutes. At every step you recall, say or write something, because that is what makes it stay.' },
+        intro:'Nine stops of about ten minutes. At every step you recall, say or write something, because that is what makes it stay.' },
   tl: { name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum,
         intro:'Eight stops of about ten minutes across Luzon and Palawan. At every step you recall or say something, because that is what makes it stay.' },
   // shortcut: phones have no Cebuano voice, so Bisaya is read by a Filipino voice; swap the regex if one appears
