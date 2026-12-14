@@ -11,7 +11,7 @@ def sub(s, old, new):
     return s.replace(old, new)
 hwp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / 'tools/node_modules/hanzi-writer/dist/hanzi-writer.min.js')
 b64 = rd('data/zhpack.b64').strip()
-code = rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/practice.js')
+code = 'const CORE = ' + __import__('json').dumps(rd('data/core.tsv'), ensure_ascii=False) + ';\n' + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/practice.js')
 zt = rd('src/zhtools.js')
 CSS = """
 /* translate */

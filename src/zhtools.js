@@ -14,7 +14,7 @@ function loadZH() {
   ZHP = (async () => {
     const bin = Uint8Array.from(atob(await zhData()), c => c.charCodeAt(0));
     const P = JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-    return ZH = { n1: P.n1, list: P.c, by: new Map(P.c.map((r, i) => [r[0], i])), rs: [] };
+    return ZH = { n1: P.n1, list: P.c, by: new Map(P.c.map((r, i) => [r[0], i])), rs: [], w: (P.w || []).map(r => [r[0], r[1], r[2], ';' + r[2].toLowerCase().replace(/\([^)]*\)/g, '').replace(/\bto /g, '').replace(/\s*;\s*/g, ';') + ';']) };
   })();
   ZHP.catch(() => { ZHP = null; });
   return ZHP;
@@ -68,6 +68,13 @@ function zCharHits(q, max = 12) { // English meaning or toneless pinyin -> chara
   return out.sort((a, b) => a[0] - b[0]).slice(0, max).map(([, r]) => ({ w: r[0], en: r[2], py: r[1].split(',')[0] }));
 }
 
+function zWordHits(q, max = 10) { // English -> CC-CEDICT words (most frequent first): whole meaning beats part of a meaning
+  if (!ZH || !ZH.w.length) return [];
+  const p = fold(q).replace(/^to /, ''); if (!/^[a-z0-9 '-]+$/.test(p)) return [];
+  const re = new RegExp('(^|[^a-z])' + p.replace(/[-']/g, '.') + '(s|es)?($|[^a-z])'), out = [];
+  ZH.w.forEach((r, i) => { const k = r[3].indexOf(';' + p + ';') >= 0 ? 0 : re.test(r[3]) ? 1 : -1; if (k >= 0) out.push([k * 1e6 + i, r]); });
+  return out.sort((a, b) => a[0] - b[0]).slice(0, max).map(([, r]) => ({ w: r[0], en: r[2], py: r[1], cat: 'Dictionary' }));
+}
 // ---- reader: type, paste or draw Chinese, tap a character for its meaning ----
 function zReader() {
   const t = $('#zt').value, box = $('#zr');
