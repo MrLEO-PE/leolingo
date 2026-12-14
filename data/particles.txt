@@ -1,0 +1,78 @@
+id|yang|which, that
+id|sudah|already (done)
+id|belum|not yet
+id|akan|will
+id|sedang|is doing (-ing)
+id|lagi|again / is doing
+id|ya|right? / yes
+id|kok|why, surprisingly
+id|sih|softener
+id|dong|come on (softener)
+id|deh|okay then (softener)
+id|nya|the / his, her
+id|di|at, in
+id|ke|to
+id|dari|from
+id|apa|what / yes-no question
+vi|không|not / ...? (question)
+vi|có|have / do (yes)
+vi|đã|did (past)
+vi|đang|is doing (-ing)
+vi|sẽ|will
+vi|rồi|already
+vi|ạ|polite ending
+vi|nhé|okay? (friendly ending)
+vi|à|...? (surprise)
+vi|của|of
+vi|cái|the (thing)
+vi|là|is
+vi|được|can / OK
+zh|的|'s (of)
+zh|了|done / now changed
+zh|吗|? (yes-no question)
+zh|呢|and ...? / softener
+zh|吧|let's / right?
+zh|过|have done before
+zh|着|-ing (ongoing)
+zh|很|very / (link)
+zh|都|all, both
+zh|也|also
+zh|在|at, in / is doing
+zh|是|is, am, are
+zh|个|(measure word)
+zh|不|not
+zh|没|not (past) / none
+tl|ang|the (topic marker)
+tl|ng|of / a (marker)
+tl|sa|to, at, in
+tl|si|(before a name)
+tl|ni|of (before a name)
+tl|na|already / that (linker)
+tl|pa|still, yet
+tl|ba|? (question marker)
+tl|po|polite word
+tl|ko|I / my
+tl|mo|you / your
+tl|niya|he, she / his, her
+tl|ito|this
+tl|lang|only, just
+tl|din|also
+tl|rin|also
+tl|nang|when / so that
+tl|kong|I want (ko + linker)
+ceb|ang|the (topic marker)
+ceb|sa|to, at, of
+ceb|ug|and / a (marker)
+ceb|nga|that (linker)
+ceb|ba|? (question marker)
+ceb|ko|I / my
+ceb|nimo|you / your
+ceb|ka|you
+ceb|man|after all (softener)
+ceb|na|already / now
+ceb|pa|still, yet
+ceb|lang|only, just
+ceb|gyud|really
+ceb|kaayo|very
+ceb|ni|this / of
+ceb|si|(before a name)

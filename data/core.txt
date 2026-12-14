@@ -701,3 +701,193 @@ I don't know|saya tidak tahu|tôi không biết|我不知道|hindi ko alam|wala 
 I don't understand|saya tidak mengerti|tôi không hiểu|我听不懂|hindi ko maintindihan|wala ko kasabot
 I love you|aku cinta kamu/aku sayang kamu|anh yêu em/em yêu anh|我爱你|mahal kita|gihigugma tika/love tika
 I miss you|aku kangen kamu/aku rindu kamu|anh nhớ em/em nhớ anh|我想你|miss na kita|gimingaw ko nimo
+great, wonderful|hebat/luar biasa|tuyệt vời|太好了/很棒|napakagaling/ang galing|nindot kaayo/maayo kaayo
+amazing|luar biasa|tuyệt vời/đáng kinh ngạc|太棒了/了不起|kamangha-mangha|katingalahan/grabe
+terrible, awful|parah/buruk sekali|kinh khủng|太糟糕了/可怕|napakasama/grabe|grabe/daotan kaayo
+careful|hati-hati|cẩn thận|小心|mag-ingat/maingat|amping/mag-amping
+lazy|malas|lười|懒|tamad|tapolan
+shy|malu|ngại/nhút nhát|害羞|mahiyain/nahihiya|maulawon/naulaw
+brave|berani|dũng cảm|勇敢|matapang|maisog
+proud|bangga|tự hào|骄傲/自豪|mapagmalaki/proud|garbo/proud
+nervous|gugup|lo lắng/hồi hộp|紧张|kinakabahan|nerbyos/gikulbaan
+excited|bersemangat|háo hức|兴奋/激动|nasasabik/excited|excited/naghinam-hinam
+surprised|terkejut/kaget|ngạc nhiên|惊讶|nagulat|natingala/nakurat
+worried|khawatir|lo lắng|担心|nag-aalala|nabalaka
+lonely|kesepian|cô đơn|寂寞/孤单|nag-iisa/malungkot|mingaw/nag-inusara
+embarrassed|malu|xấu hổ|不好意思/尴尬|nahihiya|naulaw
+calm|tenang|bình tĩnh|冷静/平静|kalmado/mahinahon|kalma/hinay
+confused|bingung|bối rối|糊涂/困惑|nalilito|naglibog
+homesick|rindu rumah|nhớ nhà|想家|nangungulila sa bahay|gimingaw sa balay
+lucky|beruntung|may mắn|幸运/运气好|masuwerte|swerte
+famous|terkenal|nổi tiếng|有名|sikat/kilala|bantog/sikat
+special|istimewa/spesial|đặc biệt|特别|espesyal|espesyal
+simple|sederhana|đơn giản|简单|simple/payak|simple/sayon
+normal|biasa/normal|bình thường|正常/普通|normal/karaniwan|normal/naandan
+possible|mungkin|có thể|可能|posible|posible
+impossible|tidak mungkin|không thể|不可能|imposible|imposible/dili mahimo
+popular|populer|phổ biến|受欢迎|popular/sikat|sikat/popular
+modern|modern|hiện đại|现代|moderno|moderno
+traditional|tradisional|truyền thống|传统|tradisyonal|tradisyonal/karaan
+comfortable|nyaman|thoải mái|舒服|komportable|komportable/hayahay
+uncomfortable|tidak nyaman|khó chịu|不舒服|hindi komportable|dili komportable
+soft|lembut/empuk|mềm|软|malambot|humok
+hard (texture)|keras|cứng|硬|matigas|gahi
+deep|dalam|sâu|深|malalim|lawom
+shallow|dangkal|nông|浅|mababaw|mabaw
+wide|lebar|rộng|宽|malapad/malawak|lapad
+narrow|sempit|hẹp|窄|makitid|hiktin
+round|bulat|tròn|圆|bilog|lingin
+sharp|tajam|sắc|锋利/快|matalim/matulis|hait
+fresh|segar|tươi|新鲜|sariwa|presko/lab-as
+raw|mentah|sống|生|hilaw|hilaw
+cooked|matang|chín|熟|luto|luto
+fried|goreng|chiên/rán|炸/炒|prito|prito
+grilled|bakar|nướng|烤|inihaw|sinugba
+boiled|rebus|luộc|煮|nilaga|linaga
+steamed|kukus|hấp|蒸|pinasingawan|gipahumot/steamed
+alone|sendirian|một mình|一个人/独自|mag-isa|nag-inusara/usa ra
+together|bersama/sama-sama|cùng nhau|一起|magkasama|uban/magkauban
+every, each|setiap|mỗi|每|bawat|matag
+other, another|lain/yang lain|khác|别的/另一个|iba/isa pa|lain/usa pa
+both|keduanya|cả hai|两个都|pareho/kapwa|duha/pareho
+nobody|tidak ada orang|không ai|没有人|walang tao/wala|wala'y tawo
+something|sesuatu|cái gì đó|什么东西/一些东西|isang bagay|usa ka butang
+somewhere|di suatu tempat|ở đâu đó|某个地方|sa isang lugar|sa usa ka lugar
+anywhere|di mana saja|bất cứ đâu|哪里都/任何地方|kahit saan|bisan asa
+well (adverb)|dengan baik|tốt/giỏi|好/得好|mabuti/magaling|maayo
+almost|hampir|gần như/suýt|差不多/几乎|halos|hapit
+just (only)|cuma/hanya|chỉ|只是/就|lang|lang
+just now|baru saja|vừa mới|刚才/刚|kanina lang|ganiha lang/bag-o lang
+even|bahkan|thậm chí|甚至/连|kahit/pati|bisan/pati
+of course|tentu saja|tất nhiên|当然|siyempre|siyempre/sigurado
+exactly|tepat/persis|chính xác|正是/没错|eksakto/tama|eksakto/mao gyud
+especially|terutama|đặc biệt là|特别是/尤其|lalo na|labi na
+quite, rather|cukup/agak|khá|挺/比较|medyo|medyo
+a bit, a little|sedikit|một chút|一点儿/有点|kaunti/medyo|gamay/diyutay
+on (top of)|di atas|trên|在…上|sa ibabaw|ibabaw
+under|di bawah|dưới|在…下面|sa ilalim|ilalom
+at (a place)|di|ở/tại|在|sa|sa
+around|sekitar/di sekeliling|xung quanh|周围/大约|sa paligid/mga|libot/mga
+until|sampai|cho đến|到/直到|hanggang|hangtod
+since|sejak|từ khi|从…以来/自从|mula noong|sukad
+during|selama|trong khi/trong|在…期间|habang/sa panahon ng|samtang/sulod sa
+like, similar to|seperti|giống như|像|parang/tulad ng|sama sa/murag
+although|meskipun/walaupun|mặc dù|虽然|kahit na|bisan pa/bisan tuod
+then, next|lalu/kemudian|sau đó/rồi|然后|tapos/pagkatapos|unya/dayon
+whose|punya siapa|của ai|谁的|kanino|kang kinsa
+what time|jam berapa|mấy giờ|几点|anong oras|unsang orasa
+myself|diri saya sendiri|bản thân tôi|我自己|sarili ko|akong kaugalingon
+season|musim|mùa|季节|panahon|panahon
+spring|musim semi|mùa xuân|春天|tagsibol|tingpamulak/spring
+summer|musim panas|mùa hè|夏天|tag-init|ting-init
+autumn, fall|musim gugur|mùa thu|秋天|taglagas|tingdagdag/autumn
+winter|musim dingin|mùa đông|冬天|taglamig|tingtugnaw/winter
+o'clock|jam|giờ|点|alas|alas
+lawyer|pengacara|luật sư|律师|abogado|abogado
+engineer|insinyur|kỹ sư|工程师|inhinyero|inhenyero
+soldier|tentara|bộ đội/lính|士兵/军人|sundalo|sundalo
+artist|seniman|nghệ sĩ|艺术家|pintor/alagad ng sining|artista/pintor
+singer|penyanyi|ca sĩ|歌手|mang-aawit/singer|mag-aawit/singer
+writer|penulis|nhà văn|作家|manunulat|magsusulat
+coach|pelatih|huấn luyện viên|教练|coach/tagasanay|coach/tigbansay
+player|pemain|cầu thủ/người chơi|球员/选手|manlalaro|magdudula
+museum|museum|bảo tàng|博物馆|museo|museyo
+library|perpustakaan|thư viện|图书馆|aklatan|librarya
+gym|gym/pusat kebugaran|phòng tập gym|健身房|gym|gym
+cinema|bioskop|rạp chiếu phim|电影院|sinehan|sinehan
+zoo|kebun binatang|sở thú|动物园|zoo|zoo
+post office|kantor pos|bưu điện|邮局|post office|post office
+embassy|kedutaan|đại sứ quán|大使馆|embahada|embahada
+police station|kantor polisi|đồn công an|派出所/警察局|istasyon ng pulis|estasyon sa pulis
+ATM|ATM|cây ATM|取款机/ATM|ATM|ATM
+mask|masker|khẩu trang|口罩|mask|mask
+tissue|tisu|khăn giấy|纸巾|tisyu|tissue
+toilet paper|tisu toilet|giấy vệ sinh|卫生纸|tisyu/toilet paper|tissue/toilet paper
+rubbish, trash|sampah|rác|垃圾|basura|basura
+bin|tempat sampah|thùng rác|垃圾桶|basurahan|basurahan
+plastic bag|kantong plastik|túi ni lông|塑料袋|plastik|plastik/supot
+receipt|struk/kuitansi|hóa đơn/biên lai|收据/小票|resibo|resibo
+menu|menu|thực đơn|菜单|menu|menu
+straw|sedotan|ống hút|吸管|straw|straw
+sunscreen|tabir surya|kem chống nắng|防晒霜|sunscreen|sunscreen
+SIM card|kartu SIM|sim điện thoại|手机卡/SIM卡|SIM card|SIM card
+wifi|wifi|wifi|无线网/WiFi|wifi|wifi
+video|video|video|视频|video|video
+message|pesan|tin nhắn|消息/信息|mensahe|mensahe
+email|email|email|邮件|email|email
+address|alamat|địa chỉ|地址|address/tirahan|address/puy-anan
+phone number|nomor telepon|số điện thoại|电话号码|numero ng telepono|numero sa telepono
+durian|durian|sầu riêng|榴莲|durian|durian
+pineapple|nanas|dứa|菠萝|pinya|pinya
+papaya|pepaya|đu đủ|木瓜|papaya|kapayas
+lychee|leci|vải|荔枝|lychee|lychee
+grape|anggur|nho|葡萄|ubas|ubas
+lemon, lime|jeruk nipis/lemon|chanh|柠檬|kalamansi/dayap|lemon/limon
+cucumber|timun|dưa chuột|黄瓜|pipino|pipino
+carrot|wortel|cà rốt|胡萝卜|karot|karot
+cabbage|kol/kubis|bắp cải|白菜/卷心菜|repolyo|repolyo
+corn|jagung|ngô|玉米|mais|mais
+peanut|kacang tanah|lạc|花生|mani|mani
+soy sauce|kecap asin|xì dầu|酱油|toyo|toyo
+vinegar|cuka|giấm|醋|suka|suka
+pepper|merica/lada|hạt tiêu|胡椒|paminta|paminta
+dumpling|pangsit|bánh bao/sủi cảo|饺子|dumpling/siomai|dumpling/siomai
+fried rice|nasi goreng|cơm rang|炒饭|sinangag|sinangag
+seafood|makanan laut|hải sản|海鲜|pagkaing-dagat/seafood|seafood
+crab|kepiting|cua|螃蟹|alimango|kasag/alimango
+squid|cumi-cumi|mực|鱿鱼|pusit|nokus/pusit
+porridge|bubur|cháo|粥|lugaw|lugaw
+hot water|air panas|nước nóng|热水|mainit na tubig|init nga tubig
+cold water|air dingin|nước lạnh|冷水/冰水|malamig na tubig|bugnaw nga tubig
+vegetarian|vegetarian|ăn chay|素食/吃素|vegetarian|vegetarian
+hip|pinggul|hông|髋部/屁股|balakang|hawak/balakang
+wrist|pergelangan tangan|cổ tay|手腕|pulso|pulso
+ankle|pergelangan kaki|mắt cá chân|脚踝|bukung-bukong|buolbuol
+elbow|siku|khuỷu tay|胳膊肘|siko|siko
+muscle|otot|cơ|肌肉|kalamnan/muscle|kaunuran/muscle
+throat|tenggorokan|họng|嗓子/喉咙|lalamunan|tutunlan
+volleyball|bola voli|bóng chuyền|排球|volleyball|volleyball
+badminton|bulu tangkis|cầu lông|羽毛球|badminton|badminton
+match, game (sport)|pertandingan|trận đấu|比赛|laban/laro|duwa/match
+score|skor|tỷ số/điểm|比分/分|iskor|iskor
+goal|gol|bàn thắng|进球/球门|goal|goal
+warm up|pemanasan|khởi động|热身|mag-warm up|warm up
+stretch|peregangan|giãn cơ|拉伸|mag-stretching|stretching/inat
+exercise (verb)|berolahraga|tập thể dục|锻炼/运动|mag-ehersisyo|ehersisyo/mag-ehersisyo
+train (sport)|berlatih|tập luyện|训练|magsanay|bansay/training
+climb|memanjat/mendaki|leo|爬|umakyat|saka/katkat
+kick|menendang|đá|踢|sipain|patid/sipa
+push|mendorong|đẩy|推|itulak|tukmod/duso
+pull|menarik|kéo|拉|hilahin|bira
+turn|belok/memutar|rẽ/quay|转/拐|kumaliwa/lumiko|liko
+touch|menyentuh|chạm|摸/碰|hawakan|hikap
+smell|mencium/bau|ngửi/mùi|闻/味道|amuyin/amoy|simhot/baho
+taste|mencicipi/rasa|nếm/vị|尝/味道|tikman/lasa|tilaw/lami
+let, allow|membiarkan/mengizinkan|để/cho phép|让/允许|hayaan/payagan|pasagdi/tugot
+invite|mengundang|mời|邀请/请|imbitahin|dapit/imbitar
+enter|masuk|vào|进/进来|pumasok|sulod
+exit, go out|keluar|ra|出/出去|lumabas|gawas
+follow|mengikuti|đi theo|跟着/跟随|sundan|sunod
+introduce|memperkenalkan|giới thiệu|介绍|ipakilala|ipaila
+explain|menjelaskan|giải thích|解释|ipaliwanag|ipasabot
+translate|menerjemahkan|dịch|翻译|isalin|hubad/translate
+repeat|mengulang|nhắc lại/lặp lại|重复/再说一遍|ulitin|usba
+practise|berlatih|luyện tập|练习|magsanay|praktis/bansay
+prepare|menyiapkan|chuẩn bị|准备|maghanda|andam/pangandam
+plan|merencanakan/rencana|lên kế hoạch/kế hoạch|计划|magplano/plano|plano
+guess|menebak|đoán|猜|hulaan|tag-an
+check|memeriksa/cek|kiểm tra|检查|tingnan/i-check|susi/check
+count|menghitung|đếm|数|magbilang|ihap
+keep|menyimpan|giữ|留着/保持|itago/panatilihin|tipig/hupti
+receive|menerima|nhận|收到|tumanggap/matanggap|dawat
+happen|terjadi|xảy ra|发生|mangyari|mahitabo
+become|menjadi|trở thành|成为/变成|maging|mahimong
+enjoy|menikmati|thưởng thức/tận hưởng|享受|mag-enjoy|lingaw/enjoy
+relax|bersantai|thư giãn|放松|magpahinga/mag-relax|relaks/pahulay
+worry|khawatir|lo lắng|担心|mag-alala|kabalaka
+hurt, injure|melukai/terluka|làm đau/bị thương|受伤/弄疼|masaktan/nasaktan|samad/nasakitan
+breathe|bernapas|thở|呼吸|huminga|ginhawa
+celebrate|merayakan|ăn mừng|庆祝|magdiwang|saulog
+share|berbagi|chia sẻ|分享|ibahagi|hatag/share
+join|ikut/bergabung|tham gia|参加/加入|sumali|apil
+call (name)|memanggil/bernama|gọi/tên là|叫|tawagin|tawag

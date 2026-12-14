@@ -11,12 +11,18 @@ def sub(s, old, new):
     return s.replace(old, new)
 hwp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / 'tools/node_modules/hanzi-writer/dist/hanzi-writer.min.js')
 b64 = rd('data/zhpack.b64').strip()
-code = 'const CORE = ' + __import__('json').dumps(rd('data/core.tsv'), ensure_ascii=False) + ';\n' + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/practice.js')
+J = lambda n, f: 'const ' + n + ' = ' + __import__('json').dumps(rd(f), ensure_ascii=False) + ';\n'
+code = J('CORE', 'data/core.tsv') + J('NOTES', 'data/notes.txt') + J('EMO', 'data/emoji.txt') + J('PART', 'data/particles.txt') + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/practice.js')
 zt = rd('src/zhtools.js')
 CSS = """
 /* translate */
 .tr{display:flex;gap:8px;align-items:center}.tr .sr{flex:1}
 .star{padding:4px 10px;min-width:40px}
+.best{display:grid;gap:8px}.best .emo{font-size:3rem;line-height:1}.best .bw{display:flex;flex-wrap:wrap;gap:8px}.best .bw .sr{flex:0 1 auto;width:auto}
+.best .bw b{font:700 1.8rem/1.2 var(--display)}.best .bw b.han{font-family:var(--han)}.best .note{margin:0;padding:8px 12px;border-left:4px solid var(--ink);background:var(--grid-soft);border-radius:6px}
+.sr.ex{flex-direction:column;align-items:flex-start}
+.gl{display:flex;flex-wrap:wrap;gap:6px 10px;padding:6px 2px 10px}.gl span{display:inline-flex;flex-direction:column;align-items:center;min-width:2em}
+.gl b{font:600 1.15rem/1.2 var(--display)}.gl b.han{font:500 1.5rem/1.2 var(--han)}.gl i{font:400 .8rem var(--body);font-style:normal;color:var(--muted)}.gl small{font:400 .8rem var(--body);color:var(--seal)}
 input.pin.wide{max-width:none}
 #show{position:fixed;inset:0;z-index:9;background:var(--paper);display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
 #show .in{display:grid;gap:22px;justify-items:center;max-width:720px;width:100%}

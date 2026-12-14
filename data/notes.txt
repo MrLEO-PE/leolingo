@@ -1,0 +1,44 @@
+I, me|id|saya is polite and safe with anyone; aku is for friends, family and a partner.
+you|id|Anda is formal (shops, strangers); kamu is for friends. Often people just use a name or title: Bapak (sir), Ibu (madam), Mas, Mbak.
+we|id|kita includes the person you talk to; kami leaves them out.
+not|id|tidak goes with verbs and adjectives (tidak mau); bukan goes with nouns (bukan saya).
+beautiful|id|cantik for people, indah for places, views and things.
+sorry|id|maaf is sorry; permisi is excuse me, to pass someone or call a waiter.
+excuse me|id|permisi to get past or get attention; maaf to apologise.
+I love you|id|aku sayang kamu is warm and everyday; aku cinta kamu is stronger and more romantic.
+I, me|vi|tôi is neutral and polite. With family or a partner people use anh (older man) and em (younger person).
+you|vi|There is no neutral you. Use anh for a slightly older man, chị for a slightly older woman, em for someone younger, bạn for a friend your age, ông/bà for old people.
+hello|vi|Add a title: chào anh, chào chị, chào em. Xin chào alone sounds like a textbook.
+we|vi|chúng ta includes the listener; chúng tôi leaves them out.
+thank you|vi|cảm ơn anh / cảm ơn chị sounds warmer than cảm ơn alone.
+I love you|vi|A man says anh yêu em; a woman says em yêu anh.
+I miss you|vi|A man says anh nhớ em; a woman says em nhớ anh.
+yes|vi|vâng is polite (north); dạ is very polite; có answers a "do you have / is there" question.
+he, she|zh|他 (he) and 她 (she) sound exactly the same: tā.
+two|zh|二 for counting and in numbers (二十); 两 before a measure word (两个人, 两杯).
+no|zh|There is no single word for no. Say 不 + the verb (不要 = don't want), 没有 for "don't have", or 不是 for "it isn't".
+yes|zh|There is no single word for yes. Repeat the verb: 是 (it is), 对 (right), 好 (OK), 要 (I want it), 有 (I have it).
+not|zh|不 for now and the future (不去); 没 for the past and with 有 (没去, 没有).
+very|zh|很 often just links a description (我很好 = I'm good) and is not strong. For a real "very" use 非常 or 太…了.
+beautiful|zh|漂亮 is the everyday word for people and things; 美丽 is more written or poetic.
+how much (price)|zh|多少钱 asks the price. 几 asks "how many" when you expect a small number (几个?).
+can, be able to|zh|会 = know how (会游泳); 能 = able now (能来); 可以 = allowed (可以进来吗?).
+know (a fact)|zh|知道 is for facts; 认识 is for people and places you know.
+think|zh|想 = think about or want; 觉得 = feel or have an opinion (我觉得很好).
+sorry|zh|对不起 is a real apology; 不好意思 is a light sorry, excuse me.
+thank you|tl|Add po to be polite with older people and strangers: salamat po.
+yes|tl|oo is plain; opo is polite yes to older people and strangers.
+we|tl|tayo includes the person you talk to; kami leaves them out.
+you|tl|ikaw starts a sentence (Ikaw ba?); ka comes after a word (Mahal kita uses kita = I to you).
+beautiful|tl|maganda for women, places and things; guwapo for men.
+hello|tl|Filipinos often greet with "Kumusta?" (How are you?). Add po to be polite.
+not|tl|hindi for "not"; wala for "there is none".
+yes|ceb|oo is yes; add po (oo po) to be polite with older people.
+beautiful|ceb|gwapa for a woman, gwapo for a man, nindot for places and things.
+handsome|ceb|gwapo for a man; gwapa is the word for a woman.
+we|ceb|kita includes the person you talk to; kami leaves them out.
+not|ceb|dili for now and the future (dili ko); wala for the past and "there is none" (wala ko, wala na).
+thank you|ceb|salamat; daghang salamat is thank you very much.
+very|ceb|kaayo comes after the word: nindot kaayo (very nice).
+delicious, tasty|ceb|lami; lami kaayo is very tasty.
+how much (price)|ceb|tagpila asks the price; pila asks how many.

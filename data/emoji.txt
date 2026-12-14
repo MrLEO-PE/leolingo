@@ -1,0 +1,486 @@
+I, me|🙋
+you|👉
+person, people|🧑
+man|👨
+woman|👩
+child|🧒
+baby|👶
+boy|👦
+girl|👧
+friend|🤝
+family|👨‍👩‍👧
+father, dad|👨
+mother, mom|👩
+grandfather|👴
+grandmother|👵
+teacher|🧑‍🏫
+student|🧑‍🎓
+doctor|🧑‍⚕️
+nurse|🧑‍⚕️
+police|👮
+driver|🚗
+cook, chef|🧑‍🍳
+farmer|🧑‍🌾
+tourist|🧳
+head|🗣️
+hair|💇
+face|🙂
+eye|👁️
+ear|👂
+nose|👃
+mouth|👄
+tooth, teeth|🦷
+tongue|👅
+arm|💪
+hand|✋
+finger|☝️
+leg|🦵
+foot|🦶
+heart|❤️
+blood|🩸
+bone|🦴
+muscle|💪
+good|👍
+bad|👎
+beautiful|🌸
+pretty|🌸
+handsome|😎
+cute|🥰
+big, large|🐘
+small, little|🐜
+tall|🦒
+long|📏
+hot|🔥
+cold|🥶
+warm|☀️
+cool|🍃
+new|✨
+old (person)|👴
+young|🧒
+fast, quick|⚡
+slow|🐢
+easy|👌
+difficult, hard|🧗
+cheap|🪙
+expensive|💎
+rich|💰
+happy|😊
+sad|😢
+angry|😠
+tired|😩
+hungry|🍽️
+thirsty|🥤
+sick, ill|🤒
+healthy|🍏
+scared, afraid|😨
+bored|🥱
+busy|🏃
+clean|🧼
+dirty|🦠
+wet|💧
+dry|🏜️
+open|🔓
+closed|🔒
+right, correct|✅
+wrong|❌
+funny|😂
+delicious, tasty|😋
+sweet|🍬
+sour|🍋
+salty|🧂
+bitter|☕
+spicy|🌶️
+smart, clever|🧠
+strong|💪
+near, close|📍
+far|🔭
+quiet|🤫
+loud, noisy|📢
+safe|🛡️
+dangerous|⚠️
+many, a lot|➕
+colour|🎨
+red|🟥
+blue|🟦
+green|🟩
+yellow|🟨
+black|⬛
+white|⬜
+orange (colour)|🟧
+pink|🩷
+purple|🟪
+brown|🟫
+grey|🩶
+gold|🥇
+zero|0️⃣
+one|1️⃣
+two|2️⃣
+three|3️⃣
+four|4️⃣
+five|5️⃣
+six|6️⃣
+seven|7️⃣
+eight|8️⃣
+nine|9️⃣
+ten|🔟
+time|⏰
+hour|🕐
+minute|⏱️
+day|📅
+week|🗓️
+month|🗓️
+year|🎆
+today|📅
+tomorrow|➡️
+yesterday|⬅️
+now|⏺️
+morning|🌅
+afternoon|🌤️
+evening|🌆
+night|🌙
+birthday|🎂
+holiday|🏖️
+weather|🌦️
+sun|☀️
+moon|🌙
+star|⭐
+sky|🌌
+cloud|☁️
+rain|🌧️
+wind|💨
+snow|❄️
+storm|⛈️
+sunny|☀️
+water|💧
+fire|🔥
+earth, ground|🌍
+world|🌍
+country|🗺️
+city|🏙️
+village|🏘️
+sea|🌊
+beach|🏖️
+island|🏝️
+river|🏞️
+lake|🏞️
+mountain|⛰️
+hill|⛰️
+forest|🌳
+tree|🌳
+flower|🌸
+grass|🌱
+leaf|🍃
+stone, rock|🪨
+sand|🏜️
+animal|🐾
+dog|🐕
+cat|🐈
+bird|🐦
+fish|🐟
+chicken|🐔
+pig|🐖
+cow|🐄
+buffalo|🐃
+horse|🐎
+duck|🦆
+goat|🐐
+monkey|🐒
+snake|🐍
+mouse, rat|🐀
+mosquito|🦟
+insect, bug|🐛
+elephant|🐘
+tiger|🐅
+panda|🐼
+food|🍲
+rice (cooked)|🍚
+rice (uncooked)|🌾
+noodles|🍜
+bread|🍞
+meat|🥩
+beef|🥩
+pork|🥓
+egg|🥚
+vegetable|🥬
+fruit|🍎
+apple|🍎
+banana|🍌
+mango|🥭
+orange (fruit)|🍊
+coconut|🥥
+watermelon|🍉
+soup|🍲
+salt|🧂
+sugar|🍬
+oil|🫗
+milk|🥛
+coffee|☕
+tea|🍵
+juice|🧃
+beer|🍺
+alcohol, wine|🍷
+ice|🧊
+breakfast|🥞
+lunch|🍱
+dinner|🍽️
+cake|🍰
+ice cream|🍦
+chocolate|🍫
+garlic|🧄
+onion|🧅
+potato|🥔
+tomato|🍅
+chilli|🌶️
+shrimp, prawn|🦐
+tofu|🥡
+house, home|🏠
+room|🚪
+bedroom|🛏️
+kitchen|🍳
+bathroom|🛁
+toilet|🚻
+door|🚪
+window|🪟
+stairs|🪜
+garden|🌻
+table|🪑
+chair|🪑
+bed|🛏️
+pillow|🛌
+lamp, light|💡
+fan|🌀
+air conditioner|❄️
+television, TV|📺
+phone|📱
+computer|💻
+internet|🌐
+password|🔑
+charger|🔌
+battery|🔋
+key|🔑
+bag|👜
+box|📦
+bottle|🍾
+cup, glass|🥤
+plate|🍽️
+bowl|🥣
+spoon|🥄
+fork|🍴
+knife|🔪
+chopsticks|🥢
+book|📖
+paper|📄
+pen|🖊️
+picture, photo|📷
+map|🗺️
+money|💵
+cash|💵
+card|💳
+price|🏷️
+bill (to pay)|🧾
+gift, present|🎁
+ticket|🎫
+passport|🛂
+clothes|👕
+shirt|👔
+T-shirt|👕
+trousers, pants|👖
+shorts|🩳
+skirt|👗
+dress|👗
+shoes|👟
+sandals, flip-flops|🩴
+hat|👒
+glasses|👓
+umbrella|☂️
+watch, clock|⌚
+towel|🧺
+soap|🧼
+toothbrush|🪥
+street, road|🛣️
+shop, store|🏪
+market|🧺
+supermarket|🛒
+restaurant|🍽️
+hotel|🏨
+hospital|🏥
+pharmacy|💊
+bank|🏦
+school|🏫
+university|🎓
+office|🏢
+church|⛪
+temple|🛕
+park|🌳
+airport|🛫
+station|🚉
+bus stop|🚏
+bridge|🌉
+car|🚗
+bus|🚌
+taxi|🚕
+motorbike|🏍️
+bicycle|🚲
+train|🚆
+plane|✈️
+boat, ship|⛴️
+left|⬅️
+right (direction)|➡️
+straight ahead|⬆️
+up, above|⬆️
+down, below|⬇️
+north|🧭
+south|🧭
+east|🧭
+west|🧭
+homework|📝
+exam, test|📝
+question|❓
+answer|💬
+language|🗣️
+work, job|💼
+meeting|👥
+idea|💡
+story|📚
+news|📰
+music|🎵
+song|🎤
+movie, film|🎬
+game|🎮
+sport|🏅
+football, soccer|⚽
+basketball|🏀
+swimming|🏊
+ball|⚽
+team|👥
+medicine|💊
+pain|🤕
+headache|🤕
+fever|🤒
+cough|😷
+cold (illness)|🤧
+help|🆘
+love|❤️
+dream|💭
+go|🚶
+come|👋
+walk|🚶
+run|🏃
+jump|🤸
+swim|🏊
+dance|💃
+sing|🎤
+play|🎲
+eat|🍽️
+drink|🥤
+cook|🍳
+sleep|😴
+wake up|⏰
+sit|🪑
+see|👀
+look, watch|👀
+hear|👂
+listen|🎧
+speak, talk|🗣️
+ask|❓
+call (phone)|📞
+read|📖
+write|✍️
+learn, study|📚
+teach|🧑‍🏫
+think|🤔
+want|🙏
+like|👍
+love (verb)|❤️
+give|🎁
+buy|🛒
+sell|🏷️
+pay|💳
+wash|🧼
+shower, bathe|🚿
+wait|⏳
+stop|🛑
+find|🔍
+look for, search|🔍
+travel|🧳
+drive|🚗
+ride|🚲
+fly|✈️
+laugh|😂
+smile|😊
+cry|😢
+kiss|😘
+hug|🤗
+take a photo|📸
+where|📍
+when|🕐
+yes|✅
+no|❌
+please|🙏
+thank you|🙏
+sorry|🙇
+hello|👋
+goodbye|👋
+good morning|🌅
+good night|🌙
+congratulations|🎉
+cheers|🥂
+okay|👌
+I love you|❤️
+great, wonderful|🌟
+amazing|🤩
+careful|⚠️
+lazy|🦥
+shy|🙈
+nervous|😬
+excited|🤩
+surprised|😮
+worried|😟
+lonely|😔
+confused|😕
+lucky|🍀
+comfortable|🛋️
+fried|🍳
+grilled|🍢
+together|🤝
+spring|🌱
+summer|☀️
+autumn, fall|🍂
+winter|⛄
+gym|🏋️
+cinema|🎬
+zoo|🦁
+museum|🏛️
+library|📚
+mask|😷
+rubbish, trash|🗑️
+bin|🗑️
+receipt|🧾
+menu|📋
+wifi|📶
+video|🎥
+message|💬
+email|📧
+address|🏠
+durian|🍈
+pineapple|🍍
+grape|🍇
+lemon, lime|🍋
+cucumber|🥒
+carrot|🥕
+cabbage|🥬
+corn|🌽
+peanut|🥜
+dumpling|🥟
+fried rice|🍛
+seafood|🦞
+crab|🦀
+squid|🦑
+porridge|🥣
+volleyball|🏐
+badminton|🏸
+goal|🥅
+climb|🧗
+kick|🦶
+exercise (verb)|🏃
+celebrate|🎉
