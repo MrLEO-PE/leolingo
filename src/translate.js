@@ -44,7 +44,7 @@ const AFX = { // shortcut: strip one common affix to find the root word; real mo
 function glossOf(text) { // split into the longest known pieces, each with its meaning
   const m = rIndex(), out = [];
   if (X.han) {
-    const t = [...text.replace(/[\s，。？！、,.?!]/g, '')];
+    const t = [...text.replace(/[\s，。？！、,.?!…·]/g, '')];
     for (let i = 0; i < t.length;) {
       let n = Math.min(4, t.length - i, Math.max(1, t.length - 1)); // never the whole line as one piece: it would just repeat the sentence
       for (; n > 1 && !m.has(t.slice(i, i + n).join('')); n--);
@@ -98,7 +98,7 @@ function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a d
     mmGet(q, pair).then(t => {
       if (fold(t) === fold(q)) throw 0;
       const row = fromEn ? { w: t, en: q, py: X.han && ZH ? [...t].map(zPy).filter(Boolean).join(' ') : '' } : { w: q, en: t, py: '' };
-      const h = '<p class="say"><b>Online translation</b> (machine translation, may be wrong)</p>' + trRow(row) + (fromEn ? (X.han ? [...t].filter(isHan).length > 1 : multi(t)) ? glossHtml(t) : '' : '') + (fromEn ? '<p class="say" id="tback"></p>' : '');
+      const h = '<p class="say"><b>Online translation</b> (machine translation, may be wrong)</p>' + trRow(row) + (fromEn ? '<p class="say" id="tback"></p>' : '');
       tonC.set(k, h); show(h);
       if (fromEn) mmGet(t, MM[lang] + '|en').then(b => { // back-translation: raises confidence more than accuracy, so it is labelled as a quick check
         const el = $('#tback'); if (el && TQ.q === q) el.innerHTML = `Back to English: <b>${esc(b)}</b>. Close to what you typed? Then the meaning probably held (a quick check, not proof).`;
@@ -107,10 +107,10 @@ function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a d
     }).catch(() => show('<p class="say">No online translation (no connection, or the service did not answer).</p>'));
   }, 600);
 }
-const trRow = r => `<div class="tr"><button class="sr" data-say="${esc(r.w)}"><b${X.han ? ' class="han"' : ''}>${esc(r.w)}${r.py ? `<small>${esc(r.py)}</small>` : ''}</b><span>${esc(r.en)}</span><i class="spk" aria-hidden="true">&#128266;</i></button>` +
+const trRow = r => `<div class="tr"><button class="sr" data-say="${esc(r.w)}"><b${X.han ? ' class="han"' : ''}>${esc(r.w)}${r.py ? `<small>${esc(r.py)}</small>` : ''}</b><span>${esc(r.en)}</span><i class="spk" aria-hidden="true">&#128266;</i></button>` + (multi(r.w) ? glossHtml(r.w) : '') +
   `<button class="btn quiet play star" data-star="${esc(JSON.stringify({ w: r.w, en: r.en, py: r.py }))}" aria-label="Save as a card">${isSaved(r.w) ? '\u2605' : '\u2606'}</button>` +
   `<button class="btn quiet play" data-show="${esc(JSON.stringify({ w: r.w, en: r.en, py: r.py }))}">Show</button>` +
-  (multi(r.w) ? `<button class="btn quiet play" data-gl="${esc(r.w)}" aria-label="Word by word">Words</button>` : '') + '</div>';
+  '</div>';
 function fillTr() {
   const box = $('#tr'), toks = fold(TQ.q).split(' ').filter(Boolean);
   if (!toks.length && TQ.cat === 'mine') { box.innerHTML = myCardsHtml(); return; }

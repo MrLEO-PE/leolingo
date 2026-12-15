@@ -21,6 +21,8 @@ CSS = """
 .tr .sr b{font-size:1rem;line-height:1.25}.tr .sr b.han{font-size:1.3rem}
 .tr .sr span{max-width:46%;font-size:.95rem;color:var(--ink)}
 .tr .btn.play{flex:none;min-height:30px;padding:2px 12px;font-size:.8rem;border-radius:8px}.tr .btn.star{padding:2px 10px;min-width:0}
+.tr .gl{flex:1 1 100%;gap:2px 9px;padding:0 2px 2px;justify-content:flex-start}.tr .gl span{min-width:0;align-items:flex-start}
+.tr .gl b{font-size:.95rem}.tr .gl b.han{font-size:1.05rem}.tr .gl i,.tr .gl small{font-size:.68rem;line-height:1.2}
 .star{padding:4px 10px;min-width:40px}
 .best{display:grid;gap:8px}.best .emo{font-size:3rem;line-height:1}.best .bw{display:flex;flex-wrap:wrap;gap:8px}.best .bw .sr{flex:0 1 auto;width:auto}
 .best .bw b{font:700 1.8rem/1.2 var(--display)}.best .bw b.han{font-family:var(--han)}.best .note{margin:0;padding:8px 12px;border-left:4px solid var(--ink);background:var(--grid-soft);border-radius:6px}
