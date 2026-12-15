@@ -1,4 +1,4 @@
-// ================= cards: match 5 words to their English, words only =================
+// ================= cards: match 5 words with their English (tap either side first), words only =================
 // shortcut: progress is a 1/3/7/16/35-day box per word kept in P.fcb; not in the backup file, add it there to move it between phones.
 const FC = { r: null, sel: null };
 function fcPool() { // lesson words plus one-word phrasebook entries
@@ -23,18 +23,19 @@ function cards() {
 function fcDraw() {
   const R = FC.r, n = R.done.size;
   const col = (arr, side) => arr.map((c, i) => `<button class="opt fc ${R.done.has(c.w) ? 'right' : ''}" data-fc="${side}" data-i="${i}" ${R.done.has(c.w) ? 'disabled' : ''}>${side === 'l' ? fcL(c) : `<span>${esc(c.en)}</span>`}</button>`).join('');
-  app.innerHTML = `<div class="stack"><p class="prompt">Match each ${esc(X.short)} word to its English. ${n}/5</p>
+  app.innerHTML = `<div class="stack"><p class="prompt">Match each ${esc(X.short)} word with its English. Tap either side first. ${n}/5</p>
     <div class="fcgrid"><div class="stack">${col(R.left, 'l')}</div><div class="stack">${col(R.right, 'r')}</div></div>
     ${n === 5 ? `<p class="say">${R.miss.size ? 'Tricky: ' + [...R.miss].join(', ') : 'Clean round.'}</p><div class="row"><button class="btn primary" data-fcnext>Next 5</button></div>` : ''}</div>`;
-  if (FC.sel) { const b = app.querySelector(`[data-fc=l][data-i="${FC.sel.i}"]`); if (b) b.classList.add('sel'); }
+  if (FC.sel) { const b = app.querySelector(`[data-fc=${FC.sel.side}][data-i="${FC.sel.i}"]`); if (b) b.classList.add('sel'); }
 }
-function fcPick(side, i) {
+function fcPick(side, i) { // tap either column first: word then English, or English then word
   const R = FC.r; if (!R) return;
-  if (side === 'l') { FC.sel = { i }; const c = R.left[i]; say(c.w); return fcDraw(); }
-  if (!FC.sel) return;
-  const a = R.left[FC.sel.i], b = R.right[i], box = P.fcb[lang];
+  const get = (s, k) => (s === 'l' ? R.left : R.right)[k];
+  if (side === 'l') say(get('l', i).w);
+  if (!FC.sel || FC.sel.side === side) { FC.sel = { side, i }; return fcDraw(); }
+  const a = get('l', side === 'l' ? i : FC.sel.i), b = get('r', side === 'r' ? i : FC.sel.i), box = P.fcb[lang];
   if (a.w === b.w) { R.done.add(a.w); box[a.w] = grade(box[a.w], !R.miss.has(a.w), today()); FC.sel = null; fcDraw(); if (R.done.size === 5) save(); }
-  else { R.miss.add(a.w); box[a.w] = grade(box[a.w], false, today()); const el = app.querySelector(`[data-fc=r][data-i="${i}"]`); el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 600); }
+  else { R.miss.add(a.w); box[a.w] = grade(box[a.w], false, today()); const el = app.querySelector(`[data-fc=${side}][data-i="${i}"]`); el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 600); }
 }
 document.addEventListener('click', e => {
   if (P.mode !== 'cards' || view !== 'cards') return;
