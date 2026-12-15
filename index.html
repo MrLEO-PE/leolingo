@@ -1541,7 +1541,7 @@ function glossOf(text) { // split into the longest known pieces, each with its m
   if (X.han) {
     const t = [...text.replace(/[\s，。？！、,.?!]/g, '')];
     for (let i = 0; i < t.length;) {
-      let n = Math.min(4, t.length - i);
+      let n = Math.min(4, t.length - i, Math.max(1, t.length - 1)); // never the whole line as one piece: it would just repeat the sentence
       for (; n > 1 && !m.has(t.slice(i, i + n).join('')); n--);
       const w = t.slice(i, i + n).join(''), z = n === 1 && zInfo(w);
       out.push({ w, py: [...w].map(zPy).join(' '), en: m.get(w) || (z ? short(z[2]) : '') }); i += n;
@@ -1550,7 +1550,7 @@ function glossOf(text) { // split into the longest known pieces, each with its m
   }
   const t = text.split(/\s+/).map(x => x.replace(/^[^\p{L}\d]+|[^\p{L}\d'-]+$/gu, '')).filter(Boolean);
   for (let i = 0; i < t.length;) {
-    let n = Math.min(4, t.length - i);
+    let n = Math.min(4, t.length - i, Math.max(1, t.length - 1));
     for (; n > 1 && !m.has(norm(t.slice(i, i + n).join(' '))); n--);
     const w = t.slice(i, i + n).join(' ');
     let en = m.get(norm(w));
