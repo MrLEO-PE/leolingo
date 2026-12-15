@@ -145,11 +145,11 @@ function translate() {
   view = 'translate'; clearInterval(timer); fb.hidden = true; pn.hidden = true; chrome();
   app.innerHTML = `<div class="stack">
     <h2>Translate ${esc(X.short)}</h2>
-    ${zhCard()}
     <p class="say">Search any word or phrase in English or ${esc(X.short)}: about 700 everyday words work offline${X.han ? ', plus 16,000 Chinese words' : ''}, and anything else is translated online when you have a connection. Browse the travel phrases, or turn a number into words. Tap a line to hear it. Show fills the screen so you can hold the phone up.</p>
     <input class="pin wide" id="q" type="search" enterkeyhint="search" placeholder="Search: beautiful, toilet, ${esc(X.hello)}" value="${esc(TQ.q)}" autocomplete="off" autocapitalize="off" spellcheck="false">
     <nav class="tabs" id="cats">${TRAVEL.map((c, i) => `<button data-cat="${i}" class="${i === TQ.cat ? 'on' : ''}">${c[0]}</button>`).join('')}<button data-cat="mine" class="${TQ.cat === 'mine' ? 'on' : ''}">&#9733; My cards</button></nav>
     <div id="tr"></div>
+    ${zhCard()}
     <div class="card"><label for="n"><b>Number to words</b></label>
       <input class="pin" id="n" inputmode="numeric" maxlength="9" placeholder="1 to 999,999, like a price" autocomplete="off"><div id="nout"></div></div>
     <details class="card"><summary><b>Before you travel: check offline</b></summary><p class="say">Run this with internet, while you can still fix things.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div></details></div>`;

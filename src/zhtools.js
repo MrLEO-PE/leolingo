@@ -121,7 +121,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#zclear')) { DR.strokes = []; zDraw(); zGuess(); }
   if (e.target.closest('#zdel')) { const t = $('#zt'); t.value = [...t.value].slice(0, -1).join(''); loadZH().then(zReader); }
 });
-const zhCard = () => !X.han ? '' : `<details class="card" open><summary><b>Draw, read and look up Chinese</b></summary>
+const zhCard = () => !X.han ? '' : `<details class="card"><summary><b>Draw, read and look up Chinese</b></summary>
   <p class="say">Write a character with your finger, or hand the phone to someone so they can write. Tap a suggestion to add it below, then tap any character for its meaning.</p>
   <canvas id="cv" width="300" height="300" aria-label="Handwriting pad"></canvas>
   <div class="row"><button class="btn quiet" id="zundo">Undo stroke</button><button class="btn quiet" id="zclear">Clear</button></div>
