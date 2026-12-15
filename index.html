@@ -1879,8 +1879,9 @@ document.addEventListener('click', e => {
 // ================= cards: match 5 words with their English (tap either side first), words only =================
 // shortcut: progress is a 1/3/7/16/35-day box per word kept in P.fcb; not in the backup file, add it there to move it between phones.
 const FC = { r: null, sel: null };
+const FCX = { '过': 'I have been to China', '了': 'I ate (already)', '吗': 'Do you eat?', '个': 'three people', '两': 'two people', '的': 'my tea' }; // zh grammar words: short English example under the meaning, no Chinese so it does not give the match away
 function fcPool() { // lesson words plus one-word phrasebook entries
-  const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w) && !seen.has('e' + en)) { seen.add(w); seen.add('e' + en); out.push({ w, en, py: py || '' }); } };
+  const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w) && !seen.has('e' + en)) { seen.add(w); seen.add('e' + en); out.push({ w, en, py: py || '', x: X.han ? FCX[w] || '' : '' }); } };
   Object.values(IT).forEach(o => add(o.w, o.en, o.py));
   TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, r[0], X.han ? r[4] : ''); }));
   return out;
@@ -1900,7 +1901,7 @@ function cards() {
 }
 function fcDraw() {
   const R = FC.r, n = R.done.size;
-  const col = (arr, side) => arr.map((c, i) => `<button class="opt fc ${R.done.has(c.w) ? 'right' : ''}" data-fc="${side}" data-i="${i}" ${R.done.has(c.w) ? 'disabled' : ''}>${side === 'l' ? fcL(c) : `<span>${esc(c.en)}</span>`}</button>`).join('');
+  const col = (arr, side) => arr.map((c, i) => `<button class="opt fc ${R.done.has(c.w) ? 'right' : ''}" data-fc="${side}" data-i="${i}" ${R.done.has(c.w) ? 'disabled' : ''}>${side === 'l' ? fcL(c) : `<span>${esc(c.en)}</span>${c.x ? `<small class="muted">e.g. ${esc(c.x)}</small>` : ''}`}</button>`).join('');
   app.innerHTML = `<div class="stack"><p class="prompt">Match each ${esc(X.short)} word with its English. Tap either side first. ${n}/5</p>
     <div class="fcgrid"><div class="stack">${col(R.left, 'l')}</div><div class="stack">${col(R.right, 'r')}</div></div>
     ${n === 5 ? `<p class="say">${R.miss.size ? 'Tricky: ' + [...R.miss].join(', ') : 'Clean round.'}</p><div class="row"><button class="btn primary" data-fcnext>Next 5</button></div>` : ''}</div>`;
