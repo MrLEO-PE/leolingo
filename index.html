@@ -1604,7 +1604,7 @@ const unent = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&am
 const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (to === 'zh-CN' ? /[一-鿿]/.test(t) : to === 'en' ? !/[一-鿿]/.test(t) : true);
 // every web request has a time limit, so a hanging service cannot freeze the chat
 const tfetch = (u, ms = 7000, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  return fetch(u, { ...init, signal: c.signal }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  return fetch(u, { ...init, signal: c.signal }).then(r => r.ok ? r.json() : r.text().then(t => { let m = ''; try { m = JSON.parse(t).error || ''; } catch (e) {} throw new Error('HTTP ' + r.status + (m ? ' ' + String(m).slice(0, 90) : '')); }))
     .catch(e => { throw new Error(e && e.name === 'AbortError' ? 'timeout' : e && e.message || 'failed'); }).finally(() => clearTimeout(t)); };
 const mmGet = (q, pair) => tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + pair).then(d => {
   const to = pair.split('|')[1], top = d && +d.responseStatus === 200 && unent(String(d.responseData.translatedText || '')).trim();
@@ -1755,7 +1755,7 @@ async function dtWeb(src, from) { // Google (with retries and its second address
     const r = det || await googleGet(src, f === 'en' ? 'en' : GT[lang], to, why);
     let py = X.han ? (f === 'en' ? r.rmT : r.rmS) : '';
     if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.t : src)].map(zPy).filter(Boolean).join(' '); }
-    return { from: f, out: r.t, py, by: 'Google Translate' };
+    return { from: f, out: r.t, py, by: 'Google Translate', why: why.length ? [...new Set(why)].join(', ') : '' };
   } catch (e) {
     const out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
     if (X.han && !ZH) await loadZH().catch(() => {});
