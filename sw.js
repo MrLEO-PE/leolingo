@@ -1,6 +1,6 @@
 // Pages: network first (3 s), cache as the offline fallback. Other files: serve from cache, refresh in the background.
 // shortcut: 'reload'/'no-cache' skip the browser's 10-minute HTTP cache, which used to put an old index.html into a new cache.
-const CACHE = 'leolingo-v29', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'zhdata.js'];
+const CACHE = 'leolingo-v30', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'zhdata.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

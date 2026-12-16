@@ -1599,8 +1599,16 @@ function bestCard(best, p) { // the answer first: picture, the word(s) big, what
 }
 const MM = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'ceb' }, tonC = new Map(); let tonT;
 const unent = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-const mmGet = (q, pair) => fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + pair).then(r => r.json())
-  .then(d => { const t = d && +d.responseStatus === 200 && unent(String(d.responseData.translatedText || '')).trim(); if (!t) throw 0; return t; });
+// MyMemory's top answer can come from a wrong human entry in its translation memory (seen: Chinese "translated" into Chinese),
+// so check the answer is in the target language and differs from the input, else take the next good match, machine translation first
+const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (to === 'zh-CN' ? /[一-鿿]/.test(t) : to === 'en' ? !/[一-鿿]/.test(t) : true);
+const mmGet = (q, pair) => fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + pair).then(r => r.json()).then(d => {
+  const to = pair.split('|')[1], top = d && +d.responseStatus === 200 && unent(String(d.responseData.translatedText || '')).trim();
+  if (mmOk(top, q, to)) return top;
+  const alt = ((d && d.matches) || []).slice().sort((x, y) => (y['created-by'] === 'MT!') - (x['created-by'] === 'MT!'))
+    .map(m => unent(String(m.translation || '')).trim()).find(t => mmOk(t, q, to));
+  if (alt) return alt; throw 0;
+});
 function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a day), only when nothing offline matches exactly
   clearTimeout(tonT);
   const k = lang + '|' + q, show = h => { if (TQ.q === q && $('#tron')) $('#tron').innerHTML = h; };
