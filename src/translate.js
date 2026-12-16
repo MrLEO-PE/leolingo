@@ -219,7 +219,7 @@ ${src}`, { modelTier: 'quick', cache: false });
 // offline guess when no service can say which language was typed: mostly known words of this language, or English
 const dtGuess = q => { const t = norm(q).split(/\s+/).filter(Boolean), m = rIndex(); return t.length && t.filter(w => m.has(w)).length * 2 >= t.length ? lang : 'en'; };
 // Gemini (or Claude) on the website, through the small worker in worker/ that holds the API key; '' until it is deployed
-const WORKER = '';
+const WORKER = 'https://cold-frost-42a3.mrleodance.workers.dev/';
 async function dtClaude(src, from) {
   const ctx = dtHist().slice(-4).map(h => ({ from: h.from === 'en' ? 'en' : lang, src: h.src, out: h.out }));
   const r = await tfetch(WORKER, 20000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ src, from, lang, ctx }) });
