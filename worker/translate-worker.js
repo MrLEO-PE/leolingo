@@ -38,7 +38,8 @@ ${src}`;
       if (!r.ok) throw new Error('claude ' + r.status);
       return out(parse(((await r.json()).content || []).map(c => c.text || '').join(''), 'Claude'));
     } catch (e) { errs.push(e && e.name === 'TimeoutError' ? 'timeout' : String(e && e.message || e)); }
-    if (env.GEMINI_API_KEY) for (const model of (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(',') : GEMINI)
+    // Gemini is paused (slow replies); the key stays saved. To use it again, add a plain variable USE_GEMINI = yes.
+    if (env.GEMINI_API_KEY && env.USE_GEMINI === 'yes') for (const model of (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(',') : GEMINI)
       .map(x => x.trim())) if (left() > 1500) try {
       const r = await call(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 1500 } }) }, 7000);
