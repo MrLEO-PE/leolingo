@@ -96,6 +96,15 @@ const mmGet = (q, pair) => fetch('https://api.mymemory.translated.net/get?q=' + 
     .map(m => unent(String(m.translation || '')).trim()).find(t => mmOk(t, q, to));
   if (alt) return alt; throw 0;
 });
+// shortcut: Google Translate's free web endpoint (client=gtx, unofficial: Google may change or stop it; blocked in mainland China), MyMemory if it fails
+const GT = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'ceb' };
+const gtGet = (q, sl, tl) => fetch('https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&dt=rm&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(q)).then(r => r.json()).then(d => {
+  const segs = (d && d[0]) || [], t = segs.filter(x => x && typeof x[0] === 'string').map(x => x[0]).join('').trim(), rm = segs.find(x => x && x[0] == null && (x[2] || x[3]));
+  if (!t) throw 0;
+  return { t, rmT: rm && rm[2] || '', rmS: rm && rm[3] || '', from: d[2] }; // rmT: romanisation of the translation, rmS: of the input
+});
+const webGet = (q, pair) => { const [sl, tl] = pair.split('|');
+  return gtGet(q, sl, tl).then(r => { if (!mmOk(r.t, q, tl)) throw 0; return r.t; }).catch(() => mmGet(q, pair)); };
 function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a day), only when nothing offline matches exactly
   clearTimeout(tonT);
   const k = lang + '|' + q, show = h => { if (TQ.q === q && $('#tron')) $('#tron').innerHTML = h; };
@@ -103,12 +112,12 @@ function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a d
   show('<p class="say">Looking it up online\u2026</p>');
   tonT = setTimeout(() => {
     const fromEn = /^[\x00-\x7f]*$/.test(q), pair = fromEn ? 'en|' + MM[lang] : MM[lang] + '|en';
-    mmGet(q, pair).then(t => {
+    webGet(q, pair).then(t => {
       if (fold(t) === fold(q)) throw 0;
       const row = fromEn ? { w: t, en: q, py: X.han && ZH ? [...t].map(zPy).filter(Boolean).join(' ') : '' } : { w: q, en: t, py: '' };
       const h = '<p class="say"><b>Online translation</b> (machine translation, may be wrong)</p>' + trRow(row) + (fromEn ? '<p class="say" id="tback"></p>' : '');
       tonC.set(k, h); show(h);
-      if (fromEn) mmGet(t, MM[lang] + '|en').then(b => { // back-translation: raises confidence more than accuracy, so it is labelled as a quick check
+      if (fromEn) webGet(t, MM[lang] + '|en').then(b => { // back-translation: raises confidence more than accuracy, so it is labelled as a quick check
         const el = $('#tback'); if (el && TQ.q === q) el.innerHTML = `Back to English: <b>${esc(b)}</b>. Close to what you typed? Then the meaning probably held (a quick check, not proof).`;
         tonC.set(k, $('#tron').innerHTML);
       }).catch(() => {});
@@ -169,8 +178,8 @@ const dtKey = () => 'leolingo-direct-' + lang;
 const dtHist = () => { try { return JSON.parse(localStorage.getItem(dtKey())) || []; } catch (e) { return []; } };
 const dtSave = h => { try { localStorage.setItem(dtKey(), JSON.stringify(h.slice(-50))); } catch (e) {} };
 const VI_LET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
-// typed text: 'en', lang, or '' (let Claude decide: Indonesian, Tagalog and Bisaya look like English to a simple test)
-const dtFrom = s => DT.dir !== 'auto' ? DT.dir : X.han ? ([...s].some(isHan) ? lang : 'en') : lang === 'vi' && VI_LET.test(s) ? 'vi' : DT.sample ? '' : 'en';
+// typed text: 'en', lang, or '' (let Claude or Google detect it: Indonesian, Tagalog and Bisaya look like English to a simple test)
+const dtFrom = s => DT.dir !== 'auto' ? DT.dir : X.han ? ([...s].some(isHan) ? lang : 'en') : lang === 'vi' && VI_LET.test(s) ? 'vi' : '';
 const dtLabel = () => DT.dir === 'auto' ? 'Typing: auto' : DT.dir === 'en' ? 'Typing: English' : 'Typing: ' + X.short;
 const sayEn = t => { if (!hasSynth) return; if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; speechSynthesis.speak(u); };
@@ -190,17 +199,31 @@ ${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`, { modelTier: 'quick', cache: false });
     return { from: r.from === 'en' ? 'en' : lang, out: String(r.translation || '').trim(), py: X.han ? String(r.pinyin || '') : '', by: 'Claude' };
   }
-  const f = from || 'en', out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
-  if (X.han && !ZH) await loadZH().catch(() => {});
-  const zh = f === 'en' ? out : src;
-  return { from: f, out, py: X.han && ZH ? [...zh].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory' };
+  return dtWeb(src, from);
+}
+async function dtWeb(src, from) { // Google (auto-detects the language when from is ''), then MyMemory
+  try {
+    let f = from, r = null;
+    if (!f) { r = await gtGet(src, 'auto', 'en'); f = r.from === 'en' ? 'en' : lang; if (f === 'en') r = null; }
+    const to = f === 'en' ? GT[lang] : 'en';
+    if (!r) r = await gtGet(src, f === 'en' ? 'en' : GT[lang], to);
+    if (!mmOk(r.t, src, to)) throw 0;
+    let py = X.han ? (f === 'en' ? r.rmT : r.rmS) : '';
+    if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.t : src)].map(zPy).filter(Boolean).join(' '); }
+    return { from: f, out: r.t, py, by: 'Google Translate' };
+  } catch (e) {
+    const f = from || 'en', out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
+    if (X.han && !ZH) await loadZH().catch(() => {});
+    const zh = f === 'en' ? out : src;
+    return { from: f, out, py: X.han && ZH ? [...zh].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory' };
+  }
 }
 // a bubble: English speaker on the right, the other person on the left; the translation is big, the original small
 function dtBub(h, i) {
   const me = h.from === 'en', han = X.han ? ' class="han"' : '', star = me ? { w: h.out, en: h.src, py: h.py } : { w: h.src, en: h.out, py: h.py };
   return `<div class="bub ${me ? 'me' : 'them'}"><small${me ? '' : han}>${esc(h.src)}</small>${!me && h.py ? `<i>${esc(h.py)}</i>` : ''}
     <b${me ? han : ''}>${esc(h.out)}</b>${me && h.py ? `<i>${esc(h.py)}</i>` : ''}
-    <span class="bact"><button class="btn quiet play" data-dtp="${i}" aria-label="Play">&#128266;</button><button class="btn quiet play star" data-star="${esc(JSON.stringify(star))}" aria-label="Save as a card">${isSaved(star.w) ? '★' : '☆'}</button>${h.by === 'MyMemory' ? '<em>machine translation, may be wrong</em>' : ''}</span></div>`;
+    <span class="bact"><button class="btn quiet play" data-dtp="${i}" aria-label="Play">&#128266;</button><button class="btn quiet play star" data-star="${esc(JSON.stringify(star))}" aria-label="Save as a card">${isSaved(star.w) ? '★' : '☆'}</button>${h.by && h.by !== 'Claude' ? `<em>${esc(h.by)}, may be wrong</em>` : ''}</span></div>`;
 }
 function dtFill(scroll) {
   const box = $('#dth'); if (!box) return;
