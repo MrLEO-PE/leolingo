@@ -622,6 +622,115 @@ const ID_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['I miss you',['Aku','kangen','kamu']],['You are so beautiful',['Kamu','cantik','banget']]],
    card:'Lake Toba fills the crater of a supervolcano that erupted about 74,000 years ago. It is the largest volcanic lake in the world.'},
+ { city:'Bukittinggi', native:'Bukittinggi', topic:'Time and days',
+   items:[
+    ['sekarang','now','⏱️','Sekarang jam berapa? What time is it now?'],
+    ['jam','o\'clock, hour, clock','🕗','Comes before the number: jam delapan, eight o\'clock. Jam berapa? What time?'],
+    ['setengah','half','🌓','Careful: setengah tiga is half TO three, so 2:30. Like Dutch and German.'],
+    ['pagi','morning','🌅','Selamat pagi, good morning. Jam tujuh pagi, seven in the morning.'],
+    ['malam','evening, night','🌙','From sunset on. Selamat malam, good evening.'],
+    ['hari ini','today','📅','Hari is day, ini is this: this day.']],
+   dialog:{lines:[['A','Sekarang jam berapa?','What time is it now?'],['B','Jam sembilan pagi.','Nine in the morning.'],['A','Hari ini aku pergi ke Bukittinggi.','Today I am going to Bukittinggi.']],
+     q:'What time is it?', opts:['Nine in the morning','Nine at night','Half past eight']},
+   builds:[['What time is it now?',['Sekarang','jam','berapa']],['Tomorrow morning I go home',['Besok','pagi','aku','pulang']]],
+   card:'Jam Gadang, "big clock", stands in the centre of Bukittinggi. It was built in 1926, and its clock face writes four as IIII instead of IV.'},
+ { city:'Semarang', native:'Semarang', topic:'Where is it?',
+   items:[
+    ['kamar mandi','bathroom, toilet','🚻','Kamar is room, mandi is to wash. Toilet works too.'],
+    ['di sini','here','📍','Di means at: at here. Aku di sini, I am here.'],
+    ['di sana','over there','👉','Further away. Di situ is there, near you.'],
+    ['dekat','near, close','🤏','Dekat sekali, very close.'],
+    ['jauh','far','🛣️','Jauh nggak? Is it far?'],
+    ['ada','there is, to have','✅','Ada kopi? Is there coffee? The answer is just Ada! or Nggak ada.']],
+   dialog:{lines:[['A','Maaf, kamar mandi di mana?','Excuse me, where is the bathroom?'],['B','Di sana. Dekat.','Over there. It is close.'],['A','Di sini ada kopi?','Is there coffee here?'],['B','Ada!','There is!']],
+     q:'Where is the bathroom?', opts:['Over there, close','Far away','At home']},
+   builds:[['Where is the bathroom?',['Kamar mandi','di mana']],['Is it far?',['Jauh','nggak']],['There is coffee here',['Di sini','ada','kopi']]],
+   card:'Lawang Sewu in Semarang, the old Dutch railway office, has so many doors and windows that its name means "a thousand doors".'},
+ { city:'Malang', native:'Malang', topic:'Buying',
+   items:[
+    ['beli','to buy','🛍️','Aku mau beli kopi. I want to buy coffee.'],
+    ['ribu','thousand','💵','Prices are in thousands: sepuluh ribu, ten thousand rupiah.'],
+    ['mahal','expensive','💎','Mahal banget! Very expensive! Said with a smile when you bargain.'],
+    ['murah','cheap','🏷️','The opposite of mahal.'],
+    ['air','water','💧','Air minum is drinking water. Air putih, "white water", is plain water at a warung.'],
+    ['botol','bottle','🍾','Comes before what it holds: dua botol air, two bottles of water.']],
+   dialog:{lines:[['A','Kopi satu berapa?','How much is one coffee?'],['B','Lima belas ribu.','Fifteen thousand.'],['A','Mahal banget! Sepuluh ribu, ya?','Very expensive! Ten thousand, OK?'],['B','Iya, nggak apa-apa.','Yes, that is fine.']],
+     q:'How much does A pay in the end?', opts:['Ten thousand','Fifteen thousand','Five thousand']},
+   builds:[['I want to buy two bottles of water',['Aku','mau','beli','dua','botol','air']],['Very expensive!',['Mahal','banget']]],
+   card:'Malang sits in the cool highlands of East Java and is known for its apples. Many people leave from here at night to watch the sunrise over Mount Bromo.'},
+ { city:'Padang', native:'Padang', topic:'Family and age',
+   items:[
+    ['ibu','mother; Mrs, madam','👩','Also the polite way to address any older woman: Ibu, berapa? How much, madam?'],
+    ['bapak','father; Mr, sir','👨','Often short: Pak. Makasih, Pak! Thank you, sir!'],
+    ['kakak','older brother or sister','🧑','One word for both. Kak is also how you call a young stranger politely.'],
+    ['adik','younger brother or sister','🧒','Dik for short. Again one word for both.'],
+    ['ini','this','👇','Comes after the noun: kopi ini, this coffee. Ini ibu aku, this is my mother.'],
+    ['umur','age','🎂','Umur kamu berapa? How old are you?'],
+    ['tahun','year, years old','📆','Umur aku dua puluh delapan tahun. I am twenty-eight.']],
+   dialog:{lines:[['A','Ini kakak kamu?','Is this your older sister?'],['B','Iya, kakak aku. Umur dua puluh delapan tahun.','Yes, my older sister. She is twenty-eight.'],['A','Adik kamu di mana?','Where is your younger brother?'],['B','Adik aku di rumah.','My younger brother is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['This is my mother',['Ini','ibu','aku']],['How old are you?',['Umur','kamu','berapa']]],
+   card:'Padang is the home of rendang and of nasi Padang: many small dishes arrive at your table and you pay only for what you eat. Minangkabau roofs curve up like buffalo horns.'},
+ { city:'Medan', native:'Medan', topic:'Getting around',
+   items:[
+    ['naik','to take (transport), to go up','🛵','Naik ojek, naik bus, naik taksi.'],
+    ['ojek','motorbike taxi','🏍️','Book one in an app, or find the drivers waiting on a corner.'],
+    ['kiri','left','⬅️','In a minibus, Kiri! means "stop here", because the driver pulls over to the left.'],
+    ['kanan','right','➡️','Belok kanan, turn right.'],
+    ['lurus','straight on','⬆️','Lurus aja, just go straight.'],
+    ['berhenti','to stop','🛑','Tolong berhenti di sini. Please stop here.']],
+   dialog:{lines:[['A','Mau ke mana, Kak?','Where to?'],['B','Ke hotel. Jauh nggak?','To the hotel. Is it far?'],['A','Nggak jauh. Lurus, nanti kanan.','Not far. Straight on, then right.'],['B','Berhenti di sini, ya. Makasih!','Stop here, OK. Thanks!']],
+     q:'Is the hotel far?', opts:['No, not far','Yes, very far','The driver does not know']},
+   builds:[['I take a motorbike taxi',['Aku','naik','ojek']],['Please stop here',['Tolong','berhenti','di sini']]],
+   card:'Medan is the capital of North Sumatra and the gateway to Lake Toba. Its becak motor, a motorbike with a sidecar, is the classic way to get around.'},
+ { city:'Manado', native:'Manado', topic:'Ever, just and done',
+   items:[
+    ['pernah','ever, have been','✈️','Kamu pernah ke Bali? Have you ever been to Bali?'],
+    ['belum pernah','never (so far)','🙅','Belum (not yet) + pernah: not yet ever.'],
+    ['baru','just; new','🆕','Before a verb: aku baru makan, I have just eaten. After a noun: rumah baru, a new house.'],
+    ['selesai','finished, done','🏁','Udah selesai? Finished already?'],
+    ['sering','often','🔁','Aku sering minum kopi. I often drink coffee.'],
+    ['tadi','earlier (today)','⏪','Tadi pagi, this morning (already past).']],
+   dialog:{lines:[['A','Kamu pernah ke Manado?','Have you ever been to Manado?'],['B','Belum pernah. Kamu?','Never. You?'],['A','Udah, sering banget.','Yes, very often.'],['B','Aku baru selesai makan. Ayo pergi!','I have just finished eating. Let us go!']],
+     q:'Has B been to Manado?', opts:['Never','Very often','Yesterday']},
+   builds:[['I have been to Bali',['Aku','pernah','ke','Bali']],['I have just eaten',['Aku','baru','makan']]],
+   card:'Manado sits at the tip of North Sulawesi. In nearby Bunaken marine park, coral walls drop straight down into deep blue water a few metres from the beach.'},
+ { city:'Labuan Bajo', native:'Labuan Bajo', topic:'Can, may, would like',
+   items:[
+    ['bisa','can, to be able','💪','Bisa! on its own means "yes, I can" or "that works".'],
+    ['boleh','may, allowed','🙆','Boleh? May I? The answer is Boleh! or Nggak boleh.'],
+    ['ingin','to wish, would like','🌠','A softer, more formal mau.'],
+    ['coba','to try','🧪','Boleh coba? May I try? Also used to say "please": coba lihat, have a look.'],
+    ['bahasa','language','🗣️','Bahasa Indonesia is literally "the Indonesian language".'],
+    ['sedikit','a little','🤏','Bisa sedikit, I can a little. Sedikit lagi, a bit more.']],
+   dialog:{lines:[['A','Kamu bisa bahasa Indonesia?','Can you speak Indonesian?'],['B','Bisa, sedikit.','Yes, a little.'],['A','Boleh coba kopi ini?','May I try this coffee?'],['B','Boleh!','Sure!']],
+     q:'How much Indonesian does B speak?', opts:['A little','None','Very well']},
+   builds:[['I can speak a little Indonesian',['Aku','bisa','bahasa Indonesia','sedikit']],['May I try?',['Boleh','coba']]],
+   card:'Labuan Bajo is the harbour for Komodo National Park, home of the Komodo dragon, the largest living lizard. To say yes to a question, repeat its verb: Bisa. Boleh.'},
+ { city:'Bogor', native:'Bogor', topic:'Weather and feelings',
+   items:[
+    ['panas','hot','🥵','Panas banget hari ini! It is so hot today!'],
+    ['dingin','cold','🥶','Es is ice, so a cold drink is minum dingin or es teh.'],
+    ['hujan','rain, to rain','🌧️','Hujan on its own means it is raining.'],
+    ['capek','tired','😮‍💨','Casual and everyday. The formal word is lelah.'],
+    ['lapar','hungry','🍜','Lapar banget! Starving!'],
+    ['agak','a bit, rather','📉','Before the word: agak dingin, a bit cold.']],
+   dialog:{lines:[['A','Hari ini hujan.','It is raining today.'],['B','Iya, agak dingin. Aku capek.','Yes, a bit cold. I am tired.'],['A','Kamu lapar?','Are you hungry?'],['B','Lapar banget! Aku mau makan.','Starving! I want to eat.']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Cold but not hungry']},
+   builds:[['It is a bit cold',['Agak','dingin']],['I am very hungry',['Aku','lapar','banget']]],
+   card:'Bogor is nicknamed Kota Hujan, the city of rain: it rains on most afternoons. Its botanical garden dates from 1817. Describing words need no "is": aku capek, I (am) tired.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['guru','teacher','🧑‍🏫','Pak Guru or Bu Guru is how students call a teacher.'],
+    ['olahraga','sport, PE','🏀','Guru olahraga is a PE teacher. Olah is to work, raga is body.'],
+    ['Prancis','France, French','🇫🇷','Orang Prancis is a French person.'],
+    ['tinggal','to live (somewhere), to stay','🏡','Aku tinggal di Johor Bahru. I live in Johor Bahru.'],
+    ['kerja','to work, job','💼','Kerja apa? What do you do?'],
+    ['basket','basketball','⛹️','Main basket, to play basketball. Main is to play.']],
+   dialog:{lines:[['A','Kamu orang mana?','Where are you from?'],['B','Aku orang Prancis.','I am French.'],['A','Kerja apa?','What do you do?'],['B','Aku guru olahraga. Aku tinggal di Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Aku','guru','olahraga']],['I live in Malaysia',['Aku','tinggal','di','Malaysia']],['I like basketball',['Aku','suka','basket']]],
+   card:'Johor Bahru is just over the causeway from Singapore. Malay and Indonesian are close cousins, so most words in this course are understood in Johor too.'},
 ];
 
 const VI_LESSONS = [
@@ -721,6 +830,115 @@ const VI_LESSONS = [
      q:'What does A say at the end?', opts:['Sleep well','Good morning','Goodbye']},
    builds:[['I (a man) love you',['Anh','yêu','em']],['You are very beautiful',['Em','đẹp','lắm']]],
    card:'Cần Thơ is the biggest city of the Mekong Delta. At dawn boats crowd the Cái Răng floating market, each showing what it sells on a pole.'},
+ { city:'Hải Phòng', native:'Hải Phòng', topic:'Time and days',
+   items:[
+    ['bây giờ','now','⏱️','Bây giờ là mấy giờ? What time is it now?'],
+    ['giờ','o\'clock, hour','🕗','After the number: tám giờ, eight o\'clock. Mấy giờ? What time?'],
+    ['rưỡi','half (past)','🌓','After giờ: bảy giờ rưỡi, half past seven.'],
+    ['hôm nay','today','📅','Hôm is day. Hôm qua is yesterday.'],
+    ['ngày mai','tomorrow','➡️','Ngày is day, mai is the morning after.'],
+    ['tối','evening','🌙','Tối nay, this evening. Buổi sáng is the morning.']],
+   dialog:{lines:[['A','Bây giờ là mấy giờ?','What time is it now?'],['B','Bảy giờ rưỡi.','Half past seven.'],['A','Hôm nay em muốn ăn gì?','What do you want to eat today?'],['B','Em muốn ăn cơm.','I want to eat rice.']],
+     q:'What time is it?', opts:['Half past seven','Seven o\'clock','Half past eight']},
+   builds:[['What time is it now?',['Bây giờ','là','mấy','giờ']],['Today I want to drink coffee',['Hôm nay','tôi','muốn','uống','cà phê']]],
+   card:'Hải Phòng is the main port of northern Vietnam. People call it the city of red flame flowers, after the trees that turn its streets red in early summer.'},
+ { city:'Sa Pa', native:'Sa Pa', topic:'Where is it?',
+   items:[
+    ['ở đâu','where (is it)?','❓','At the end: nhà vệ sinh ở đâu? Where is the toilet? Ở alone means to be at, to live at.'],
+    ['nhà vệ sinh','toilet','🚻','Nhà is house, vệ sinh is hygiene.'],
+    ['đây','here, this','📍','Ở đây, here. Đây là mẹ tôi, this is my mother.'],
+    ['đó','there, that','👉','Ở đó, over there.'],
+    ['gần','near','🤏','Gần lắm, very close.'],
+    ['xa','far','🛣️','Có xa không? Is it far?'],
+    ['có','to have, there is; yes','✅','Có cà phê không? Is there coffee? Yes is just Có. No is Không có.']],
+   dialog:{lines:[['A','Xin lỗi, nhà vệ sinh ở đâu?','Excuse me, where is the toilet?'],['B','Ở đó. Gần lắm.','Over there. Very close.'],['A','Ở đây có cà phê không?','Is there coffee here?'],['B','Có!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, very close','Far away','At home']},
+   builds:[['Where is the toilet?',['Nhà vệ sinh','ở đâu']],['Is it far?',['Có','xa','không']]],
+   card:'Sa Pa sits among rice terraces cut into the mountains. Above it rises Fansipan, 3,143 metres, the highest peak in Vietnam, Laos and Cambodia.'},
+ { city:'Ninh Bình', native:'Ninh Bình', topic:'Buying',
+   items:[
+    ['mua','to buy','🛍️','Tôi muốn mua cái này. I want to buy this one.'],
+    ['bán','to sell','🏪','Ở đây có bán cà phê không? Do you sell coffee here?'],
+    ['rẻ','cheap','🏷️','The opposite of đắt. Rẻ quá! So cheap!'],
+    ['chai','bottle','🍾','Comes before what it holds: một chai nước, a bottle of water.'],
+    ['cốc','glass, cup','🥛','Northern word. In the south people say ly.'],
+    ['tất cả','all, altogether','🧮','Tất cả bao nhiêu? How much altogether?']],
+   dialog:{lines:[['A','Một chai nước bao nhiêu tiền?','How much is a bottle of water?'],['B','Mười nghìn.','Ten thousand.'],['A','Tôi mua hai chai. Tất cả bao nhiêu?','I will buy two bottles. How much altogether?'],['B','Tất cả hai mươi nghìn. Rẻ lắm!','Twenty thousand altogether. Very cheap!']],
+     q:'How much is it altogether?', opts:['Twenty thousand','Ten thousand','Two thousand']},
+   builds:[['I want to buy a bottle of water',['Tôi','muốn','mua','một','chai','nước']],['Very cheap!',['Rẻ','lắm']]],
+   card:'At Tràng An in Ninh Bình, rowers take you by boat through caves under limestone peaks. People call the area "Hạ Long Bay on land".'},
+ { city:'Hà Giang', native:'Hà Giang', topic:'Family and age',
+   items:[
+    ['mẹ','mother','👩','Bố mẹ is "parents".'],
+    ['bố','father','👨','Northern word. In the south people say ba.'],
+    ['chị gái','older sister','👩‍🦰','Chị (older woman) + gái (girl).'],
+    ['em trai','younger brother','🧒','Em (younger person) + trai (boy). Em gái is a younger sister.'],
+    ['của','of, belonging to','🔗','Mẹ của tôi, my mother. Often dropped: mẹ tôi.'],
+    ['tuổi','age, years old','🎂','Tôi hai mươi tám tuổi. I am twenty-eight.']],
+   dialog:{lines:[['A','Chị gái của em mấy tuổi?','How old is your older sister?'],['B','Chị gái em hai mươi tám tuổi.','My older sister is twenty-eight.'],['A','Bố mẹ em ở Hà Nội không?','Do your parents live in Hà Nội?'],['B','Không, bố mẹ em ở Huế.','No, my parents live in Huế.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['This is my mother',['Đây','là','mẹ','của','tôi']],['How old are you?',['Bạn','bao nhiêu','tuổi']]],
+   card:'The Hà Giang loop winds through grey limestone mountains near the Chinese border. Its Mã Pì Lèng pass looks down on the green Nho Quế river.'},
+ { city:'Phong Nha', native:'Phong Nha', topic:'Getting around',
+   items:[
+    ['đi','to go','🚶','Anh đi đâu? Where are you going? Also used for "by": đi xe ôm.'],
+    ['xe ôm','motorbike taxi','🏍️','Literally "hug vehicle": you hold on to the driver.'],
+    ['rẽ','to turn','↪️','Rẽ trái, turn left.'],
+    ['trái','left','⬅️','Bên trái, on the left.'],
+    ['phải','right','➡️','Rẽ phải, turn right. Phải also means "must".'],
+    ['dừng','to stop','🛑','Dừng ở đây, stop here.']],
+   dialog:{lines:[['A','Anh đi đâu?','Where are you going?'],['B','Tôi đi phố cổ. Có xa không?','I am going to the old quarter. Is it far?'],['A','Không xa. Rẽ phải ở đây.','Not far. Turn right here.'],['B','Dừng ở đây. Cảm ơn anh!','Stop here. Thank you!']],
+     q:'Where is B going?', opts:['The old quarter','Home','The airport']},
+   builds:[['Turn right',['Rẽ','phải']],['Stop here',['Dừng','ở','đây']]],
+   card:'Near Phong Nha is Sơn Đoòng, the biggest known cave passage in the world. A local man found its entrance, and it was first explored in 2009.'},
+ { city:'Quy Nhơn', native:'Quy Nhơn', topic:'Already, not yet, ever',
+   items:[
+    ['rồi','already, done','✔️','At the end: tôi ăn rồi, I have eaten.'],
+    ['chưa','not yet; yet?','⏳','At the end it asks: ăn cơm chưa? Have you eaten yet? The answer is rồi or chưa.'],
+    ['đã','(marks the past)','⏪','Before the verb: tôi đã ăn, I ate. Often left out.'],
+    ['từng','have ever','✈️','Bạn từng đi Đà Lạt chưa? Have you ever been to Đà Lạt?'],
+    ['chưa bao giờ','never','🙅','Tôi chưa bao giờ đi Huế. I have never been to Huế.'],
+    ['xong','finished','🏁','Xong rồi! All done!']],
+   dialog:{lines:[['A','Em ăn cơm chưa?','Have you eaten yet?'],['B','Em ăn rồi.','I have eaten.'],['A','Em từng đi Đà Lạt chưa?','Have you ever been to Đà Lạt?'],['B','Chưa bao giờ.','Never.']],
+     q:'Has B eaten?', opts:['Yes, already','Not yet','Never']},
+   builds:[['I have eaten already',['Tôi','ăn','rồi']],['I have never been to Huế',['Tôi','chưa bao giờ','đi','Huế']]],
+   card:'Quy Nhơn has quiet beaches and Cham brick towers from the 12th century. "Ăn cơm chưa?", have you eaten yet, is also a friendly way to say hello.'},
+ { city:'Phú Quốc', native:'Phú Quốc', topic:'Can, may, like',
+   items:[
+    ['biết','to know (how to)','🧠','Before a verb it means can: biết nói, can speak.'],
+    ['nói','to speak, to say','🗣️','Nói chậm, speak slowly.'],
+    ['tiếng Việt','Vietnamese (language)','🇻🇳','Tiếng is language, voice. Tiếng Pháp is French.'],
+    ['một chút','a little','🤏','Biết một chút, I know a little.'],
+    ['được','may, OK, can','🙆','At the end it asks for permission: được không? Is that OK? The answer is Được!'],
+    ['thích','to like','👍','Tôi thích cà phê. I like coffee.']],
+   dialog:{lines:[['A','Anh biết nói tiếng Việt không?','Can you speak Vietnamese?'],['B','Biết một chút.','A little.'],['A','Tôi uống cái này được không?','May I drink this one?'],['B','Được!','Sure!']],
+     q:'How much Vietnamese does B speak?', opts:['A little','None','Very well']},
+   builds:[['I can speak a little Vietnamese',['Tôi','biết','nói','tiếng Việt','một chút']],['I like coffee',['Tôi','thích','cà phê']]],
+   card:'Phú Quốc island is famous for its fish sauce and its pepper farms. To say yes, repeat the verb: Biết. Được. Có.'},
+ { city:'Mũi Né', native:'Mũi Né', topic:'Weather and feelings',
+   items:[
+    ['nóng','hot','🥵','Nóng quá! So hot!'],
+    ['lạnh','cold','🥶','Hà Nội winters are lạnh; the south never is.'],
+    ['mưa','rain, to rain','🌧️','Trời mưa, it is raining. Trời is the sky.'],
+    ['mệt','tired','😮‍💨','Mệt quá, so tired.'],
+    ['đói','hungry','🍜','Đói lắm! Very hungry!'],
+    ['hơi','a bit','📉','Before the word: hơi lạnh, a bit cold.']],
+   dialog:{lines:[['A','Hôm nay trời mưa.','It is raining today.'],['B','Hơi lạnh. Em mệt quá.','A bit cold. I am so tired.'],['A','Em đói không?','Are you hungry?'],['B','Đói lắm! Em muốn ăn cơm.','Very hungry! I want to eat.']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Hơi','lạnh']],['I am very hungry',['Tôi','đói','lắm']]],
+   card:'Mũi Né has red and white sand dunes shaped by a dry, steady wind. Describing words need no "is": tôi mệt, I (am) tired.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['giáo viên','teacher','🧑‍🏫','Students call a teacher thầy (man) or cô (woman).'],
+    ['thể dục','PE, exercise','🏀','Giáo viên thể dục, PE teacher. Thể is body.'],
+    ['làm','to do, to work','💼','Anh làm nghề gì? What do you do?'],
+    ['sống','to live','🏡','Tôi sống ở Ma-lai-xi-a. I live in Malaysia.'],
+    ['Ma-lai-xi-a','Malaysia','🇲🇾','Vietnamese spelling of Malaysia. Many people just say Malaysia.'],
+    ['bóng rổ','basketball','⛹️','Bóng is ball, rổ is basket. Chơi bóng rổ, to play basketball.']],
+   dialog:{lines:[['A','Anh là người nước nào?','Which country are you from?'],['B','Tôi là người Pháp.','I am French.'],['A','Anh làm nghề gì?','What do you do?'],['B','Tôi là giáo viên thể dục. Tôi sống ở Ma-lai-xi-a.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Tôi','là','giáo viên','thể dục']],['I live in Malaysia',['Tôi','sống','ở','Ma-lai-xi-a']],['I like basketball',['Tôi','thích','bóng rổ']]],
+   card:'Johor Bahru is just over the bridge from Singapore. These are the first questions people ask: where you are from, what you do, where you live.'},
 ];
 
 // tone gym rows
@@ -930,6 +1148,116 @@ const TL_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['I love you so much',['Mahal','kita','sobra']],['Take care',['Ingat','ka']]],
    card:'In 2018 Boracay closed to tourists for six months so its White Beach and waters could be cleaned up.'},
+ { city:'Intramuros', native:'Intramuros', topic:'Time and days',
+   items:[
+    ['anong oras','what time','🕗','Anong oras na? What time is it (now)?'],
+    ['alas','o\'clock','⏰','Hours use Spanish numbers: alas dos, alas tres, alas otso, alas diyes.'],
+    ['y medya','half past','🌓','After the hour: alas tres y medya, half past three.'],
+    ['umaga','morning','🌅','Magandang umaga, good morning. Ng umaga, in the morning.'],
+    ['gabi','evening, night','🌙','Magandang gabi, good evening.'],
+    ['araw','day; sun','☀️','Araw-araw, every day.']],
+   dialog:{lines:[['A','Anong oras na?','What time is it?'],['B','Alas otso na ng umaga.','It is eight in the morning.'],['A','Kumain ka na?','Have you eaten?'],['B','Hindi pa. Mamaya.','Not yet. Later.']],
+     q:'What time is it?', opts:['Eight in the morning','Eight at night','Half past eight']},
+   builds:[['What time is it?',['Anong oras','na']],['Tomorrow morning',['Bukas','ng','umaga']]],
+   card:'Intramuros, "inside the walls", is the old walled city of Manila, begun under Spanish rule in the late 1500s. Telling the time with Spanish numbers comes from those centuries.'},
+ { city:'Taal', native:'Taal', topic:'Where is it?',
+   items:[
+    ['CR','toilet','🚻','Short for "comfort room". Nasaan ang CR? Where is the toilet?'],
+    ['dito','here','📍','Dito ako, I am here.'],
+    ['doon','over there','👉','Far from both of you. Diyan is there, near you.'],
+    ['malapit','near','🤏','Malapit lang, just nearby.'],
+    ['malayo','far','🛣️','Malayo ba? Is it far?'],
+    ['may','there is, to have','✅','May kape ba? Is there coffee? The answer is Meron! or Wala.'],
+    ['ba','(question word)','❓','Turns a sentence into a yes/no question, like 吗 in Chinese.']],
+   dialog:{lines:[['A','Pasensya na, nasaan ang CR?','Sorry, where is the toilet?'],['B','Doon po. Malapit lang.','Over there. Just nearby.'],['A','May kape ba dito?','Is there coffee here?'],['B','Oo, meron!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, nearby','Far away','At home']},
+   builds:[['Where is the toilet?',['Nasaan','ang','CR']],['Is it far?',['Malayo','ba']],['Is there coffee here?',['May','kape','ba','dito']]],
+   card:'Taal volcano stands on an island in a lake, and has its own crater lake: an island in a lake, on an island in a lake.'},
+ { city:'Laguna', native:'Laguna', topic:'Buying',
+   items:[
+    ['magkano','how much (money)','💵','Magkano ito? How much is this? Ilan is for counting things.'],
+    ['bumili','to buy','🛍️','Gusto kong bumili ng kape. I want to buy coffee.'],
+    ['mahal','expensive','💎','The same word as in mahal kita: dear, in both senses.'],
+    ['mura','cheap','🏷️','Mura lang! Just cheap!'],
+    ['tubig','water','💧','Isang bote ng tubig, a bottle of water.'],
+    ['bote','bottle','🍾','Dalawang bote, two bottles.'],
+    ['piso','peso','🪙','Prices are often said with Spanish numbers too: bente pesos, twenty pesos.']],
+   dialog:{lines:[['A','Magkano ang tubig?','How much is the water?'],['B','Sampung piso po.','Ten pesos.'],['A','Mura! Gusto kong bumili ng dalawang bote.','Cheap! I want to buy two bottles.'],['B','Dalawampung piso po lahat.','Twenty pesos altogether.']],
+     q:'How much is it altogether?', opts:['Twenty pesos','Ten pesos','Two pesos']},
+   builds:[['How much is the coffee?',['Magkano','ang','kape']],['Two bottles of water',['Dalawang','bote','ng','tubig']]],
+   card:'In Laguna, boatmen paddle and pull canoes up a river gorge to reach Pagsanjan Falls.'},
+ { city:'Quezon City', native:'Quezon City', topic:'Family and age',
+   items:[
+    ['nanay','mother','👩','Also Inay or Mama.'],
+    ['tatay','father','👨','Also Itay or Papa.'],
+    ['ate','older sister','👩‍🦰','Also how you call any young woman politely, like a shop assistant: Ate, magkano?'],
+    ['kuya','older brother','🧑','Also for any young man: a driver, a waiter. Kuya, para po!'],
+    ['siya','he, she','👤','One word for both.'],
+    ['taon','year, years old','🎂','Ilang taon ka na? How old are you?']],
+   dialog:{lines:[['A','Ilang taon na ang ate mo?','How old is your older sister?'],['B','Dalawampu\'t walong taon na siya.','She is twenty-eight.'],['A','Nasaan ang nanay mo?','Where is your mother?'],['B','Nasa bahay siya.','She is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['How old are you?',['Ilang','taon','ka','na']],['She is my older sister',['Ate','ko','siya']]],
+   card:'Quezon City is the most populous city in Metro Manila, and it was the capital of the Philippines from 1948 to 1976.'},
+ { city:'Antipolo', native:'Antipolo', topic:'Getting around',
+   items:[
+    ['sumakay','to ride, to get on','🚌','Sumakay ka ng dyip. Take a jeepney.'],
+    ['dyip','jeepney','🚙','Pass your fare forward and say Bayad po.'],
+    ['kaliwa','left','⬅️','Sa kaliwa, on the left.'],
+    ['kanan','right','➡️','Sa kanan po, to the right, please.'],
+    ['diretso','straight on','⬆️','From Spanish derecho.'],
+    ['para','stop!','🛑','Para po! is how you ask a jeepney driver to stop.']],
+   dialog:{lines:[['A','Saan ka pupunta?','Where are you going?'],['B','Sa Antipolo po.','To Antipolo.'],['A','Sumakay ka ng dyip. Diretso lang.','Take a jeepney. It goes straight there.'],['B','Para po! Salamat!','Stop here, please! Thank you!']],
+     q:'How does B travel?', opts:['By jeepney','By taxi','On foot']},
+   builds:[['To the right, please',['Sa','kanan','po']],['Stop, please!',['Para','po']]],
+   card:'Antipolo sits on the hills east of Manila, with a view over the whole city at night. It is known for suman, sticky rice steamed in leaves, and for cashews.'},
+ { city:'Coron', native:'Coron', topic:'Ever, sometimes, done',
+   items:[
+    ['nakapunta','have been (to)','✈️','Nakapunta ka na ba sa Coron? Have you ever been to Coron?'],
+    ['tapos na','finished, done','🏁','Tapos na ako! I am done!'],
+    ['minsan','once; sometimes','1️⃣','Minsan lang, just once.'],
+    ['lagi','always','🔁','Lagi akong umiinom ng kape. I always drink coffee.'],
+    ['kanina','earlier (today)','⏪','Kanina pa, since earlier.'],
+    ['dati','before, used to','📜','Dati, in the past.']],
+   dialog:{lines:[['A','Nakapunta ka na ba sa Coron?','Have you been to Coron?'],['B','Hindi pa. Ikaw?','Not yet. You?'],['A','Oo, minsan.','Yes, once.'],['B','Kumain ka na? Ako, kanina pa.','Have you eaten? I ate earlier.']],
+     q:'Has B been to Coron?', opts:['Not yet','Once','Always']},
+   builds:[['I have been to Manila',['Nakapunta','na','ako','sa','Maynila']],['I am done',['Tapos','na','ako']]],
+   card:'Around Coron, lakes of clear water sit inside limestone cliffs. Kayangan Lake is the one on every postcard.'},
+ { city:'Puerto Galera', native:'Puerto Galera', topic:'Can, may, this',
+   items:[
+    ['marunong','to know how','🧠','Marunong ka bang magsalita ng Tagalog? Can you speak Tagalog?'],
+    ['magsalita','to speak','🗣️','Magsalita ka nang dahan-dahan, speak slowly.'],
+    ['konti','a little','🤏','Konti lang, just a little.'],
+    ['pwede','may, can, possible','🙆','Pwede ba? Is it OK? The answer is Pwede! or Hindi pwede.'],
+    ['kaya','can, able to manage','💪','Kaya mo yan! You can do it!'],
+    ['ito','this','👇','Magkano ito? How much is this?']],
+   dialog:{lines:[['A','Marunong ka bang magsalita ng Tagalog?','Can you speak Tagalog?'],['B','Oo, konti lang.','Yes, just a little.'],['A','Pwede ba akong kumain dito?','May I eat here?'],['B','Oo, pwede!','Yes, sure!']],
+     q:'How much Tagalog does B speak?', opts:['A little','None','Very well']},
+   builds:[['May I eat here?',['Pwede','ba','akong','kumain','dito']],['You can do it!',['Kaya','mo','yan']]],
+   card:'Puerto Galera on Mindoro looks onto the Verde Island Passage, one of the richest seas in the world for coral and reef fish.'},
+ { city:'Batanes', native:'Batanes', topic:'Weather and feelings',
+   items:[
+    ['mainit','hot','🥵','Ang init! So hot!'],
+    ['malamig','cold','🥶','Malamig na tubig, cold water.'],
+    ['umuulan','it is raining','🌧️','From ulan, rain.'],
+    ['pagod','tired','😮‍💨','Pagod na ako, I am tired now.'],
+    ['gutom','hungry','🍜','Gutom na gutom, very very hungry: say it twice.'],
+    ['medyo','a bit, rather','📉','From Spanish medio. Medyo malamig, a bit cold.']],
+   dialog:{lines:[['A','Umuulan ngayon.','It is raining now.'],['B','Oo, medyo malamig. Pagod na ako.','Yes, a bit cold. I am tired.'],['A','Gutom ka na?','Are you hungry?'],['B','Oo, gutom na gutom!','Yes, starving!']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Medyo','malamig']],['I am hungry',['Gutom','na','ako']]],
+   card:'Batanes is the northernmost province of the Philippines. Its old houses have thick stone walls and grass roofs built to stand up to typhoons.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['guro','teacher','🧑‍🏫','Students call a teacher Ma\'am or Sir. A PE teacher is a guro ng PE.'],
+    ['taga','from (a place)','📌','Taga-saan ka? Where are you from? Taga-Pransya ako, I am from France.'],
+    ['Pransya','France','🇫🇷','A French person is Pranses.'],
+    ['nakatira','lives (somewhere)','🏡','Nakatira ako sa Malaysia. I live in Malaysia.'],
+    ['trabaho','work, job','💼','Ano ang trabaho mo? What is your job?'],
+    ['basketbol','basketball','⛹️','Mahilig ako sa basketbol, I love basketball.']],
+   dialog:{lines:[['A','Taga-saan ka?','Where are you from?'],['B','Taga-Pransya ako.','I am from France.'],['A','Ano ang trabaho mo?','What is your job?'],['B','Guro ako ng PE. Nakatira ako sa Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Guro','ako','ng','PE']],['I live in Malaysia',['Nakatira','ako','sa','Malaysia']],['I like basketball',['Gusto','ko','ng','basketbol']]],
+   card:'Basketball is the favourite sport of the Philippines: almost every barangay has a court. In Johor Bahru you will meet many Filipinos working across the region.'},
 ];
 
 const CEB_LESSONS = [
@@ -1029,6 +1357,114 @@ const CEB_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['You are so beautiful',['Gwapa','kaayo','ka']],['I miss you',['Gimingaw','ko','nimo']]],
    card:'Mount Apo, the highest mountain in the Philippines at about 2,950 m, rises just outside Davao.'},
+ { city:'Oslob', native:'Oslob', topic:'Time and days',
+   items:[
+    ['oras','time, hour','🕗','Pila na ang oras? What time is it? Literally "how much is the time?".'],
+    ['alas','o\'clock','⏰','Hours use Spanish numbers: alas dos, alas tres, alas otso.'],
+    ['buntag','morning','🌅','Maayong buntag, good morning.'],
+    ['hapon','afternoon','🌇','Maayong hapon, good afternoon.'],
+    ['gabii','evening, night','🌙','Maayong gabii, good evening.'],
+    ['unsa','what','❓','Unsa ni? What is this?']],
+   dialog:{lines:[['A','Pila na ang oras?','What time is it?'],['B','Alas otso na sa buntag.','It is eight in the morning.'],['A','Nikaon ka na?','Have you eaten?'],['B','Wala pa. Unya.','Not yet. Later.']],
+     q:'What time is it?', opts:['Eight in the morning','Eight at night','Half past eight']},
+   builds:[['What time is it?',['Pila','na','ang','oras']],['Tomorrow morning',['Ugma','sa','buntag']]],
+   card:'Oslob is at the southern tip of Cebu. The day starts early here: boats go out at dawn, and the old coral-stone church faces the sea.'},
+ { city:'Bantayan', native:'Bantayan', topic:'Where is it?',
+   items:[
+    ['CR','toilet','🚻','Short for "comfort room". Asa ang CR? Where is the toilet?'],
+    ['diri','here','📍','Diri ko, I am here.'],
+    ['didto','over there','👉','Far from both of you. Diha is there, near you.'],
+    ['duol','near','🤏','Duol ra, just nearby.'],
+    ['layo','far','🛣️','Layo ba? Is it far?'],
+    ['ba','(question word)','❓','Turns a sentence into a yes/no question, like 吗 in Chinese.']],
+   dialog:{lines:[['A','Pasensya, asa ang CR?','Sorry, where is the toilet?'],['B','Didto. Duol ra.','Over there. Just nearby.'],['A','Naa bay kape diri?','Is there coffee here?'],['B','Oo, naa!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, nearby','Far away','At home']},
+   builds:[['Where is the toilet?',['Asa','ang','CR']],['Is it far?',['Layo','ba']]],
+   card:'Bantayan is a flat island north of Cebu with white sand beaches. Fishing is the main work, and dried fish from here is sold all over the Visayas.'},
+ { city:'Siargao', native:'Siargao', topic:'Buying',
+   items:[
+    ['palit','buy','🛍️','Mopalit ko, I will buy. The mo- in front means it has not happened yet.'],
+    ['mahal','expensive','💎','Mahal kaayo! Very expensive!'],
+    ['barato','cheap','🏷️','From Spanish barato.'],
+    ['tubig','water','💧','Usa ka botelya nga tubig, a bottle of water.'],
+    ['botelya','bottle','🍾','Duha ka botelya, two bottles.'],
+    ['tanan','all, altogether','🧮','Pila tanan? How much altogether?']],
+   dialog:{lines:[['A','Pila ang tubig?','How much is the water?'],['B','Napulo ka pesos.','Ten pesos.'],['A','Barato! Mopalit ko og duha ka botelya.','Cheap! I will buy two bottles.'],['B','Baynte pesos tanan.','Twenty pesos altogether.']],
+     q:'How much is it altogether?', opts:['Twenty pesos','Ten pesos','Two pesos']},
+   builds:[['How much is the coffee?',['Pila','ang','kape']],['I want to buy water',['Gusto','ko','mopalit','og','tubig']]],
+   card:'Siargao is the surf island of the Philippines. Its best-known wave, Cloud 9, breaks over a reef off General Luna.'},
+ { city:'Iligan', native:'Iligan', topic:'Family and age',
+   items:[
+    ['nanay','mother','👩','Also Mama.'],
+    ['tatay','father','👨','Also Papa.'],
+    ['magulang','older brother or sister','🧑','In Bisaya magulang is an older sibling. Manang and Manong are used to call older people politely.'],
+    ['manghod','younger brother or sister','🧒','One word for both.'],
+    ['siya','he, she','👤','One word for both.'],
+    ['edad','age','🎂','Pila na imong edad? How old are you? Ages are often said in Spanish: baynte otso, 28.']],
+   dialog:{lines:[['A','Pila na ang edad sa imong magulang?','How old is your older sister?'],['B','Baynte otso na siya.','She is twenty-eight.'],['A','Asa ang imong nanay?','Where is your mother?'],['B','Naa siya sa balay.','She is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['Where is your mother?',['Asa','ang','imong','nanay']],['He is my younger brother',['Manghod','nako','siya']]],
+   card:'Iligan is called the city of waterfalls. The biggest, Maria Cristina Falls, also turns the turbines that light up much of Mindanao.'},
+ { city:'Bukidnon', native:'Bukidnon', topic:'Getting around',
+   items:[
+    ['sakay','to ride, to get on','🚌','Sakay og jeep, take a jeepney.'],
+    ['jeep','jeepney','🚙','Pass your fare forward and say Bayad.'],
+    ['sa wala','on the left','⬅️','Careful: wala also means none. Here it is left.'],
+    ['sa tuo','on the right','➡️','Liko sa tuo, turn right.'],
+    ['diretso','straight on','⬆️','From Spanish derecho.'],
+    ['lugar lang','stop here','🛑','The Bisaya way to ask a jeepney to stop. Tagalog says Para.']],
+   dialog:{lines:[['A','Asa ka moadto?','Where are you going?'],['B','Sa Malaybalay.','To Malaybalay.'],['A','Sakay og jeep. Diretso ra.','Take a jeepney. It goes straight there.'],['B','Lugar lang, Nong! Salamat!','Stop here, sir! Thank you!']],
+     q:'How does B travel?', opts:['By jeepney','By taxi','On foot']},
+   builds:[['To the right, please',['Sa','tuo','palihug']],['Stop here!',['Lugar','lang']]],
+   card:'Bukidnon is a high plateau in northern Mindanao. Pineapple fields stretch as far as you can see, and the nights are cool.'},
+ { city:'Malapascua', native:'Malapascua', topic:'Ever, sometimes, done',
+   items:[
+    ['nakaadto','have been (to)','✈️','Nakaadto ka na sa Malapascua? Have you been to Malapascua?'],
+    ['human','finished, done','🏁','Human na ko! I am done!'],
+    ['usahay','sometimes','🔀','Usahay ra, only sometimes.'],
+    ['kanunay','always','🔁','Kanunay ko mag-kape. I always have coffee.'],
+    ['ganina','earlier (today)','⏪','Ganina sa buntag, earlier this morning.'],
+    ['kaniadto','before, in the past','📜','Kaniadto, in the old days.']],
+   dialog:{lines:[['A','Nakaadto ka na sa Malapascua?','Have you been to Malapascua?'],['B','Wala pa. Ikaw?','Not yet. You?'],['A','Oo, usahay.','Yes, sometimes.'],['B','Nikaon ka na? Ako, ganina pa.','Have you eaten? I ate earlier.']],
+     q:'Has B been to Malapascua?', opts:['Not yet','Sometimes','Always']},
+   builds:[['I have been to Cebu',['Nakaadto','na','ko','sa','Sugbo']],['I am done',['Human','na','ko']]],
+   card:'Divers come to Malapascua at dawn to see thresher sharks, with their very long tails, rise from the deep.'},
+ { city:'General Santos', native:'General Santos', topic:'Can, may, this',
+   items:[
+    ['kahibalo','to know (how)','🧠','Kahibalo ka mag-Bisaya? Can you speak Bisaya?'],
+    ['mag-Bisaya','to speak Bisaya','🗣️','Mag- + a language: mag-English, mag-Tagalog.'],
+    ['gamay','a little; small','🤏','Gamay ra, just a little.'],
+    ['pwede','may, can, possible','🙆','Pwede? Is it OK? The answer is Pwede! or Dili pwede.'],
+    ['kaya','can, able to manage','💪','Kaya nimo na! You can do it!'],
+    ['kini','this','👇','Often short: ni. Pila ni? How much is this?']],
+   dialog:{lines:[['A','Kahibalo ka mag-Bisaya?','Can you speak Bisaya?'],['B','Oo, gamay ra.','Yes, just a little.'],['A','Pwede ko mokaon diri?','May I eat here?'],['B','Oo, pwede!','Yes, sure!']],
+     q:'How much Bisaya does B speak?', opts:['A little','None','Very well']},
+   builds:[['May I eat here?',['Pwede','ko','mokaon','diri']],['Just a little',['Gamay','ra']]],
+   card:'General Santos calls itself the tuna capital of the Philippines. Its fish port is busiest before sunrise, when the catch comes in.'},
+ { city:'Camotes', native:'Camotes', topic:'Weather and feelings',
+   items:[
+    ['init','hot','🥵','Init kaayo! So hot!'],
+    ['bugnaw','cold','🥶','Bugnaw nga tubig, cold water.'],
+    ['nag-uwan','it is raining','🌧️','From uwan, rain.'],
+    ['kapoy','tired','😮‍💨','Kapoy na ko, I am tired now.'],
+    ['gutom','hungry','🍜','Gutom kaayo, very hungry.'],
+    ['medyo','a bit, rather','📉','From Spanish medio. Medyo bugnaw, a bit cold.']],
+   dialog:{lines:[['A','Nag-uwan karon.','It is raining now.'],['B','Oo, medyo bugnaw. Kapoy na ko.','Yes, a bit cold. I am tired.'],['A','Gutom ka?','Are you hungry?'],['B','Gutom kaayo!','Very hungry!']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Medyo','bugnaw']],['I am very hungry',['Gutom','kaayo','ko']]],
+   card:'The Camotes Islands have caves with pools of clear water inside them, where you can swim when it is too hot outside.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['magtutudlo','teacher','🧑‍🏫','From tudlo, to teach. Students say Ma\'am or Sir.'],
+    ['taga','from (a place)','📌','Taga-asa ka? Where are you from? Taga-Pransya ko, I am from France.'],
+    ['Pransya','France','🇫🇷','A French person is Pranses.'],
+    ['nagpuyo','lives (somewhere)','🏡','Nagpuyo ko sa Malaysia. I live in Malaysia.'],
+    ['trabaho','work, job','💼','Unsa imong trabaho? What is your job?'],
+    ['basketbol','basketball','⛹️','Ganahan ko og basketbol, I like basketball.']],
+   dialog:{lines:[['A','Taga-asa ka?','Where are you from?'],['B','Taga-Pransya ko.','I am from France.'],['A','Unsa imong trabaho?','What is your job?'],['B','Magtutudlo ko sa PE. Nagpuyo ko sa Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Magtutudlo','ko','sa','PE']],['I live in Malaysia',['Nagpuyo','ko','sa','Malaysia']],['I like basketball',['Gusto','ko','og','basketbol']]],
+   card:'Basketball is the favourite sport of the Philippines, in the Visayas and Mindanao as much as in Manila. These are the first questions people ask: where you are from, what you do, where you live.'},
 ];
 
 const TL_TABS = [
@@ -1092,20 +1528,20 @@ const CEB_TABS = [
 // ================= languages =================
 const LANGS = {
   id: { name:'Bahasa Indonesia', short:'Indonesia', lang:'id-ID', voice:/^(id|in)([-_]|$)/i, hello:'Halo', lessons:ID_LESSONS, tabs:ID_TABS, num:idNum,
-        intro:'Eight stops of about ten minutes, aimed at real conversations. At every step you recall or say something, because that is what makes it stay.' },
+        intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
   vi: { name:'Tiếng Việt', short:'Tiếng Việt', lang:'vi-VN', voice:/^vi/i, hello:'Xin chào', lessons:VI_LESSONS, tabs:VI_TABS, num:viNum, gym:VI_GYM,
         tones:{ n:6, cls:'v', names:['','ngang: flat','huyền: low, falling','sắc: rising','hỏi: dips, rises','ngã: rises, broken','nặng: low, heavy'],
           path:['','M5 11H39','M5 9L39 20','M5 20L39 4','M5 8C14 24 24 24 39 10','M5 15L19 10M24 16L39 3','M5 12L21 22'], weights:[1,2,3,4,4,5,5,6] },
-        intro:'Eight stops of about ten minutes, northern (Hà Nội) speech. At every step you recall, say or hear something, with extra work on the six tones.' },
+        intro:'Seventeen stops of about ten minutes, northern (Hà Nội) speech. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall, say or hear something, with extra work on the six tones.' },
   zh: { name:'中文 Mandarin', short:'中文', lang:'zh-CN', voice:/^(zh|cmn)/i, hello:'你好', lessons:ZH_LESSONS, tabs:ZH_TABS, num:hanNum, gym:ZH_GYM, han:true,
         tones:{ n:4, cls:'t', names:['light, no tone','high and flat','rising','dipping low','falling'],
           path:['M20 13h4','M5 6H39','M5 21L39 5','M5 9C14 28 22 24 39 6','M5 5L39 21'], weights:[1,2,2,3,3,4] },
         intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall, say or write something, because that is what makes it stay.' },
   tl: { name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum,
-        intro:'Eight stops of about ten minutes across Luzon and Palawan. At every step you recall or say something, because that is what makes it stay.' },
+        intro:'Seventeen stops of about ten minutes across Luzon, Mindoro and Palawan. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
   // shortcut: phones have no Cebuano voice, so Bisaya is read by a Filipino voice; swap the regex if one appears
   ceb: { name:'Bisaya', short:'Bisaya', lang:'fil-PH', voice:/^(ceb|fil|tl)([-_]|$)/i, hello:'Maayong adlaw', lessons:CEB_LESSONS, tabs:CEB_TABS, num:cebNum,
-        intro:'Eight stops of about ten minutes across Cebu, Bohol and Mindanao. At every step you recall or say something. Phones have no Bisaya voice yet, so audio uses a Filipino voice.' },
+        intro:'Seventeen stops of about ten minutes across Cebu, Bohol, Siargao and Mindanao. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something. Phones have no Bisaya voice yet, so audio uses a Filipino voice.' },
 };
 const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb'];
 // normalise items: {w, py, en, pic, hook, li}
@@ -1196,28 +1632,6 @@ if (window.claude && claude.use) claude.use('tts').then(t => { ctts = t; if (vie
 const hasSynth = 'speechSynthesis' in window;
 const hasAudio = () => { if (!voices.length) loadVoices(); return voices.length > 0 || !!ctts; }; // phones often list voices late, so look again
 const spoken = t => t.replace(/^(Leo|Her|A|B):\s*/, '').replace(/\.\.\.|…/g, ' ').replace(/\(.*?\)/g, '').replace(/\s\/\s/g, ', ');
-// Speakers: real device voices where the phone has them, otherwise one voice pitched up or down.
-// Hearing tones from many voices is what makes them stick (high-variability training).
-const MALE = /yun(xi|yang|jian|xia|feng|hao|ye|ze)|kangkang|li-?mu|\bmale|男|nam\b|minh|ardi|angelo|ruben/i;
-// Three speakers, all at natural pitch: big pitch and speed shifts are what make phone voices sound robotic.
-const SPEAKERS = [{ n:'Woman', e:'👩', g:'f', k:0 }, { n:'Man', e:'👨', g:'m', k:0 }, { n:'Young woman', e:'👱‍♀️', g:'f', k:1 }];
-const quality = v => (/premium|enhanced|natural|neural|online/i.test(v.name) ? 4 : 0) + (/google|siri/i.test(v.name) ? 2 : 0) - (/compact|espeak/i.test(v.name) ? 3 : 0) + (v.localService === false ? 0 : 1) - (/tw/i.test(v.lang) ? 5 : 0); // Taiwan voices last: the course teaches mainland speech
-const best = a => a.slice().sort((x, y) => quality(y) - quality(x));
-const realMen = () => best(voices.filter(v => MALE.test(v.name))), realWomen = () => best(voices.filter(v => !MALE.test(v.name)));
-// who: undefined = the chosen voice setting, true = any speaker, 'f'/'m' = any speaker of that kind, or a speaker object
-function speaker(who) {
-  if (who && typeof who === 'object') return who;
-  const set = P.voice || 'mix', g = who === 'f' || who === 'm' ? who : who === true || set === 'mix' ? null : set;
-  return pick(SPEAKERS.filter(sp => !g || sp.g === g));
-}
-// the device voice and pitch for a speaker; only a small pitch change when the phone lacks a second voice
-function voiceFor(sp) {
-  const m = (P.vmap || {})[lang] || {}, role = sp.g === 'm' ? 'm' : sp.k ? 'y' : 'f', own = voices.find(v => v.name === m[role]);
-  if (own) return { v: own, p: 1 }; // the voice Leo picked for this role
-  const men = realMen(), women = realWomen().length ? realWomen() : voices;
-  if (sp.g === 'm') return men.length ? { v: men[0], p: 1 } : { v: women[1] || women[0], p: 0.85 };
-  return women[sp.k] ? { v: women[sp.k], p: 1 } : { v: women[0], p: sp.k ? 1.12 : 1 };
-}
 let whoT;
 function showWho(sp) {
   let el = document.getElementById('who');
@@ -1246,19 +1660,6 @@ function say(text, who) {
   }
 }
 
-function voicePick() {
-  if (!hasAudio()) return '';
-  const cur = P.voice || 'mix', men = realMen().length, n = voices.length;
-  const b = (v, l) => `<button class="btn quiet" data-act="voice" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`;
-  const tip = n && !men ? ' No male voice on this phone yet, so the man is a slightly lowered female voice. iPhone: Settings, Accessibility, Spoken Content, Voices, Chinese, download Li-Mu. Android: Text-to-speech settings, install voice data, pick other voices.' : '';
-  return `<div class="say"><p>Voices: ${b('mix', '🔀 Mixed')} ${b('f', '👩 Women')} ${b('m', '👨 Men')}</p>
-    <p class="muted"><small>Mixed: a woman, a man and a younger woman take turns, which trains your ear for tones. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p>
-    ${n ? `<details class="card"><summary>Choose who speaks (${n} voice${n > 1 ? 's' : ''} on this phone)</summary>
-      <p class="muted"><small>Tap Test to hear each voice, then set which one is the woman, the man and the young woman.</small></p>
-      ${voices.map((v, i) => { const m = (P.vmap || {})[lang] || {}, r = (k, l) => `<button class="btn quiet" data-act="vset" data-role="${k}" data-i="${i}" aria-pressed="${m[k] === v.name}">${l}</button>`;
-        return `<div class="vrow"><b>${esc(v.name)}</b> <small class="muted">${esc(v.lang)}</small><div class="row"><button class="btn" data-act="vtest" data-i="${i}">Test</button>${r('f', '👩')}${r('m', '👨')}${r('y', '👱‍♀️')}</div></div>`; }).join('')}
-      <p><button class="btn quiet" data-act="vreset">Back to automatic</button></p></details>` : ''}</div>`;
-}
 // ================= render helpers =================
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1390,7 +1791,7 @@ function lessonSteps(L) {
   });
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
-  if (X.han) st.push(...patSteps(X.lessons.indexOf(L)));
+  st.push(...patSteps(X.lessons.indexOf(L)));
   st.push({ k: 'dialog', li: X.lessons.indexOf(L) });
   L.builds.forEach(b => st.push({ k: 'build', en: b[0], tiles: b[1] }));
   return st;
@@ -1543,7 +1944,7 @@ const STEP = {
       <div class="card">${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div>${txt(l[1], l[2])}</div><span class="en" hidden>${l[3]}</span></div>`).join('')}
         <div class="row">${hasAudio() ? `<button class="btn" id="play">Play the conversation</button>` : ''}</div></div>
       <p class="prompt">${D.q}</p>`;
-    if (hasAudio()) { const a = speaker('f'), b = speaker('m'), whos = D.lines.map(l => l[0] === 'B' ? b : a); $('#play').onclick = () => say(all, whos); }
+    if (hasAudio()) $('#play').onclick = () => say(all);
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.querySelectorAll('.en').forEach(e => e.hidden = false); answer(ok, st); });
   },
   storyq(st, el) {
@@ -1567,29 +1968,28 @@ const STEP = {
     };
   },
   pattern(st, el) {
-    const p = ZH_PATS[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
+    const p = PT()[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
     el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
       <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
     choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
   },
   ear(st, el) {
     const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
-    const a = natural(speaker('f')), b = natural(speaker('m')), whos = D.lines.map(l => l[0] === 'B' ? b : a);
     el.innerHTML = `<p class="prompt">Real speed, no text. Listen as many times as you need.</p>
       <div class="row"><button class="btn primary" id="play">Play</button><button class="btn quiet" id="slow">Slower</button></div>
       <div class="card" id="tr" hidden>${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div data-say="${esc(l[1])}" style="cursor:pointer">${txt(l[1], l[2])}</div><span class="en">${l[3]}</span></div>`).join('')}</div>
       <p class="prompt">${D.q}</p>`;
-    $('#play').onclick = () => say(all, whos);
-    $('#slow').onclick = () => say(all, whos.map(w => Object.assign({}, w, { r: 0.75 })));
-    say(all, whos);
+    $('#play').onclick = () => say(all, { r: 1 });
+    $('#slow').onclick = () => say(all, { r: 0.75 });
+    say(all, { r: 1 });
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.append($('#tr')); $('#tr').hidden = false; answer(ok, st, 'Tap a line in the transcript to hear it again.'); });
   },
   chat(st, el) {
-    const C = ZH_CONV[st.sc], T = C.turns, them = T[st.t][0];
-    const bub = (l, me) => me ? `<div class="bub me han">${esc(l[1].join(''))}</div>`
+    const C = CV()[st.sc], T = C.turns, them = T[st.t][0];
+    const bub = (l, me) => me ? `<div class="bub me${X.han ? ' han' : ''}">${esc(l[1].join(X.han ? '' : ' '))}</div>`
       : `<button class="bub" data-say="${esc(l[0])}"><span>${txt(l[0], l[1])}</span><small class="muted">${esc(l[2])}</small></button>`;
     el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep"></div>`;
-    if (Q_SP) say(them[0], Q_SP);
+    say(them[0]);
     const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
   },
   build(st, el) {
@@ -1762,10 +2162,6 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', shuffle(reviewSteps(due()).concat(sentSteps(dueS()))));
-  else if (act === 'vtest') { const v = voices[+a.dataset.i]; if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(X.hello + '，' + (X.han ? '我很好，谢谢。' : '')); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.speak(u); } }
-  else if (act === 'vset') { const v = voices[+a.dataset.i]; P.vmap = P.vmap || {}; const m = P.vmap[lang] = P.vmap[lang] || {}; m[a.dataset.role] = m[a.dataset.role] === v.name ? '' : v.name; save(); render(); const d = $('details.card'); if (d) d.open = true; }
-  else if (act === 'vreset') { if (P.vmap) delete P.vmap[lang]; save(); render(); }
-  else if (act === 'voice') { P.voice = a.dataset.v; save(); render(); say(X.hello); }
   else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); render(); }
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();

@@ -12,7 +12,7 @@ def sub(s, old, new):
 hwp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / 'tools/node_modules/hanzi-writer/dist/hanzi-writer.min.js')
 b64 = rd('data/zhpack.b64').strip()
 J = lambda n, f: 'const ' + n + ' = ' + __import__('json').dumps(rd(f), ensure_ascii=False) + ';\n'
-code = J('CORE', 'data/core.tsv') + J('NOTES', 'data/notes.txt') + J('EMO', 'data/emoji.txt') + J('PART', 'data/particles.txt') + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/practice.js')
+code = J('CORE', 'data/core.tsv') + J('NOTES', 'data/notes.txt') + J('EMO', 'data/emoji.txt') + J('PART', 'data/particles.txt') + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/talk.js') + rd('src/practice.js')
 zt = rd('src/zhtools.js')
 CSS = """
 /* translate */

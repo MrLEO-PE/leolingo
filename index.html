@@ -270,10 +270,10 @@ button.zc{cursor:pointer;border-radius:8px}button.zc:hover{background:var(--grid
 <div class="pn" id="pn" hidden><button class="btn quiet" id="prev">Previous</button><button class="btn quiet" id="next">Next</button></div>
 
 <script>/**
- * Hanzi Writer v3.7.2 | https://chanind.github.io/hanzi-writer
+ * Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer
  */
 
-var HanziWriter=function(){"use strict";var t,e,r;const i="undefined"==typeof window?global:window,s=i.performance&&(()=>i.performance.now())||(()=>Date.now()),o=(null===(t=i.requestAnimationFrame)||void 0===t?void 0:t.bind(i))||(t=>setTimeout(()=>t(s()),1e3/60)),n=(null===(e=i.cancelAnimationFrame)||void 0===e?void 0:e.bind(i))||clearTimeout;function a(t){return t[t.length-1]}const h=(t,e)=>t<0?e+t:t;function l(t,e){const r={...t};for(const i in e){const s=t[i],o=e[i];s!==o&&(s&&o&&"object"==typeof s&&"object"==typeof o&&!Array.isArray(o)?r[i]=l(s,o):r[i]=o)}return r}let c=0;function d(){return c++,c}function u(t){return t.reduce((t,e)=>e+t,0)/t.length}function _(t){const e=t.toUpperCase().trim();if(/^#([A-F0-9]{3}){1,2}$/.test(e)){let t=e.substring(1).split("");3===t.length&&(t=[t[0],t[0],t[1],t[1],t[2],t[2]]);const r=""+t.join("");return{r:parseInt(r.slice(0,2),16),g:parseInt(r.slice(2,4),16),b:parseInt(r.slice(4,6),16),a:1}}const r=e.match(/^RGBA?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d*\.?\d+))?\)$/);if(r)return{r:parseInt(r[1],10),g:parseInt(r[2],10),b:parseInt(r[3],10),a:parseFloat(r[4]||1,10)};throw new Error("Invalid color: "+t)}function p(t,e){const r={};for(let i=0;i<e;i++)r[i]=t;return r}function g(t,e){const r={};for(let i=0;i<t;i++)r[i]=e(i);return r}const k=(null===(r=i.navigator)||void 0===r?void 0:r.userAgent)||"",m=k.indexOf("MSIE ")>0||k.indexOf("Trident/")>0||k.indexOf("Edge/")>0,f=()=>{};class v{constructor(t,e,r=f){this._mutationChains=[],this._onStateChange=r,this.state={options:{drawingFadeDuration:e.drawingFadeDuration,drawingWidth:e.drawingWidth,drawingColor:_(e.drawingColor),strokeColor:_(e.strokeColor),outlineColor:_(e.outlineColor),radicalColor:_(e.radicalColor||e.strokeColor),highlightColor:_(e.highlightColor)},character:{main:{opacity:e.showCharacter?1:0,strokes:{}},outline:{opacity:e.showOutline?1:0,strokes:{}},highlight:{opacity:1,strokes:{}}},userStrokes:null};for(let e=0;e<t.strokes.length;e++)this.state.character.main.strokes[e]={opacity:1,displayPortion:1},this.state.character.outline.strokes[e]={opacity:1,displayPortion:1},this.state.character.highlight.strokes[e]={opacity:0,displayPortion:1}}overwriteOnStateChange(t){this._onStateChange=t}updateState(t){const e=l(this.state,t);this._onStateChange(e,this.state),this.state=e}run(t,e={}){const r=t.map(t=>t.scope);return this.cancelMutations(r),new Promise(i=>{const s={_isActive:!0,_index:0,_resolve:i,_mutations:t,_loop:e.loop,_scopes:r};this._mutationChains.push(s),this._run(s)})}_run(t){if(!t._isActive)return;const e=t._mutations;if(t._index>=e.length){if(!t._loop)return t._isActive=!1,this._mutationChains=this._mutationChains.filter(e=>e!==t),void t._resolve({canceled:!1});t._index=0}t._mutations[t._index].run(this).then(()=>{t._isActive&&(t._index++,this._run(t))})}_getActiveMutations(){return this._mutationChains.map(t=>t._mutations[t._index])}pauseAll(){this._getActiveMutations().forEach(t=>t.pause())}resumeAll(){this._getActiveMutations().forEach(t=>t.resume())}cancelMutations(t){for(const e of this._mutationChains)for(const r of e._scopes)for(const i of t)(r.startsWith(i)||i.startsWith(r))&&this._cancelMutationChain(e)}cancelAll(){this.cancelMutations([""])}_cancelMutationChain(t){var e;t._isActive=!1;for(let e=t._index;e<t._mutations.length;e++)t._mutations[e].cancel(this);null===(e=t._resolve)||void 0===e||e.call(t,{canceled:!0}),this._mutationChains=this._mutationChains.filter(e=>e!==t)}}const y=(t,e)=>({x:t.x-e.x,y:t.y-e.y}),C=t=>Math.sqrt(Math.pow(t.x,2)+Math.pow(t.y,2)),S=(t,e)=>C(y(t,e)),w=(t,e=1)=>{const r=10*e;return{x:Math.round(r*t.x)/r,y:Math.round(r*t.y)/r}},P=t=>{let e=t[0];return t.slice(1).reduce((t,r)=>{const i=S(r,e);return e=r,t+i},0)},D=(t,e,r)=>{const i=y(e,t),s=r/C(i);return{x:e.x+s*i.x,y:e.y+s*i.y}},x=t=>{const e=((t,e=30)=>{const r=P(t)/(e-1),i=[t[0]],s=a(t),o=t.slice(1);for(let t=0;t<e-2;t++){let t=a(i),e=r,s=!1;for(;!s;){const r=S(t,o[0]);if(r<e)e-=r,t=o.shift();else{const n=D(t,o[0],e-r);i.push(n),s=!0}}}return i.push(s),i})(t),r={x:u(e.map(t=>t.x)),y:u(e.map(t=>t.y))},i=e.map(t=>y(t,r)),s=Math.sqrt(u([Math.pow(i[0].x,2)+Math.pow(i[0].y,2),Math.pow(a(i).x,2)+Math.pow(a(i).y,2)]));return((t,e=.05)=>{const r=t.slice(0,1);for(const i of t.slice(1)){const t=r[r.length-1],s=S(i,t);if(s>e){const o=Math.ceil(s/e),n=s/o;for(let e=0;e<o;e++)r.push(D(i,t,-1*n*(e+1)))}else r.push(i)}return r})(i.map(t=>({x:t.x/s,y:t.y/s})))};function M(t,e=!1){const r=w(t[0]),i=t.slice(1);let s=`M ${r.x} ${r.y}`;return i.forEach(t=>{const e=w(t);s+=` L ${e.x} ${e.y}`}),e&&(s+="Z"),s}const R=(t,e)=>{const r=(t=>{if(t.length<3)return t;const e=[t[0],t[1]];return t.slice(2).forEach(t=>{const r=e.length,i=y(t,e[r-1]),s=y(e[r-1],e[r-2]);i.y*s.x-i.x*s.y==0&&e.pop(),e.push(t)}),e})(t);if(r.length<2)return r;const i=r[1],s=r[0],o=D(i,s,e),n=r.slice(1);return n.unshift(o),n};class T{constructor(t,e,r,i=!1){this.path=t,this.points=e,this.strokeNum=r,this.isInRadical=i}getStartingPoint(){return this.points[0]}getEndingPoint(){return this.points[this.points.length-1]}getLength(){return P(this.points)}getVectors(){let t=this.points[0];return this.points.slice(1).map(e=>{const r=y(e,t);return t=e,r})}getDistance(t){const e=this.points.map(e=>S(e,t));return Math.min(...e)}getAverageDistance(t){return t.reduce((t,e)=>t+this.getDistance(e),0)/t.length}}class A{constructor(t,e){this.symbol=t,this.strokes=e}}function O({radStrokes:t,strokes:e,medians:r}){return e.map((e,i)=>{const s=r[i].map(t=>{const[e,r]=t;return{x:e,y:r}});return new T(e,s,i,(o=i,(null!==(n=null==t?void 0:t.indexOf(o))&&void 0!==n?n:-1)>=0));var o,n})}const[b,$]=[{x:0,y:-124},{x:1024,y:900}],z=$.x-b.x,L=$.y-b.y;class E{constructor(t){const{padding:e,width:r,height:i}=t;this.padding=e,this.width=r,this.height=i;const s=r-2*e,o=i-2*e,n=s/z,a=o/L;this.scale=Math.min(n,a);const h=e+(s-this.scale*z)/2,l=e+(o-this.scale*L)/2;this.xOffset=-1*b.x*this.scale+h,this.yOffset=-1*b.y*this.scale+l}convertExternalPoint(t){return{x:(t.x-this.xOffset)/this.scale,y:(this.height-this.yOffset-t.y)/this.scale}}}const W=(t,e)=>{const r=(t=>{const e=[];let r=t[0];return t.slice(1).forEach(t=>{e.push(y(t,r)),r=t}),e})(t),i=e.getVectors();return u(r.map(t=>{const e=i.map(e=>{return i=t,((r=e).x*i.x+r.y*i.y)/C(r)/C(i);var r,i});return Math.max(...e)}))>0},H=t=>{if(t.length<2)return t;const[e,...r]=t,i=[e];for(const t of r)s=t,o=i[i.length-1],(s.x!==o.x||s.y!==o.y)&&i.push(t);var s,o;return i},F=[Math.PI/16,Math.PI/32,0,-1*Math.PI/32,-1*Math.PI/16],I=(t,e,r)=>{const i=x(t),s=x(e);let o=1/0;return F.forEach(t=>{const e=((t,e)=>{const r=t.length>=e.length?t:e,i=t.length>=e.length?e:t,s=(t,e,s,o)=>{if(0===t&&0===e)return S(r[0],i[0]);if(t>0&&0===e)return Math.max(s[0],S(r[t],i[0]));const n=o[o.length-1];return 0===t&&e>0?Math.max(n,S(r[0],i[e])):Math.max(Math.min(s[e],s[e-1],n),S(r[t],i[e]))};let o=[];for(let t=0;t<r.length;t++){const e=[];for(let r=0;r<i.length;r++)e.push(s(t,r,o,e));o=e}return o[i.length-1]})(i,((t,e)=>t.map(t=>({x:Math.cos(e)*t.x-Math.sin(e)*t.y,y:Math.sin(e)*t.x+Math.cos(e)*t.y})))(s,t));e<o&&(o=e)}),o<=.4*r},B=(t,e,r)=>{const{leniency:i=1,isOutlineVisible:s=!1,checkBackwards:o=!0,averageDistanceThreshold:n=350}=r,a=e.getAverageDistance(t),h=a<=n*(s||e.strokeNum>0?.5:1)*i;if(!h)return{isMatch:!1,avgDist:a,meta:{isStrokeBackwards:!1}};const l=((t,e,r)=>{const i=S(e.getStartingPoint(),t[0]),s=S(e.getEndingPoint(),t[t.length-1]);return i<=250*r&&s<=250*r})(t,e,i),c=W(t,e),d=I(t,e.points,i),u=((t,e,r)=>r*(P(t)+25)/(e.getLength()+25)>=.35)(t,e,i),_=h&&l&&c&&d&&u;if(o&&!_){if(B([...t].reverse(),e,{...r,checkBackwards:!1}).isMatch)return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!0}}}return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!1}}};class q{constructor(t,e,r){this.id=t,this.points=[e],this.externalPoints=[r]}appendPoint(t,e){this.points.push(t),this.externalPoints.push(e)}}class N{constructor(t,e,r={}){this._tick=t=>{if(null!==this._startPauseTime)return;const e=Math.min(1,(t-this._startTime-this._pausedDuration)/this._duration);if(1===e)this._renderState.updateState(this._values),this._frameHandle=void 0,this.cancel(this._renderState);else{const t=V(e),r=j(this._startState,this._values,t);this._renderState.updateState(r),this._frameHandle=o(this._tick)}},this.scope=t,this._valuesOrCallable=e,this._duration=r.duration||0,this._force=r.force,this._pausedDuration=0,this._startPauseTime=null}run(t){return this._values||this._inflateValues(t),0===this._duration&&t.updateState(this._values),0===this._duration||U(t.state,this._values)?Promise.resolve():(this._renderState=t,this._startState=t.state,this._startTime=performance.now(),this._frameHandle=o(this._tick),new Promise(t=>{this._resolve=t}))}_inflateValues(t){let e=this._valuesOrCallable;"function"==typeof this._valuesOrCallable&&(e=this._valuesOrCallable(t.state)),this._values=function(t,e){const r=t.split("."),i={};let s=i;for(let t=0;t<r.length;t++){const i=t===r.length-1?e:{};s[r[t]]=i,s=i}return i}(this.scope,e)}pause(){null===this._startPauseTime&&(this._frameHandle&&n(this._frameHandle),this._startPauseTime=performance.now())}resume(){null!==this._startPauseTime&&(this._frameHandle=o(this._tick),this._pausedDuration+=performance.now()-this._startPauseTime,this._startPauseTime=null)}cancel(t){var e;null===(e=this._resolve)||void 0===e||e.call(this),this._resolve=void 0,n(this._frameHandle||-1),this._frameHandle=void 0,this._force&&(this._values||this._inflateValues(t),t.updateState(this._values))}}function j(t,e,r){const i={};for(const s in e){const o=e[s],n=null==t?void 0:t[s];i[s]="number"==typeof n&&"number"==typeof o&&o>=0?r*(o-n)+n:j(n,o,r)}return i}function U(t,e){for(const r in e){const i=e[r],s=null==t?void 0:t[r];if(i>=0){if(i!==s)return!1}else if(!U(s,i))return!1}return!0}N.Delay=class{constructor(t){this._duration=t,this._startTime=null,this._paused=!1,this.scope="delay."+t}run(){return this._startTime=s(),this._runningPromise=new Promise(t=>{this._resolve=t,this._timeout=setTimeout(()=>this.cancel(),this._duration)}),this._runningPromise}pause(){if(this._paused)return;const t=performance.now()-(this._startTime||0);this._duration=Math.max(0,this._duration-t),clearTimeout(this._timeout),this._paused=!0}resume(){this._paused&&(this._startTime=performance.now(),this._timeout=setTimeout(()=>this.cancel(),this._duration),this._paused=!1)}cancel(){clearTimeout(this._timeout),this._resolve&&this._resolve(),this._resolve=void 0}};const V=t=>-Math.cos(t*Math.PI)/2+.5,Q=(t,e,r)=>[new N(`character.${t}.strokes`,p({opacity:1,displayPortion:1},e.strokes.length),{duration:r,force:!0})],G=(t,e,r)=>[new N("character."+t,{opacity:1,strokes:p({opacity:1,displayPortion:1},e.strokes.length)},{duration:r,force:!0})],X=(t,e,r)=>[new N(`character.${t}.opacity`,0,{duration:r,force:!0}),...Q(t,e,0)],K=(t,e,r)=>[new N("options."+t,e,{duration:r})],Y=(t,e,r)=>{const i=t.strokeNum,s=(t.getLength()+600)/(3*r);return[new N("options.highlightColor",e),new N("character.highlight",{opacity:1,strokes:{[i]:{displayPortion:0,opacity:0}}}),new N("character.highlight.strokes."+i,{displayPortion:1,opacity:1},{duration:s}),new N(`character.highlight.strokes.${i}.opacity`,0,{duration:s,force:!0})]},J=(t,e,r)=>{const i=e.strokeNum,s=(e.getLength()+600)/(3*r);return[new N("character."+t,{opacity:1,strokes:{[i]:{displayPortion:0,opacity:1}}}),new N(`character.${t}.strokes.${i}.displayPortion`,1,{duration:s})]},Z=(t,e,r,i,s)=>{let o=X(t,e,r);return o=o.concat(Q(t,e,0)),o.push(new N("character."+t,{opacity:1,strokes:p({opacity:0},e.strokes.length)},{force:!0})),e.strokes.forEach((e,r)=>{r>0&&o.push(new N.Delay(s)),o=o.concat(J(t,e,i))}),o},tt=t=>(null==t?void 0:t.map(t=>new N("userStrokes."+t,null,{force:!0})))||[];class et{constructor(t,e,r){this._currentStrokeIndex=0,this._mistakesOnStroke=0,this._totalMistakes=0,this._character=t,this._renderState=e,this._isActive=!1,this._positioner=r}startQuiz(t){this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds)),this._userStrokesIds=[],this._isActive=!0,this._options=t;const e=h(t.quizStartStrokeNum,this._character.strokes.length);return this._currentStrokeIndex=Math.min(e,this._character.strokes.length-1),this._mistakesOnStroke=0,this._totalMistakes=0,this._renderState.run((r=this._character,i=t.strokeFadeDuration,s=this._currentStrokeIndex,[...X("main",r,i),new N("character.highlight",{opacity:1,strokes:p({opacity:0},r.strokes.length)},{force:!0}),new N("character.main",{opacity:1,strokes:g(r.strokes.length,t=>({opacity:t<s?1:0}))},{force:!0})]));var r,i,s}startUserStroke(t){var e;if(!this._isActive)return null;if(this._userStroke)return this.endUserStroke();const r=this._positioner.convertExternalPoint(t),i=d();return this._userStroke=new q(i,r,t),null===(e=this._userStrokesIds)||void 0===e||e.push(i),this._renderState.run(((t,e)=>[new N("quiz.activeUserStrokeId",t,{force:!0}),new N("userStrokes."+t,{points:[e],opacity:1},{force:!0})])(i,r))}continueUserStroke(t){if(!this._userStroke)return Promise.resolve();const e=this._positioner.convertExternalPoint(t);this._userStroke.appendPoint(e,t);const r=this._userStroke.points.slice(0);return this._renderState.run((i=this._userStroke.id,[new N(`userStrokes.${i}.points`,r,{force:!0})]));var i}setPositioner(t){this._positioner=t}endUserStroke(){var t,e,r;if(!this._userStroke)return;if(this._renderState.run((e=this._userStroke.id,r=null!==(t=this._options.drawingFadeDuration)&&void 0!==t?t:300,[new N(`userStrokes.${e}.opacity`,0,{duration:r})])),1===this._userStroke.points.length)return void(this._userStroke=void 0);const{acceptBackwardsStrokes:i,markStrokeCorrectAfterMisses:s}=this._options,o=this._getCurrentStroke(),{isMatch:n,meta:a}=function(t,e,r,i={}){const s=e.strokes,o=H(t.points);if(o.length<2)return{isMatch:!1,meta:{isStrokeBackwards:!1}};const{isMatch:n,meta:a,avgDist:h}=B(o,s[r],i);if(!n)return{isMatch:n,meta:a};const l=s.slice(r+1);let c=h;for(let t=0;t<l.length;t++){const{isMatch:e,avgDist:r}=B(o,l[t],{...i,checkBackwards:!1});e&&r<c&&(c=r)}if(c<h){const t=.6*(c+h)/(2*h),{isMatch:e,meta:n}=B(o,s[r],{...i,leniency:(i.leniency||1)*t});return{isMatch:e,meta:n}}return{isMatch:n,meta:a}}(this._userStroke,this._character,this._currentStrokeIndex,{isOutlineVisible:this._renderState.state.character.outline.opacity>0,leniency:this._options.leniency,averageDistanceThreshold:this._options.averageDistanceThreshold}),h=s&&this._mistakesOnStroke+1>=s;if(n||h||a.isStrokeBackwards&&i)this._handleSuccess(a);else{this._handleFailure(a);const{showHintAfterMisses:t,highlightColor:e,strokeHighlightSpeed:r}=this._options;!1!==t&&this._mistakesOnStroke>=t&&this._renderState.run(Y(o,_(e),r))}this._userStroke=void 0}cancel(){this._isActive=!1,this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds))}_getStrokeData({isCorrect:t,meta:e}){return{character:this._character.symbol,strokeNum:this._currentStrokeIndex,mistakesOnStroke:this._mistakesOnStroke,totalMistakes:this._totalMistakes,strokesRemaining:this._character.strokes.length-this._currentStrokeIndex-(t?1:0),drawnPath:(r=this._userStroke,{pathString:M(r.externalPoints),points:r.points.map(t=>w(t))}),isBackwards:e.isStrokeBackwards};var r}nextStroke(){if(!this._options)return;const{strokes:t,symbol:e}=this._character,{onComplete:r,highlightOnComplete:i,strokeFadeDuration:s,highlightCompleteColor:o,highlightColor:n,strokeHighlightDuration:a}=this._options;let h=(l="main",c=this._currentStrokeIndex,[new N(`character.${l}.strokes.${c}`,{displayPortion:1,opacity:1},{duration:s,force:!0})]);var l,c;this._mistakesOnStroke=0,this._currentStrokeIndex+=1;this._currentStrokeIndex===t.length&&(this._isActive=!1,null==r||r({character:e,totalMistakes:this._totalMistakes}),i&&(h=h.concat(((t,e,r)=>[new N("options.highlightColor",e),...X("highlight",t),...G("highlight",t,r/2),...X("highlight",t,r/2)])(this._character,_(o||n),2*(a||0))))),this._renderState.run(h)}_handleSuccess(t){if(!this._options)return;const{onCorrectStroke:e}=this._options;null==e||e({...this._getStrokeData({isCorrect:!0,meta:t})}),this.nextStroke()}_handleFailure(t){var e,r;this._mistakesOnStroke+=1,this._totalMistakes+=1,null===(e=(r=this._options).onMistake)||void 0===e||e.call(r,this._getStrokeData({isCorrect:!1,meta:t}))}_getCurrentStroke(){return this._character.strokes[this._currentStrokeIndex]}}function rt(t){return document.createElementNS("http://www.w3.org/2000/svg",t)}function it(t,e,r){t.setAttributeNS(null,e,r)}function st(t,e){Object.keys(e).forEach(r=>it(t,r,e[r]))}function ot(t){var e;null==t||null===(e=t.parentNode)||void 0===e||e.removeChild(t)}class nt{constructor(t){this.stroke=t,this._pathLength=t.getLength()+nt.STROKE_WIDTH/2}_getStrokeDashoffset(t){return.999*this._pathLength*(1-t)}_getColor({strokeColor:t,radicalColor:e}){return e&&this.stroke.isInRadical?e:t}}nt.STROKE_WIDTH=200;class at extends nt{constructor(t){super(t),this._oldProps=void 0}mount(t){this._animationPath=rt("path"),this._clip=rt("clipPath"),this._strokePath=rt("path");const e="mask-"+d();it(this._clip,"id",e),it(this._strokePath,"d",this.stroke.path),this._animationPath.style.opacity="0",it(this._animationPath,"clip-path",function(t){let e="";return window.location&&window.location.href&&(e=window.location.href.replace(/#[^#]*$/,"").replace(/"/gi,"%22")),`url("${e}#${t}")`}(e));const r=R(this.stroke.points,100);return it(this._animationPath,"d",M(r)),st(this._animationPath,{stroke:"#FFFFFF","stroke-width":200..toString(),fill:"none","stroke-linecap":"round","stroke-linejoin":"miter","stroke-dasharray":`${this._pathLength},${this._pathLength}`}),this._clip.appendChild(this._strokePath),t.defs.appendChild(this._clip),t.svg.appendChild(this._animationPath),this}render(t){var e,r;if(t===this._oldProps||!this._animationPath)return;t.displayPortion!==(null===(e=this._oldProps)||void 0===e?void 0:e.displayPortion)&&(this._animationPath.style.strokeDashoffset=this._getStrokeDashoffset(t.displayPortion).toString());const i=this._getColor(t);if(!this._oldProps||i!==this._getColor(this._oldProps)){const{r:t,g:e,b:r,a:s}=i;st(this._animationPath,{stroke:`rgba(${t},${e},${r},${s})`})}t.opacity!==(null===(r=this._oldProps)||void 0===r?void 0:r.opacity)&&(this._animationPath.style.opacity=t.opacity.toString()),this._oldProps=t}}class ht{constructor(t){this._oldProps=void 0,this._strokeRenderers=t.strokes.map(t=>new at(t))}mount(t){const e=t.createSubRenderTarget();this._group=e.svg,this._strokeRenderers.forEach(t=>{t.mount(e)})}render(t){var e,r;if(t===this._oldProps||!this._group)return;const{opacity:i,strokes:s,strokeColor:o,radicalColor:n=null}=t;var a;i!==(null===(e=this._oldProps)||void 0===e?void 0:e.opacity)&&(this._group.style.opacity=i.toString(),m||(0===i?this._group.style.display="none":0===(null===(a=this._oldProps)||void 0===a?void 0:a.opacity)&&this._group.style.removeProperty("display")));const h=!this._oldProps||o!==this._oldProps.strokeColor||n!==this._oldProps.radicalColor;if(h||s!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokes))for(let t=0;t<this._strokeRenderers.length;t++){var l;!h&&null!==(l=this._oldProps)&&void 0!==l&&l.strokes&&s[t]===this._oldProps.strokes[t]||this._strokeRenderers[t].render({strokeColor:o,radicalColor:n,opacity:s[t].opacity,displayPortion:s[t].displayPortion})}this._oldProps=t}}class lt{constructor(){this._oldProps=void 0}mount(t){this._path=rt("path"),t.svg.appendChild(this._path)}render(t){var e,r,i,s;if(this._path&&t!==this._oldProps){if(t.strokeColor!==(null===(e=this._oldProps)||void 0===e?void 0:e.strokeColor)||t.strokeWidth!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokeWidth)){const{r:e,g:r,b:i,a:s}=t.strokeColor;st(this._path,{fill:"none",stroke:`rgba(${e},${r},${i},${s})`,"stroke-width":t.strokeWidth.toString(),"stroke-linecap":"round","stroke-linejoin":"round"})}t.opacity!==(null===(i=this._oldProps)||void 0===i?void 0:i.opacity)&&it(this._path,"opacity",t.opacity.toString()),t.points!==(null===(s=this._oldProps)||void 0===s?void 0:s.points)&&it(this._path,"d",M(t.points)),this._oldProps=t}}destroy(){ot(this._path)}}class ct{constructor(t){this.node=t}addPointerStartListener(t){this.node.addEventListener("mousedown",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchstart",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerMoveListener(t){this.node.addEventListener("mousemove",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchmove",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerEndListener(t){document.addEventListener("mouseup",t),document.addEventListener("touchend",t)}getBoundingClientRect(){return this.node.getBoundingClientRect()}updateDimensions(t,e){this.node.setAttribute("width",""+t),this.node.setAttribute("height",""+e)}_eventify(t,e){return{getPoint:()=>e.call(this,t),preventDefault:()=>t.preventDefault()}}_getMousePoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.clientX-e,y:t.clientY-r}}_getTouchPoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.touches[0].clientX-e,y:t.touches[0].clientY-r}}}class dt extends ct{constructor(t,e){super(t),this.svg=t,this.defs=e,"createSVGPoint"in t&&(this._pt=t.createSVGPoint())}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("SVG"===s||"G"===s)return i;{const t=rt("svg");return i.appendChild(t),t}})();st(o,{width:e,height:r});const n=rt("defs");return o.appendChild(n),new dt(o,n)}createSubRenderTarget(){const t=rt("g");return this.svg.appendChild(t),new dt(t,this.defs)}_getMousePoint(t){if(this._pt&&(this._pt.x=t.clientX,this._pt.y=t.clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getMousePoint.call(this,t)}_getTouchPoint(t){if(this._pt&&(this._pt.x=t.touches[0].clientX,this._pt.y=t.touches[0].clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getTouchPoint(t)}}var ut={HanziWriterRenderer:class{constructor(t,e){this._character=t,this._positioner=e,this._mainCharRenderer=new ht(t),this._outlineCharRenderer=new ht(t),this._highlightCharRenderer=new ht(t),this._userStrokeRenderers={}}mount(t){const e=t.createSubRenderTarget(),r=e.svg,{xOffset:i,yOffset:s,height:o,scale:n}=this._positioner;it(r,"transform",`translate(${i}, ${o-s}) scale(${n}, ${-1*n})`),this._outlineCharRenderer.mount(e),this._mainCharRenderer.mount(e),this._highlightCharRenderer.mount(e),this._positionedTarget=e}render(t){const{main:e,outline:r,highlight:i}=t.character,{outlineColor:s,radicalColor:o,highlightColor:n,strokeColor:a,drawingWidth:h,drawingColor:l}=t.options;this._outlineCharRenderer.render({opacity:r.opacity,strokes:r.strokes,strokeColor:s}),this._mainCharRenderer.render({opacity:e.opacity,strokes:e.strokes,strokeColor:a,radicalColor:o}),this._highlightCharRenderer.render({opacity:i.opacity,strokes:i.strokes,strokeColor:n});const c=t.userStrokes||{};for(const t in this._userStrokeRenderers){var d;if(!c[t])null===(d=this._userStrokeRenderers[t])||void 0===d||d.destroy(),delete this._userStrokeRenderers[t]}for(const t in c){const e=c[t];if(!e)continue;const r={strokeWidth:h,strokeColor:l,...e};(()=>{if(this._userStrokeRenderers[t])return this._userStrokeRenderers[t];const e=new lt;return e.mount(this._positionedTarget),this._userStrokeRenderers[t]=e,e})().render(r)}}destroy(){ot(this._positionedTarget.svg),this._positionedTarget.defs.innerHTML=""}},createRenderTarget:dt.init};const _t=(t,e)=>{t.beginPath();const r=e[0],i=e.slice(1);t.moveTo(r.x,r.y);for(const e of i)t.lineTo(e.x,e.y);t.stroke()};class pt extends nt{constructor(t,e=!0){super(t),e&&Path2D?this._path2D=new Path2D(this.stroke.path):this._pathCmd=(t=>{const e=t.split(/(^|\s+)(?=[A-Z])/).filter(t=>" "!==t),r=[t=>t.beginPath()];for(const t of e){const[e,...i]=t.split(/\s+/),s=i.map(t=>parseFloat(t));"M"===e?r.push(t=>t.moveTo(...s)):"L"===e?r.push(t=>t.lineTo(...s)):"C"===e?r.push(t=>t.bezierCurveTo(...s)):"Q"===e&&r.push(t=>t.quadraticCurveTo(...s))}return t=>r.forEach(e=>e(t))})(this.stroke.path),this._extendedMaskPoints=R(this.stroke.points,nt.STROKE_WIDTH/2)}render(t,e){if(e.opacity<.05)return;var r;(t.save(),this._path2D)?t.clip(this._path2D):(null===(r=this._pathCmd)||void 0===r||r.call(this,t),t.globalAlpha=0,t.stroke(),t.clip());const{r:i,g:s,b:o,a:n}=this._getColor(e),a=1===n?`rgb(${i},${s},${o})`:`rgb(${i},${s},${o},${n})`,h=this._getStrokeDashoffset(e.displayPortion);t.globalAlpha=e.opacity,t.strokeStyle=a,t.fillStyle=a,t.lineWidth=nt.STROKE_WIDTH,t.lineCap="round",t.lineJoin="round",t.setLineDash([this._pathLength,this._pathLength],h),t.lineDashOffset=h,_t(t,this._extendedMaskPoints),t.restore()}}class gt{constructor(t){this._strokeRenderers=t.strokes.map(t=>new pt(t))}render(t,e){if(e.opacity<.05)return;const{opacity:r,strokeColor:i,radicalColor:s,strokes:o}=e;for(let e=0;e<this._strokeRenderers.length;e++)this._strokeRenderers[e].render(t,{strokeColor:i,radicalColor:s,opacity:o[e].opacity*r,displayPortion:o[e].displayPortion||0})}}function kt(t,e){if(e.opacity<.05)return;const{opacity:r,strokeWidth:i,strokeColor:s,points:o}=e,{r:n,g:a,b:h,a:l}=s;t.save(),t.globalAlpha=r,t.lineWidth=i,t.strokeStyle=`rgba(${n},${a},${h},${l})`,t.lineCap="round",t.lineJoin="round",_t(t,o),t.restore()}class mt extends ct{constructor(t){super(t)}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("CANVAS"===s)return i;const t=document.createElement("canvas");return i.appendChild(t),t})();return o.setAttribute("width",e),o.setAttribute("height",r),new mt(o)}getContext(){return this.node.getContext("2d")}}var ft={HanziWriterRenderer:class{constructor(t,e){this.destroy=f,this._character=t,this._positioner=e,this._mainCharRenderer=new gt(t),this._outlineCharRenderer=new gt(t),this._highlightCharRenderer=new gt(t)}mount(t){this._target=t}_animationFrame(t){const{width:e,height:r,scale:i,xOffset:s,yOffset:o}=this._positioner,n=this._target.getContext();n.clearRect(0,0,e,r),n.save(),n.translate(s,r-o),n.transform(1,0,0,-1,0,0),n.scale(i,i),t(n),n.restore(),n.draw&&n.draw()}render(t){const{outline:e,main:r,highlight:i}=t.character,{outlineColor:s,strokeColor:o,radicalColor:n,highlightColor:a,drawingColor:h,drawingWidth:l}=t.options;this._animationFrame(c=>{this._outlineCharRenderer.render(c,{opacity:e.opacity,strokes:e.strokes,strokeColor:s}),this._mainCharRenderer.render(c,{opacity:r.opacity,strokes:r.strokes,strokeColor:o,radicalColor:n}),this._highlightCharRenderer.render(c,{opacity:i.opacity,strokes:i.strokes,strokeColor:a});const d=t.userStrokes||{};for(const t in d){const e=d[t];if(e){kt(c,{strokeWidth:l,strokeColor:h,...e})}}})}},createRenderTarget:mt.init};const vt={charDataLoader:(t,e,r)=>{const i=new XMLHttpRequest;i.overrideMimeType&&i.overrideMimeType("application/json"),i.open("GET",(t=>`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${t}.json`)(t),!0),i.onerror=t=>{r(i,t)},i.onreadystatechange=()=>{4===i.readyState&&(200===i.status?e(JSON.parse(i.responseText)):0!==i.status&&r&&r(i))},i.send(null)},onLoadCharDataError:null,onLoadCharDataSuccess:null,showOutline:!0,showCharacter:!0,renderer:"svg",width:0,height:0,padding:20,strokeAnimationSpeed:1,strokeFadeDuration:400,strokeHighlightDuration:200,strokeHighlightSpeed:2,delayBetweenStrokes:1e3,delayBetweenLoops:2e3,strokeColor:"#555",radicalColor:null,highlightColor:"#AAF",outlineColor:"#DDD",drawingColor:"#333",leniency:1,showHintAfterMisses:3,highlightOnComplete:!0,highlightCompleteColor:null,markStrokeCorrectAfterMisses:!1,acceptBackwardsStrokes:!1,quizStartStrokeNum:0,averageDistanceThreshold:350,drawingFadeDuration:300,drawingWidth:4,strokeWidth:2,outlineWidth:2,rendererOverride:{}};class yt{constructor(t){this._loadCounter=0,this._isLoading=!1,this.loadingFailed=!1,this._options=t}_debouncedLoad(t,e){const r=t=>{var r;e===this._loadCounter&&(null===(r=this._resolve)||void 0===r||r.call(this,t))},i=t=>{var r;e===this._loadCounter&&(null===(r=this._reject)||void 0===r||r.call(this,t))},s=this._options.charDataLoader(t,r,i);s&&("then"in s?s.then(r).catch(i):r(s))}_setupLoadingPromise(){return new Promise((t,e)=>{this._resolve=t,this._reject=e}).then(t=>{var e,r;return this._isLoading=!1,null===(e=(r=this._options).onLoadCharDataSuccess)||void 0===e||e.call(r,t),t}).catch(t=>{if(this._isLoading=!1,this.loadingFailed=!0,this._options.onLoadCharDataError)return void this._options.onLoadCharDataError(t);if(t instanceof Error)throw t;const e=new Error("Failed to load char data for "+this._loadingChar);throw e.reason=t,e})}loadCharData(t){this._loadingChar=t;const e=this._setupLoadingPromise();return this.loadingFailed=!1,this._isLoading=!0,this._loadCounter++,this._debouncedLoad(t,this._loadCounter),e}}class Ct{constructor(t,e={}){const{HanziWriterRenderer:r,createRenderTarget:i}="canvas"===e.renderer?ft:ut,s=e.rendererOverride||{};this._renderer={HanziWriterRenderer:s.HanziWriterRenderer||r,createRenderTarget:s.createRenderTarget||i},this.target=this._renderer.createRenderTarget(t,e.width,e.height),this._options=this._assignOptions(e),this._loadingManager=new yt(this._options),this._setupListeners()}static create(t,e,r){const i=new Ct(t,r);return i.setCharacter(e),i}static loadCharacterData(t,e={}){const r=(()=>{const{_loadingManager:r,_loadingOptions:i}=Ct;return(null==r?void 0:r._loadingChar)===t&&i===e?r:new yt({...vt,...e})})();return Ct._loadingManager=r,Ct._loadingOptions=e,r.loadCharData(t)}static getScalingTransform(t,e,r=0){const i=new E({width:t,height:e,padding:r});return{x:i.xOffset,y:i.yOffset,scale:i.scale,transform:(s=`\n        translate(${i.xOffset}, ${i.height-i.yOffset})\n        scale(${i.scale}, ${-1*i.scale})\n      `,s.replace(/^\s+/,"").replace(/\s+$/,"")).replace(/\s+/g," ")};var s}showCharacter(t={}){return this._options.showCharacter=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideCharacter(t={}){return this._options.showCharacter=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateCharacter(t={}){return this.cancelQuiz(),this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(Z("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateStroke(t,e={}){return this.cancelQuiz(),this._withData(()=>{var r;return null===(r=this._renderState)||void 0===r?void 0:r.run(((t,e,r,i)=>{const s=e.strokes[r];return[new N("character."+t,r=>{const i=r.character[t],s={opacity:1,strokes:{}};for(let t=0;t<e.strokes.length;t++)s.strokes[t]={opacity:i.opacity*i.strokes[t].opacity};return s}),...J(t,s,i)]})("main",this._character,h(t,this._character.strokes.length),this._options.strokeAnimationSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}highlightStroke(t,e={}){return this._withData(()=>{var r,i;if(this._character&&this._renderState)return this._renderState.run(Y((r=this._character.strokes,i=t,r[h(i,r.length)]),_(this._options.highlightColor),this._options.strokeHighlightSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}async loopCharacterAnimation(){return this.cancelQuiz(),this._withData(()=>this._renderState.run(((t,e,r,i,s,o)=>{const n=Z(t,e,r,i,s);return n.push(new N.Delay(o)),n})("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes,this._options.delayBetweenLoops),{loop:!0}))}pauseAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.pauseAll()})}resumeAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.resumeAll()})}showOutline(t={}){return this._options.showOutline=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideOutline(t={}){return this._options.showOutline=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}updateDimensions({width:t,height:e,padding:r}){if(void 0!==t&&(this._options.width=t),void 0!==e&&(this._options.height=e),void 0!==r&&(this._options.padding=r),this.target.updateDimensions(this._options.width,this._options.height),this._character&&this._renderState&&this._hanziWriterRenderer&&this._positioner){this._hanziWriterRenderer.destroy();const t=this._initAndMountHanziWriterRenderer(this._character);this._renderState.overwriteOnStateChange(e=>t.render(e)),t.render(this._renderState.state),this._quiz&&this._quiz.setPositioner(this._positioner)}}updateColor(t,e,r={}){var i;let s=[];const o=_((()=>"radicalColor"!==t||e?e:this._options.strokeColor)());this._options[t]=e;const n=null!==(i=r.duration)&&void 0!==i?i:this._options.strokeFadeDuration;return s=s.concat(K(t,o,n)),"radicalColor"!==t||e||(s=s.concat(K(t,null,0))),this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.run(s).then(t=>{var e;return null===(e=r.onComplete)||void 0===e||e.call(r,t),t})})}quiz(t={}){return this._withData(async()=>{this._character&&this._renderState&&this._positioner&&(this.cancelQuiz(),this._quiz=new et(this._character,this._renderState,this._positioner),this._options={...this._options,...t},this._quiz.startQuiz(this._options))})}skipQuizStroke(){this._quiz&&this._quiz.nextStroke()}cancelQuiz(){this._quiz&&(this._quiz.cancel(),this._quiz=void 0)}setCharacter(t){return this.cancelQuiz(),this._char=t,this._hanziWriterRenderer&&this._hanziWriterRenderer.destroy(),this._renderState&&this._renderState.cancelAll(),this._hanziWriterRenderer=null,this._withDataPromise=this._loadingManager.loadCharData(t).then(e=>{if(!e||this._loadingManager.loadingFailed)return;this._character=function(t,e){const r=O(e);return new A(t,r)}(t,e),this._renderState=new v(this._character,this._options,t=>r.render(t));const r=this._initAndMountHanziWriterRenderer(this._character);r.render(this._renderState.state)}),this._withDataPromise}_initAndMountHanziWriterRenderer(t){const{width:e,height:r,padding:i}=this._options;this._positioner=new E({width:e,height:r,padding:i});const s=new this._renderer.HanziWriterRenderer(t,this._positioner);return s.mount(this.target),this._hanziWriterRenderer=s,s}async getCharacterData(){if(!this._char)throw new Error("setCharacter() must be called before calling getCharacterData()");return await this._withData(()=>this._character)}_assignOptions(t){const e={...vt,...t};return t.strokeAnimationDuration&&!t.strokeAnimationSpeed&&(e.strokeAnimationSpeed=500/t.strokeAnimationDuration),t.strokeHighlightDuration&&!t.strokeHighlightSpeed&&(e.strokeHighlightSpeed=500/e.strokeHighlightDuration),t.highlightCompleteColor||(e.highlightCompleteColor=e.highlightColor),this._fillWidthAndHeight(e)}_fillWidthAndHeight(t){const e={...t};if(e.width&&!e.height)e.height=e.width;else if(e.height&&!e.width)e.width=e.height;else if(!e.width&&!e.height){const{width:t,height:r}=this.target.getBoundingClientRect(),i=Math.min(t,r);e.width=i,e.height=i}return e}_withData(t){if(this._loadingManager.loadingFailed)throw Error("Failed to load character data. Call setCharacter and try again.");return this._withDataPromise?this._withDataPromise.then(()=>{if(!this._loadingManager.loadingFailed)return t()}):Promise.resolve().then(t)}_setupListeners(){this.target.addPointerStartListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.startUserStroke(t.getPoint()))}),this.target.addPointerMoveListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.continueUserStroke(t.getPoint()))}),this.target.addPointerEndListener(()=>{var t;null===(t=this._quiz)||void 0===t||t.endUserStroke()})}}return Ct._loadingManager=null,Ct._loadingOptions=null,Ct}();
+var HanziWriter=function(){"use strict";var t,e,r;const i="undefined"==typeof window?global:window,s=i.performance&&(()=>i.performance.now())||(()=>Date.now()),o=(null===(t=i.requestAnimationFrame)||void 0===t?void 0:t.bind(i))||(t=>setTimeout(()=>t(s()),1e3/60)),n=(null===(e=i.cancelAnimationFrame)||void 0===e?void 0:e.bind(i))||clearTimeout;function a(t){return t[t.length-1]}const h=(t,e)=>t<0?e+t:t;function l(t,e){const r={...t};for(const i in e){const s=t[i],o=e[i];s!==o&&(s&&o&&"object"==typeof s&&"object"==typeof o&&!Array.isArray(o)?r[i]=l(s,o):r[i]=o)}return r}let c=0;function d(){return c++,c}function u(t){return t.reduce((t,e)=>e+t,0)/t.length}function _(t){const e=t.toUpperCase().trim();if(/^#([A-F0-9]{3}){1,2}$/.test(e)){let t=e.substring(1).split("");3===t.length&&(t=[t[0],t[0],t[1],t[1],t[2],t[2]]);const r=""+t.join("");return{r:parseInt(r.slice(0,2),16),g:parseInt(r.slice(2,4),16),b:parseInt(r.slice(4,6),16),a:1}}const r=e.match(/^RGBA?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d*\.?\d+))?\)$/);if(r)return{r:parseInt(r[1],10),g:parseInt(r[2],10),b:parseInt(r[3],10),a:parseFloat(r[4]||1,10)};throw new Error("Invalid color: "+t)}function p(t,e){const r={};for(let i=0;i<e;i++)r[i]=t;return r}function g(t,e){const r={};for(let i=0;i<t;i++)r[i]=e(i);return r}const k=(null===(r=i.navigator)||void 0===r?void 0:r.userAgent)||"",m=k.indexOf("MSIE ")>0||k.indexOf("Trident/")>0||k.indexOf("Edge/")>0,f=()=>{};class v{constructor(t,e,r=f){this._mutationChains=[],this._onStateChange=r,this.state={options:{drawingFadeDuration:e.drawingFadeDuration,drawingWidth:e.drawingWidth,drawingColor:_(e.drawingColor),strokeColor:_(e.strokeColor),outlineColor:_(e.outlineColor),radicalColor:_(e.radicalColor||e.strokeColor),highlightColor:_(e.highlightColor)},character:{main:{opacity:e.showCharacter?1:0,strokes:{}},outline:{opacity:e.showOutline?1:0,strokes:{}},highlight:{opacity:1,strokes:{}}},userStrokes:null};for(let e=0;e<t.strokes.length;e++)this.state.character.main.strokes[e]={opacity:1,displayPortion:1},this.state.character.outline.strokes[e]={opacity:1,displayPortion:1},this.state.character.highlight.strokes[e]={opacity:0,displayPortion:1}}overwriteOnStateChange(t){this._onStateChange=t}updateState(t){const e=l(this.state,t);this._onStateChange(e,this.state),this.state=e}run(t,e={}){const r=t.map(t=>t.scope);return this.cancelMutations(r),new Promise(i=>{const s={_isActive:!0,_index:0,_resolve:i,_mutations:t,_loop:e.loop,_scopes:r};this._mutationChains.push(s),this._run(s)})}_run(t){if(!t._isActive)return;const e=t._mutations;if(t._index>=e.length){if(!t._loop)return t._isActive=!1,this._mutationChains=this._mutationChains.filter(e=>e!==t),void t._resolve({canceled:!1});t._index=0}t._mutations[t._index].run(this).then(()=>{t._isActive&&(t._index++,this._run(t))})}_getActiveMutations(){return this._mutationChains.map(t=>t._mutations[t._index])}pauseAll(){this._getActiveMutations().forEach(t=>t.pause())}resumeAll(){this._getActiveMutations().forEach(t=>t.resume())}cancelMutations(t){for(const e of this._mutationChains)for(const r of e._scopes)for(const i of t)(r.startsWith(i)||i.startsWith(r))&&this._cancelMutationChain(e)}cancelAll(){this.cancelMutations([""])}_cancelMutationChain(t){var e;t._isActive=!1;for(let e=t._index;e<t._mutations.length;e++)t._mutations[e].cancel(this);null===(e=t._resolve)||void 0===e||e.call(t,{canceled:!0}),this._mutationChains=this._mutationChains.filter(e=>e!==t)}}const y=(t,e)=>({x:t.x-e.x,y:t.y-e.y}),C=t=>Math.sqrt(Math.pow(t.x,2)+Math.pow(t.y,2)),S=(t,e)=>C(y(t,e)),w=(t,e=1)=>{const r=10*e;return{x:Math.round(r*t.x)/r,y:Math.round(r*t.y)/r}},P=t=>{let e=t[0];return t.slice(1).reduce((t,r)=>{const i=S(r,e);return e=r,t+i},0)},D=(t,e,r)=>{const i=y(e,t),s=r/C(i);return{x:e.x+s*i.x,y:e.y+s*i.y}},x=t=>{const e=((t,e=30)=>{const r=P(t)/(e-1),i=[t[0]],s=a(t),o=t.slice(1);for(let t=0;t<e-2;t++){let t=a(i),e=r,s=!1;for(;!s;){const r=S(t,o[0]);if(r<e)e-=r,t=o.shift();else{const n=D(t,o[0],e-r);i.push(n),s=!0}}}return i.push(s),i})(t),r={x:u(e.map(t=>t.x)),y:u(e.map(t=>t.y))},i=e.map(t=>y(t,r)),s=Math.sqrt(u([Math.pow(i[0].x,2)+Math.pow(i[0].y,2),Math.pow(a(i).x,2)+Math.pow(a(i).y,2)]));return((t,e=.05)=>{const r=t.slice(0,1);for(const i of t.slice(1)){const t=r[r.length-1],s=S(i,t);if(s>e){const o=Math.ceil(s/e),n=s/o;for(let e=0;e<o;e++)r.push(D(i,t,-1*n*(e+1)))}else r.push(i)}return r})(i.map(t=>({x:t.x/s,y:t.y/s})))};function M(t,e=!1){const r=w(t[0]),i=t.slice(1);let s=`M ${r.x} ${r.y}`;return i.forEach(t=>{const e=w(t);s+=` L ${e.x} ${e.y}`}),e&&(s+="Z"),s}const R=(t,e)=>{const r=(t=>{if(t.length<3)return t;const e=[t[0],t[1]];return t.slice(2).forEach(t=>{const r=e.length,i=y(t,e[r-1]),s=y(e[r-1],e[r-2]);i.y*s.x-i.x*s.y==0&&e.pop(),e.push(t)}),e})(t);if(r.length<2)return r;const i=r[1],s=r[0],o=D(i,s,e),n=r.slice(1);return n.unshift(o),n};class T{constructor(t,e,r,i=!1){this.path=t,this.points=e,this.strokeNum=r,this.isInRadical=i}getStartingPoint(){return this.points[0]}getEndingPoint(){return this.points[this.points.length-1]}getLength(){return P(this.points)}getVectors(){let t=this.points[0];return this.points.slice(1).map(e=>{const r=y(e,t);return t=e,r})}getDistance(t){const e=this.points.map(e=>S(e,t));return Math.min(...e)}getAverageDistance(t){return t.reduce((t,e)=>t+this.getDistance(e),0)/t.length}}class A{constructor(t,e){this.symbol=t,this.strokes=e}}function O({radStrokes:t,strokes:e,medians:r}){return e.map((e,i)=>{const s=r[i].map(t=>{const[e,r]=t;return{x:e,y:r}});return new T(e,s,i,(o=i,(null!==(n=null==t?void 0:t.indexOf(o))&&void 0!==n?n:-1)>=0));var o,n})}const[b,$]=[{x:0,y:-124},{x:1024,y:900}],z=$.x-b.x,L=$.y-b.y;class E{constructor(t){const{padding:e,width:r,height:i}=t;this.padding=e,this.width=r,this.height=i;const s=r-2*e,o=i-2*e,n=s/z,a=o/L;this.scale=Math.min(n,a);const h=e+(s-this.scale*z)/2,l=e+(o-this.scale*L)/2;this.xOffset=-1*b.x*this.scale+h,this.yOffset=-1*b.y*this.scale+l}convertExternalPoint(t){return{x:(t.x-this.xOffset)/this.scale,y:(this.height-this.yOffset-t.y)/this.scale}}}const W=(t,e)=>{const r=(t=>{const e=[];let r=t[0];return t.slice(1).forEach(t=>{e.push(y(t,r)),r=t}),e})(t),i=e.getVectors();return u(r.map(t=>{const e=i.map(e=>{return i=t,((r=e).x*i.x+r.y*i.y)/C(r)/C(i);var r,i});return Math.max(...e)}))>0},H=t=>{if(t.length<2)return t;const[e,...r]=t,i=[e];for(const t of r)s=t,o=i[i.length-1],(s.x!==o.x||s.y!==o.y)&&i.push(t);var s,o;return i},F=[Math.PI/16,Math.PI/32,0,-1*Math.PI/32,-1*Math.PI/16],I=(t,e,r)=>{const i=x(t),s=x(e);let o=1/0;return F.forEach(t=>{const e=((t,e)=>{const r=t.length>=e.length?t:e,i=t.length>=e.length?e:t,s=(t,e,s,o)=>{if(0===t&&0===e)return S(r[0],i[0]);if(t>0&&0===e)return Math.max(s[0],S(r[t],i[0]));const n=o[o.length-1];return 0===t&&e>0?Math.max(n,S(r[0],i[e])):Math.max(Math.min(s[e],s[e-1],n),S(r[t],i[e]))};let o=[];for(let t=0;t<r.length;t++){const e=[];for(let r=0;r<i.length;r++)e.push(s(t,r,o,e));o=e}return o[i.length-1]})(i,((t,e)=>t.map(t=>({x:Math.cos(e)*t.x-Math.sin(e)*t.y,y:Math.sin(e)*t.x+Math.cos(e)*t.y})))(s,t));e<o&&(o=e)}),o<=.4*r},B=(t,e,r)=>{const{leniency:i=1,isOutlineVisible:s=!1,checkBackwards:o=!0,averageDistanceThreshold:n=350}=r,a=e.getAverageDistance(t),h=a<=n*(s||e.strokeNum>0?.5:1)*i;if(!h)return{isMatch:!1,avgDist:a,meta:{isStrokeBackwards:!1}};const l=((t,e,r)=>{const i=S(e.getStartingPoint(),t[0]),s=S(e.getEndingPoint(),t[t.length-1]);return i<=250*r&&s<=250*r})(t,e,i),c=W(t,e),d=I(t,e.points,i),u=((t,e,r)=>r*(P(t)+25)/(e.getLength()+25)>=.35)(t,e,i),_=h&&l&&c&&d&&u;if(o&&!_){if(B([...t].reverse(),e,{...r,checkBackwards:!1}).isMatch)return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!0}}}return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!1}}};class q{constructor(t,e,r){this.id=t,this.points=[e],this.externalPoints=[r]}appendPoint(t,e){this.points.push(t),this.externalPoints.push(e)}}class N{constructor(t,e,r={}){this._tick=t=>{if(null!==this._startPauseTime)return;const e=Math.min(1,(t-this._startTime-this._pausedDuration)/this._duration);if(1===e)this._renderState.updateState(this._values),this._frameHandle=void 0,this.cancel(this._renderState);else{const t=V(e),r=j(this._startState,this._values,t);this._renderState.updateState(r),this._frameHandle=o(this._tick)}},this.scope=t,this._valuesOrCallable=e,this._duration=r.duration||0,this._force=r.force,this._pausedDuration=0,this._startPauseTime=null}run(t){return this._values||this._inflateValues(t),0===this._duration&&t.updateState(this._values),0===this._duration||U(t.state,this._values)?Promise.resolve():(this._renderState=t,this._startState=t.state,this._startTime=performance.now(),this._frameHandle=o(this._tick),new Promise(t=>{this._resolve=t}))}_inflateValues(t){let e=this._valuesOrCallable;"function"==typeof this._valuesOrCallable&&(e=this._valuesOrCallable(t.state)),this._values=function(t,e){const r=t.split("."),i={};let s=i;for(let t=0;t<r.length;t++){const i=t===r.length-1?e:{};s[r[t]]=i,s=i}return i}(this.scope,e)}pause(){null===this._startPauseTime&&(this._frameHandle&&n(this._frameHandle),this._startPauseTime=performance.now())}resume(){null!==this._startPauseTime&&(this._frameHandle=o(this._tick),this._pausedDuration+=performance.now()-this._startPauseTime,this._startPauseTime=null)}cancel(t){var e;null===(e=this._resolve)||void 0===e||e.call(this),this._resolve=void 0,n(this._frameHandle||-1),this._frameHandle=void 0,this._force&&(this._values||this._inflateValues(t),t.updateState(this._values))}}function j(t,e,r){const i={};for(const s in e){const o=e[s],n=null==t?void 0:t[s];i[s]="number"==typeof n&&"number"==typeof o&&o>=0?r*(o-n)+n:j(n,o,r)}return i}function U(t,e){for(const r in e){const i=e[r],s=null==t?void 0:t[r];if(i>=0){if(i!==s)return!1}else if(!U(s,i))return!1}return!0}N.Delay=class{constructor(t){this._duration=t,this._startTime=null,this._paused=!1,this.scope="delay."+t}run(){return this._startTime=s(),this._runningPromise=new Promise(t=>{this._resolve=t,this._timeout=setTimeout(()=>this.cancel(),this._duration)}),this._runningPromise}pause(){if(this._paused)return;const t=performance.now()-(this._startTime||0);this._duration=Math.max(0,this._duration-t),clearTimeout(this._timeout),this._paused=!0}resume(){this._paused&&(this._startTime=performance.now(),this._timeout=setTimeout(()=>this.cancel(),this._duration),this._paused=!1)}cancel(){clearTimeout(this._timeout),this._resolve&&this._resolve(),this._resolve=void 0}};const V=t=>-Math.cos(t*Math.PI)/2+.5,Q=(t,e,r)=>[new N(`character.${t}.strokes`,p({opacity:1,displayPortion:1},e.strokes.length),{duration:r,force:!0})],G=(t,e,r)=>[new N("character."+t,{opacity:1,strokes:p({opacity:1,displayPortion:1},e.strokes.length)},{duration:r,force:!0})],X=(t,e,r)=>[new N(`character.${t}.opacity`,0,{duration:r,force:!0}),...Q(t,e,0)],K=(t,e,r)=>[new N("options."+t,e,{duration:r})],Y=(t,e,r)=>{const i=t.strokeNum,s=(t.getLength()+600)/(3*r);return[new N("options.highlightColor",e),new N("character.highlight",{opacity:1,strokes:{[i]:{displayPortion:0,opacity:0}}}),new N("character.highlight.strokes."+i,{displayPortion:1,opacity:1},{duration:s}),new N(`character.highlight.strokes.${i}.opacity`,0,{duration:s,force:!0})]},J=(t,e,r)=>{const i=e.strokeNum,s=(e.getLength()+600)/(3*r);return[new N("character."+t,{opacity:1,strokes:{[i]:{displayPortion:0,opacity:1}}}),new N(`character.${t}.strokes.${i}.displayPortion`,1,{duration:s})]},Z=(t,e,r,i,s)=>{let o=X(t,e,r);return o=o.concat(Q(t,e,0)),o.push(new N("character."+t,{opacity:1,strokes:p({opacity:0},e.strokes.length)},{force:!0})),e.strokes.forEach((e,r)=>{r>0&&o.push(new N.Delay(s)),o=o.concat(J(t,e,i))}),o},tt=t=>(null==t?void 0:t.map(t=>new N("userStrokes."+t,null,{force:!0})))||[];class et{constructor(t,e,r){this._currentStrokeIndex=0,this._mistakesOnStroke=0,this._totalMistakes=0,this._character=t,this._renderState=e,this._isActive=!1,this._positioner=r}startQuiz(t){this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds)),this._userStrokesIds=[],this._isActive=!0,this._options=t;const e=h(t.quizStartStrokeNum,this._character.strokes.length);return this._currentStrokeIndex=Math.min(e,this._character.strokes.length-1),this._mistakesOnStroke=0,this._totalMistakes=0,this._renderState.run((r=this._character,i=t.strokeFadeDuration,s=this._currentStrokeIndex,[...X("main",r,i),new N("character.highlight",{opacity:1,strokes:p({opacity:0},r.strokes.length)},{force:!0}),new N("character.main",{opacity:1,strokes:g(r.strokes.length,t=>({opacity:t<s?1:0}))},{force:!0})]));var r,i,s}startUserStroke(t){var e;if(!this._isActive)return null;if(this._userStroke)return this.endUserStroke();const r=this._positioner.convertExternalPoint(t),i=d();return this._userStroke=new q(i,r,t),null===(e=this._userStrokesIds)||void 0===e||e.push(i),this._renderState.run(((t,e)=>[new N("quiz.activeUserStrokeId",t,{force:!0}),new N("userStrokes."+t,{points:[e],opacity:1},{force:!0})])(i,r))}continueUserStroke(t){if(!this._userStroke)return Promise.resolve();const e=this._positioner.convertExternalPoint(t);this._userStroke.appendPoint(e,t);const r=this._userStroke.points.slice(0);return this._renderState.run((i=this._userStroke.id,[new N(`userStrokes.${i}.points`,r,{force:!0})]));var i}setPositioner(t){this._positioner=t}endUserStroke(){var t,e,r;if(!this._userStroke)return;if(this._renderState.run((e=this._userStroke.id,r=null!==(t=this._options.drawingFadeDuration)&&void 0!==t?t:300,[new N(`userStrokes.${e}.opacity`,0,{duration:r})])),1===this._userStroke.points.length)return void(this._userStroke=void 0);const{acceptBackwardsStrokes:i,markStrokeCorrectAfterMisses:s}=this._options,o=this._getCurrentStroke(),{isMatch:n,meta:a}=function(t,e,r,i={}){const s=e.strokes,o=H(t.points);if(o.length<2)return{isMatch:!1,meta:{isStrokeBackwards:!1}};const{isMatch:n,meta:a,avgDist:h}=B(o,s[r],i);if(!n)return{isMatch:n,meta:a};const l=s.slice(r+1);let c=h;for(let t=0;t<l.length;t++){const{isMatch:e,avgDist:r}=B(o,l[t],{...i,checkBackwards:!1});e&&r<c&&(c=r)}if(c<h){const t=.6*(c+h)/(2*h),{isMatch:e,meta:n}=B(o,s[r],{...i,leniency:(i.leniency||1)*t});return{isMatch:e,meta:n}}return{isMatch:n,meta:a}}(this._userStroke,this._character,this._currentStrokeIndex,{isOutlineVisible:this._renderState.state.character.outline.opacity>0,leniency:this._options.leniency,averageDistanceThreshold:this._options.averageDistanceThreshold}),h=s&&this._mistakesOnStroke+1>=s;if(n||h||a.isStrokeBackwards&&i)this._handleSuccess(a);else{this._handleFailure(a);const{showHintAfterMisses:t,highlightColor:e,strokeHighlightSpeed:r}=this._options;!1!==t&&this._mistakesOnStroke>=t&&this._renderState.run(Y(o,_(e),r))}this._userStroke=void 0}cancel(){this._isActive=!1,this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds))}_getStrokeData({isCorrect:t,meta:e}){return{character:this._character.symbol,strokeNum:this._currentStrokeIndex,mistakesOnStroke:this._mistakesOnStroke,totalMistakes:this._totalMistakes,strokesRemaining:this._character.strokes.length-this._currentStrokeIndex-(t?1:0),drawnPath:(r=this._userStroke,{pathString:M(r.externalPoints),points:r.points.map(t=>w(t))}),isBackwards:e.isStrokeBackwards};var r}nextStroke(){if(!this._options)return;const{strokes:t,symbol:e}=this._character,{onComplete:r,highlightOnComplete:i,strokeFadeDuration:s,highlightCompleteColor:o,highlightColor:n,strokeHighlightDuration:a}=this._options;let h=(l="main",c=this._currentStrokeIndex,[new N(`character.${l}.strokes.${c}`,{displayPortion:1,opacity:1},{duration:s,force:!0})]);var l,c;this._mistakesOnStroke=0,this._currentStrokeIndex+=1;this._currentStrokeIndex===t.length&&(this._isActive=!1,null==r||r({character:e,totalMistakes:this._totalMistakes}),i&&(h=h.concat(((t,e,r)=>[new N("options.highlightColor",e),...X("highlight",t),...G("highlight",t,r/2),...X("highlight",t,r/2)])(this._character,_(o||n),2*(a||0))))),this._renderState.run(h)}_handleSuccess(t){if(!this._options)return;const{onCorrectStroke:e}=this._options;null==e||e({...this._getStrokeData({isCorrect:!0,meta:t})}),this.nextStroke()}_handleFailure(t){var e,r;this._mistakesOnStroke+=1,this._totalMistakes+=1,null===(e=(r=this._options).onMistake)||void 0===e||e.call(r,this._getStrokeData({isCorrect:!1,meta:t}))}_getCurrentStroke(){return this._character.strokes[this._currentStrokeIndex]}}function rt(t){return document.createElementNS("http://www.w3.org/2000/svg",t)}function it(t,e,r){t.setAttributeNS(null,e,r)}function st(t,e){Object.keys(e).forEach(r=>it(t,r,e[r]))}function ot(t){var e;null==t||null===(e=t.parentNode)||void 0===e||e.removeChild(t)}class nt{constructor(t){this.stroke=t,this._pathLength=t.getLength()+nt.STROKE_WIDTH/2}_getStrokeDashoffset(t){return.999*this._pathLength*(1-t)}_getColor({strokeColor:t,radicalColor:e}){return e&&this.stroke.isInRadical?e:t}}nt.STROKE_WIDTH=200;class at extends nt{constructor(t){super(t),this._oldProps=void 0}mount(t){this._animationPath=rt("path"),this._clip=rt("clipPath"),this._strokePath=rt("path");const e="mask-"+d();it(this._clip,"id",e),it(this._strokePath,"d",this.stroke.path),this._animationPath.style.opacity="0",it(this._animationPath,"clip-path",function(t){let e="";return window.location&&window.location.href&&(e=window.location.href.replace(/#[^#]*$/,"").replace(/"/gi,"%22")),`url("${e}#${t}")`}(e));const r=R(this.stroke.points,100);return it(this._animationPath,"d",M(r)),st(this._animationPath,{stroke:"#FFFFFF","stroke-width":200..toString(),fill:"none","stroke-linecap":"round","stroke-linejoin":"miter","stroke-dasharray":`${this._pathLength},${this._pathLength}`}),this._clip.appendChild(this._strokePath),t.defs.appendChild(this._clip),t.svg.appendChild(this._animationPath),this}render(t){var e,r;if(t===this._oldProps||!this._animationPath)return;t.displayPortion!==(null===(e=this._oldProps)||void 0===e?void 0:e.displayPortion)&&(this._animationPath.style.strokeDashoffset=this._getStrokeDashoffset(t.displayPortion).toString());const i=this._getColor(t);if(!this._oldProps||i!==this._getColor(this._oldProps)){const{r:t,g:e,b:r,a:s}=i;st(this._animationPath,{stroke:`rgba(${t},${e},${r},${s})`})}t.opacity!==(null===(r=this._oldProps)||void 0===r?void 0:r.opacity)&&(this._animationPath.style.opacity=t.opacity.toString()),this._oldProps=t}}class ht{constructor(t){this._oldProps=void 0,this._strokeRenderers=t.strokes.map(t=>new at(t))}mount(t){const e=t.createSubRenderTarget();this._group=e.svg,this._strokeRenderers.forEach(t=>{t.mount(e)})}render(t){var e,r;if(t===this._oldProps||!this._group)return;const{opacity:i,strokes:s,strokeColor:o,radicalColor:n=null}=t;var a;i!==(null===(e=this._oldProps)||void 0===e?void 0:e.opacity)&&(this._group.style.opacity=i.toString(),m||(0===i?this._group.style.display="none":0===(null===(a=this._oldProps)||void 0===a?void 0:a.opacity)&&this._group.style.removeProperty("display")));const h=!this._oldProps||o!==this._oldProps.strokeColor||n!==this._oldProps.radicalColor;if(h||s!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokes))for(let t=0;t<this._strokeRenderers.length;t++){var l;!h&&null!==(l=this._oldProps)&&void 0!==l&&l.strokes&&s[t]===this._oldProps.strokes[t]||this._strokeRenderers[t].render({strokeColor:o,radicalColor:n,opacity:s[t].opacity,displayPortion:s[t].displayPortion})}this._oldProps=t}}class lt{constructor(){this._oldProps=void 0}mount(t){this._path=rt("path"),t.svg.appendChild(this._path)}render(t){var e,r,i,s;if(this._path&&t!==this._oldProps){if(t.strokeColor!==(null===(e=this._oldProps)||void 0===e?void 0:e.strokeColor)||t.strokeWidth!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokeWidth)){const{r:e,g:r,b:i,a:s}=t.strokeColor;st(this._path,{fill:"none",stroke:`rgba(${e},${r},${i},${s})`,"stroke-width":t.strokeWidth.toString(),"stroke-linecap":"round","stroke-linejoin":"round"})}t.opacity!==(null===(i=this._oldProps)||void 0===i?void 0:i.opacity)&&it(this._path,"opacity",t.opacity.toString()),t.points!==(null===(s=this._oldProps)||void 0===s?void 0:s.points)&&it(this._path,"d",M(t.points)),this._oldProps=t}}destroy(){ot(this._path)}}class ct{constructor(t){this.node=t}addPointerStartListener(t){this.node.addEventListener("mousedown",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchstart",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerMoveListener(t){this.node.addEventListener("mousemove",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchmove",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerEndListener(t){document.addEventListener("mouseup",t),document.addEventListener("touchend",t)}getBoundingClientRect(){return this.node.getBoundingClientRect()}updateDimensions(t,e){this.node.setAttribute("width",""+t),this.node.setAttribute("height",""+e)}_eventify(t,e){return{getPoint:()=>e.call(this,t),preventDefault:()=>t.preventDefault()}}_getMousePoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.clientX-e,y:t.clientY-r}}_getTouchPoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.touches[0].clientX-e,y:t.touches[0].clientY-r}}}class dt extends ct{constructor(t,e){super(t),this.svg=t,this.defs=e,"createSVGPoint"in t&&(this._pt=t.createSVGPoint())}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("SVG"===s||"G"===s)return i;{const t=rt("svg");return i.appendChild(t),t}})();st(o,{width:e,height:r});const n=rt("defs");return o.appendChild(n),new dt(o,n)}createSubRenderTarget(){const t=rt("g");return this.svg.appendChild(t),new dt(t,this.defs)}_getMousePoint(t){if(this._pt&&(this._pt.x=t.clientX,this._pt.y=t.clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getMousePoint.call(this,t)}_getTouchPoint(t){if(this._pt&&(this._pt.x=t.touches[0].clientX,this._pt.y=t.touches[0].clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getTouchPoint(t)}}var ut={HanziWriterRenderer:class{constructor(t,e){this._character=t,this._positioner=e,this._mainCharRenderer=new ht(t),this._outlineCharRenderer=new ht(t),this._highlightCharRenderer=new ht(t),this._userStrokeRenderers={}}mount(t){const e=t.createSubRenderTarget(),r=e.svg,{xOffset:i,yOffset:s,height:o,scale:n}=this._positioner;it(r,"transform",`translate(${i}, ${o-s}) scale(${n}, ${-1*n})`),this._outlineCharRenderer.mount(e),this._mainCharRenderer.mount(e),this._highlightCharRenderer.mount(e),this._positionedTarget=e}render(t){const{main:e,outline:r,highlight:i}=t.character,{outlineColor:s,radicalColor:o,highlightColor:n,strokeColor:a,drawingWidth:h,drawingColor:l}=t.options;this._outlineCharRenderer.render({opacity:r.opacity,strokes:r.strokes,strokeColor:s}),this._mainCharRenderer.render({opacity:e.opacity,strokes:e.strokes,strokeColor:a,radicalColor:o}),this._highlightCharRenderer.render({opacity:i.opacity,strokes:i.strokes,strokeColor:n});const c=t.userStrokes||{};for(const t in this._userStrokeRenderers){var d;if(!c[t])null===(d=this._userStrokeRenderers[t])||void 0===d||d.destroy(),delete this._userStrokeRenderers[t]}for(const t in c){const e=c[t];if(!e)continue;const r={strokeWidth:h,strokeColor:l,...e};(()=>{if(this._userStrokeRenderers[t])return this._userStrokeRenderers[t];const e=new lt;return e.mount(this._positionedTarget),this._userStrokeRenderers[t]=e,e})().render(r)}}destroy(){ot(this._positionedTarget.svg),this._positionedTarget.defs.innerHTML=""}},createRenderTarget:dt.init};const _t=(t,e)=>{t.beginPath();const r=e[0],i=e.slice(1);t.moveTo(r.x,r.y);for(const e of i)t.lineTo(e.x,e.y);t.stroke()};class pt extends nt{constructor(t,e=!0){super(t),e&&Path2D?this._path2D=new Path2D(this.stroke.path):this._pathCmd=(t=>{const e=t.split(/(^|\s+)(?=[A-Z])/).filter(t=>" "!==t),r=[t=>t.beginPath()];for(const t of e){const[e,...i]=t.split(/\s+/),s=i.map(t=>parseFloat(t));"M"===e?r.push(t=>t.moveTo(...s)):"L"===e?r.push(t=>t.lineTo(...s)):"C"===e?r.push(t=>t.bezierCurveTo(...s)):"Q"===e&&r.push(t=>t.quadraticCurveTo(...s))}return t=>r.forEach(e=>e(t))})(this.stroke.path),this._extendedMaskPoints=R(this.stroke.points,nt.STROKE_WIDTH/2)}render(t,e){if(e.opacity<.05)return;var r;(t.save(),this._path2D)?t.clip(this._path2D):(null===(r=this._pathCmd)||void 0===r||r.call(this,t),t.globalAlpha=0,t.stroke(),t.clip());const{r:i,g:s,b:o,a:n}=this._getColor(e),a=1===n?`rgb(${i},${s},${o})`:`rgb(${i},${s},${o},${n})`,h=this._getStrokeDashoffset(e.displayPortion);t.globalAlpha=e.opacity,t.strokeStyle=a,t.fillStyle=a,t.lineWidth=nt.STROKE_WIDTH,t.lineCap="round",t.lineJoin="round",t.setLineDash([this._pathLength,this._pathLength],h),t.lineDashOffset=h,_t(t,this._extendedMaskPoints),t.restore()}}class gt{constructor(t){this._strokeRenderers=t.strokes.map(t=>new pt(t))}render(t,e){if(e.opacity<.05)return;const{opacity:r,strokeColor:i,radicalColor:s,strokes:o}=e;for(let e=0;e<this._strokeRenderers.length;e++)this._strokeRenderers[e].render(t,{strokeColor:i,radicalColor:s,opacity:o[e].opacity*r,displayPortion:o[e].displayPortion||0})}}function kt(t,e){if(e.opacity<.05)return;const{opacity:r,strokeWidth:i,strokeColor:s,points:o}=e,{r:n,g:a,b:h,a:l}=s;t.save(),t.globalAlpha=r,t.lineWidth=i,t.strokeStyle=`rgba(${n},${a},${h},${l})`,t.lineCap="round",t.lineJoin="round",_t(t,o),t.restore()}class mt extends ct{constructor(t){super(t)}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("CANVAS"===s)return i;const t=document.createElement("canvas");return i.appendChild(t),t})();return o.setAttribute("width",e),o.setAttribute("height",r),new mt(o)}getContext(){return this.node.getContext("2d")}}var ft={HanziWriterRenderer:class{constructor(t,e){this.destroy=f,this._character=t,this._positioner=e,this._mainCharRenderer=new gt(t),this._outlineCharRenderer=new gt(t),this._highlightCharRenderer=new gt(t)}mount(t){this._target=t}_animationFrame(t){const{width:e,height:r,scale:i,xOffset:s,yOffset:o}=this._positioner,n=this._target.getContext();n.clearRect(0,0,e,r),n.save(),n.translate(s,r-o),n.transform(1,0,0,-1,0,0),n.scale(i,i),t(n),n.restore(),n.draw&&n.draw()}render(t){const{outline:e,main:r,highlight:i}=t.character,{outlineColor:s,strokeColor:o,radicalColor:n,highlightColor:a,drawingColor:h,drawingWidth:l}=t.options;this._animationFrame(c=>{this._outlineCharRenderer.render(c,{opacity:e.opacity,strokes:e.strokes,strokeColor:s}),this._mainCharRenderer.render(c,{opacity:r.opacity,strokes:r.strokes,strokeColor:o,radicalColor:n}),this._highlightCharRenderer.render(c,{opacity:i.opacity,strokes:i.strokes,strokeColor:a});const d=t.userStrokes||{};for(const t in d){const e=d[t];if(e){kt(c,{strokeWidth:l,strokeColor:h,...e})}}})}},createRenderTarget:mt.init};const vt={charDataLoader:(t,e,r)=>{const i=new XMLHttpRequest;i.overrideMimeType&&i.overrideMimeType("application/json"),i.open("GET",(t=>`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${t}.json`)(t),!0),i.onerror=t=>{r(i,t)},i.onreadystatechange=()=>{4===i.readyState&&(200===i.status?e(JSON.parse(i.responseText)):0!==i.status&&r&&r(i))},i.send(null)},onLoadCharDataError:null,onLoadCharDataSuccess:null,showOutline:!0,showCharacter:!0,renderer:"svg",width:0,height:0,padding:20,strokeAnimationSpeed:1,strokeFadeDuration:400,strokeHighlightDuration:200,strokeHighlightSpeed:2,delayBetweenStrokes:1e3,delayBetweenLoops:2e3,strokeColor:"#555",radicalColor:null,highlightColor:"#AAF",outlineColor:"#DDD",drawingColor:"#333",leniency:1,showHintAfterMisses:3,highlightOnComplete:!0,highlightCompleteColor:null,markStrokeCorrectAfterMisses:!1,acceptBackwardsStrokes:!1,quizStartStrokeNum:0,averageDistanceThreshold:350,drawingFadeDuration:300,drawingWidth:4,strokeWidth:2,outlineWidth:2,rendererOverride:{}};class yt{constructor(t){this._loadCounter=0,this._isLoading=!1,this.loadingFailed=!1,this._options=t}_debouncedLoad(t,e){const r=t=>{var r;e===this._loadCounter&&(null===(r=this._resolve)||void 0===r||r.call(this,t))},i=t=>{var r;e===this._loadCounter&&(null===(r=this._reject)||void 0===r||r.call(this,t))},s=this._options.charDataLoader(t,r,i);s&&("then"in s?s.then(r).catch(i):r(s))}_setupLoadingPromise(){return new Promise((t,e)=>{this._resolve=t,this._reject=e}).then(t=>{var e,r;return this._isLoading=!1,null===(e=(r=this._options).onLoadCharDataSuccess)||void 0===e||e.call(r,t),t}).catch(t=>{if(this._isLoading=!1,this.loadingFailed=!0,this._options.onLoadCharDataError)return void this._options.onLoadCharDataError(t);if(t instanceof Error)throw t;const e=new Error("Failed to load char data for "+this._loadingChar);throw e.reason=t,e})}loadCharData(t){this._loadingChar=t;const e=this._setupLoadingPromise();return this.loadingFailed=!1,this._isLoading=!0,this._loadCounter++,this._debouncedLoad(t,this._loadCounter),e}}class Ct{constructor(t,e={}){const{HanziWriterRenderer:r,createRenderTarget:i}="canvas"===e.renderer?ft:ut,s=e.rendererOverride||{};this._renderer={HanziWriterRenderer:s.HanziWriterRenderer||r,createRenderTarget:s.createRenderTarget||i},this.target=this._renderer.createRenderTarget(t,e.width,e.height),this._options=this._assignOptions(e),this._loadingManager=new yt(this._options),this._setupListeners()}static create(t,e,r){const i=new Ct(t,r);return i.setCharacter(e),i}static loadCharacterData(t,e={}){const r=(()=>{const{_loadingManager:r,_loadingOptions:i}=Ct;return(null==r?void 0:r._loadingChar)===t&&i===e?r:new yt({...vt,...e})})();return Ct._loadingManager=r,Ct._loadingOptions=e,r.loadCharData(t)}static getScalingTransform(t,e,r=0){const i=new E({width:t,height:e,padding:r});return{x:i.xOffset,y:i.yOffset,scale:i.scale,transform:(s=`\n        translate(${i.xOffset}, ${i.height-i.yOffset})\n        scale(${i.scale}, ${-1*i.scale})\n      `,s.replace(/^\s+/,"").replace(/\s+$/,"")).replace(/\s+/g," ")};var s}showCharacter(t={}){return this._options.showCharacter=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideCharacter(t={}){return this._options.showCharacter=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateCharacter(t={}){return this.cancelQuiz(),this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(Z("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateStroke(t,e={}){return this.cancelQuiz(),this._withData(()=>{var r;return null===(r=this._renderState)||void 0===r?void 0:r.run(((t,e,r,i)=>{const s=e.strokes[r];return[new N("character."+t,r=>{const i=r.character[t],s={opacity:1,strokes:{}};for(let t=0;t<e.strokes.length;t++)s.strokes[t]={opacity:i.opacity*i.strokes[t].opacity};return s}),...J(t,s,i)]})("main",this._character,h(t,this._character.strokes.length),this._options.strokeAnimationSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}highlightStroke(t,e={}){return this._withData(()=>{var r,i;if(this._character&&this._renderState)return this._renderState.run(Y((r=this._character.strokes,i=t,r[h(i,r.length)]),_(this._options.highlightColor),this._options.strokeHighlightSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}async loopCharacterAnimation(){return this.cancelQuiz(),this._withData(()=>this._renderState.run(((t,e,r,i,s,o)=>{const n=Z(t,e,r,i,s);return n.push(new N.Delay(o)),n})("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes,this._options.delayBetweenLoops),{loop:!0}))}pauseAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.pauseAll()})}resumeAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.resumeAll()})}showOutline(t={}){return this._options.showOutline=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideOutline(t={}){return this._options.showOutline=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}updateDimensions({width:t,height:e,padding:r}){if(void 0!==t&&(this._options.width=t),void 0!==e&&(this._options.height=e),void 0!==r&&(this._options.padding=r),this.target.updateDimensions(this._options.width,this._options.height),this._character&&this._renderState&&this._hanziWriterRenderer&&this._positioner){this._hanziWriterRenderer.destroy();const t=this._initAndMountHanziWriterRenderer(this._character);this._renderState.overwriteOnStateChange(e=>t.render(e)),t.render(this._renderState.state),this._quiz&&this._quiz.setPositioner(this._positioner)}}updateColor(t,e,r={}){var i;let s=[];const o=_((()=>"radicalColor"!==t||e?e:this._options.strokeColor)());this._options[t]=e;const n=null!==(i=r.duration)&&void 0!==i?i:this._options.strokeFadeDuration;return s=s.concat(K(t,o,n)),"radicalColor"!==t||e||(s=s.concat(K(t,null,0))),this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.run(s).then(t=>{var e;return null===(e=r.onComplete)||void 0===e||e.call(r,t),t})})}quiz(t={}){return this._withData(async()=>{this._character&&this._renderState&&this._positioner&&(this.cancelQuiz(),this._quiz=new et(this._character,this._renderState,this._positioner),this._options={...this._options,...t},this._quiz.startQuiz(this._options))})}skipQuizStroke(){this._quiz&&this._quiz.nextStroke()}cancelQuiz(){this._quiz&&(this._quiz.cancel(),this._quiz=void 0)}setCharacter(t){return this.cancelQuiz(),this._char=t,this._hanziWriterRenderer&&this._hanziWriterRenderer.destroy(),this._renderState&&this._renderState.cancelAll(),this._hanziWriterRenderer=null,this._withDataPromise=this._loadingManager.loadCharData(t).then(e=>{if(!e||this._loadingManager.loadingFailed)return;this._character=function(t,e){const r=O(e);return new A(t,r)}(t,e),this._renderState=new v(this._character,this._options,t=>r.render(t));const r=this._initAndMountHanziWriterRenderer(this._character);r.render(this._renderState.state)}),this._withDataPromise}_initAndMountHanziWriterRenderer(t){const{width:e,height:r,padding:i}=this._options;this._positioner=new E({width:e,height:r,padding:i});const s=new this._renderer.HanziWriterRenderer(t,this._positioner);return s.mount(this.target),this._hanziWriterRenderer=s,s}async getCharacterData(){if(!this._char)throw new Error("setCharacter() must be called before calling getCharacterData()");return await this._withData(()=>this._character)}_assignOptions(t){const e={...vt,...t};return t.strokeAnimationDuration&&!t.strokeAnimationSpeed&&(e.strokeAnimationSpeed=500/t.strokeAnimationDuration),t.strokeHighlightDuration&&!t.strokeHighlightSpeed&&(e.strokeHighlightSpeed=500/e.strokeHighlightDuration),t.highlightCompleteColor||(e.highlightCompleteColor=e.highlightColor),this._fillWidthAndHeight(e)}_fillWidthAndHeight(t){const e={...t};if(e.width&&!e.height)e.height=e.width;else if(e.height&&!e.width)e.width=e.height;else if(!e.width&&!e.height){const{width:t,height:r}=this.target.getBoundingClientRect(),i=Math.min(t,r);e.width=i,e.height=i}return e}_withData(t){if(this._loadingManager.loadingFailed)throw Error("Failed to load character data. Call setCharacter and try again.");return this._withDataPromise?this._withDataPromise.then(()=>{if(!this._loadingManager.loadingFailed)return t()}):Promise.resolve().then(t)}_setupListeners(){this.target.addPointerStartListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.startUserStroke(t.getPoint()))}),this.target.addPointerMoveListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.continueUserStroke(t.getPoint()))}),this.target.addPointerEndListener(()=>{var t;null===(t=this._quiz)||void 0===t||t.endUserStroke()})}}return Ct._loadingManager=null,Ct._loadingOptions=null,Ct}();
 //# sourceMappingURL=hanzi-writer.min.js.map
 </script>
 <script>
@@ -682,6 +682,115 @@ const ID_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['I miss you',['Aku','kangen','kamu']],['You are so beautiful',['Kamu','cantik','banget']]],
    card:'Lake Toba fills the crater of a supervolcano that erupted about 74,000 years ago. It is the largest volcanic lake in the world.'},
+ { city:'Bukittinggi', native:'Bukittinggi', topic:'Time and days',
+   items:[
+    ['sekarang','now','⏱️','Sekarang jam berapa? What time is it now?'],
+    ['jam','o\'clock, hour, clock','🕗','Comes before the number: jam delapan, eight o\'clock. Jam berapa? What time?'],
+    ['setengah','half','🌓','Careful: setengah tiga is half TO three, so 2:30. Like Dutch and German.'],
+    ['pagi','morning','🌅','Selamat pagi, good morning. Jam tujuh pagi, seven in the morning.'],
+    ['malam','evening, night','🌙','From sunset on. Selamat malam, good evening.'],
+    ['hari ini','today','📅','Hari is day, ini is this: this day.']],
+   dialog:{lines:[['A','Sekarang jam berapa?','What time is it now?'],['B','Jam sembilan pagi.','Nine in the morning.'],['A','Hari ini aku pergi ke Bukittinggi.','Today I am going to Bukittinggi.']],
+     q:'What time is it?', opts:['Nine in the morning','Nine at night','Half past eight']},
+   builds:[['What time is it now?',['Sekarang','jam','berapa']],['Tomorrow morning I go home',['Besok','pagi','aku','pulang']]],
+   card:'Jam Gadang, "big clock", stands in the centre of Bukittinggi. It was built in 1926, and its clock face writes four as IIII instead of IV.'},
+ { city:'Semarang', native:'Semarang', topic:'Where is it?',
+   items:[
+    ['kamar mandi','bathroom, toilet','🚻','Kamar is room, mandi is to wash. Toilet works too.'],
+    ['di sini','here','📍','Di means at: at here. Aku di sini, I am here.'],
+    ['di sana','over there','👉','Further away. Di situ is there, near you.'],
+    ['dekat','near, close','🤏','Dekat sekali, very close.'],
+    ['jauh','far','🛣️','Jauh nggak? Is it far?'],
+    ['ada','there is, to have','✅','Ada kopi? Is there coffee? The answer is just Ada! or Nggak ada.']],
+   dialog:{lines:[['A','Maaf, kamar mandi di mana?','Excuse me, where is the bathroom?'],['B','Di sana. Dekat.','Over there. It is close.'],['A','Di sini ada kopi?','Is there coffee here?'],['B','Ada!','There is!']],
+     q:'Where is the bathroom?', opts:['Over there, close','Far away','At home']},
+   builds:[['Where is the bathroom?',['Kamar mandi','di mana']],['Is it far?',['Jauh','nggak']],['There is coffee here',['Di sini','ada','kopi']]],
+   card:'Lawang Sewu in Semarang, the old Dutch railway office, has so many doors and windows that its name means "a thousand doors".'},
+ { city:'Malang', native:'Malang', topic:'Buying',
+   items:[
+    ['beli','to buy','🛍️','Aku mau beli kopi. I want to buy coffee.'],
+    ['ribu','thousand','💵','Prices are in thousands: sepuluh ribu, ten thousand rupiah.'],
+    ['mahal','expensive','💎','Mahal banget! Very expensive! Said with a smile when you bargain.'],
+    ['murah','cheap','🏷️','The opposite of mahal.'],
+    ['air','water','💧','Air minum is drinking water. Air putih, "white water", is plain water at a warung.'],
+    ['botol','bottle','🍾','Comes before what it holds: dua botol air, two bottles of water.']],
+   dialog:{lines:[['A','Kopi satu berapa?','How much is one coffee?'],['B','Lima belas ribu.','Fifteen thousand.'],['A','Mahal banget! Sepuluh ribu, ya?','Very expensive! Ten thousand, OK?'],['B','Iya, nggak apa-apa.','Yes, that is fine.']],
+     q:'How much does A pay in the end?', opts:['Ten thousand','Fifteen thousand','Five thousand']},
+   builds:[['I want to buy two bottles of water',['Aku','mau','beli','dua','botol','air']],['Very expensive!',['Mahal','banget']]],
+   card:'Malang sits in the cool highlands of East Java and is known for its apples. Many people leave from here at night to watch the sunrise over Mount Bromo.'},
+ { city:'Padang', native:'Padang', topic:'Family and age',
+   items:[
+    ['ibu','mother; Mrs, madam','👩','Also the polite way to address any older woman: Ibu, berapa? How much, madam?'],
+    ['bapak','father; Mr, sir','👨','Often short: Pak. Makasih, Pak! Thank you, sir!'],
+    ['kakak','older brother or sister','🧑','One word for both. Kak is also how you call a young stranger politely.'],
+    ['adik','younger brother or sister','🧒','Dik for short. Again one word for both.'],
+    ['ini','this','👇','Comes after the noun: kopi ini, this coffee. Ini ibu aku, this is my mother.'],
+    ['umur','age','🎂','Umur kamu berapa? How old are you?'],
+    ['tahun','year, years old','📆','Umur aku dua puluh delapan tahun. I am twenty-eight.']],
+   dialog:{lines:[['A','Ini kakak kamu?','Is this your older sister?'],['B','Iya, kakak aku. Umur dua puluh delapan tahun.','Yes, my older sister. She is twenty-eight.'],['A','Adik kamu di mana?','Where is your younger brother?'],['B','Adik aku di rumah.','My younger brother is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['This is my mother',['Ini','ibu','aku']],['How old are you?',['Umur','kamu','berapa']]],
+   card:'Padang is the home of rendang and of nasi Padang: many small dishes arrive at your table and you pay only for what you eat. Minangkabau roofs curve up like buffalo horns.'},
+ { city:'Medan', native:'Medan', topic:'Getting around',
+   items:[
+    ['naik','to take (transport), to go up','🛵','Naik ojek, naik bus, naik taksi.'],
+    ['ojek','motorbike taxi','🏍️','Book one in an app, or find the drivers waiting on a corner.'],
+    ['kiri','left','⬅️','In a minibus, Kiri! means "stop here", because the driver pulls over to the left.'],
+    ['kanan','right','➡️','Belok kanan, turn right.'],
+    ['lurus','straight on','⬆️','Lurus aja, just go straight.'],
+    ['berhenti','to stop','🛑','Tolong berhenti di sini. Please stop here.']],
+   dialog:{lines:[['A','Mau ke mana, Kak?','Where to?'],['B','Ke hotel. Jauh nggak?','To the hotel. Is it far?'],['A','Nggak jauh. Lurus, nanti kanan.','Not far. Straight on, then right.'],['B','Berhenti di sini, ya. Makasih!','Stop here, OK. Thanks!']],
+     q:'Is the hotel far?', opts:['No, not far','Yes, very far','The driver does not know']},
+   builds:[['I take a motorbike taxi',['Aku','naik','ojek']],['Please stop here',['Tolong','berhenti','di sini']]],
+   card:'Medan is the capital of North Sumatra and the gateway to Lake Toba. Its becak motor, a motorbike with a sidecar, is the classic way to get around.'},
+ { city:'Manado', native:'Manado', topic:'Ever, just and done',
+   items:[
+    ['pernah','ever, have been','✈️','Kamu pernah ke Bali? Have you ever been to Bali?'],
+    ['belum pernah','never (so far)','🙅','Belum (not yet) + pernah: not yet ever.'],
+    ['baru','just; new','🆕','Before a verb: aku baru makan, I have just eaten. After a noun: rumah baru, a new house.'],
+    ['selesai','finished, done','🏁','Udah selesai? Finished already?'],
+    ['sering','often','🔁','Aku sering minum kopi. I often drink coffee.'],
+    ['tadi','earlier (today)','⏪','Tadi pagi, this morning (already past).']],
+   dialog:{lines:[['A','Kamu pernah ke Manado?','Have you ever been to Manado?'],['B','Belum pernah. Kamu?','Never. You?'],['A','Udah, sering banget.','Yes, very often.'],['B','Aku baru selesai makan. Ayo pergi!','I have just finished eating. Let us go!']],
+     q:'Has B been to Manado?', opts:['Never','Very often','Yesterday']},
+   builds:[['I have been to Bali',['Aku','pernah','ke','Bali']],['I have just eaten',['Aku','baru','makan']]],
+   card:'Manado sits at the tip of North Sulawesi. In nearby Bunaken marine park, coral walls drop straight down into deep blue water a few metres from the beach.'},
+ { city:'Labuan Bajo', native:'Labuan Bajo', topic:'Can, may, would like',
+   items:[
+    ['bisa','can, to be able','💪','Bisa! on its own means "yes, I can" or "that works".'],
+    ['boleh','may, allowed','🙆','Boleh? May I? The answer is Boleh! or Nggak boleh.'],
+    ['ingin','to wish, would like','🌠','A softer, more formal mau.'],
+    ['coba','to try','🧪','Boleh coba? May I try? Also used to say "please": coba lihat, have a look.'],
+    ['bahasa','language','🗣️','Bahasa Indonesia is literally "the Indonesian language".'],
+    ['sedikit','a little','🤏','Bisa sedikit, I can a little. Sedikit lagi, a bit more.']],
+   dialog:{lines:[['A','Kamu bisa bahasa Indonesia?','Can you speak Indonesian?'],['B','Bisa, sedikit.','Yes, a little.'],['A','Boleh coba kopi ini?','May I try this coffee?'],['B','Boleh!','Sure!']],
+     q:'How much Indonesian does B speak?', opts:['A little','None','Very well']},
+   builds:[['I can speak a little Indonesian',['Aku','bisa','bahasa Indonesia','sedikit']],['May I try?',['Boleh','coba']]],
+   card:'Labuan Bajo is the harbour for Komodo National Park, home of the Komodo dragon, the largest living lizard. To say yes to a question, repeat its verb: Bisa. Boleh.'},
+ { city:'Bogor', native:'Bogor', topic:'Weather and feelings',
+   items:[
+    ['panas','hot','🥵','Panas banget hari ini! It is so hot today!'],
+    ['dingin','cold','🥶','Es is ice, so a cold drink is minum dingin or es teh.'],
+    ['hujan','rain, to rain','🌧️','Hujan on its own means it is raining.'],
+    ['capek','tired','😮‍💨','Casual and everyday. The formal word is lelah.'],
+    ['lapar','hungry','🍜','Lapar banget! Starving!'],
+    ['agak','a bit, rather','📉','Before the word: agak dingin, a bit cold.']],
+   dialog:{lines:[['A','Hari ini hujan.','It is raining today.'],['B','Iya, agak dingin. Aku capek.','Yes, a bit cold. I am tired.'],['A','Kamu lapar?','Are you hungry?'],['B','Lapar banget! Aku mau makan.','Starving! I want to eat.']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Cold but not hungry']},
+   builds:[['It is a bit cold',['Agak','dingin']],['I am very hungry',['Aku','lapar','banget']]],
+   card:'Bogor is nicknamed Kota Hujan, the city of rain: it rains on most afternoons. Its botanical garden dates from 1817. Describing words need no "is": aku capek, I (am) tired.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['guru','teacher','🧑‍🏫','Pak Guru or Bu Guru is how students call a teacher.'],
+    ['olahraga','sport, PE','🏀','Guru olahraga is a PE teacher. Olah is to work, raga is body.'],
+    ['Prancis','France, French','🇫🇷','Orang Prancis is a French person.'],
+    ['tinggal','to live (somewhere), to stay','🏡','Aku tinggal di Johor Bahru. I live in Johor Bahru.'],
+    ['kerja','to work, job','💼','Kerja apa? What do you do?'],
+    ['basket','basketball','⛹️','Main basket, to play basketball. Main is to play.']],
+   dialog:{lines:[['A','Kamu orang mana?','Where are you from?'],['B','Aku orang Prancis.','I am French.'],['A','Kerja apa?','What do you do?'],['B','Aku guru olahraga. Aku tinggal di Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Aku','guru','olahraga']],['I live in Malaysia',['Aku','tinggal','di','Malaysia']],['I like basketball',['Aku','suka','basket']]],
+   card:'Johor Bahru is just over the causeway from Singapore. Malay and Indonesian are close cousins, so most words in this course are understood in Johor too.'},
 ];
 
 const VI_LESSONS = [
@@ -781,6 +890,115 @@ const VI_LESSONS = [
      q:'What does A say at the end?', opts:['Sleep well','Good morning','Goodbye']},
    builds:[['I (a man) love you',['Anh','yêu','em']],['You are very beautiful',['Em','đẹp','lắm']]],
    card:'Cần Thơ is the biggest city of the Mekong Delta. At dawn boats crowd the Cái Răng floating market, each showing what it sells on a pole.'},
+ { city:'Hải Phòng', native:'Hải Phòng', topic:'Time and days',
+   items:[
+    ['bây giờ','now','⏱️','Bây giờ là mấy giờ? What time is it now?'],
+    ['giờ','o\'clock, hour','🕗','After the number: tám giờ, eight o\'clock. Mấy giờ? What time?'],
+    ['rưỡi','half (past)','🌓','After giờ: bảy giờ rưỡi, half past seven.'],
+    ['hôm nay','today','📅','Hôm is day. Hôm qua is yesterday.'],
+    ['ngày mai','tomorrow','➡️','Ngày is day, mai is the morning after.'],
+    ['tối','evening','🌙','Tối nay, this evening. Buổi sáng is the morning.']],
+   dialog:{lines:[['A','Bây giờ là mấy giờ?','What time is it now?'],['B','Bảy giờ rưỡi.','Half past seven.'],['A','Hôm nay em muốn ăn gì?','What do you want to eat today?'],['B','Em muốn ăn cơm.','I want to eat rice.']],
+     q:'What time is it?', opts:['Half past seven','Seven o\'clock','Half past eight']},
+   builds:[['What time is it now?',['Bây giờ','là','mấy','giờ']],['Today I want to drink coffee',['Hôm nay','tôi','muốn','uống','cà phê']]],
+   card:'Hải Phòng is the main port of northern Vietnam. People call it the city of red flame flowers, after the trees that turn its streets red in early summer.'},
+ { city:'Sa Pa', native:'Sa Pa', topic:'Where is it?',
+   items:[
+    ['ở đâu','where (is it)?','❓','At the end: nhà vệ sinh ở đâu? Where is the toilet? Ở alone means to be at, to live at.'],
+    ['nhà vệ sinh','toilet','🚻','Nhà is house, vệ sinh is hygiene.'],
+    ['đây','here, this','📍','Ở đây, here. Đây là mẹ tôi, this is my mother.'],
+    ['đó','there, that','👉','Ở đó, over there.'],
+    ['gần','near','🤏','Gần lắm, very close.'],
+    ['xa','far','🛣️','Có xa không? Is it far?'],
+    ['có','to have, there is; yes','✅','Có cà phê không? Is there coffee? Yes is just Có. No is Không có.']],
+   dialog:{lines:[['A','Xin lỗi, nhà vệ sinh ở đâu?','Excuse me, where is the toilet?'],['B','Ở đó. Gần lắm.','Over there. Very close.'],['A','Ở đây có cà phê không?','Is there coffee here?'],['B','Có!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, very close','Far away','At home']},
+   builds:[['Where is the toilet?',['Nhà vệ sinh','ở đâu']],['Is it far?',['Có','xa','không']]],
+   card:'Sa Pa sits among rice terraces cut into the mountains. Above it rises Fansipan, 3,143 metres, the highest peak in Vietnam, Laos and Cambodia.'},
+ { city:'Ninh Bình', native:'Ninh Bình', topic:'Buying',
+   items:[
+    ['mua','to buy','🛍️','Tôi muốn mua cái này. I want to buy this one.'],
+    ['bán','to sell','🏪','Ở đây có bán cà phê không? Do you sell coffee here?'],
+    ['rẻ','cheap','🏷️','The opposite of đắt. Rẻ quá! So cheap!'],
+    ['chai','bottle','🍾','Comes before what it holds: một chai nước, a bottle of water.'],
+    ['cốc','glass, cup','🥛','Northern word. In the south people say ly.'],
+    ['tất cả','all, altogether','🧮','Tất cả bao nhiêu? How much altogether?']],
+   dialog:{lines:[['A','Một chai nước bao nhiêu tiền?','How much is a bottle of water?'],['B','Mười nghìn.','Ten thousand.'],['A','Tôi mua hai chai. Tất cả bao nhiêu?','I will buy two bottles. How much altogether?'],['B','Tất cả hai mươi nghìn. Rẻ lắm!','Twenty thousand altogether. Very cheap!']],
+     q:'How much is it altogether?', opts:['Twenty thousand','Ten thousand','Two thousand']},
+   builds:[['I want to buy a bottle of water',['Tôi','muốn','mua','một','chai','nước']],['Very cheap!',['Rẻ','lắm']]],
+   card:'At Tràng An in Ninh Bình, rowers take you by boat through caves under limestone peaks. People call the area "Hạ Long Bay on land".'},
+ { city:'Hà Giang', native:'Hà Giang', topic:'Family and age',
+   items:[
+    ['mẹ','mother','👩','Bố mẹ is "parents".'],
+    ['bố','father','👨','Northern word. In the south people say ba.'],
+    ['chị gái','older sister','👩‍🦰','Chị (older woman) + gái (girl).'],
+    ['em trai','younger brother','🧒','Em (younger person) + trai (boy). Em gái is a younger sister.'],
+    ['của','of, belonging to','🔗','Mẹ của tôi, my mother. Often dropped: mẹ tôi.'],
+    ['tuổi','age, years old','🎂','Tôi hai mươi tám tuổi. I am twenty-eight.']],
+   dialog:{lines:[['A','Chị gái của em mấy tuổi?','How old is your older sister?'],['B','Chị gái em hai mươi tám tuổi.','My older sister is twenty-eight.'],['A','Bố mẹ em ở Hà Nội không?','Do your parents live in Hà Nội?'],['B','Không, bố mẹ em ở Huế.','No, my parents live in Huế.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['This is my mother',['Đây','là','mẹ','của','tôi']],['How old are you?',['Bạn','bao nhiêu','tuổi']]],
+   card:'The Hà Giang loop winds through grey limestone mountains near the Chinese border. Its Mã Pì Lèng pass looks down on the green Nho Quế river.'},
+ { city:'Phong Nha', native:'Phong Nha', topic:'Getting around',
+   items:[
+    ['đi','to go','🚶','Anh đi đâu? Where are you going? Also used for "by": đi xe ôm.'],
+    ['xe ôm','motorbike taxi','🏍️','Literally "hug vehicle": you hold on to the driver.'],
+    ['rẽ','to turn','↪️','Rẽ trái, turn left.'],
+    ['trái','left','⬅️','Bên trái, on the left.'],
+    ['phải','right','➡️','Rẽ phải, turn right. Phải also means "must".'],
+    ['dừng','to stop','🛑','Dừng ở đây, stop here.']],
+   dialog:{lines:[['A','Anh đi đâu?','Where are you going?'],['B','Tôi đi phố cổ. Có xa không?','I am going to the old quarter. Is it far?'],['A','Không xa. Rẽ phải ở đây.','Not far. Turn right here.'],['B','Dừng ở đây. Cảm ơn anh!','Stop here. Thank you!']],
+     q:'Where is B going?', opts:['The old quarter','Home','The airport']},
+   builds:[['Turn right',['Rẽ','phải']],['Stop here',['Dừng','ở','đây']]],
+   card:'Near Phong Nha is Sơn Đoòng, the biggest known cave passage in the world. A local man found its entrance, and it was first explored in 2009.'},
+ { city:'Quy Nhơn', native:'Quy Nhơn', topic:'Already, not yet, ever',
+   items:[
+    ['rồi','already, done','✔️','At the end: tôi ăn rồi, I have eaten.'],
+    ['chưa','not yet; yet?','⏳','At the end it asks: ăn cơm chưa? Have you eaten yet? The answer is rồi or chưa.'],
+    ['đã','(marks the past)','⏪','Before the verb: tôi đã ăn, I ate. Often left out.'],
+    ['từng','have ever','✈️','Bạn từng đi Đà Lạt chưa? Have you ever been to Đà Lạt?'],
+    ['chưa bao giờ','never','🙅','Tôi chưa bao giờ đi Huế. I have never been to Huế.'],
+    ['xong','finished','🏁','Xong rồi! All done!']],
+   dialog:{lines:[['A','Em ăn cơm chưa?','Have you eaten yet?'],['B','Em ăn rồi.','I have eaten.'],['A','Em từng đi Đà Lạt chưa?','Have you ever been to Đà Lạt?'],['B','Chưa bao giờ.','Never.']],
+     q:'Has B eaten?', opts:['Yes, already','Not yet','Never']},
+   builds:[['I have eaten already',['Tôi','ăn','rồi']],['I have never been to Huế',['Tôi','chưa bao giờ','đi','Huế']]],
+   card:'Quy Nhơn has quiet beaches and Cham brick towers from the 12th century. "Ăn cơm chưa?", have you eaten yet, is also a friendly way to say hello.'},
+ { city:'Phú Quốc', native:'Phú Quốc', topic:'Can, may, like',
+   items:[
+    ['biết','to know (how to)','🧠','Before a verb it means can: biết nói, can speak.'],
+    ['nói','to speak, to say','🗣️','Nói chậm, speak slowly.'],
+    ['tiếng Việt','Vietnamese (language)','🇻🇳','Tiếng is language, voice. Tiếng Pháp is French.'],
+    ['một chút','a little','🤏','Biết một chút, I know a little.'],
+    ['được','may, OK, can','🙆','At the end it asks for permission: được không? Is that OK? The answer is Được!'],
+    ['thích','to like','👍','Tôi thích cà phê. I like coffee.']],
+   dialog:{lines:[['A','Anh biết nói tiếng Việt không?','Can you speak Vietnamese?'],['B','Biết một chút.','A little.'],['A','Tôi uống cái này được không?','May I drink this one?'],['B','Được!','Sure!']],
+     q:'How much Vietnamese does B speak?', opts:['A little','None','Very well']},
+   builds:[['I can speak a little Vietnamese',['Tôi','biết','nói','tiếng Việt','một chút']],['I like coffee',['Tôi','thích','cà phê']]],
+   card:'Phú Quốc island is famous for its fish sauce and its pepper farms. To say yes, repeat the verb: Biết. Được. Có.'},
+ { city:'Mũi Né', native:'Mũi Né', topic:'Weather and feelings',
+   items:[
+    ['nóng','hot','🥵','Nóng quá! So hot!'],
+    ['lạnh','cold','🥶','Hà Nội winters are lạnh; the south never is.'],
+    ['mưa','rain, to rain','🌧️','Trời mưa, it is raining. Trời is the sky.'],
+    ['mệt','tired','😮‍💨','Mệt quá, so tired.'],
+    ['đói','hungry','🍜','Đói lắm! Very hungry!'],
+    ['hơi','a bit','📉','Before the word: hơi lạnh, a bit cold.']],
+   dialog:{lines:[['A','Hôm nay trời mưa.','It is raining today.'],['B','Hơi lạnh. Em mệt quá.','A bit cold. I am so tired.'],['A','Em đói không?','Are you hungry?'],['B','Đói lắm! Em muốn ăn cơm.','Very hungry! I want to eat.']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Hơi','lạnh']],['I am very hungry',['Tôi','đói','lắm']]],
+   card:'Mũi Né has red and white sand dunes shaped by a dry, steady wind. Describing words need no "is": tôi mệt, I (am) tired.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['giáo viên','teacher','🧑‍🏫','Students call a teacher thầy (man) or cô (woman).'],
+    ['thể dục','PE, exercise','🏀','Giáo viên thể dục, PE teacher. Thể is body.'],
+    ['làm','to do, to work','💼','Anh làm nghề gì? What do you do?'],
+    ['sống','to live','🏡','Tôi sống ở Ma-lai-xi-a. I live in Malaysia.'],
+    ['Ma-lai-xi-a','Malaysia','🇲🇾','Vietnamese spelling of Malaysia. Many people just say Malaysia.'],
+    ['bóng rổ','basketball','⛹️','Bóng is ball, rổ is basket. Chơi bóng rổ, to play basketball.']],
+   dialog:{lines:[['A','Anh là người nước nào?','Which country are you from?'],['B','Tôi là người Pháp.','I am French.'],['A','Anh làm nghề gì?','What do you do?'],['B','Tôi là giáo viên thể dục. Tôi sống ở Ma-lai-xi-a.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Tôi','là','giáo viên','thể dục']],['I live in Malaysia',['Tôi','sống','ở','Ma-lai-xi-a']],['I like basketball',['Tôi','thích','bóng rổ']]],
+   card:'Johor Bahru is just over the bridge from Singapore. These are the first questions people ask: where you are from, what you do, where you live.'},
 ];
 
 // tone gym rows
@@ -990,6 +1208,116 @@ const TL_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['I love you so much',['Mahal','kita','sobra']],['Take care',['Ingat','ka']]],
    card:'In 2018 Boracay closed to tourists for six months so its White Beach and waters could be cleaned up.'},
+ { city:'Intramuros', native:'Intramuros', topic:'Time and days',
+   items:[
+    ['anong oras','what time','🕗','Anong oras na? What time is it (now)?'],
+    ['alas','o\'clock','⏰','Hours use Spanish numbers: alas dos, alas tres, alas otso, alas diyes.'],
+    ['y medya','half past','🌓','After the hour: alas tres y medya, half past three.'],
+    ['umaga','morning','🌅','Magandang umaga, good morning. Ng umaga, in the morning.'],
+    ['gabi','evening, night','🌙','Magandang gabi, good evening.'],
+    ['araw','day; sun','☀️','Araw-araw, every day.']],
+   dialog:{lines:[['A','Anong oras na?','What time is it?'],['B','Alas otso na ng umaga.','It is eight in the morning.'],['A','Kumain ka na?','Have you eaten?'],['B','Hindi pa. Mamaya.','Not yet. Later.']],
+     q:'What time is it?', opts:['Eight in the morning','Eight at night','Half past eight']},
+   builds:[['What time is it?',['Anong oras','na']],['Tomorrow morning',['Bukas','ng','umaga']]],
+   card:'Intramuros, "inside the walls", is the old walled city of Manila, begun under Spanish rule in the late 1500s. Telling the time with Spanish numbers comes from those centuries.'},
+ { city:'Taal', native:'Taal', topic:'Where is it?',
+   items:[
+    ['CR','toilet','🚻','Short for "comfort room". Nasaan ang CR? Where is the toilet?'],
+    ['dito','here','📍','Dito ako, I am here.'],
+    ['doon','over there','👉','Far from both of you. Diyan is there, near you.'],
+    ['malapit','near','🤏','Malapit lang, just nearby.'],
+    ['malayo','far','🛣️','Malayo ba? Is it far?'],
+    ['may','there is, to have','✅','May kape ba? Is there coffee? The answer is Meron! or Wala.'],
+    ['ba','(question word)','❓','Turns a sentence into a yes/no question, like 吗 in Chinese.']],
+   dialog:{lines:[['A','Pasensya na, nasaan ang CR?','Sorry, where is the toilet?'],['B','Doon po. Malapit lang.','Over there. Just nearby.'],['A','May kape ba dito?','Is there coffee here?'],['B','Oo, meron!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, nearby','Far away','At home']},
+   builds:[['Where is the toilet?',['Nasaan','ang','CR']],['Is it far?',['Malayo','ba']],['Is there coffee here?',['May','kape','ba','dito']]],
+   card:'Taal volcano stands on an island in a lake, and has its own crater lake: an island in a lake, on an island in a lake.'},
+ { city:'Laguna', native:'Laguna', topic:'Buying',
+   items:[
+    ['magkano','how much (money)','💵','Magkano ito? How much is this? Ilan is for counting things.'],
+    ['bumili','to buy','🛍️','Gusto kong bumili ng kape. I want to buy coffee.'],
+    ['mahal','expensive','💎','The same word as in mahal kita: dear, in both senses.'],
+    ['mura','cheap','🏷️','Mura lang! Just cheap!'],
+    ['tubig','water','💧','Isang bote ng tubig, a bottle of water.'],
+    ['bote','bottle','🍾','Dalawang bote, two bottles.'],
+    ['piso','peso','🪙','Prices are often said with Spanish numbers too: bente pesos, twenty pesos.']],
+   dialog:{lines:[['A','Magkano ang tubig?','How much is the water?'],['B','Sampung piso po.','Ten pesos.'],['A','Mura! Gusto kong bumili ng dalawang bote.','Cheap! I want to buy two bottles.'],['B','Dalawampung piso po lahat.','Twenty pesos altogether.']],
+     q:'How much is it altogether?', opts:['Twenty pesos','Ten pesos','Two pesos']},
+   builds:[['How much is the coffee?',['Magkano','ang','kape']],['Two bottles of water',['Dalawang','bote','ng','tubig']]],
+   card:'In Laguna, boatmen paddle and pull canoes up a river gorge to reach Pagsanjan Falls.'},
+ { city:'Quezon City', native:'Quezon City', topic:'Family and age',
+   items:[
+    ['nanay','mother','👩','Also Inay or Mama.'],
+    ['tatay','father','👨','Also Itay or Papa.'],
+    ['ate','older sister','👩‍🦰','Also how you call any young woman politely, like a shop assistant: Ate, magkano?'],
+    ['kuya','older brother','🧑','Also for any young man: a driver, a waiter. Kuya, para po!'],
+    ['siya','he, she','👤','One word for both.'],
+    ['taon','year, years old','🎂','Ilang taon ka na? How old are you?']],
+   dialog:{lines:[['A','Ilang taon na ang ate mo?','How old is your older sister?'],['B','Dalawampu\'t walong taon na siya.','She is twenty-eight.'],['A','Nasaan ang nanay mo?','Where is your mother?'],['B','Nasa bahay siya.','She is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['How old are you?',['Ilang','taon','ka','na']],['She is my older sister',['Ate','ko','siya']]],
+   card:'Quezon City is the most populous city in Metro Manila, and it was the capital of the Philippines from 1948 to 1976.'},
+ { city:'Antipolo', native:'Antipolo', topic:'Getting around',
+   items:[
+    ['sumakay','to ride, to get on','🚌','Sumakay ka ng dyip. Take a jeepney.'],
+    ['dyip','jeepney','🚙','Pass your fare forward and say Bayad po.'],
+    ['kaliwa','left','⬅️','Sa kaliwa, on the left.'],
+    ['kanan','right','➡️','Sa kanan po, to the right, please.'],
+    ['diretso','straight on','⬆️','From Spanish derecho.'],
+    ['para','stop!','🛑','Para po! is how you ask a jeepney driver to stop.']],
+   dialog:{lines:[['A','Saan ka pupunta?','Where are you going?'],['B','Sa Antipolo po.','To Antipolo.'],['A','Sumakay ka ng dyip. Diretso lang.','Take a jeepney. It goes straight there.'],['B','Para po! Salamat!','Stop here, please! Thank you!']],
+     q:'How does B travel?', opts:['By jeepney','By taxi','On foot']},
+   builds:[['To the right, please',['Sa','kanan','po']],['Stop, please!',['Para','po']]],
+   card:'Antipolo sits on the hills east of Manila, with a view over the whole city at night. It is known for suman, sticky rice steamed in leaves, and for cashews.'},
+ { city:'Coron', native:'Coron', topic:'Ever, sometimes, done',
+   items:[
+    ['nakapunta','have been (to)','✈️','Nakapunta ka na ba sa Coron? Have you ever been to Coron?'],
+    ['tapos na','finished, done','🏁','Tapos na ako! I am done!'],
+    ['minsan','once; sometimes','1️⃣','Minsan lang, just once.'],
+    ['lagi','always','🔁','Lagi akong umiinom ng kape. I always drink coffee.'],
+    ['kanina','earlier (today)','⏪','Kanina pa, since earlier.'],
+    ['dati','before, used to','📜','Dati, in the past.']],
+   dialog:{lines:[['A','Nakapunta ka na ba sa Coron?','Have you been to Coron?'],['B','Hindi pa. Ikaw?','Not yet. You?'],['A','Oo, minsan.','Yes, once.'],['B','Kumain ka na? Ako, kanina pa.','Have you eaten? I ate earlier.']],
+     q:'Has B been to Coron?', opts:['Not yet','Once','Always']},
+   builds:[['I have been to Manila',['Nakapunta','na','ako','sa','Maynila']],['I am done',['Tapos','na','ako']]],
+   card:'Around Coron, lakes of clear water sit inside limestone cliffs. Kayangan Lake is the one on every postcard.'},
+ { city:'Puerto Galera', native:'Puerto Galera', topic:'Can, may, this',
+   items:[
+    ['marunong','to know how','🧠','Marunong ka bang magsalita ng Tagalog? Can you speak Tagalog?'],
+    ['magsalita','to speak','🗣️','Magsalita ka nang dahan-dahan, speak slowly.'],
+    ['konti','a little','🤏','Konti lang, just a little.'],
+    ['pwede','may, can, possible','🙆','Pwede ba? Is it OK? The answer is Pwede! or Hindi pwede.'],
+    ['kaya','can, able to manage','💪','Kaya mo yan! You can do it!'],
+    ['ito','this','👇','Magkano ito? How much is this?']],
+   dialog:{lines:[['A','Marunong ka bang magsalita ng Tagalog?','Can you speak Tagalog?'],['B','Oo, konti lang.','Yes, just a little.'],['A','Pwede ba akong kumain dito?','May I eat here?'],['B','Oo, pwede!','Yes, sure!']],
+     q:'How much Tagalog does B speak?', opts:['A little','None','Very well']},
+   builds:[['May I eat here?',['Pwede','ba','akong','kumain','dito']],['You can do it!',['Kaya','mo','yan']]],
+   card:'Puerto Galera on Mindoro looks onto the Verde Island Passage, one of the richest seas in the world for coral and reef fish.'},
+ { city:'Batanes', native:'Batanes', topic:'Weather and feelings',
+   items:[
+    ['mainit','hot','🥵','Ang init! So hot!'],
+    ['malamig','cold','🥶','Malamig na tubig, cold water.'],
+    ['umuulan','it is raining','🌧️','From ulan, rain.'],
+    ['pagod','tired','😮‍💨','Pagod na ako, I am tired now.'],
+    ['gutom','hungry','🍜','Gutom na gutom, very very hungry: say it twice.'],
+    ['medyo','a bit, rather','📉','From Spanish medio. Medyo malamig, a bit cold.']],
+   dialog:{lines:[['A','Umuulan ngayon.','It is raining now.'],['B','Oo, medyo malamig. Pagod na ako.','Yes, a bit cold. I am tired.'],['A','Gutom ka na?','Are you hungry?'],['B','Oo, gutom na gutom!','Yes, starving!']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Medyo','malamig']],['I am hungry',['Gutom','na','ako']]],
+   card:'Batanes is the northernmost province of the Philippines. Its old houses have thick stone walls and grass roofs built to stand up to typhoons.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['guro','teacher','🧑‍🏫','Students call a teacher Ma\'am or Sir. A PE teacher is a guro ng PE.'],
+    ['taga','from (a place)','📌','Taga-saan ka? Where are you from? Taga-Pransya ako, I am from France.'],
+    ['Pransya','France','🇫🇷','A French person is Pranses.'],
+    ['nakatira','lives (somewhere)','🏡','Nakatira ako sa Malaysia. I live in Malaysia.'],
+    ['trabaho','work, job','💼','Ano ang trabaho mo? What is your job?'],
+    ['basketbol','basketball','⛹️','Mahilig ako sa basketbol, I love basketball.']],
+   dialog:{lines:[['A','Taga-saan ka?','Where are you from?'],['B','Taga-Pransya ako.','I am from France.'],['A','Ano ang trabaho mo?','What is your job?'],['B','Guro ako ng PE. Nakatira ako sa Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Guro','ako','ng','PE']],['I live in Malaysia',['Nakatira','ako','sa','Malaysia']],['I like basketball',['Gusto','ko','ng','basketbol']]],
+   card:'Basketball is the favourite sport of the Philippines: almost every barangay has a court. In Johor Bahru you will meet many Filipinos working across the region.'},
 ];
 
 const CEB_LESSONS = [
@@ -1089,6 +1417,114 @@ const CEB_LESSONS = [
      q:'Who misses whom?', opts:['They miss each other','Only A','Nobody']},
    builds:[['You are so beautiful',['Gwapa','kaayo','ka']],['I miss you',['Gimingaw','ko','nimo']]],
    card:'Mount Apo, the highest mountain in the Philippines at about 2,950 m, rises just outside Davao.'},
+ { city:'Oslob', native:'Oslob', topic:'Time and days',
+   items:[
+    ['oras','time, hour','🕗','Pila na ang oras? What time is it? Literally "how much is the time?".'],
+    ['alas','o\'clock','⏰','Hours use Spanish numbers: alas dos, alas tres, alas otso.'],
+    ['buntag','morning','🌅','Maayong buntag, good morning.'],
+    ['hapon','afternoon','🌇','Maayong hapon, good afternoon.'],
+    ['gabii','evening, night','🌙','Maayong gabii, good evening.'],
+    ['unsa','what','❓','Unsa ni? What is this?']],
+   dialog:{lines:[['A','Pila na ang oras?','What time is it?'],['B','Alas otso na sa buntag.','It is eight in the morning.'],['A','Nikaon ka na?','Have you eaten?'],['B','Wala pa. Unya.','Not yet. Later.']],
+     q:'What time is it?', opts:['Eight in the morning','Eight at night','Half past eight']},
+   builds:[['What time is it?',['Pila','na','ang','oras']],['Tomorrow morning',['Ugma','sa','buntag']]],
+   card:'Oslob is at the southern tip of Cebu. The day starts early here: boats go out at dawn, and the old coral-stone church faces the sea.'},
+ { city:'Bantayan', native:'Bantayan', topic:'Where is it?',
+   items:[
+    ['CR','toilet','🚻','Short for "comfort room". Asa ang CR? Where is the toilet?'],
+    ['diri','here','📍','Diri ko, I am here.'],
+    ['didto','over there','👉','Far from both of you. Diha is there, near you.'],
+    ['duol','near','🤏','Duol ra, just nearby.'],
+    ['layo','far','🛣️','Layo ba? Is it far?'],
+    ['ba','(question word)','❓','Turns a sentence into a yes/no question, like 吗 in Chinese.']],
+   dialog:{lines:[['A','Pasensya, asa ang CR?','Sorry, where is the toilet?'],['B','Didto. Duol ra.','Over there. Just nearby.'],['A','Naa bay kape diri?','Is there coffee here?'],['B','Oo, naa!','Yes, there is!']],
+     q:'Where is the toilet?', opts:['Over there, nearby','Far away','At home']},
+   builds:[['Where is the toilet?',['Asa','ang','CR']],['Is it far?',['Layo','ba']]],
+   card:'Bantayan is a flat island north of Cebu with white sand beaches. Fishing is the main work, and dried fish from here is sold all over the Visayas.'},
+ { city:'Siargao', native:'Siargao', topic:'Buying',
+   items:[
+    ['palit','buy','🛍️','Mopalit ko, I will buy. The mo- in front means it has not happened yet.'],
+    ['mahal','expensive','💎','Mahal kaayo! Very expensive!'],
+    ['barato','cheap','🏷️','From Spanish barato.'],
+    ['tubig','water','💧','Usa ka botelya nga tubig, a bottle of water.'],
+    ['botelya','bottle','🍾','Duha ka botelya, two bottles.'],
+    ['tanan','all, altogether','🧮','Pila tanan? How much altogether?']],
+   dialog:{lines:[['A','Pila ang tubig?','How much is the water?'],['B','Napulo ka pesos.','Ten pesos.'],['A','Barato! Mopalit ko og duha ka botelya.','Cheap! I will buy two bottles.'],['B','Baynte pesos tanan.','Twenty pesos altogether.']],
+     q:'How much is it altogether?', opts:['Twenty pesos','Ten pesos','Two pesos']},
+   builds:[['How much is the coffee?',['Pila','ang','kape']],['I want to buy water',['Gusto','ko','mopalit','og','tubig']]],
+   card:'Siargao is the surf island of the Philippines. Its best-known wave, Cloud 9, breaks over a reef off General Luna.'},
+ { city:'Iligan', native:'Iligan', topic:'Family and age',
+   items:[
+    ['nanay','mother','👩','Also Mama.'],
+    ['tatay','father','👨','Also Papa.'],
+    ['magulang','older brother or sister','🧑','In Bisaya magulang is an older sibling. Manang and Manong are used to call older people politely.'],
+    ['manghod','younger brother or sister','🧒','One word for both.'],
+    ['siya','he, she','👤','One word for both.'],
+    ['edad','age','🎂','Pila na imong edad? How old are you? Ages are often said in Spanish: baynte otso, 28.']],
+   dialog:{lines:[['A','Pila na ang edad sa imong magulang?','How old is your older sister?'],['B','Baynte otso na siya.','She is twenty-eight.'],['A','Asa ang imong nanay?','Where is your mother?'],['B','Naa siya sa balay.','She is at home.']],
+     q:'How old is the older sister?', opts:['Twenty-eight','Eighteen','Eight']},
+   builds:[['Where is your mother?',['Asa','ang','imong','nanay']],['He is my younger brother',['Manghod','nako','siya']]],
+   card:'Iligan is called the city of waterfalls. The biggest, Maria Cristina Falls, also turns the turbines that light up much of Mindanao.'},
+ { city:'Bukidnon', native:'Bukidnon', topic:'Getting around',
+   items:[
+    ['sakay','to ride, to get on','🚌','Sakay og jeep, take a jeepney.'],
+    ['jeep','jeepney','🚙','Pass your fare forward and say Bayad.'],
+    ['sa wala','on the left','⬅️','Careful: wala also means none. Here it is left.'],
+    ['sa tuo','on the right','➡️','Liko sa tuo, turn right.'],
+    ['diretso','straight on','⬆️','From Spanish derecho.'],
+    ['lugar lang','stop here','🛑','The Bisaya way to ask a jeepney to stop. Tagalog says Para.']],
+   dialog:{lines:[['A','Asa ka moadto?','Where are you going?'],['B','Sa Malaybalay.','To Malaybalay.'],['A','Sakay og jeep. Diretso ra.','Take a jeepney. It goes straight there.'],['B','Lugar lang, Nong! Salamat!','Stop here, sir! Thank you!']],
+     q:'How does B travel?', opts:['By jeepney','By taxi','On foot']},
+   builds:[['To the right, please',['Sa','tuo','palihug']],['Stop here!',['Lugar','lang']]],
+   card:'Bukidnon is a high plateau in northern Mindanao. Pineapple fields stretch as far as you can see, and the nights are cool.'},
+ { city:'Malapascua', native:'Malapascua', topic:'Ever, sometimes, done',
+   items:[
+    ['nakaadto','have been (to)','✈️','Nakaadto ka na sa Malapascua? Have you been to Malapascua?'],
+    ['human','finished, done','🏁','Human na ko! I am done!'],
+    ['usahay','sometimes','🔀','Usahay ra, only sometimes.'],
+    ['kanunay','always','🔁','Kanunay ko mag-kape. I always have coffee.'],
+    ['ganina','earlier (today)','⏪','Ganina sa buntag, earlier this morning.'],
+    ['kaniadto','before, in the past','📜','Kaniadto, in the old days.']],
+   dialog:{lines:[['A','Nakaadto ka na sa Malapascua?','Have you been to Malapascua?'],['B','Wala pa. Ikaw?','Not yet. You?'],['A','Oo, usahay.','Yes, sometimes.'],['B','Nikaon ka na? Ako, ganina pa.','Have you eaten? I ate earlier.']],
+     q:'Has B been to Malapascua?', opts:['Not yet','Sometimes','Always']},
+   builds:[['I have been to Cebu',['Nakaadto','na','ko','sa','Sugbo']],['I am done',['Human','na','ko']]],
+   card:'Divers come to Malapascua at dawn to see thresher sharks, with their very long tails, rise from the deep.'},
+ { city:'General Santos', native:'General Santos', topic:'Can, may, this',
+   items:[
+    ['kahibalo','to know (how)','🧠','Kahibalo ka mag-Bisaya? Can you speak Bisaya?'],
+    ['mag-Bisaya','to speak Bisaya','🗣️','Mag- + a language: mag-English, mag-Tagalog.'],
+    ['gamay','a little; small','🤏','Gamay ra, just a little.'],
+    ['pwede','may, can, possible','🙆','Pwede? Is it OK? The answer is Pwede! or Dili pwede.'],
+    ['kaya','can, able to manage','💪','Kaya nimo na! You can do it!'],
+    ['kini','this','👇','Often short: ni. Pila ni? How much is this?']],
+   dialog:{lines:[['A','Kahibalo ka mag-Bisaya?','Can you speak Bisaya?'],['B','Oo, gamay ra.','Yes, just a little.'],['A','Pwede ko mokaon diri?','May I eat here?'],['B','Oo, pwede!','Yes, sure!']],
+     q:'How much Bisaya does B speak?', opts:['A little','None','Very well']},
+   builds:[['May I eat here?',['Pwede','ko','mokaon','diri']],['Just a little',['Gamay','ra']]],
+   card:'General Santos calls itself the tuna capital of the Philippines. Its fish port is busiest before sunrise, when the catch comes in.'},
+ { city:'Camotes', native:'Camotes', topic:'Weather and feelings',
+   items:[
+    ['init','hot','🥵','Init kaayo! So hot!'],
+    ['bugnaw','cold','🥶','Bugnaw nga tubig, cold water.'],
+    ['nag-uwan','it is raining','🌧️','From uwan, rain.'],
+    ['kapoy','tired','😮‍💨','Kapoy na ko, I am tired now.'],
+    ['gutom','hungry','🍜','Gutom kaayo, very hungry.'],
+    ['medyo','a bit, rather','📉','From Spanish medio. Medyo bugnaw, a bit cold.']],
+   dialog:{lines:[['A','Nag-uwan karon.','It is raining now.'],['B','Oo, medyo bugnaw. Kapoy na ko.','Yes, a bit cold. I am tired.'],['A','Gutom ka?','Are you hungry?'],['B','Gutom kaayo!','Very hungry!']],
+     q:'How does B feel?', opts:['Tired and very hungry','Hot','Not hungry']},
+   builds:[['It is a bit cold',['Medyo','bugnaw']],['I am very hungry',['Gutom','kaayo','ko']]],
+   card:'The Camotes Islands have caves with pools of clear water inside them, where you can swim when it is too hot outside.'},
+ { city:'Johor Bahru', native:'Johor Bahru', topic:'About me',
+   items:[
+    ['magtutudlo','teacher','🧑‍🏫','From tudlo, to teach. Students say Ma\'am or Sir.'],
+    ['taga','from (a place)','📌','Taga-asa ka? Where are you from? Taga-Pransya ko, I am from France.'],
+    ['Pransya','France','🇫🇷','A French person is Pranses.'],
+    ['nagpuyo','lives (somewhere)','🏡','Nagpuyo ko sa Malaysia. I live in Malaysia.'],
+    ['trabaho','work, job','💼','Unsa imong trabaho? What is your job?'],
+    ['basketbol','basketball','⛹️','Ganahan ko og basketbol, I like basketball.']],
+   dialog:{lines:[['A','Taga-asa ka?','Where are you from?'],['B','Taga-Pransya ko.','I am from France.'],['A','Unsa imong trabaho?','What is your job?'],['B','Magtutudlo ko sa PE. Nagpuyo ko sa Malaysia.','I am a PE teacher. I live in Malaysia.']],
+     q:'What is B\'s job?', opts:['PE teacher','Doctor','Student']},
+   builds:[['I am a PE teacher',['Magtutudlo','ko','sa','PE']],['I live in Malaysia',['Nagpuyo','ko','sa','Malaysia']],['I like basketball',['Gusto','ko','og','basketbol']]],
+   card:'Basketball is the favourite sport of the Philippines, in the Visayas and Mindanao as much as in Manila. These are the first questions people ask: where you are from, what you do, where you live.'},
 ];
 
 const TL_TABS = [
@@ -1152,20 +1588,20 @@ const CEB_TABS = [
 // ================= languages =================
 const LANGS = {
   id: { name:'Bahasa Indonesia', short:'Indonesia', lang:'id-ID', voice:/^(id|in)([-_]|$)/i, hello:'Halo', lessons:ID_LESSONS, tabs:ID_TABS, num:idNum,
-        intro:'Eight stops of about ten minutes, aimed at real conversations. At every step you recall or say something, because that is what makes it stay.' },
+        intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
   vi: { name:'Tiếng Việt', short:'Tiếng Việt', lang:'vi-VN', voice:/^vi/i, hello:'Xin chào', lessons:VI_LESSONS, tabs:VI_TABS, num:viNum, gym:VI_GYM,
         tones:{ n:6, cls:'v', names:['','ngang: flat','huyền: low, falling','sắc: rising','hỏi: dips, rises','ngã: rises, broken','nặng: low, heavy'],
           path:['','M5 11H39','M5 9L39 20','M5 20L39 4','M5 8C14 24 24 24 39 10','M5 15L19 10M24 16L39 3','M5 12L21 22'], weights:[1,2,3,4,4,5,5,6] },
-        intro:'Eight stops of about ten minutes, northern (Hà Nội) speech. At every step you recall, say or hear something, with extra work on the six tones.' },
+        intro:'Seventeen stops of about ten minutes, northern (Hà Nội) speech. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall, say or hear something, with extra work on the six tones.' },
   zh: { name:'中文 Mandarin', short:'中文', lang:'zh-CN', voice:/^(zh|cmn)/i, hello:'你好', lessons:ZH_LESSONS, tabs:ZH_TABS, num:hanNum, gym:ZH_GYM, han:true,
         tones:{ n:4, cls:'t', names:['light, no tone','high and flat','rising','dipping low','falling'],
           path:['M20 13h4','M5 6H39','M5 21L39 5','M5 9C14 28 22 24 39 6','M5 5L39 21'], weights:[1,2,2,3,3,4] },
         intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall, say or write something, because that is what makes it stay.' },
   tl: { name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum,
-        intro:'Eight stops of about ten minutes across Luzon and Palawan. At every step you recall or say something, because that is what makes it stay.' },
+        intro:'Seventeen stops of about ten minutes across Luzon, Mindoro and Palawan. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
   // shortcut: phones have no Cebuano voice, so Bisaya is read by a Filipino voice; swap the regex if one appears
   ceb: { name:'Bisaya', short:'Bisaya', lang:'fil-PH', voice:/^(ceb|fil|tl)([-_]|$)/i, hello:'Maayong adlaw', lessons:CEB_LESSONS, tabs:CEB_TABS, num:cebNum,
-        intro:'Eight stops of about ten minutes across Cebu, Bohol and Mindanao. At every step you recall or say something. Phones have no Bisaya voice yet, so audio uses a Filipino voice.' },
+        intro:'Seventeen stops of about ten minutes across Cebu, Bohol, Siargao and Mindanao. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something. Phones have no Bisaya voice yet, so audio uses a Filipino voice.' },
 };
 const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb'];
 // normalise items: {w, py, en, pic, hook, li}
@@ -1256,28 +1692,6 @@ if (window.claude && claude.use) claude.use('tts').then(t => { ctts = t; if (vie
 const hasSynth = 'speechSynthesis' in window;
 const hasAudio = () => { if (!voices.length) loadVoices(); return voices.length > 0 || !!ctts; }; // phones often list voices late, so look again
 const spoken = t => t.replace(/^(Leo|Her|A|B):\s*/, '').replace(/\.\.\.|…/g, ' ').replace(/\(.*?\)/g, '').replace(/\s\/\s/g, ', ');
-// Speakers: real device voices where the phone has them, otherwise one voice pitched up or down.
-// Hearing tones from many voices is what makes them stick (high-variability training).
-const MALE = /yun(xi|yang|jian|xia|feng|hao|ye|ze)|kangkang|li-?mu|\bmale|男|nam\b|minh|ardi|angelo|ruben/i;
-// Three speakers, all at natural pitch: big pitch and speed shifts are what make phone voices sound robotic.
-const SPEAKERS = [{ n:'Woman', e:'👩', g:'f', k:0 }, { n:'Man', e:'👨', g:'m', k:0 }, { n:'Young woman', e:'👱‍♀️', g:'f', k:1 }];
-const quality = v => (/premium|enhanced|natural|neural|online/i.test(v.name) ? 4 : 0) + (/google|siri/i.test(v.name) ? 2 : 0) - (/compact|espeak/i.test(v.name) ? 3 : 0) + (v.localService === false ? 0 : 1) - (/tw/i.test(v.lang) ? 5 : 0); // Taiwan voices last: the course teaches mainland speech
-const best = a => a.slice().sort((x, y) => quality(y) - quality(x));
-const realMen = () => best(voices.filter(v => MALE.test(v.name))), realWomen = () => best(voices.filter(v => !MALE.test(v.name)));
-// who: undefined = the chosen voice setting, true = any speaker, 'f'/'m' = any speaker of that kind, or a speaker object
-function speaker(who) {
-  if (who && typeof who === 'object') return who;
-  const set = P.voice || 'mix', g = who === 'f' || who === 'm' ? who : who === true || set === 'mix' ? null : set;
-  return pick(SPEAKERS.filter(sp => !g || sp.g === g));
-}
-// the device voice and pitch for a speaker; only a small pitch change when the phone lacks a second voice
-function voiceFor(sp) {
-  const m = (P.vmap || {})[lang] || {}, role = sp.g === 'm' ? 'm' : sp.k ? 'y' : 'f', own = voices.find(v => v.name === m[role]);
-  if (own) return { v: own, p: 1 }; // the voice Leo picked for this role
-  const men = realMen(), women = realWomen().length ? realWomen() : voices;
-  if (sp.g === 'm') return men.length ? { v: men[0], p: 1 } : { v: women[1] || women[0], p: 0.85 };
-  return women[sp.k] ? { v: women[sp.k], p: 1 } : { v: women[0], p: sp.k ? 1.12 : 1 };
-}
 let whoT;
 function showWho(sp) {
   let el = document.getElementById('who');
@@ -1306,19 +1720,6 @@ function say(text, who) {
   }
 }
 
-function voicePick() {
-  if (!hasAudio()) return '';
-  const cur = P.voice || 'mix', men = realMen().length, n = voices.length;
-  const b = (v, l) => `<button class="btn quiet" data-act="voice" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`;
-  const tip = n && !men ? ' No male voice on this phone yet, so the man is a slightly lowered female voice. iPhone: Settings, Accessibility, Spoken Content, Voices, Chinese, download Li-Mu. Android: Text-to-speech settings, install voice data, pick other voices.' : '';
-  return `<div class="say"><p>Voices: ${b('mix', '🔀 Mixed')} ${b('f', '👩 Women')} ${b('m', '👨 Men')}</p>
-    <p class="muted"><small>Mixed: a woman, a man and a younger woman take turns, which trains your ear for tones. ${n ? `This phone has ${n} voice${n > 1 ? 's' : ''} for this language${men ? `, ${men} male` : ''}.` : ''}${tip}</small></p>
-    ${n ? `<details class="card"><summary>Choose who speaks (${n} voice${n > 1 ? 's' : ''} on this phone)</summary>
-      <p class="muted"><small>Tap Test to hear each voice, then set which one is the woman, the man and the young woman.</small></p>
-      ${voices.map((v, i) => { const m = (P.vmap || {})[lang] || {}, r = (k, l) => `<button class="btn quiet" data-act="vset" data-role="${k}" data-i="${i}" aria-pressed="${m[k] === v.name}">${l}</button>`;
-        return `<div class="vrow"><b>${esc(v.name)}</b> <small class="muted">${esc(v.lang)}</small><div class="row"><button class="btn" data-act="vtest" data-i="${i}">Test</button>${r('f', '👩')}${r('m', '👨')}${r('y', '👱‍♀️')}</div></div>`; }).join('')}
-      <p><button class="btn quiet" data-act="vreset">Back to automatic</button></p></details>` : ''}</div>`;
-}
 // ================= render helpers =================
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -2136,7 +2537,7 @@ document.addEventListener('click', e => {
   if (f && !f.disabled) fcPick(f.dataset.fc, +f.dataset.i);
   else if (e.target.closest('[data-fcnext]')) cards();
 });
-// ================= talk practice: patterns, ear training, shadowing, conversations, daily mix =================
+// ================= talk practice data: patterns, conversations and stories for every language =================
 // Pattern frames for the Mandarin stops, by stop index. '{}' is the slot. Fills: [hanzi, pinyin, the whole sentence in English].
 const ZH_PATS = [
  { f:['{}','很','好'], s:[['妈妈','mā ma','Mum is very well.'],['我','wǒ','I am very well.'],['你','nǐ','You are very well.'],['马','mǎ','The horse is very well.']] },
@@ -2180,20 +2581,368 @@ const ZH_CONV = [
    [['你想喝什么？','nǐ xiǎng hē shén me','What would you like to drink?'], ['I want two cups of tea.',['我','要','两','杯','茶']]],
    [['我们明天去哪里？','wǒ men míng tiān qù nǎ li','Where are we going tomorrow?'], ['Tomorrow we are going to Shanghai.',['我们','明天','去','上海']]]] },
 ];
+const ZH_STORIES = [
+ { t:'Tea or water?', after:8, lines:[
+   ['她是我朋友。','tā shì wǒ péng you','She is my friend.'],
+   ['她是中国人。','tā shì zhōng guó rén','She is Chinese.'],
+   ['她很喜欢喝茶。','tā hěn xǐ huan hē chá','She really likes drinking tea.'],
+   ['我也喜欢喝茶。','wǒ yě xǐ huan hē chá','I like drinking tea too.'],
+   ['这个茶多少钱？','zhè ge chá duō shao qián','How much is this tea?'],
+   ['五十块。','wǔ shí kuài','Fifty kuai.'],
+   ['太贵了！我们不要。','tài guì le wǒ men bú yào','Too expensive! We do not want it.'],
+   ['我们喝水。','wǒ men hē shuǐ','We drink water.']],
+   qs:[['Who likes tea?',['Both of them','Only her','Nobody']],['What do they drink in the end?',['Water','Tea','Nothing']]] },
+ { t:'Dinner for six', after:8, lines:[
+   ['我们几个人？','wǒ men jǐ gè rén','How many of us are there?'],
+   ['我们六个人。','wǒ men liù gè rén','There are six of us.'],
+   ['我要吃饭，也要喝水。','wǒ yào chī fàn yě yào hē shuǐ','I want to eat, and I want water too.'],
+   ['她不吃饭，她要喝茶。','tā bù chī fàn tā yào hē chá','She is not eating, she wants tea.'],
+   ['这个多少钱？','zhè ge duō shao qián','How much is this?'],
+   ['八十块。不贵！','bā shí kuài bú guì','Eighty kuai. Not expensive!']],
+   qs:[['How many people are eating?',['Six','Eight','Ten']],['What does she want?',['Tea','Rice','Water']]] },
+ { t:'A cold day in Harbin', after:16, lines:[
+   ['今天星期六。','jīn tiān xīng qī liù','Today is Saturday.'],
+   ['天气很冷。','tiān qì hěn lěng','The weather is very cold.'],
+   ['现在八点半。','xiàn zài bā diǎn bàn','It is half past eight now.'],
+   ['我想去喝茶。','wǒ xiǎng qù hē chá','I would like to go and drink tea.'],
+   ['我朋友在酒店。','wǒ péng you zài jiǔ diàn','My friend is at the hotel.'],
+   ['酒店不远，我坐出租车去。','jiǔ diàn bù yuǎn wǒ zuò chū zū chē qù','The hotel is not far, I take a taxi.'],
+   ['我们喝了两杯茶。','wǒ men hē le liǎng bēi chá','We drank two cups of tea.'],
+   ['一共四十块，不贵。','yí gòng sì shí kuài bú guì','Forty kuai altogether, not expensive.']],
+   qs:[['What is the weather like?',['Cold','Hot','Nice']],['How does he get to the hotel?',['By taxi','By metro','On foot']]] },
+ { t:'My older sister', after:16, lines:[
+   ['我姐姐二十八岁。','wǒ jiě jie èr shí bā suì','My older sister is twenty-eight.'],
+   ['她会说一点中文。','tā huì shuō yì diǎn zhōng wén','She can speak a little Chinese.'],
+   ['她去过北京，没去过上海。','tā qù guo běi jīng méi qù guo shàng hǎi','She has been to Beijing, but never to Shanghai.'],
+   ['她昨天来青岛了。','tā zuó tiān lái qīng dǎo le','She came to Qingdao yesterday.'],
+   ['她有点累，也有点饿。','tā yǒu diǎn lèi yě yǒu diǎn è','She is a bit tired and a bit hungry.'],
+   ['我们现在去吃饭。','wǒ men xiàn zài qù chī fàn','We are going to eat now.']],
+   qs:[['How old is the sister?',['28','18','8']],['Where has she never been?',['Shanghai','Beijing','Qingdao']]] },
+];
+
+// ---- Bahasa Indonesia ----
+const ID_PATS = [
+ { f:['{}','baik'], s:[['Aku','','I am fine.'],['Aku juga','','I am fine too.'],['Aku nggak','','I am not fine.'],['Kamu','','You are kind.']] },
+ { f:['Aku','mau','{}'], s:[['makan','','I want to eat.'],['minum kopi','','I want to drink coffee.'],['nasi','','I want rice.'],['makan nasi','','I want to eat rice.']] },
+ { f:['Aku','nggak','{}'], s:[['mau','','I do not want it.'],['suka kopi','','I do not like coffee.'],['makan','','I am not eating.'],['minum','','I am not drinking.']] },
+ { f:['Aku','mau','{}','kopi'], s:[['satu','','I want one coffee.'],['dua','','I want two coffees.'],['tiga','','I want three coffees.'],['lima','','I want five coffees.']] },
+ { f:['{}','orang'], s:[['Enam','','Six people.'],['Tujuh','','Seven people.'],['Delapan','','Eight people.'],['Sepuluh','','Ten people.']] },
+ { f:['Aku','{}','makan'], s:[['udah','','I have already eaten.'],['belum','','I have not eaten yet.'],['lagi','','I am eating right now.'],['nanti','','I will eat later.']] },
+ { f:['Aku','mau','{}'], s:[['pulang','','I want to go home.'],['ke Bali','','I want to go to Bali.'],['pergi besok','','I want to go tomorrow.'],['ke rumah','','I want to go to the house.']] },
+ { f:['Aku','{}','kamu'], s:[['kangen','','I miss you.'],['cinta','','I love you.'],['suka','','I like you.']] },
+ { f:['Sekarang','jam','{}'], s:[['tiga','','It is three o\'clock now.'],['setengah tiga','','It is half past two now.'],['delapan','','It is eight o\'clock now.'],['sepuluh','','It is ten o\'clock now.']] },
+ { f:['{}','di mana'], s:[['Kamar mandi','','Where is the bathroom?'],['Hotel','','Where is the hotel?'],['Kamu','','Where are you?'],['Rumah kamu','','Where is your house?']] },
+ { f:['Aku','mau','beli','{}'], s:[['dua botol air','','I want to buy two bottles of water.'],['kopi','','I want to buy coffee.'],['satu botol air','','I want to buy one bottle of water.'],['nasi','','I want to buy rice.']] },
+ { f:['Ini','{}','aku'], s:[['ibu','','This is my mother.'],['bapak','','This is my father.'],['kakak','','This is my older sister.'],['adik','','This is my younger brother.']] },
+ { f:['Aku','naik','{}'], s:[['ojek','','I take a motorbike taxi.'],['taksi','','I take a taxi.'],['bus','','I take the bus.']] },
+ { f:['Aku','pernah','ke','{}'], s:[['Bali','','I have been to Bali.'],['Jakarta','','I have been to Jakarta.'],['Manado','','I have been to Manado.'],['Lombok','','I have been to Lombok.']] },
+ { f:['Boleh','{}'], s:[['coba','','May I try?'],['minum','','May I drink?'],['makan di sini','','May I eat here?'],['pulang','','May I go home?']] },
+ { f:['Aku','agak','{}'], s:[['capek','','I am a bit tired.'],['lapar','','I am a bit hungry.'],['dingin','','I am a bit cold.'],['panas','','I am a bit hot.']] },
+ { f:['Aku','{}'], s:[['orang Prancis','','I am French.'],['guru olahraga','','I am a PE teacher.'],['guru','','I am a teacher.'],['tinggal di Malaysia','','I live in Malaysia.']] },
+];
+const ID_CONV = [
+ { t:'At the warung', after:8, turns:[
+   [['Halo! Mau apa?','','Hello! What would you like?'], ['I want to eat rice.',['Aku','mau','makan','nasi']]],
+   [['Minum apa?','','What to drink?'], ['Two coffees.',['Dua','kopi']]],
+   [['Oke. Mau pedas?','','OK. Do you want it spicy?'], ['No, thank you.',['Nggak','makasih']]],
+   [['Nanti, ya!','','Coming soon!'], ['OK, thank you.',['Iya','makasih']]]] },
+ { t:'A new friend', after:8, turns:[
+   [['Halo! Apa kabar?','','Hi! How are you?'], ['Good. You?',['Baik','kamu']]],
+   [['Aku juga baik. Kamu suka kopi?','','I am good too. Do you like coffee?'], ['I really like coffee.',['Aku','suka','kopi','banget']]],
+   [['Kapan kamu pulang?','','When are you going home?'], ['Tomorrow.',['Besok']]],
+   [['Oh! Aku kangen kamu nanti.','','Oh! I will miss you.'], ['Me too.',['Aku','juga']]]] },
+ { t:'On an ojek', after:16, turns:[
+   [['Mau ke mana, Kak?','','Where to?'], ['To the hotel, please.',['Ke','hotel','ya']]],
+   [['Kamu bisa bahasa Indonesia?','','Can you speak Indonesian?'], ['A little.',['Bisa','sedikit']]],
+   [['Kamu pernah ke Medan?','','Have you ever been to Medan?'], ['Never.',['Belum','pernah']]],
+   [['Udah sampai. Dua puluh ribu.','','We are here. Twenty thousand.'], ['Stop here. Thanks!',['Berhenti','di sini','makasih']]]] },
+ { t:'Evening with family', after:16, turns:[
+   [['Kamu lapar?','','Are you hungry?'], ['I am a bit hungry.',['Aku','agak','lapar']]],
+   [['Mau minum apa?','','What would you like to drink?'], ['A bottle of water, please.',['Satu','botol','air','ya']]],
+   [['Ini ibu aku. Umur kamu berapa?','','This is my mother. How old are you?'], ['Twenty-eight.',['Dua puluh delapan','tahun']]],
+   [['Kamu kerja apa?','','What do you do?'], ['I am a PE teacher.',['Aku','guru','olahraga']]]] },
+];
+const ID_STORIES = [
+ { t:'Coffee for two', after:8, lines:[
+   ['Aku suka kopi.','','I like coffee.'],
+   ['Kamu juga suka kopi.','','You like coffee too.'],
+   ['Kemarin aku minum dua kopi.','','Yesterday I drank two coffees.'],
+   ['Hari ini aku nggak mau kopi.','','Today I do not want coffee.'],
+   ['Aku mau makan nasi.','','I want to eat rice.'],
+   ['Nanti aku pulang.','','Later I go home.']],
+   qs:[['How many coffees did the writer drink yesterday?',['Two','One','Five']],['What does the writer want today?',['Rice','Coffee','Nothing']]] },
+ { t:'Miss you', after:8, lines:[
+   ['Sayang, kamu di mana?','','Darling, where are you?'],
+   ['Aku di rumah.','','I am at home.'],
+   ['Kapan kamu pulang?','','When are you coming home?'],
+   ['Besok, ya.','','Tomorrow, OK.'],
+   ['Aku kangen kamu banget.','','I miss you so much.'],
+   ['Aku juga!','','Me too!']],
+   qs:[['Where is the writer?',['At home','In Bali','At a café']],['When does the other person come home?',['Tomorrow','Today','Yesterday']]] },
+ { t:'A rainy day in Bogor', after:16, lines:[
+   ['Sekarang jam delapan pagi.','','It is eight in the morning.'],
+   ['Hari ini hujan, agak dingin.','','Today it is raining, a bit cold.'],
+   ['Aku mau beli kopi.','','I want to buy coffee.'],
+   ['Kopi di sana, nggak jauh. Aku naik ojek.','','The coffee is over there, not far. I take a motorbike taxi.'],
+   ['Kopi satu sepuluh ribu. Murah!','','One coffee is ten thousand. Cheap!'],
+   ['Aku minum dua.','','I drink two.']],
+   qs:[['What is the weather like?',['Rainy and a bit cold','Hot','Sunny']],['How does the writer get there?',['By motorbike taxi','On foot','By bus']]] },
+ { t:'My older sister', after:16, lines:[
+   ['Kakak aku umur dua puluh delapan tahun.','','My older sister is twenty-eight.'],
+   ['Kakak aku guru di Bandung.','','My older sister is a teacher in Bandung.'],
+   ['Kakak pernah ke Bali, belum pernah ke Lombok.','','She has been to Bali, but never to Lombok.'],
+   ['Kemarin kakak pergi ke Jakarta.','','Yesterday she went to Jakarta.'],
+   ['Kakak agak capek, juga lapar.','','She is a bit tired, and hungry too.'],
+   ['Sekarang kakak mau makan.','','Now she wants to eat.']],
+   qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she never been?',['Lombok','Bali','Jakarta']]] },
+];
+
+// ---- Tiếng Việt ----
+const VI_PATS = [
+ { f:['{}','khỏe','không'], s:[['Bạn','','Are you well?'],['Anh','','Are you well? (to a man)'],['Chị','','Are you well? (to an older woman)'],['Em','','Are you well? (to a younger person)']] },
+ { f:['Tôi','là','{}'], s:[['người Pháp','','I am French.'],['người Việt Nam','','I am Vietnamese.'],['Leo','','I am Leo.']] },
+ { f:['{}','tên','là','gì'], s:[['Anh','','What is your name? (to a man)'],['Chị','','What is your name? (to an older woman)'],['Em','','What is your name? (to a younger person)'],['Bạn','','What is your name?']] },
+ { f:['{}','người'], s:[['Một','','One person'],['Hai','','Two people'],['Ba','','Three people'],['Năm','','Five people']] },
+ { f:['{}','người'], s:[['Sáu','','Six people'],['Tám','','Eight people'],['Mười','','Ten people'],['Hai mươi','','Twenty people']] },
+ { f:['Tôi','muốn','{}'], s:[['uống nước','','I want to drink water.'],['ăn cơm','','I want to eat.'],['uống cà phê','','I want to drink coffee.'],['ăn','','I want to eat.']] },
+ { f:['{}','bao nhiêu','tiền'], s:[['Cái này','','How much is this one?'],['Cà phê','','How much is the coffee?'],['Nước','','How much is the water?'],['Cơm','','How much is the rice?']] },
+ { f:['Anh','{}','em'], s:[['yêu','','I love you.'],['nhớ','','I miss you.'],['cũng yêu','','I love you too.']] },
+ { f:['Bây giờ','là','{}'], s:[['ba giờ','','It is three o\'clock now.'],['ba giờ rưỡi','','It is half past three now.'],['mười giờ','','It is ten o\'clock now.'],['sáu giờ rưỡi','','It is half past six now.']] },
+ { f:['{}','ở đâu'], s:[['Nhà vệ sinh','','Where is the toilet?'],['Bạn','','Where are you?'],['Cà phê','','Where is the coffee?'],['Mẹ','','Where is mum?']] },
+ { f:['Tôi','mua','{}'], s:[['hai chai nước','','I will buy two bottles of water.'],['một cốc cà phê','','I will buy a cup of coffee.'],['cái này','','I will buy this one.'],['ba chai','','I will buy three bottles.']] },
+ { f:['Đây','là','{}','của','tôi'], s:[['mẹ','','This is my mother.'],['bố','','This is my father.'],['chị gái','','This is my older sister.'],['em trai','','This is my younger brother.']] },
+ { f:['Rẽ','{}'], s:[['trái','','Turn left.'],['phải','','Turn right.']] },
+ { f:['Tôi','{}','rồi'], s:[['ăn','','I have eaten already.'],['uống','','I have drunk already.'],['xong','','I am done already.'],['mua','','I have bought it already.']] },
+ { f:['Tôi','thích','{}'], s:[['cà phê','','I like coffee.'],['tiếng Việt','','I like Vietnamese.'],['Hà Nội','','I like Hà Nội.'],['ăn cơm','','I like eating rice.']] },
+ { f:['Tôi','hơi','{}'], s:[['mệt','','I am a bit tired.'],['đói','','I am a bit hungry.'],['lạnh','','I am a bit cold.'],['nóng','','I am a bit hot.']] },
+ { f:['Tôi','là','{}'], s:[['người Pháp','','I am French.'],['giáo viên thể dục','','I am a PE teacher.'],['giáo viên','','I am a teacher.']] },
+];
+const VI_CONV = [
+ { t:'At the café', after:8, turns:[
+   [['Chào anh! Anh muốn uống gì?','','Hello! What would you like to drink?'], ['I want to drink coffee.',['Tôi','muốn','uống','cà phê']]],
+   [['Anh ăn cơm không?','','Are you eating too?'], ['No, thank you.',['Không','cảm ơn']]],
+   [['Hai mươi nghìn.','','Twenty thousand.'], ['Too expensive!',['Đắt','quá']]],
+   [['Mười lăm nghìn, được không?','','Fifteen thousand, OK?'], ['Yes, thank you.',['Vâng','cảm ơn']]]] },
+ { t:'A new friend', after:8, turns:[
+   [['Xin chào! Anh tên là gì?','','Hello! What is your name?'], ['My name is Leo.',['Tôi','tên','là','Leo']]],
+   [['Anh là người Mỹ à?','','Are you American?'], ['No, I am French.',['Không','tôi','là','người Pháp']]],
+   [['Anh khỏe không?','','How are you?'], ['I am well, thank you.',['Tôi','khỏe','cảm ơn']]],
+   [['Tạm biệt anh!','','Goodbye!'], ['Goodbye!',['Tạm biệt']]]] },
+ { t:'On a motorbike taxi', after:16, turns:[
+   [['Anh đi đâu?','','Where are you going?'], ['I am going to the old quarter.',['Tôi','đi','phố cổ']]],
+   [['Anh biết nói tiếng Việt không?','','Can you speak Vietnamese?'], ['A little.',['Biết','một chút']]],
+   [['Anh từng đi Sa Pa chưa?','','Have you ever been to Sa Pa?'], ['Never.',['Chưa bao giờ']]],
+   [['Đến rồi. Ba mươi nghìn.','','We are here. Thirty thousand.'], ['Stop here, thank you.',['Dừng','ở','đây','cảm ơn']]]] },
+ { t:'Dinner with family', after:16, turns:[
+   [['Em đói không?','','Are you hungry?'], ['I am a bit hungry.',['Tôi','hơi','đói']]],
+   [['Em muốn uống gì?','','What would you like to drink?'], ['A bottle of water.',['Một','chai','nước']]],
+   [['Đây là mẹ của anh. Em bao nhiêu tuổi?','','This is my mother. How old are you?'], ['I am twenty-eight.',['Tôi','hai mươi tám','tuổi']]],
+   [['Em làm nghề gì?','','What do you do?'], ['I am a PE teacher.',['Tôi','là','giáo viên','thể dục']]]] },
+];
+const VI_STORIES = [
+ { t:'Coffee in Sài Gòn', after:8, lines:[
+   ['Tôi là người Pháp.','','I am French.'],
+   ['Tôi thích cà phê lắm.','','I really like coffee.'],
+   ['Cà phê ở đây không đắt.','','The coffee here is not expensive.'],
+   ['Một cốc mười lăm nghìn.','','One cup is fifteen thousand.'],
+   ['Tôi uống hai cốc.','','I drink two cups.'],
+   ['Bạn tôi uống nước.','','My friend drinks water.']],
+   qs:[['How many cups does the writer drink?',['Two','One','Five']],['What does the friend drink?',['Water','Coffee','Nothing']]] },
+ { t:'Good night', after:8, lines:[
+   ['Em khỏe không?','','Are you well?'],
+   ['Em khỏe, cảm ơn anh.','','I am well, thank you.'],
+   ['Anh nhớ em lắm.','','I miss you a lot.'],
+   ['Em cũng nhớ anh.','','I miss you too.'],
+   ['Em đẹp lắm!','','You are very beautiful!'],
+   ['Ngủ ngon!','','Sleep well!']],
+   qs:[['How is she?',['Well','Tired','Hungry']],['What does he say at the end?',['Sleep well','Goodbye','Thank you']]] },
+ { t:'A rainy day in Hà Nội', after:16, lines:[
+   ['Bây giờ là tám giờ rưỡi.','','It is half past eight.'],
+   ['Hôm nay trời mưa, hơi lạnh.','','Today it is raining, a bit cold.'],
+   ['Tôi muốn uống cà phê.','','I want to drink coffee.'],
+   ['Cà phê ở đó, không xa. Tôi đi xe ôm.','','The coffee is over there, not far. I go by motorbike taxi.'],
+   ['Tôi mua hai cốc. Tất cả ba mươi nghìn.','','I buy two cups. Thirty thousand altogether.'],
+   ['Rẻ lắm!','','Very cheap!']],
+   qs:[['What is the weather like?',['Rainy and a bit cold','Hot','Sunny']],['How does the writer get there?',['By motorbike taxi','On foot','By bus']]] },
+ { t:'My older sister', after:16, lines:[
+   ['Chị gái tôi hai mươi tám tuổi.','','My older sister is twenty-eight.'],
+   ['Chị là giáo viên ở Huế.','','She is a teacher in Huế.'],
+   ['Chị từng đi Hà Nội, chưa bao giờ đi Sa Pa.','','She has been to Hà Nội, but never to Sa Pa.'],
+   ['Hôm nay chị hơi mệt, cũng hơi đói.','','Today she is a bit tired, and a bit hungry too.'],
+   ['Bây giờ chị muốn ăn cơm.','','Now she wants to eat.']],
+   qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she never been?',['Sa Pa','Hà Nội','Huế']]] },
+];
+
+// ---- Tagalog ----
+const TL_PATS = [
+ { f:['{}','po'], s:[['Salamat','','Thank you (polite).'],['Kumusta','','How are you? (polite)'],['Mabuti','','Fine (polite).']] },
+ { f:['Gusto','{}'], s:[['ko ng kape','','I want coffee.'],['ko ng kanin','','I want rice.'],['mo ng kape','','You want coffee.'],['kong kumain','','I want to eat.']] },
+ { f:['Oo,','{}'], s:[['sige','','Yes, OK.'],['salamat','','Yes, thank you.'],['pakiusap','','Yes, please.']] },
+ { f:['{}','kape'], s:[['Isang','','One coffee.'],['Dalawang','','Two coffees.'],['Tatlong','','Three coffees.'],['Limang','','Five coffees.']] },
+ { f:['{}','tao'], s:[['Anim na','','Six people.'],['Pitong','','Seven people.'],['Walong','','Eight people.'],['Sampung','','Ten people.']] },
+ { f:['{}','na','ako'], s:[['Kumain','','I have eaten already.'],['Umuwi','','I have gone home already.'],['Mabuti','','I am fine now.']] },
+ { f:['Uuwi','ako','{}'], s:[['bukas','','I will go home tomorrow.'],['mamaya','','I will go home later.'],['ngayon','','I will go home now.']] },
+ { f:['{}','kita'], s:[['Mahal','','I love you.'],['Miss na','','I miss you.'],['Mahal na mahal','','I love you so much.']] },
+ { f:['Alas','{}','na'], s:[['tres','','It is three o\'clock.'],['otso','','It is eight o\'clock.'],['diyes','','It is ten o\'clock.'],['tres y medya','','It is half past three.']] },
+ { f:['Nasaan','ang','{}'], s:[['CR','','Where is the toilet?'],['bahay mo','','Where is your house?'],['kape','','Where is the coffee?']] },
+ { f:['Magkano','ang','{}'], s:[['kape','','How much is the coffee?'],['tubig','','How much is the water?'],['kanin','','How much is the rice?'],['isang bote','','How much is one bottle?']] },
+ { f:['{}','ko','siya'], s:[['Ate','','She is my older sister.'],['Kuya','','He is my older brother.'],['Nanay','','She is my mother.'],['Tatay','','He is my father.']] },
+ { f:['Sa','{}','po'], s:[['kanan','','To the right, please.'],['kaliwa','','To the left, please.'],['Makati','','To Makati, please.']] },
+ { f:['Nakapunta','na','ako','sa','{}'], s:[['Maynila','','I have been to Manila.'],['Boracay','','I have been to Boracay.'],['Palawan','','I have been to Palawan.'],['Baguio','','I have been to Baguio.']] },
+ { f:['Pwede','ba','akong','{}'], s:[['kumain dito','','May I eat here?'],['umuwi','','May I go home?'],['magsalita','','May I speak?']] },
+ { f:['Medyo','{}'], s:[['malamig','','It is a bit cold.'],['mainit','','It is a bit hot.'],['pagod ako','','I am a bit tired.'],['gutom ako','','I am a bit hungry.']] },
+ { f:['{}','ako'], s:[['Taga-Pransya','','I am from France.'],['Guro','','I am a teacher.'],['Guro ng PE','','I am a PE teacher.']] },
+];
+const TL_CONV = [
+ { t:'At the carinderia', after:8, turns:[
+   [['Magandang araw po! Ano ang gusto mo?','','Good day! What would you like?'], ['I want rice.',['Gusto','ko','ng','kanin']]],
+   [['Kape rin?','','Coffee too?'], ['Yes, two coffees.',['Oo','dalawang','kape']]],
+   [['Sige po. Animnapung piso po.','','OK. Sixty pesos.'], ['Thank you.',['Salamat','po']]],
+   [['Ingat po!','','Take care!'], ['Thank you, take care!',['Salamat','ingat']]]] },
+ { t:'A new friend', after:8, turns:[
+   [['Kumusta ka?','','How are you?'], ['I am fine. You?',['Mabuti','ako','ikaw']]],
+   [['Mabuti rin. Gusto mo ng kape?','','Fine too. Do you want coffee?'], ['No, thank you.',['Hindi','salamat']]],
+   [['Kailan ka uuwi?','','When are you going home?'], ['Tomorrow.',['Bukas']]],
+   [['Ingat ka!','','Take care!'], ['Thank you!',['Salamat']]]] },
+ { t:'In a jeepney', after:16, turns:[
+   [['Saan ka pupunta?','','Where are you going?'], ['To Makati, please.',['Sa','Makati','po']]],
+   [['Marunong ka bang magsalita ng Tagalog?','','Can you speak Tagalog?'], ['A little.',['Konti','lang']]],
+   [['Nakapunta ka na ba sa Coron?','','Have you been to Coron?'], ['Not yet.',['Hindi','pa']]],
+   [['Makati na po!','','This is Makati!'], ['Stop, please! Thank you.',['Para','po','salamat']]]] },
+ { t:'Dinner with family', after:16, turns:[
+   [['Gutom ka na?','','Are you hungry?'], ['I am a bit hungry.',['Medyo','gutom','ako']]],
+   [['Gusto mo ng tubig?','','Would you like water?'], ['Yes, one bottle.',['Oo','isang','bote']]],
+   [['Ito ang nanay ko. Ilang taon ka na?','','This is my mother. How old are you?'], ['Twenty-eight.',['Dalawampu\'t walo']]],
+   [['Ano ang trabaho mo?','','What is your job?'], ['I am a PE teacher.',['Guro','ako','ng','PE']]]] },
+];
+const TL_STORIES = [
+ { t:'Coffee time', after:8, lines:[
+   ['Gusto ko ng kape.','','I like coffee.'],
+   ['Kumain na ako ng kanin.','','I have already eaten rice.'],
+   ['Ngayon, gusto ko ng dalawang kape.','','Now I want two coffees.'],
+   ['Mamaya, uuwi ako.','','Later, I will go home.'],
+   ['Bukas, kape!','','Tomorrow, coffee!']],
+   qs:[['How many coffees does the writer want now?',['Two','One','Five']],['What has the writer already eaten?',['Rice','Nothing','Bread']]] },
+ { t:'Miss you', after:8, lines:[
+   ['Nasaan ka?','','Where are you?'],
+   ['Sa bahay.','','At home.'],
+   ['Kailan ka uuwi?','','When are you coming home?'],
+   ['Bukas.','','Tomorrow.'],
+   ['Miss na kita!','','I miss you!'],
+   ['Mahal kita sobra. Ingat!','','I love you so much. Take care!']],
+   qs:[['Where is the other person?',['At home','In Boracay','At a café']],['When are they coming home?',['Tomorrow','Today','Yesterday']]] },
+ { t:'A rainy morning', after:16, lines:[
+   ['Alas otso na ng umaga.','','It is eight in the morning.'],
+   ['Umuulan ngayon, medyo malamig.','','It is raining now, a bit cold.'],
+   ['Gusto kong bumili ng kape.','','I want to buy coffee.'],
+   ['Hindi malayo. Sumakay ako ng dyip.','','It is not far. I take a jeepney.'],
+   ['Magkano ang kape? Tatlumpung piso. Mura!','','How much is the coffee? Thirty pesos. Cheap!'],
+   ['Gusto ko ng dalawang kape!','','I want two coffees!']],
+   qs:[['What is the weather like?',['Rainy and a bit cold','Hot','Sunny']],['How does the writer get there?',['By jeepney','On foot','By taxi']]] },
+ { t:'My older sister', after:16, lines:[
+   ['Dalawampu\'t walong taon na ang ate ko.','','My older sister is twenty-eight.'],
+   ['Guro siya sa Maynila.','','She is a teacher in Manila.'],
+   ['Nakapunta na siya sa Boracay.','','She has been to Boracay.'],
+   ['Hindi pa siya nakapunta sa Coron.','','She has not been to Coron yet.'],
+   ['Medyo pagod siya ngayon.','','She is a bit tired today.'],
+   ['Gutom na siya!','','She is hungry now!']],
+   qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she not been yet?',['Coron','Boracay','Manila']]] },
+];
+
+// ---- Bisaya ----
+const CEB_PATS = [
+ { f:['Maayo','{}'], s:[['ko','','I am fine.'],['pud ko','','I am fine too.'],['pud','','Good too.']] },
+ { f:['Gusto','ko','og','{}'], s:[['kape','','I want coffee.'],['kan-on','','I want rice.'],['inom','','I want a drink.']] },
+ { f:['Oo,','{}'], s:[['sige','','Yes, OK.'],['salamat','','Yes, thank you.'],['palihug','','Yes, please.']] },
+ { f:['{}','ka','kape'], s:[['Usa','','One coffee.'],['Duha','','Two coffees.'],['Tulo','','Three coffees.'],['Lima','','Five coffees.']] },
+ { f:['{}','ka','tawo'], s:[['Unom','','Six people.'],['Pito','','Seven people.'],['Walo','','Eight people.'],['Napulo','','Ten people.']] },
+ { f:['{}','na','ko'], s:[['Nikaon','','I have eaten already.'],['Niuli','','I have gone home already.'],['Maayo','','I am fine now.']] },
+ { f:['Mouli','ko','{}'], s:[['ugma','','I will go home tomorrow.'],['unya','','I will go home later.'],['karon','','I will go home now.']] },
+ { f:['{}','kaayo','ka'], s:[['Gwapa','','You are very beautiful.'],['Maayo','','You are very good.']] },
+ { f:['Alas','{}','na'], s:[['tres','','It is three o\'clock.'],['otso','','It is eight o\'clock.'],['diyes','','It is ten o\'clock.']] },
+ { f:['Asa','ang','{}'], s:[['CR','','Where is the toilet?'],['balay','','Where is the house?'],['kape','','Where is the coffee?']] },
+ { f:['Pila','ang','{}'], s:[['kape','','How much is the coffee?'],['tubig','','How much is the water?'],['kan-on','','How much is the rice?']] },
+ { f:['{}','nako','siya'], s:[['Magulang','','She is my older sister.'],['Manghod','','He is my younger brother.'],['Nanay','','She is my mother.'],['Tatay','','He is my father.']] },
+ { f:['Sa','{}','palihug'], s:[['tuo','','To the right, please.'],['wala','','To the left, please.'],['balay','','To the house, please.']] },
+ { f:['Nakaadto','na','ko','sa','{}'], s:[['Sugbo','','I have been to Cebu.'],['Bohol','','I have been to Bohol.'],['Siargao','','I have been to Siargao.'],['Davao','','I have been to Davao.']] },
+ { f:['Pwede','ko','{}'], s:[['mokaon diri','','May I eat here?'],['mouli','','May I go home?'],['moinom','','May I have a drink?']] },
+ { f:['Medyo','{}'], s:[['bugnaw','','It is a bit cold.'],['init','','It is a bit hot.'],['kapoy ko','','I am a bit tired.'],['gutom ko','','I am a bit hungry.']] },
+ { f:['{}','ko'], s:[['Taga-Pransya','','I am from France.'],['Magtutudlo','','I am a teacher.'],['Magtutudlo sa PE','','I am a PE teacher.']] },
+];
+const CEB_CONV = [
+ { t:'At the carenderia', after:8, turns:[
+   [['Maayong adlaw! Unsa imong gusto?','','Good day! What would you like?'], ['I want rice.',['Gusto','ko','og','kan-on']]],
+   [['Kape pud?','','Coffee too?'], ['Yes, two coffees.',['Oo','duha','ka','kape']]],
+   [['Sige. Kan-uman pesos.','','OK. Sixty pesos.'], ['Thank you.',['Salamat']]],
+   [['Amping!','','Take care!'], ['Thank you, take care!',['Salamat','amping']]]] },
+ { t:'A new friend', after:8, turns:[
+   [['Kumusta ka?','','How are you?'], ['I am fine. You?',['Maayo','ko','ikaw']]],
+   [['Maayo pud. Gusto ka og kape?','','Fine too. Do you want coffee?'], ['No, thank you.',['Dili','salamat']]],
+   [['Kanus-a ka mouli?','','When are you going home?'], ['Tomorrow.',['Ugma']]],
+   [['Amping!','','Take care!'], ['Thank you!',['Salamat']]]] },
+ { t:'In a jeepney', after:16, turns:[
+   [['Asa ka moadto?','','Where are you going?'], ['To Cebu, please.',['Sa','Sugbo','palihug']]],
+   [['Kahibalo ka mag-Bisaya?','','Can you speak Bisaya?'], ['Just a little.',['Gamay','ra']]],
+   [['Nakaadto ka na sa Siargao?','','Have you been to Siargao?'], ['Not yet.',['Wala','pa']]],
+   [['Naa na ta sa Sugbo!','','We are in Cebu!'], ['Stop here! Thank you.',['Lugar','lang','salamat']]]] },
+ { t:'Dinner with family', after:16, turns:[
+   [['Gutom ka?','','Are you hungry?'], ['I am a bit hungry.',['Medyo','gutom','ko']]],
+   [['Gusto ka og tubig?','','Would you like water?'], ['Yes, one bottle.',['Oo','usa','ka','botelya']]],
+   [['Mao ni akong nanay. Pila na imong edad?','','This is my mother. How old are you?'], ['Twenty-eight.',['Baynte','otso']]],
+   [['Unsa imong trabaho?','','What is your job?'], ['I am a PE teacher.',['Magtutudlo','ko','sa','PE']]]] },
+];
+const CEB_STORIES = [
+ { t:'Coffee time', after:8, lines:[
+   ['Gusto ko og kape.','','I like coffee.'],
+   ['Nikaon na ko og kan-on.','','I have already eaten rice.'],
+   ['Karon, gusto ko og duha ka kape.','','Now I want two coffees.'],
+   ['Unya, mouli ko.','','Later, I will go home.'],
+   ['Ugma, kape!','','Tomorrow, coffee!']],
+   qs:[['How many coffees does the writer want now?',['Two','One','Five']],['What has the writer already eaten?',['Rice','Nothing','Bread']]] },
+ { t:'Miss you', after:8, lines:[
+   ['Asa ka?','','Where are you?'],
+   ['Sa balay.','','At home.'],
+   ['Kanus-a ka mouli?','','When are you coming home?'],
+   ['Ugma.','','Tomorrow.'],
+   ['Gimingaw ko nimo, palangga!','','I miss you, darling!'],
+   ['Gihigugma ta ka. Amping!','','I love you. Take care!']],
+   qs:[['Where is the other person?',['At home','In Davao','At a café']],['When are they coming home?',['Tomorrow','Today','Yesterday']]] },
+ { t:'A rainy morning', after:16, lines:[
+   ['Alas otso na sa buntag.','','It is eight in the morning.'],
+   ['Nag-uwan karon, medyo bugnaw.','','It is raining now, a bit cold.'],
+   ['Gusto ko mopalit og kape.','','I want to buy coffee.'],
+   ['Dili layo. Musakay ko og jeep.','','It is not far. I take a jeepney.'],
+   ['Pila ang kape? Traynta pesos. Barato!','','How much is the coffee? Thirty pesos. Cheap!'],
+   ['Gusto ko og duha ka kape!','','I want two coffees!']],
+   qs:[['What is the weather like?',['Rainy and a bit cold','Hot','Sunny']],['How does the writer get there?',['By jeepney','On foot','By taxi']]] },
+ { t:'My older sister', after:16, lines:[
+   ['Baynte otso na ang edad sa akong magulang.','','My older sister is twenty-eight.'],
+   ['Magtutudlo siya sa Sugbo.','','She is a teacher in Cebu.'],
+   ['Nakaadto na siya sa Bohol.','','She has been to Bohol.'],
+   ['Wala pa siya makaadto sa Siargao.','','She has not been to Siargao yet.'],
+   ['Medyo kapoy siya karon.','','She is a bit tired today.'],
+   ['Gutom na siya!','','She is hungry now!']],
+   qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she not been yet?',['Siargao','Bohol','Cebu']]] },
+];
+// ================= talk practice: patterns, ear training, shadowing, conversations, daily mix =================
 const pyOf = t => (IT[t] && IT[t].py) || '';
 const doneN = () => S.done.length;
 function allDone(n) { for (let i = 0; i < n; i++) if (!S.done.includes(i)) return false; return true; }
 const doneLessons = () => S.done.filter(i => X.lessons[i]);
-const pats = () => X.han ? doneLessons().filter(i => ZH_PATS[i]) : [];
+// per-language practice data (the *_PATS, *_CONV and *_STORIES arrays live in src/talk.js)
+const PT = () => ({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS })[lang] || [];
+const CV = () => ({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV })[lang] || [];
+const ST = () => ({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES })[lang] || [];
+const pats = () => doneLessons().filter(i => PT()[i]);
 
 // a pattern: pick the fill that matches the English, then build the sentence with another fill
 function patSteps(li) {
-  const p = ZH_PATS[li]; if (!p) return [];
+  const p = PT()[li]; if (!p) return [];
   const a = Math.floor(Math.random() * p.s.length), b = (a + 1 + Math.floor(Math.random() * (p.s.length - 1))) % p.s.length;
   return [{ k: 'pattern', li, fi: a }, { k: 'build', en: p.s[b][2], tiles: p.f.map(t => t === '{}' ? p.s[b][0] : t) }];
 }
 function patSentence(p, f) {
-  return { hz: p.f.join('').replace('{}', f[0]), py: p.f.map(t => t === '{}' ? f[1] : pyOf(t)).join(' ') };
+  return { hz: p.f.join(X.han ? '' : ' ').replace('{}', f[0]), py: p.f.map(t => t === '{}' ? f[1] : pyOf(t)).join(' ') };
 }
 function earSteps(n) { return shuffle(doneLessons()).slice(0, n || 5).map(li => ({ k: 'ear', li })); }
 function mixSteps() {
@@ -2205,15 +2954,13 @@ function mixSteps() {
   if (hasAudio()) st.push(...earSteps(1));
   return shuffle(st);
 }
-const convOpen = () => ZH_CONV.map((c, i) => i).filter(i => allDone(ZH_CONV[i].after));
+const convOpen = () => CV().map((c, i) => i).filter(i => allDone(CV()[i].after));
 let LASTCONV = -1;
 function convSteps() {
   const open = convOpen(), pool = open.length > 1 ? open.filter(i => i !== LASTCONV) : open, sc = pick(pool);
-  LASTCONV = sc; Q_SP = speaker(pick(['f', 'm']));
-  return ZH_CONV[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
+  LASTCONV = sc;
+  return CV()[sc].turns.map((_, t) => ({ k: 'chat', sc, t }));
 }
-let Q_SP = null;
-const natural = sp => ({ r: 1 }); // close to real speed
 
 // ---- shadowing: hear a line, say it, record, compare ----
 let SH = null;
@@ -2268,15 +3015,15 @@ function pairMark(w, ok) {
 }
 
 function practiceHtml() {
-  const n = doneN(), au = hasAudio(), pn_ = pats().length, co = X.han ? convOpen().length : 0;
+  const n = doneN(), au = hasAudio(), pn_ = pats().length, co = convOpen().length;
   const tile = (act, on, title, sub) => `<button class="tile" data-act="${act}" ${on ? '' : 'disabled'}><strong>${title}</strong><span>${sub}</span></button>`;
   return `<h2>Talk practice</h2><section class="today">
     ${tile('mix', learned().length >= 8, 'Daily mix', learned().length >= 8 ? 'Weak words from every stop, plus patterns' : 'Opens after stop 2')}
-    ${X.han ? tile('pat', pn_, 'Patterns', pn_ ? `${pn_} sentence frames: swap a word, make a new sentence` : 'Opens after stop 1') : ''}
+    ${PT().length ? tile('pat', pn_, 'Patterns', pn_ ? `${pn_} sentence frames: swap a word, make a new sentence` : 'Opens after stop 1') : ''}
     ${tile('ear', n && au, 'Ear training', !au ? 'Needs a voice on this phone' : n ? 'Conversations at real speed, no text' : 'Opens after stop 1')}
     ${tile('shadow', n && au, 'Shadowing', !au ? 'Needs a voice on this phone' : n ? 'Say it with the voice, record, compare' : 'Opens after stop 1')}
-    ${X.han ? tile('story', storiesOpen().length, 'Stories', storiesOpen().length ? `${storiesOpen().length} short reads with only words you know` : 'Opens after stop 8') : ''}
-    ${X.han ? tile('chat', co, 'Conversations', co ? `${co} of ${ZH_CONV.length} open: reply to a local` : 'Opens after stop 8') : ''}
+    ${ST().length ? tile('story', storiesOpen().length, 'Stories', storiesOpen().length ? `${storiesOpen().length} short reads with only words you know` : 'Opens after stop 8') : ''}
+    ${CV().length ? tile('chat', co, 'Conversations', co ? `${co} of ${CV().length} open: reply to a local` : 'Opens after stop 8') : ''}
   </section>`;
 }
 
@@ -2285,14 +3032,14 @@ const tilePy = t => X.han ? (IT[t] ? IT[t].py : [...t].filter(isHan).map(ch => I
 const mkSent = (en, tiles) => ({ sid: tiles.join('|'), en, tiles, hz: tiles.join(X.han ? '' : ' '), py: tiles.map(tilePy).filter(Boolean).join(' ') });
 function lessonSents(li) {
   const L = X.lessons[li], out = L.builds.map(b => mkSent(b[0], b[1]));
-  const p = X.han && ZH_PATS[li]; if (p) p.s.forEach(f => out.push(mkSent(f[2], p.f.map(t => t === '{}' ? f[0] : t))));
+  const p = PT()[li]; if (p) p.s.forEach(f => out.push(mkSent(f[2], p.f.map(t => t === '{}' ? f[0] : t))));
   return out;
 }
-const convSents = sc => ZH_CONV[sc].turns.map(t => mkSent(t[1][0], t[1][1]));
+const convSents = sc => CV()[sc].turns.map(t => mkSent(t[1][0], t[1][1]));
 function sentAll() {
   const m = {};
   doneLessons().forEach(li => lessonSents(li).forEach(x => m[x.sid] = x));
-  if (X.han) convOpen().forEach(sc => convSents(sc).forEach(x => m[x.sid] = x));
+  convOpen().forEach(sc => convSents(sc).forEach(x => m[x.sid] = x));
   return m;
 }
 function addSents(list) { S.sent = S.sent || {}; list.forEach(x => { if (!S.sent[x.sid]) S.sent[x.sid] = grade(null, true, today()); }); }
@@ -2308,47 +3055,21 @@ function sentSteps(sids) {
 }
 
 // ---- stories: short reads that use only words from the stops ----
-const ZH_STORIES = [
- { t:'Tea or water?', after:8, lines:[
-   ['她是我朋友。','tā shì wǒ péng you','She is my friend.'],
-   ['她是中国人。','tā shì zhōng guó rén','She is Chinese.'],
-   ['她很喜欢喝茶。','tā hěn xǐ huan hē chá','She really likes drinking tea.'],
-   ['我也喜欢喝茶。','wǒ yě xǐ huan hē chá','I like drinking tea too.'],
-   ['这个茶多少钱？','zhè ge chá duō shao qián','How much is this tea?'],
-   ['五十块。','wǔ shí kuài','Fifty kuai.'],
-   ['太贵了！我们不要。','tài guì le wǒ men bú yào','Too expensive! We do not want it.'],
-   ['我们喝水。','wǒ men hē shuǐ','We drink water.']],
-   qs:[['Who likes tea?',['Both of them','Only her','Nobody']],['What do they drink in the end?',['Water','Tea','Nothing']]] },
- { t:'Dinner for six', after:8, lines:[
-   ['我们几个人？','wǒ men jǐ gè rén','How many of us are there?'],
-   ['我们六个人。','wǒ men liù gè rén','There are six of us.'],
-   ['我要吃饭，也要喝水。','wǒ yào chī fàn yě yào hē shuǐ','I want to eat, and I want water too.'],
-   ['她不吃饭，她要喝茶。','tā bù chī fàn tā yào hē chá','She is not eating, she wants tea.'],
-   ['这个多少钱？','zhè ge duō shao qián','How much is this?'],
-   ['八十块。不贵！','bā shí kuài bú guì','Eighty kuai. Not expensive!']],
-   qs:[['How many people are eating?',['Six','Eight','Ten']],['What does she want?',['Tea','Rice','Water']]] },
- { t:'A cold day in Harbin', after:16, lines:[
-   ['今天星期六。','jīn tiān xīng qī liù','Today is Saturday.'],
-   ['天气很冷。','tiān qì hěn lěng','The weather is very cold.'],
-   ['现在八点半。','xiàn zài bā diǎn bàn','It is half past eight now.'],
-   ['我想去喝茶。','wǒ xiǎng qù hē chá','I would like to go and drink tea.'],
-   ['我朋友在酒店。','wǒ péng you zài jiǔ diàn','My friend is at the hotel.'],
-   ['酒店不远，我坐出租车去。','jiǔ diàn bù yuǎn wǒ zuò chū zū chē qù','The hotel is not far, I take a taxi.'],
-   ['我们喝了两杯茶。','wǒ men hē le liǎng bēi chá','We drank two cups of tea.'],
-   ['一共四十块，不贵。','yí gòng sì shí kuài bú guì','Forty kuai altogether, not expensive.']],
-   qs:[['What is the weather like?',['Cold','Hot','Nice']],['How does he get to the hotel?',['By taxi','By metro','On foot']]] },
- { t:'My older sister', after:16, lines:[
-   ['我姐姐二十八岁。','wǒ jiě jie èr shí bā suì','My older sister is twenty-eight.'],
-   ['她会说一点中文。','tā huì shuō yì diǎn zhōng wén','She can speak a little Chinese.'],
-   ['她去过北京，没去过上海。','tā qù guo běi jīng méi qù guo shàng hǎi','She has been to Beijing, but never to Shanghai.'],
-   ['她昨天来青岛了。','tā zuó tiān lái qīng dǎo le','She came to Qingdao yesterday.'],
-   ['她有点累，也有点饿。','tā yǒu diǎn lèi yě yǒu diǎn è','She is a bit tired and a bit hungry.'],
-   ['我们现在去吃饭。','wǒ men xiàn zài qù chī fàn','We are going to eat now.']],
-   qs:[['How old is the sister?',['28','18','8']],['Where has she never been?',['Shanghai','Beijing','Qingdao']]] },
-];
-const storiesOpen = () => ZH_STORIES.map((x, i) => i).filter(i => allDone(ZH_STORIES[i].after));
+const storiesOpen = () => ST().map((x, i) => i).filter(i => allDone(ST()[i].after));
 // split a line into known words (longest match) so each can be tapped for its meaning
 function segLine(hz, py) {
+  if (!X.han) { // whole words, longest known phrase first (up to 3 words), case and punctuation ignored
+    const tok = hz.split(/\s+/), key = t => t.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, ''), find = w => IT[w] ? w : Object.keys(IT).find(k => k.toLowerCase() === w);
+    let out = '', i = 0;
+    while (i < tok.length) {
+      let n = Math.min(3, tok.length - i), hit = null;
+      for (; n > 0; n--) if ((hit = find(tok.slice(i, i + n).map(key).join(' ')))) break;
+      const m = Math.max(n, 1), part = tok.slice(i, i + m).join(' ');
+      out += (hit ? `<span class="wseg" data-w="${esc(hit)}" data-p="">${txt(part)}</span>` : txt(part)) + ' ';
+      i += m;
+    }
+    return out;
+  }
   const syl = py.split(' '); let k = 0, i = 0, out = ''; const ch = [...hz], kc = knownChars();
   while (i < ch.length) {
     if (!isHan(ch[i])) { out += `<span class="rb"><i>&nbsp;</i><b>${ch[i]}</b></span>`; i++; continue; }
@@ -2360,20 +3081,19 @@ function segLine(hz, py) {
   return `<span class="ruby">${out}</span>`;
 }
 function story() {
-  const open = storiesOpen(), seen = S.stories || {}, si = open.slice().sort((a, b) => (seen[a] || 0) - (seen[b] || 0))[0], T = ZH_STORIES[si];
+  const open = storiesOpen(), seen = S.stories || {}, si = open.slice().sort((a, b) => (seen[a] || 0) - (seen[b] || 0))[0], T = ST()[si];
   view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
-  const sp = speaker('f');
   app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button></div>
     <div class="stack"><h1>${esc(T.t)}</h1><p class="muted">Tap a word for its meaning, a line's 🔊 to hear it. Try to understand before you open the English.</p>
     <div class="row"><button class="btn" id="all">🔊 Play the whole story</button></div>
     <div class="card story">${T.lines.map(l => `<p>${segLine(l[0], l[1])} <button class="btn quiet" data-say="${esc(l[0])}" aria-label="Hear this line">🔊</button><br><small class="muted en" hidden>${esc(l[2])}</small></p>`).join('')}</div>
     <div class="row"><button class="btn quiet" id="ens">Show the English</button><button class="btn primary" id="qs">Questions</button></div></div>`;
-  $('#all').onclick = () => say(T.lines.map(l => l[0]), T.lines.map(() => sp));
+  $('#all').onclick = () => say(T.lines.map(l => l[0]));
   $('#ens').onclick = () => app.querySelectorAll('.en').forEach(e => e.hidden = !e.hidden);
   app.querySelector('.story').addEventListener('click', e => {
     const g = e.target.closest(".wseg"); if (!g) return;
     app.querySelectorAll('.wseg.on').forEach(x => x.classList.remove('on')); g.classList.add('on');
-    const it = IT[g.dataset.w], gl = { e: '📖', n: `${g.dataset.w} ${g.dataset.p}${it ? ': ' + it.en : ''}`, g: 'f', k: 0 };
+    const it = IT[g.dataset.w], gl = { e: '📖', n: `${g.dataset.w}${g.dataset.p ? ' ' + g.dataset.p : ''}${it ? ': ' + it.en : ''}`, g: 'f', k: 0 };
     say(g.dataset.w, gl); setTimeout(() => showWho(gl), 0); // the gloss rides on the speaker label
   });
   $('#qs').onclick = () => { start('story', T.qs.map(q => ({ k: 'storyq', q }))); Q.story = si; };
@@ -2566,7 +3286,7 @@ function lessonSteps(L) {
   });
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
-  if (X.han) st.push(...patSteps(X.lessons.indexOf(L)));
+  st.push(...patSteps(X.lessons.indexOf(L)));
   st.push({ k: 'dialog', li: X.lessons.indexOf(L) });
   L.builds.forEach(b => st.push({ k: 'build', en: b[0], tiles: b[1] }));
   return st;
@@ -2719,7 +3439,7 @@ const STEP = {
       <div class="card">${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div>${txt(l[1], l[2])}</div><span class="en" hidden>${l[3]}</span></div>`).join('')}
         <div class="row">${hasAudio() ? `<button class="btn" id="play">Play the conversation</button>` : ''}</div></div>
       <p class="prompt">${D.q}</p>`;
-    if (hasAudio()) { const a = speaker('f'), b = speaker('m'), whos = D.lines.map(l => l[0] === 'B' ? b : a); $('#play').onclick = () => say(all, whos); }
+    if (hasAudio()) $('#play').onclick = () => say(all);
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.querySelectorAll('.en').forEach(e => e.hidden = false); answer(ok, st); });
   },
   storyq(st, el) {
@@ -2743,29 +3463,28 @@ const STEP = {
     };
   },
   pattern(st, el) {
-    const p = ZH_PATS[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
+    const p = PT()[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
     el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
       <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
     choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
   },
   ear(st, el) {
     const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
-    const a = natural(speaker('f')), b = natural(speaker('m')), whos = D.lines.map(l => l[0] === 'B' ? b : a);
     el.innerHTML = `<p class="prompt">Real speed, no text. Listen as many times as you need.</p>
       <div class="row"><button class="btn primary" id="play">Play</button><button class="btn quiet" id="slow">Slower</button></div>
       <div class="card" id="tr" hidden>${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div data-say="${esc(l[1])}" style="cursor:pointer">${txt(l[1], l[2])}</div><span class="en">${l[3]}</span></div>`).join('')}</div>
       <p class="prompt">${D.q}</p>`;
-    $('#play').onclick = () => say(all, whos);
-    $('#slow').onclick = () => say(all, whos.map(w => Object.assign({}, w, { r: 0.75 })));
-    say(all, whos);
+    $('#play').onclick = () => say(all, { r: 1 });
+    $('#slow').onclick = () => say(all, { r: 0.75 });
+    say(all, { r: 1 });
     choices(el, opts.map(o => `<span>${o}</span>`), k => opts[k] === D.opts[0], ok => { el.append($('#tr')); $('#tr').hidden = false; answer(ok, st, 'Tap a line in the transcript to hear it again.'); });
   },
   chat(st, el) {
-    const C = ZH_CONV[st.sc], T = C.turns, them = T[st.t][0];
-    const bub = (l, me) => me ? `<div class="bub me han">${esc(l[1].join(''))}</div>`
+    const C = CV()[st.sc], T = C.turns, them = T[st.t][0];
+    const bub = (l, me) => me ? `<div class="bub me${X.han ? ' han' : ''}">${esc(l[1].join(X.han ? '' : ' '))}</div>`
       : `<button class="bub" data-say="${esc(l[0])}"><span>${txt(l[0], l[1])}</span><small class="muted">${esc(l[2])}</small></button>`;
     el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep"></div>`;
-    if (Q_SP) say(them[0], Q_SP);
+    say(them[0]);
     const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
   },
   build(st, el) {
@@ -2938,10 +3657,6 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', shuffle(reviewSteps(due()).concat(sentSteps(dueS()))));
-  else if (act === 'vtest') { const v = voices[+a.dataset.i]; if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(X.hello + '，' + (X.han ? '我很好，谢谢。' : '')); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.speak(u); } }
-  else if (act === 'vset') { const v = voices[+a.dataset.i]; P.vmap = P.vmap || {}; const m = P.vmap[lang] = P.vmap[lang] || {}; m[a.dataset.role] = m[a.dataset.role] === v.name ? '' : v.name; save(); render(); const d = $('details.card'); if (d) d.open = true; }
-  else if (act === 'vreset') { if (P.vmap) delete P.vmap[lang]; save(); render(); }
-  else if (act === 'voice') { P.voice = a.dataset.v; save(); render(); say(X.hello); }
   else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); render(); }
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
   else if (act === 'gym') gym();
