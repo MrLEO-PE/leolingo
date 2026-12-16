@@ -30,6 +30,7 @@ CSS = """
 .gl{display:flex;flex-wrap:wrap;gap:6px 10px;padding:6px 2px 10px}.gl span{display:inline-flex;flex-direction:column;align-items:center;min-width:2em}
 .gl b{font:600 1.15rem/1.2 var(--display)}.gl b.han{font:500 1.5rem/1.2 var(--han)}.gl i{font:400 .8rem var(--body);font-style:normal;color:var(--muted)}.gl small{font:400 .8rem var(--body);color:var(--seal)}
 input.pin.wide{max-width:none}
+#dtq{flex:1;width:100%;font:1rem/1.4 var(--body);padding:10px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--ink);resize:vertical;min-height:52px}.dtrow{flex-wrap:nowrap;align-items:stretch}.dtby{margin:0 0 6px;font-size:.75rem}
 #show{position:fixed;inset:0;z-index:9;background:var(--paper);display:grid;place-items:center;padding:24px;text-align:center;overflow:auto}
 #show .in{display:grid;gap:22px;justify-items:center;max-width:720px;width:100%}
 #show .en{color:var(--muted);font-size:1.1rem}
