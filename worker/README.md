@@ -6,4 +6,5 @@
 4. Copy the worker address (https://something.workers.dev) and put it in src/translate.js as WORKER, build, push.
 
 If translations stop, check which model names your key can use in AI Studio and set a plain variable GEMINI_MODELS (comma separated, for example gemini-flash-latest) on the worker.
+Backup: add a secret GROQ_API_KEY (console.groq.com > API Keys, free, no card). Groq is tried when Gemini fails.
 Optional: add a secret ANTHROPIC_API_KEY and Claude is tried before Gemini (paid).

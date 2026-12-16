@@ -6,6 +6,8 @@ const ALLOWED = ['https://mrleo-pe.github.io']; // shortcut: add a domain here i
 const CLAUDE = 'claude-sonnet-5-5';
 // shortcut: Google's -latest aliases so a retired model name cannot break it; the first one that answers wins. Override with the variable GEMINI_MODELS (comma separated).
 const GEMINI = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+// Backup when Gemini hits its free limit: Groq (free, no card; secret GROQ_API_KEY from console.groq.com). Override with GROQ_MODELS.
+const GROQ = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
 
 export default {
   async fetch(req, env) {
@@ -40,6 +42,12 @@ ${src}`;
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 1500 } }) });
       if (!r.ok) throw new Error(model + ' ' + r.status);
       return out(parse(((await r.json()).candidates?.[0]?.content?.parts || []).map(c => c.text || '').join(''), 'Gemini'));
+    } catch (e) { errs.push(String(e.message || e)); }
+    if (env.GROQ_API_KEY) for (const model of (env.GROQ_MODELS ? env.GROQ_MODELS.split(',') : GROQ).map(x => x.trim())) try {
+      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'authorization': 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 1500, messages: [{ role: 'user', content: prompt }] }) });
+      if (!r.ok) throw new Error(model + ' ' + r.status);
+      return out(parse((await r.json()).choices?.[0]?.message?.content, 'Groq'));
     } catch (e) { errs.push(String(e.message || e)); }
     return out({ error: errs.join('; ') || 'no key set' }, 502);
   },
