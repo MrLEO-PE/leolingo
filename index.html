@@ -1603,8 +1603,8 @@ const unent = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&am
 // so check the answer is in the target language and differs from the input, else take the next good match, machine translation first
 const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (to === 'zh-CN' ? /[一-鿿]/.test(t) : to === 'en' ? !/[一-鿿]/.test(t) : true);
 // every web request has a time limit, so a hanging service cannot freeze the chat
-const tfetch = (u, ms = 7000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  return fetch(u, { signal: c.signal }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+const tfetch = (u, ms = 7000, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  return fetch(u, { ...init, signal: c.signal }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .catch(e => { throw new Error(e && e.name === 'AbortError' ? 'timeout' : e && e.message || 'failed'); }).finally(() => clearTimeout(t)); };
 const mmGet = (q, pair) => tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + pair).then(d => {
   const to = pair.split('|')[1], top = d && +d.responseStatus === 200 && unent(String(d.responseData.translatedText || '')).trim();
@@ -1731,8 +1731,20 @@ ${src}`, { modelTier: 'quick', cache: false });
 }
 // offline guess when no service can say which language was typed: mostly known words of this language, or English
 const dtGuess = q => { const t = norm(q).split(/\s+/).filter(Boolean), m = rIndex(); return t.length && t.filter(w => m.has(w)).length * 2 >= t.length ? lang : 'en'; };
+// Claude on the website, through the small worker in worker/ that holds the API key; '' until it is deployed
+const WORKER = '';
+async function dtClaude(src, from) {
+  const ctx = dtHist().slice(-4).map(h => ({ from: h.from === 'en' ? 'en' : lang, src: h.src, out: h.out }));
+  const r = await tfetch(WORKER, 20000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ src, from, lang, ctx }) });
+  const f = r.from === 'en' ? 'en' : lang;
+  if (!mmOk(r.translation, src, f === 'en' ? GT[lang] : 'en')) throw new Error('Claude: wrong language');
+  let py = r.pinyin || '';
+  if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.translation : src)].map(zPy).filter(Boolean).join(' '); }
+  return { from: f, out: r.translation, py: X.han ? py : '', by: 'Claude' };
+}
 async function dtWeb(src, from) { // Google (with retries and its second address), then MyMemory; the bubble says why Google failed
   const why = []; let f = from, det = null;
+  if (WORKER) { try { return await dtClaude(src, from); } catch (e) { why.push(e.message === 'timeout' ? 'Claude: timeout' : 'Claude: ' + e.message); } }
   if (!f) { // typed text, language unknown: let Google detect it
     det = await gtGet(src, 'auto', 'en').catch(() => gt2Get(src, 'auto', 'en')).catch(() => null);
     f = det && det.from ? (/^en/.test(det.from) ? 'en' : lang) : dtGuess(src);
