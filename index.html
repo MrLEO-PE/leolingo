@@ -1735,7 +1735,7 @@ const dtGuess = q => { const t = norm(q).split(/\s+/).filter(Boolean), m = rInde
 const WORKER = 'https://cold-frost-42a3.mrleodance.workers.dev/';
 async function dtClaude(src, from) {
   const ctx = dtHist().slice(-4).map(h => ({ from: h.from === 'en' ? 'en' : lang, src: h.src, out: h.out }));
-  const r = await tfetch(WORKER, 20000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ src, from, lang, ctx }) });
+  const r = await tfetch(WORKER, 22000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ src, from, lang, ctx }) });
   const f = r.from === 'en' ? 'en' : lang;
   if (!mmOk(r.translation, src, f === 'en' ? GT[lang] : 'en')) throw new Error('AI: wrong language');
   let py = r.pinyin || '';

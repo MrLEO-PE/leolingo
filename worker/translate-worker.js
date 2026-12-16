@@ -30,25 +30,28 @@ ${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`;
     const parse = (t, by) => { const m = String(t || '').match(/\{[\s\S]*\}/); const j = JSON.parse(m[0]); if (!j.translation) throw 0;
       return { from: j.from === 'en' ? 'en' : b.lang, translation: String(j.translation), pinyin: String(j.pinyin || ''), by }; };
-    const errs = [];
+    const errs = [], t0 = Date.now(), left = () => 17000 - (Date.now() - t0); // the app waits 22 s, so stop trying in time
+    const call = (u, o, ms) => fetch(u, { ...o, signal: AbortSignal.timeout(Math.max(1000, Math.min(ms, left()))) });
     if (env.ANTHROPIC_API_KEY) try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: CLAUDE, max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) });
+      const r = await call('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: CLAUDE, max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) }, 9000);
       if (!r.ok) throw new Error('claude ' + r.status);
       return out(parse(((await r.json()).content || []).map(c => c.text || '').join(''), 'Claude'));
-    } catch (e) { errs.push(String(e.message || e)); }
-    if (env.GEMINI_API_KEY) for (const model of (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(',') : GEMINI).map(x => x.trim())) try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 1500 } }) });
+    } catch (e) { errs.push(e && e.name === 'TimeoutError' ? 'timeout' : String(e && e.message || e)); }
+    if (env.GEMINI_API_KEY) for (const model of (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(',') : GEMINI)
+      .map(x => x.trim())) if (left() > 1500) try {
+      const r = await call(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 1500 } }) }, 7000);
       if (!r.ok) throw new Error(model + ' ' + r.status);
       return out(parse(((await r.json()).candidates?.[0]?.content?.parts || []).map(c => c.text || '').join(''), 'Gemini'));
-    } catch (e) { errs.push(String(e.message || e)); }
-    if (env.GROQ_API_KEY) for (const model of (env.GROQ_MODELS ? env.GROQ_MODELS.split(',') : GROQ).map(x => x.trim())) try {
-      const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'authorization': 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 1500, messages: [{ role: 'user', content: prompt }] }) });
+    } catch (e) { if (e && e.name === 'TimeoutError') { errs.push(model + ' timeout'); break; } errs.push(String(e && e.message || e)); }
+    if (env.GROQ_API_KEY) for (const model of (env.GROQ_MODELS ? env.GROQ_MODELS.split(',') : GROQ)
+      .map(x => x.trim())) if (left() > 1500) try {
+      const r = await call('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'authorization': 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 1500, messages: [{ role: 'user', content: prompt }], ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}) }) }, 6000);
       if (!r.ok) throw new Error(model + ' ' + r.status);
       return out(parse((await r.json()).choices?.[0]?.message?.content, 'Groq'));
-    } catch (e) { errs.push(String(e.message || e)); }
+    } catch (e) { if (e && e.name === 'TimeoutError') { errs.push(model + ' timeout'); break; } errs.push(String(e && e.message || e)); }
     return out({ error: errs.join('; ') || 'no key set' }, 502);
   },
 };
