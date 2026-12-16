@@ -1,8 +1,11 @@
-// Cloudflare Worker: Claude translator for Leolingo's website. The API key lives only here, as the secret ANTHROPIC_API_KEY.
+// Cloudflare Worker: AI translator for Leolingo's website. Free: Gemini (secret GEMINI_API_KEY, key from aistudio.google.com).
+// Optional: if ANTHROPIC_API_KEY is also set, Claude is tried first. Keys live only here, never in the website.
 // The worker builds the prompt itself, so it cannot be used as a general Claude proxy. Only the Leolingo site may call it.
 const NAMES = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)' };
 const ALLOWED = ['https://mrleo-pe.github.io']; // shortcut: add a domain here if the site moves
-const MODEL = 'claude-sonnet-5-5';
+const CLAUDE = 'claude-sonnet-5-5';
+// shortcut: Google's -latest aliases so a retired model name cannot break it; the first one that answers wins. Override with the variable GEMINI_MODELS (comma separated).
+const GEMINI = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 
 export default {
   async fetch(req, env) {
@@ -23,12 +26,21 @@ Translate the meaning the way a native speaker would say it, with the same tone 
 Reply as JSON only: {"from": "en" or "${b.lang}" (the language of the new text), "translation": "...", "pinyin": "${b.lang === 'zh' ? 'pinyin with tone marks for the Chinese side, whichever side it is' : ''}"}
 ${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`;
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) });
-    if (!r.ok) return out({ error: 'upstream ' + r.status }, 502);
-    const t = ((await r.json()).content || []).map(c => c.text || '').join(''), m = t.match(/\{[\s\S]*\}/);
-    try { const j = JSON.parse(m[0]); if (!j.translation) throw 0; return out({ from: j.from === 'en' ? 'en' : b.lang, translation: String(j.translation), pinyin: String(j.pinyin || '') }); }
-    catch (e) { return out({ error: 'bad answer' }, 502); }
+    const parse = (t, by) => { const m = String(t || '').match(/\{[\s\S]*\}/); const j = JSON.parse(m[0]); if (!j.translation) throw 0;
+      return { from: j.from === 'en' ? 'en' : b.lang, translation: String(j.translation), pinyin: String(j.pinyin || ''), by }; };
+    const errs = [];
+    if (env.ANTHROPIC_API_KEY) try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: CLAUDE, max_tokens: 500, messages: [{ role: 'user', content: prompt }] }) });
+      if (!r.ok) throw new Error('claude ' + r.status);
+      return out(parse(((await r.json()).content || []).map(c => c.text || '').join(''), 'Claude'));
+    } catch (e) { errs.push(String(e.message || e)); }
+    if (env.GEMINI_API_KEY) for (const model of (env.GEMINI_MODELS ? env.GEMINI_MODELS.split(',') : GEMINI).map(x => x.trim())) try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 1500 } }) });
+      if (!r.ok) throw new Error(model + ' ' + r.status);
+      return out(parse(((await r.json()).candidates?.[0]?.content?.parts || []).map(c => c.text || '').join(''), 'Gemini'));
+    } catch (e) { errs.push(String(e.message || e)); }
+    return out({ error: errs.join('; ') || 'no key set' }, 502);
   },
 };

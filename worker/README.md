@@ -1,6 +1,9 @@
-# Claude translator for the Leolingo website
+# Free AI translator for the Leolingo website (Gemini)
 
-1. Anthropic Console (console.anthropic.com): create an API key, and under Limits set a monthly spend limit (for example 5 USD).
-2. Cloudflare (dash.cloudflare.com, free): Workers & Pages > Create > Hello World > Deploy, then Edit code, paste translate-worker.js, Deploy.
-3. In the worker: Settings > Variables and secrets > Add > type Secret, name ANTHROPIC_API_KEY, value = your key. Deploy again.
+1. Google AI Studio (aistudio.google.com, sign in with a Google account): Get API key > Create API key. The free tier needs no card. Keep it private.
+2. Cloudflare (dash.cloudflare.com, free account): Workers & Pages > Create > Hello World > Deploy > Edit code, paste translate-worker.js, Deploy.
+3. In the worker: Settings > Variables and secrets > Add > type Secret, name GEMINI_API_KEY, value = your key. Deploy again.
 4. Copy the worker address (https://something.workers.dev) and put it in src/translate.js as WORKER, build, push.
+
+If translations stop, check which model names your key can use in AI Studio and set a plain variable GEMINI_MODELS (comma separated, for example gemini-flash-latest) on the worker.
+Optional: add a secret ANTHROPIC_API_KEY and Claude is tried before Gemini (paid).
