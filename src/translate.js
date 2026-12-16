@@ -141,91 +141,140 @@ function fillNum() {
   const w = BIG[lang](n), py = X.han ? hanPyStr(w) : '';
   out.innerHTML = trRow({ w, en: n.toLocaleString('en'), py });
 }
-// ---- direct translator (from Leo's DIRECT TRANSLATOR project): whole sentences both ways, history per language ----
-// Claude translates inside the Claude artifact (capability sample); elsewhere (GitHub Pages, offline file) MyMemory does.
-const DT = { sample: null, dict: null, on: false, dir: 'auto' };
+// ---- direct translator (from Leo's DIRECT TRANSLATOR project): a two-person chat, one mic button per language ----
+// Translation: Claude inside the Claude artifact (capability sample), MyMemory elsewhere (GitHub Pages, offline file).
+// Listening: the browser's own speech recognition, set to the button's language (GitHub Pages: Chrome, Safari);
+// inside the artifact the frame blocks the mic, so the dictation capability is used (Chromium tabs, desktop app only).
+const DT = { sample: null, dict: null, on: false, from: 'en', buf: '', dir: 'auto', stop: null };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const DTN = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)' };
 if (window.claude && claude.use) {
   claude.use('sample').then(s => { DT.sample = s; }).catch(() => {});
-  claude.use('dictation').then(d => { if (!d) return; DT.dict = d; const m = $('#dtmic'); if (m) m.hidden = false;
-    d.onPartial(({ text }) => { const g = $('#dtmsg'); if (g) g.textContent = text; });
-    d.onFinal(({ text }) => { const q = $('#dtq'); if (q) q.value = (q.value + ' ' + text).trim(); const g = $('#dtmsg'); if (g) g.textContent = ''; });
-    d.onState(({ state }) => { DT.on = state === 'listening'; const m = $('#dtmic'); if (m) m.classList.toggle('primary', DT.on);
-      const q = $('#dtq'); if (!DT.on && q && q.value.trim()) dtGo(); });
+  claude.use('dictation').then(d => { if (!d) return; DT.dict = d; dtBtns();
+    d.onPartial(({ text }) => dtLive((DT.buf + ' ' + text).trim()));
+    d.onFinal(({ text }) => { DT.buf = (DT.buf + ' ' + text).trim(); dtLive(DT.buf); });
+    d.onState(({ state }) => { DT.on = state === 'listening'; dtBtns();
+      if (!DT.on) { const t = DT.buf.trim(); DT.buf = ''; t ? dtSend(t, DT.from) : dtLive(null); } });
   }).catch(() => {});
 }
 const dtKey = () => 'leolingo-direct-' + lang;
 const dtHist = () => { try { return JSON.parse(localStorage.getItem(dtKey())) || []; } catch (e) { return []; } };
 const dtSave = h => { try { localStorage.setItem(dtKey(), JSON.stringify(h.slice(-50))); } catch (e) {} };
 const VI_LET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
-// 'en', lang, or '' (let Claude decide: Indonesian, Tagalog and Bisaya look like English to a simple test)
+// typed text: 'en', lang, or '' (let Claude decide: Indonesian, Tagalog and Bisaya look like English to a simple test)
 const dtFrom = s => DT.dir !== 'auto' ? DT.dir : X.han ? ([...s].some(isHan) ? lang : 'en') : lang === 'vi' && VI_LET.test(s) ? 'vi' : DT.sample ? '' : 'en';
-const dtLabel = () => DT.dir === 'auto' ? 'Auto' : DT.dir === 'en' ? 'English → ' + X.short : X.short + ' → English';
+const dtLabel = () => DT.dir === 'auto' ? 'Typing: auto' : DT.dir === 'en' ? 'Typing: English' : 'Typing: ' + X.short;
 const sayEn = t => { if (!hasSynth) return; if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; speechSynthesis.speak(u); };
+// mic button labels in the speaker's own language: [tap to speak, stop]; need a native check
+const TAP = { en: ['Tap to speak', 'Stop'], id: ['Ketuk untuk bicara', 'Berhenti'], vi: ['Chạm để nói', 'Dừng'], zh: ['点击说话', '停止'], tl: ['Pindutin para magsalita', 'Ihinto'], ceb: ['Pinduta aron mosulti', 'Hunong'] };
+const dtMic = () => !!(DT.dict || SR);
 async function dtAsk(src, from) {
   if (DT.sample) {
-    const L = DTN[lang], task = from === 'en' ? `Translate the text from English into natural spoken ${L}.` : from ? `Translate the text from ${L} into natural spoken English.`
-      : `If the text is English, translate it into natural spoken ${L}. Otherwise it is ${L}: translate it into natural spoken English.`;
-    const r = await DT.sample.json(`You are a live conversation interpreter between English and ${L}.
-${task}
+    const L = DTN[lang], task = from === 'en' ? `Translate the new text from English into natural spoken ${L}.` : from ? `Translate the new text from ${L} into natural spoken English.`
+      : `If the new text is English, translate it into natural spoken ${L}. Otherwise it is ${L}: translate it into natural spoken English.`;
+    const ctx = dtHist().slice(-4).map(h => `${h.from === 'en' ? 'English speaker' : L + ' speaker'}: ${h.src} (= ${h.out})`).join('\n');
+    const r = await DT.sample.json(`You are a live interpreter in a face-to-face conversation between an English speaker and a ${L} speaker.
+${task} It may come from speech recognition: fix obvious recognition slips silently.
 Keep the tone and meaning; do not explain or add anything.
-Reply as JSON only: {"from": "en" or "${lang}" (the language of the text below), "translation": "...", "pinyin": "${X.han ? 'pinyin with tone marks for the Chinese side, whichever side it is' : ''}"}
-Text:
+Reply as JSON only: {"from": "en" or "${lang}" (the language of the new text), "translation": "...", "pinyin": "${X.han ? 'pinyin with tone marks for the Chinese side, whichever side it is' : ''}"}
+${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`, { modelTier: 'quick', cache: false });
     return { from: r.from === 'en' ? 'en' : lang, out: String(r.translation || '').trim(), py: X.han ? String(r.pinyin || '') : '', by: 'Claude' };
   }
   const f = from || 'en', out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
+  if (X.han && !ZH) await loadZH().catch(() => {});
   const zh = f === 'en' ? out : src;
   return { from: f, out, py: X.han && ZH ? [...zh].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory' };
 }
-function dtFill() {
-  const box = $('#dth'); if (!box) return;
-  // each turn becomes a normal Translate row: tap to hear, word by word, star, Show
-  box.innerHTML = dtHist().slice().reverse().map(h => trRow(h.from === 'en' ? { w: h.out, en: h.src, py: h.py } : { w: h.src, en: h.out, py: h.py })
-    + (h.by === 'MyMemory' ? '<p class="say dtby">Machine translation (MyMemory), may be wrong.</p>' : '')).join('');
-  $('#dtclr').hidden = !box.innerHTML;
+// a bubble: English speaker on the right, the other person on the left; the translation is big, the original small
+function dtBub(h, i) {
+  const me = h.from === 'en', han = X.han ? ' class="han"' : '', star = me ? { w: h.out, en: h.src, py: h.py } : { w: h.src, en: h.out, py: h.py };
+  return `<div class="bub ${me ? 'me' : 'them'}"><small${me ? '' : han}>${esc(h.src)}</small>${!me && h.py ? `<i>${esc(h.py)}</i>` : ''}
+    <b${me ? han : ''}>${esc(h.out)}</b>${me && h.py ? `<i>${esc(h.py)}</i>` : ''}
+    <span class="bact"><button class="btn quiet play" data-dtp="${i}" aria-label="Play">&#128266;</button><button class="btn quiet play star" data-star="${esc(JSON.stringify(star))}" aria-label="Save as a card">${isSaved(star.w) ? '★' : '☆'}</button>${h.by === 'MyMemory' ? '<em>machine translation, may be wrong</em>' : ''}</span></div>`;
 }
-async function dtGo() {
-  const q = $('#dtq'), msg = $('#dtmsg'), go = $('#dtgo'), src = q.value.trim(); if (!src || go.disabled) return;
-  if (!DT.sample && !navigator.onLine) { msg.textContent = 'No connection: the direct translator needs internet. The search below still works offline.'; return; }
-  go.disabled = true; msg.textContent = 'Translating…';
+function dtFill(scroll) {
+  const box = $('#dth'); if (!box) return;
+  const h = dtHist();
+  box.innerHTML = h.length ? h.map(dtBub).join('') : `<p class="say">Tap your button and speak. Each person speaks in turn: the translation appears here and is read aloud.</p>`;
+  $('#dtclr').hidden = !h.length;
+  if (scroll) dtEnd();
+}
+const dtEnd = () => { const l = $('#dth') && $('#dth').lastElementChild; if (l) l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+function dtLive(t, wait) { // what is being heard (or translated) right now, as a dashed bubble
+  let el = $('#dtlive'); if (!$('#dth')) return;
+  if (t == null) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'dtlive'; $('#dth').append(el); }
+  el.className = 'bub live ' + (DT.from === 'en' ? 'me' : 'them'); el.textContent = t + (wait ? '  …' : ''); dtEnd();
+}
+function dtBtns() {
+  document.querySelectorAll('[data-dtmic]').forEach(b => { b.hidden = !dtMic(); const on = DT.on && DT.from === b.dataset.dtmic;
+    b.classList.toggle('on', on); b.lastElementChild.textContent = (b.dataset.dtmic === 'en' ? TAP.en : TAP[lang])[on ? 1 : 0]; });
+  const t = $('#dttip'); if (t) t.hidden = dtMic();
+}
+function dtListen(from) {
+  const msg = $('#dtmsg');
+  if (DT.on) { if (DT.stop) DT.stop(); else if (DT.dict) DT.dict.stop().catch(() => {}); return; }
+  DT.from = from; msg.textContent = '';
+  if (DT.dict) { // start() must run straight from the tap
+    DT.buf = ''; DT.dict.start().catch(err => { msg.textContent = err && err.code === 'not_granted' ? 'Microphone refused: type instead.' : 'Microphone not available: type instead.'; });
+    return;
+  }
+  if (!SR) return;
+  const r = new SR(); let heard = '';
+  r.lang = from === 'en' ? 'en-US' : X.lang; r.interimResults = true; r.continuous = false;
+  r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(''); dtLive(heard); };
+  r.onerror = e => { msg.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Microphone blocked: allow it in the browser settings, or type instead.'
+    : e.error === 'network' ? 'Speech recognition needs internet (in Chrome it uses Google, blocked in China). Type instead.' : e.error === 'no-speech' ? 'Nothing heard. Tap and speak again.' : ''; };
+  r.onend = () => { DT.on = false; DT.stop = null; dtBtns(); const t = heard.trim(); t ? dtSend(t, from) : dtLive(null); };
+  DT.stop = () => r.stop(); DT.on = true; dtBtns();
+  try { r.start(); } catch (e) { DT.on = false; DT.stop = null; dtBtns(); }
+}
+async function dtSend(src, from) {
+  const msg = $('#dtmsg');
+  if (!DT.sample && !navigator.onLine) { dtLive(null); msg.textContent = 'No connection: the conversation translator needs internet. The search below still works offline.'; return; }
+  DT.from = from === lang ? lang : 'en'; dtLive(src, true); msg.textContent = '';
   try {
-    const r = await dtAsk(src, dtFrom(src)); if (!r.out) throw 0;
+    const r = await dtAsk(src, from); if (!r.out) throw 0;
     const h = dtHist(); h.push({ src, ...r, at: Date.now() }); dtSave(h);
-    q.value = ''; msg.textContent = ''; dtFill();
+    dtLive(null); dtFill(true);
     r.from === 'en' ? say(r.out) : sayEn(r.out);
   } catch (err) {
-    msg.textContent = err && err.code === 'rate_limited' ? 'Too many requests, wait a moment.' : err && err.code === 'not_granted' ? 'Claude translation was refused. Allow it to use the direct translator.'
+    dtLive(null);
+    msg.textContent = err && err.code === 'rate_limited' ? 'Too many requests, wait a moment.' : err && err.code === 'not_granted' ? 'Claude translation was refused. Allow it to use the translator.'
       : 'Could not translate (no connection, or the service did not answer).';
-  } finally { go.disabled = false; }
+  }
 }
+function dtGo() { const q = $('#dtq'), src = q.value.trim(); if (!src) return; q.value = ''; dtSend(src, dtFrom(src)); }
 function dtWire() {
-  const q = $('#dtq'), mic = $('#dtmic'), dir = $('#dtdir');
+  const q = $('#dtq'), dir = $('#dtdir'), card = $('#dtcard');
+  if (DT.dir !== 'auto' && DT.dir !== 'en') DT.dir = lang; // after a language switch
   dir.textContent = dtLabel();
   dir.onclick = () => { DT.dir = DT.dir === 'auto' ? 'en' : DT.dir === 'en' ? lang : 'auto'; dir.textContent = dtLabel(); };
-  if (DT.dir !== 'auto' && DT.dir !== 'en') DT.dir = lang; // after a language switch
   $('#dtgo').onclick = dtGo;
   q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); dtGo(); } };
+  document.querySelectorAll('[data-dtmic]').forEach(b => b.onclick = () => dtListen(b.dataset.dtmic === 'en' ? 'en' : lang));
+  $('#dtfull').onclick = () => { const f = card.classList.toggle('full'); $('#dtfull').textContent = f ? 'Close' : 'Full screen'; document.body.style.overflow = f ? 'hidden' : ''; dtEnd(); };
   $('#dtclr').onclick = e => { const b = e.currentTarget; // confirm() is blocked in the Claude artifact, so ask with a second tap
     if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Clear'; dtSave([]); dtFill(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to clear'; } };
-  mic.hidden = !DT.dict;
-  mic.onclick = () => { // start() must run straight from the tap
-    if (!DT.dict) return; if (DT.on) return void DT.dict.stop().catch(() => {});
-    DT.dict.start().catch(err => { if (err && err.code === 'not_granted') mic.hidden = true; $('#dtmsg').textContent = 'Microphone not available: use your keyboard mic.'; });
-  };
-  dtFill();
+  $('#dth').onclick = e => { const p = e.target.closest('[data-dtp]'); if (!p) return; const h = dtHist()[+p.dataset.dtp]; if (h) h.from === 'en' ? say(h.out) : sayEn(h.out); };
+  dtFill(); dtBtns();
 }
 function translate() {
   view = 'translate'; clearInterval(timer); fb.hidden = true; pn.hidden = true; chrome();
   app.innerHTML = `<div class="stack">
     <h2>Translate ${esc(X.short)}</h2>
     <p class="say">Search any word or phrase in English or ${esc(X.short)}: about 700 everyday words work offline${X.han ? ', plus 16,000 Chinese words' : ''}, and anything else is translated online when you have a connection. Browse the travel phrases, or turn a number into words. Tap a line to hear it. Show fills the screen so you can hold the phone up.</p>
-    <div class="card"><label for="dtq"><b>Direct translator</b></label>
-      <p class="say">Type or speak a whole sentence in English or ${esc(X.short)}: it is translated the other way and read aloud. Every sentence is kept below.</p>
-      <div class="row dtrow"><button class="btn quiet" id="dtmic" type="button" hidden aria-label="Speak">&#127908;</button><textarea id="dtq" rows="2" placeholder="English or ${esc(X.short)}…" aria-label="Sentence to translate"></textarea></div>
-      <div class="row"><button class="btn quiet" id="dtdir" type="button" aria-label="Direction"></button><button class="btn primary" id="dtgo" type="button">Translate</button><button class="btn quiet" id="dtclr" type="button" hidden>Clear</button></div>
-      <p class="say" id="dtmsg" aria-live="polite"></p><div id="dth"></div></div>
+    <div class="card dtcard" id="dtcard">
+      <div class="dthead"><b>Conversation</b><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><button class="btn quiet play" id="dtfull" type="button">Full screen</button></div>
+      <div id="dth"></div>
+      <div class="dtbar">
+        <div class="dtmics"><button class="mic them" data-dtmic="${esc(lang)}" type="button" hidden${X.han ? ' lang="zh"' : ''}><span>&#127908;</span><span></span></button><span class="mlab"><b>${esc(X.short)}</b> left, <b>English</b> right</span><button class="mic me" data-dtmic="en" type="button" hidden><span>&#127908;</span><span></span></button></div>
+        <p class="say" id="dttip" hidden>No microphone here: type, or use the keyboard mic. On the phone, the GitHub Pages copy of Leolingo has the mic buttons.</p>
+        <div class="row dtrow"><textarea id="dtq" rows="1" placeholder="Or type in English or ${esc(X.short)}…" aria-label="Sentence to translate"></textarea><button class="btn primary" id="dtgo" type="button">Send</button></div>
+        <div class="row"><button class="btn quiet play" id="dtdir" type="button"></button><p class="say" id="dtmsg" aria-live="polite"></p></div>
+      </div></div>
     <input class="pin wide" id="q" type="search" enterkeyhint="search" placeholder="Search: beautiful, toilet, ${esc(X.hello)}" value="${esc(TQ.q)}" autocomplete="off" autocapitalize="off" spellcheck="false">
     <nav class="tabs" id="cats">${TRAVEL.map((c, i) => `<button data-cat="${i}" class="${i === TQ.cat ? 'on' : ''}">${c[0]}</button>`).join('')}<button data-cat="mine" class="${TQ.cat === 'mine' ? 'on' : ''}">&#9733; My cards</button></nav>
     <div id="tr"></div>
