@@ -3591,18 +3591,8 @@ const STEP = {
   },
   say(st, el) {
     const it = st.id ? IT[st.id] : null, hz = it ? it.w : st.hz, py = it ? it.py : st.py, en = it ? it.en : st.en;
-    // "Can't talk now": the same item as a silent exercise (pick the word, or build the sentence) for the rest of the session
-    const tiles = !it && st.sid && sentAll()[st.sid] ? sentAll()[st.sid].tiles : null;
-    if (Q && Q.quiet && (it || tiles)) {
-      if (it) STEP.mc({ ...st, k: 'mc', mode: 'pick' }, el); else STEP.build({ ...st, k: 'build', tiles }, el);
-      const t = document.createElement('p'); t.className = 'say';
-      t.innerHTML = '<button class="btn quiet play" id="talkok">🗣 I can talk again</button>'; el.prepend(t);
-      $('#talkok').onclick = () => { Q.quiet = false; STEP.say(st, el); };
-      return;
-    }
     el.innerHTML = `<p class="prompt">Say it aloud in ${X.short}, then check</p><div class="bigw">${esc(en)}</div>
-      <div class="row"><button class="btn primary" id="rev">Show answer</button>${it || tiles ? '<button class="btn quiet" id="quiet">🤫 Can\'t talk now</button>' : ''}</div><div id="ansr"></div>`;
-    if ($('#quiet')) $('#quiet').onclick = () => { Q.quiet = true; STEP.say(st, el); };
+      <div class="row"><button class="btn primary" id="rev">Show answer</button></div><div id="ansr"></div>`;
     $('#rev').onclick = () => {
       $('#rev').remove();
       $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${X.han && py ? ruby(hz, py, true) : esc(hz)}</div></div><p class="prompt">Did you say it?</p>`;
