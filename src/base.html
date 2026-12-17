@@ -112,6 +112,7 @@ body.focus .bar{display:none}
 .stop .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .stop .city{font:700 1.15rem var(--display)}
 .stop .city span{font:400 .95rem var(--body);color:var(--muted);margin-left:6px}
+details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointer;color:var(--muted)}ul.known,details.known ul{margin:6px 0 0;padding-left:18px;max-width:56ch}
 .postcard{margin-top:8px;border-left:3px solid var(--seal);padding:2px 0 2px 12px;font-size:.93rem;max-width:56ch}
 .method{display:grid;gap:14px;margin-top:14px}
 .method div{display:grid;gap:1px;max-width:62ch}
@@ -1680,6 +1681,7 @@ function ruby(hz, py, full) {
   return `<span class="ruby">${out}</span>`;
 }
 // a word or line in the target language: pinyin over hanzi, Vietnamese syllables coloured by tone, Indonesian plain
+const knownHtml = i => { const k = (KNOWN[lang] || [])[i]; return k ? `<details class="known"><summary>Known for</summary><ul>${k.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''; };
 function txt(w, py) {
   if (X.han) return ruby(w, py || '');
   if (lang === 'vi') return `<span class="word">${w.split(/(\s+)/).map(s => /\S/.test(s) && /\p{L}/u.test(s) ? `<span class="v${viTone(s)}">${s}</span>` : s).join('')}</span>`;
@@ -1748,7 +1750,7 @@ function home() {
     return `<li class="stop ${done ? 'done' : open ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.city}${L.native !== L.city ? `<span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div><div class="muted">${L.topic}</div></div>
       ${open ? `<button class="btn ${done ? 'quiet' : ''}" data-act="lesson" data-i="${i}">${done ? 'Do it again' : 'Start'}</button>` : ''}</div>
-      ${done ? `<p class="postcard">${L.card}</p>` : ''}</li>`; }).join('')}</ol>
+      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}</li>`; }).join('')}</ol>
   <h2>Why the app works this way</h2>
   <div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div>`;
   if (X.han) animate(app.querySelectorAll('.hero .cell'), X.hello);
@@ -2029,6 +2031,7 @@ function finish() {
     app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done: ${L.city}</h1>
       <p>${L.items.length} new words. They come back tomorrow for a first review, then after longer and longer gaps.</p>
       <div class="card"><h3>Postcard from ${L.city}</h3><p>${L.card}</p></div>
+      ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   } else {
     save();

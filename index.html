@@ -114,6 +114,7 @@ body.focus .bar{display:none}
 .stop .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .stop .city{font:700 1.15rem var(--display)}
 .stop .city span{font:400 .95rem var(--body);color:var(--muted);margin-left:6px}
+details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointer;color:var(--muted)}ul.known,details.known ul{margin:6px 0 0;padding-left:18px;max-width:56ch}
 .postcard{margin-top:8px;border-left:3px solid var(--seal);padding:2px 0 2px 12px;font-size:.93rem;max-width:56ch}
 .method{display:grid;gap:14px;margin-top:14px}
 .method div{display:grid;gap:1px;max-width:62ch}
@@ -1740,6 +1741,7 @@ function ruby(hz, py, full) {
   return `<span class="ruby">${out}</span>`;
 }
 // a word or line in the target language: pinyin over hanzi, Vietnamese syllables coloured by tone, Indonesian plain
+const knownHtml = i => { const k = (KNOWN[lang] || [])[i]; return k ? `<details class="known"><summary>Known for</summary><ul>${k.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''; };
 function txt(w, py) {
   if (X.han) return ruby(w, py || '');
   if (lang === 'vi') return `<span class="word">${w.split(/(\s+)/).map(s => /\S/.test(s) && /\p{L}/u.test(s) ? `<span class="v${viTone(s)}">${s}</span>` : s).join('')}</span>`;
@@ -1808,7 +1810,7 @@ function home() {
     return `<li class="stop ${done ? 'done' : open ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.city}${L.native !== L.city ? `<span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div><div class="muted">${L.topic}</div></div>
       ${open ? `<button class="btn ${done ? 'quiet' : ''}" data-act="lesson" data-i="${i}">${done ? 'Do it again' : 'Start'}</button>` : ''}</div>
-      ${done ? `<p class="postcard">${L.card}</p>` : ''}</li>`; }).join('')}</ol>
+      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}</li>`; }).join('')}</ol>
   ${backupHtml()}
   <h2>Why the app works this way</h2>
   <div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div>`;
@@ -2925,6 +2927,100 @@ const CEB_STORIES = [
    ['Gutom na siya!','','She is hungry now!']],
    qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she not been yet?',['Siargao','Bohol','Cebu']]] },
 ];
+// ================= "Known for": what each stop's city is famous for (traditions, food, places); index = stop number =================
+const JB_KNOWN = ['The causeway to Singapore, crossed by hundreds of thousands of people every day', 'Chingay: a yearly night parade of the Old Chinese Temple, with lion dances and giant flags', 'Laksa Johor, made with spaghetti instead of rice noodles'];
+const KNOWN = {
+  zh: [
+    ['Peking roast duck, sliced at the table and rolled in thin pancakes', 'Hutongs: old alleys of courtyard houses', 'The Great Wall, about an hour north of the city'],
+    ['The start of the Silk Road to Central Asia and Europe', 'A Ming city wall you can cycle all the way round', 'The Muslim Quarter street food, like ròujiāmó, meat in a flat bun'],
+    ['Giant pandas at the Panda Base', 'Spicy hotpot shared from one bubbling pot', 'Teahouses in People\'s Park, where some people have their ears cleaned'],
+    ['The "City of Eternal Spring", mild all year', 'Dounan, one of Asia\'s biggest flower markets', 'Crossing-the-bridge noodles (过桥米线): raw ingredients cooked in a bowl of hot broth'],
+    ['Karst peaks along the Li River, printed on the 20 yuan note', 'Guilin rice noodles for breakfast', 'The Longji rice terraces in the nearby hills'],
+    ['Dim sum with morning tea (早茶), often taken with the whole family', 'Cantonese, spoken here more than Mandarin at home', 'The Canton Fair, China\'s oldest trade fair'],
+    ['West Lake, painted and written about for a thousand years', 'Longjing (Dragon Well) green tea grown in the hills around the lake'],
+    ['The Bund: old banks on one side of the river, skyscrapers on the other', 'Xiaolongbao, soup dumplings', 'Shanghainese, a local language Mandarin speakers cannot follow'],
+    ['The Ice and Snow Festival every winter', 'Russian-style buildings on Central Street and St Sophia Cathedral', 'Red sausage, a local habit from the Russian past'],
+    ['Gulangyu, a car-free island famous for its pianos', 'Minnan tea culture: small cups of oolong poured again and again'],
+    ['Classical gardens listed by UNESCO', 'Canals that earned it the name "Venice of the East"', 'Silk, made here for centuries'],
+    ['The Naxi people and Dongba, one of the last picture scripts still used', 'The old town\'s stone lanes and canals', 'Jade Dragon Snow Mountain above the town'],
+    ['Hot dry noodles (热干面), the city breakfast', 'The Yellow Crane Tower, subject of a famous Tang poem', 'The first bridge across the Yangtze, opened in 1957'],
+    ['Tsingtao beer, brewed here since 1903', 'A beer festival every summer', 'Seafood and beaches, rare for a Chinese city'],
+    ['Capital of China several times, including at the start of the Ming', 'One of the longest city walls ever built', 'Salted duck'],
+    ['A fishing town that became China\'s first special economic zone in 1980', 'Huaqiangbei, a giant electronics market', 'One of the youngest populations in China'],
+    JB_KNOWN],
+  id: [
+    ['Monas, the national monument with a gold flame on top', 'Kota Tua, old Dutch Batavia', 'Ondel-ondel, giant Betawi puppets that dance in the street'],
+    ['Its nickname Paris van Java', 'Angklung, bamboo instruments shaken to play one note each', 'Tangkuban Perahu, a volcano shaped like an upturned boat'],
+    ['A city that still has a sultan and a palace, the Kraton', 'Borobudur and Prambanan temples nearby', 'Batik and gudeg, young jackfruit stewed sweet'],
+    ['Kota Pahlawan, city of heroes: the battle of 10 November 1945 is remembered as Heroes\' Day', 'Rawon, a black beef soup'],
+    ['Nyepi, the Hindu new year: one day of total silence on the whole island', 'Canang sari, small flower offerings placed every morning', 'Subak, the shared rice field water system listed by UNESCO'],
+    ['Mount Rinjani, the second highest volcano in Indonesia', 'The Sasak people and their woven cloth', 'Bau Nyale, when people go out at night to catch sea worms'],
+    ['Pinisi, wooden sailing ships built by the Bugis', 'Fort Rotterdam on the sea front', 'Coto Makassar, a rich beef soup'],
+    ['The largest volcanic lake on Earth, left by an eruption about 74,000 years ago', 'Samosir island in the middle', 'Batak houses with tall curved roofs'],
+    ['The Minangkabau, who pass land and houses down through the women', 'Rumah gadang, houses with roofs like buffalo horns', 'Jam Gadang, the big clock tower in the town centre'],
+    ['Lawang Sewu, "a thousand doors", an old railway office', 'Sam Poo Kong temple, linked to the Chinese admiral Zheng He', 'Lumpia, Semarang spring rolls'],
+    ['Apples and a cool climate', 'Bakso Malang, meatball soup', 'Mount Bromo, reached from here before sunrise'],
+    ['Nasi Padang: many dishes on the table, you pay for what you eat', 'Rendang, slow-cooked beef in coconut and spices'],
+    ['Maimun Palace of the Deli sultans', 'Durian, the "king of fruits"', 'A mix of Batak, Malay, Chinese and Indian food'],
+    ['Bunaken marine park and its coral walls', 'Tinutuan, a vegetable rice porridge', 'Very spicy food'],
+    ['The gateway to Komodo National Park and the Komodo dragons', 'Pink Beach and island hopping by boat'],
+    ['Kebun Raya, the botanical garden from 1817', 'Deer on the lawns of Bogor Palace'],
+    JB_KNOWN],
+  vi: [
+    ['Phở, eaten for breakfast', 'Water puppet theatre, played in a pool of water', 'The Old Quarter, where each street once sold one trade'],
+    ['Nearly 2,000 limestone islands, listed by UNESCO', 'The legend behind the name: a dragon came down to protect the coast', 'Floating fishing villages'],
+    ['Imperial capital of the Nguyễn dynasty from 1802 to 1945', 'The Citadel and royal tombs along the Perfume River', 'Bún bò Huế, spicy beef noodle soup'],
+    ['The old town lit by silk lanterns, especially on full moon nights', 'Tailors who make clothes in a day', 'The Japanese covered bridge'],
+    ['Cool highland air, flowers and strawberries', 'French villas from the colonial hill station', 'Coffee farms around the city'],
+    ['Long beaches and diving', 'The Po Nagar towers built by the Cham people'],
+    ['Millions of motorbikes', 'Bánh mì', 'Bến Thành market'],
+    ['The Cái Răng floating market at dawn', 'Fruit orchards along the canals', 'Hủ tiếu noodle soup'],
+    ['A big port city, called the city of red flowers for its flame trees', 'Bánh đa cua, crab noodle soup'],
+    ['Rice terraces on steep mountains', 'The Hmong and Red Dao peoples', 'Fansipan, the highest peak of Indochina at 3,143 m'],
+    ['Tràng An boat trips through caves and karst', 'Rowers who row with their feet', 'Hoa Lư, Vietnam\'s capital in the 10th century'],
+    ['The Hà Giang loop by motorbike', 'The Mã Pí Lèng pass', 'Buckwheat flowers in autumn and the Lũng Cú flag at Vietnam\'s northern tip'],
+    ['Sơn Đoòng, the largest cave passage in the world', 'Phong Nha-Kẻ Bàng national park, listed by UNESCO'],
+    ['Bình Định martial arts', 'Cham towers', 'Quiet beaches'],
+    ['Fish sauce made in wooden barrels', 'Pepper farms', 'Sunsets over the sea'],
+    ['Red and white sand dunes', 'Kitesurfing', 'A fishing harbour full of round basket boats'],
+    JB_KNOWN],
+  tl: [
+    ['Jeepneys, the colourful shared buses', 'Binondo, the oldest Chinatown in the world (1594)', 'Rizal Park'],
+    ['Spanish colonial streets listed by UNESCO', 'Kalesa horse carts', 'Vigan longganisa and empanada'],
+    ['Rice terraces carved by hand by the Ifugao people', 'Hudhud chants, sung during rice harvest'],
+    ['The summer capital: cool air and pine trees', 'Panagbenga, the flower festival in February', 'Strawberries from nearby La Trinidad'],
+    ['The view over Taal Volcano', 'Bulalo, beef bone marrow soup'],
+    ['Kapeng barako, a strong local coffee', 'The balisong, butterfly knife', 'Diving in Anilao'],
+    ['The Puerto Princesa underground river', 'The lagoons of El Nido'],
+    ['White Beach and its fine sand', 'Paraw, sailing boats at sunset'],
+    ['The walled city built from 1571', 'San Agustin, the oldest stone church in the country', 'Fort Santiago, where José Rizal was held'],
+    ['A volcano on an island in a lake', 'Old wooden ancestral houses', 'Taal Basilica, one of the biggest churches in Asia'],
+    ['Calamba, birthplace of José Rizal', 'Pagsanjan Falls, reached by canoe', 'Buko pie, young coconut pie'],
+    ['The capital from 1948 to 1976', 'The most populous city in the country', 'The University of the Philippines in Diliman'],
+    ['The May pilgrimage to Our Lady of Peace and Good Voyage', 'Suman rice cakes and cashews'],
+    ['Diving on Japanese shipwrecks from 1944', 'Kayangan Lake'],
+    ['Diving and coral', 'The Mangyan people, who still use their own old script'],
+    ['Stone houses built to stand up to typhoons', 'The Ivatan people', 'The vakul, a head cover woven from palm leaves'],
+    JB_KNOWN],
+  ceb: [
+    ['Sinulog, the January festival for the Santo Niño', 'Magellan\'s Cross from 1521', 'Lechon, whole roast pig'],
+    ['The Chocolate Hills', 'Tarsiers, tiny primates with huge eyes', 'Old stone churches'],
+    ['The sardine run: millions of sardines just off the shore', 'Sea turtles'],
+    ['Its reputation for folk healers and love potions', 'The Lazi church and convent'],
+    ['The "City of Gentle People"', 'Silliman University', 'Silvanas, frozen cashew cookies'],
+    ['An island born from volcanoes', 'The Lanzones Festival in October', 'The sunken cemetery marked by a cross in the sea'],
+    ['White water rafting', 'Its nickname, City of Golden Friendship'],
+    ['Mount Apo, the highest mountain in the country', 'Durian', 'Kadayawan, the harvest festival in August'],
+    ['Whale shark watching, though feeding them is debated', 'Tumalog Falls'],
+    ['Crowded beaches at Holy Week', 'Dried fish'],
+    ['Surfing at Cloud 9', 'Coconut palm forests'],
+    ['The City of Majestic Waterfalls', 'Maria Cristina Falls, which makes much of Mindanao\'s electricity'],
+    ['Pineapple plantations', 'Kaamulan, a festival of the seven local tribes', 'Cool highland air'],
+    ['Thresher sharks, seen by divers at dawn'],
+    ['The tuna capital of the Philippines', 'Home of boxer Manny Pacquiao'],
+    ['Lake Danao', 'Caves with pools to swim in'],
+    JB_KNOWN],
+};
 // ================= talk practice: patterns, ear training, shadowing, conversations, daily mix =================
 const pyOf = t => (IT[t] && IT[t].py) || '';
 const doneN = () => S.done.length;
@@ -3524,6 +3620,7 @@ function finish() {
     app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done: ${L.city}</h1>
       <p>${L.items.length} new words. They come back tomorrow for a first review, then after longer and longer gaps.</p>
       <div class="card"><h3>Postcard from ${L.city}</h3><p>${L.card}</p></div>
+      ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
       <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
   } else {
     save();
