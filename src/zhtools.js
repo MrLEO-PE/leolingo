@@ -55,7 +55,7 @@ function recognise(strokes, top = 10) { // strokes: [[x,y,x,y,...]] in any scale
   });
   return res.sort((a, b) => a[0] - b[0]).slice(0, top).map(r => ZH.list[r[1]][0]);
 }
-const zInfo = ch => { const i = ZH && ZH.by.get(ch); return i === undefined ? null : ZH.list[i]; };
+const zInfo = ch => { const i = ZH ? ZH.by.get(ch) : undefined; return i === undefined ? null : ZH.list[i]; };
 const zPy = ch => { const r = zInfo(ch); return r ? r[1].split(',')[0] : ''; };
 function zCharHits(q, max = 12) { // English meaning or toneless pinyin -> characters, common ones first
   if (!ZH) return [];
