@@ -186,7 +186,8 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .sr span{color:var(--muted);text-align:right;max-width:50%}
 .sr .me{color:var(--seal)}
 .sr .spk{font-style:normal;font-size:.8rem;opacity:.55;flex:none;align-self:center}
-.covered .sr:not(.shown)>span{color:transparent;background:var(--grid-soft);border-radius:6px}
+.covered .sr:not(.shown)>span,.covered-n .sr:not(.shown)>b{color:transparent;background:var(--grid-soft);border-radius:6px}
+.covered-n .sr:not(.shown)>b *{color:transparent}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 4px}
 .sv .sh h2{margin:0}
 .btn.play{min-height:36px;padding:4px 12px;font-size:.85rem;font-weight:700}
@@ -1825,15 +1826,15 @@ function survival() {
   app.innerHTML = `<div class="stack">
     ${hasAudio() ? '' : `<p class="notice">Your phone has not listed a ${X.name} voice. Tap a line to try anyway. If nothing plays, turn off silent mode, then add the voice in your phone's text-to-speech settings.</p>`}
     <div class="row" style="justify-content:space-between"><h2>Survival ${X.short}</h2>
-      <button class="btn quiet" id="cover" aria-pressed="${P.cover}">${P.cover ? 'Show meanings' : 'Cover meanings'}</button></div>
+      <button class="btn quiet" id="cover" aria-pressed="${!!P.cover}">${P.cover === 'n' ? 'Show all' : P.cover ? 'Cover ' + X.short : 'Cover English'}</button></div>
     <nav class="tabs" id="tabs">${T.map((t, i) => `<button data-tab="${i}" class="${i === cur ? 'on' : ''}">${t[0]}</button>`).join('')}</nav>
-    <p class="say">${P.cover ? 'Say the meaning, then tap the line to check and hear it.' : 'Tap any line to hear it, or play a whole section.'}</p>
-    <div class="sv ${P.cover ? 'covered' : ''}" id="sv">${T[cur][1].map((sec, si) => `<div class="sh"><h2>${sec[0]}</h2><button class="btn quiet play" data-play="${si}">▶ Play all</button></div>` + sec[1].map(r => {
+    <p class="say">${P.cover === 'n' ? 'Read the English, say it in ' + X.short + ', then tap the line to check and hear it.' : P.cover ? 'Say the meaning, then tap the line to check and hear it.' : 'Tap any line to hear it, or play a whole section.'}</p>
+    <div class="sv ${P.cover === 'n' ? 'covered-n' : P.cover ? 'covered' : ''}" id="sv">${T[cur][1].map((sec, si) => `<div class="sh"><h2>${sec[0]}</h2><button class="btn quiet play" data-play="${si}">▶ Play all</button></div>` + sec[1].map(r => {
       const who = /^(Leo|Her):/.exec(r[0]), body = who ? r[0].slice(who[0].length) : r[0];
       return `<button class="sr" data-say="${esc(r[0])}"><b${X.han ? ' class="han"' : ''}>${who ? `<span class="me">${who[1]}:</span>` : ''}${esc(body)}${r[2] ? `<small>${esc(r[2])}</small>` : ''}</b><span>${esc(r[1])}</span><i class="spk" aria-hidden="true">🔊</i></button>`; }).join('')).join('')}</div></div>`;
   pn.hidden = false;
   $('#prev').disabled = cur === 0; $('#next').disabled = cur === T.length - 1;
-  $('#cover').onclick = () => { P.cover = !P.cover; save(); survival(); };
+  $('#cover').onclick = () => { P.cover = !P.cover ? true : P.cover === true ? 'n' : false; save(); survival(); };
   const on = $('#tabs .on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 function tab(i) { P.tab[lang] = Math.max(0, Math.min(X.tabs.length - 1, i)); save(); survival(); window.scrollTo(0, 0); }
