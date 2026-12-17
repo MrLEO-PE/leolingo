@@ -1,3 +1,42 @@
+// ================= quick briefs: little words with no exact English match, explained side by side; keyed by city =================
+// each: [title, rows [word, pronunciation or '', what it does, example], tip]
+const BR_ID = ['Sudah, belum, pernah, baru', [
+  ['sudah / udah', '', 'already, done', 'Udah makan? Have you eaten?'],
+  ['belum', '', 'not yet: the polite no', 'Belum. Not yet (maybe later).'],
+  ['pernah', '', 'ever, at least once in your life', 'Pernah ke Bali? Have you ever been to Bali?'],
+  ['baru', '', 'just, a moment ago', 'Aku baru makan. I have just eaten.']],
+  'Indonesian verbs never change for time: these small words do that job. Answer an udah? question with udah or belum, never tidak.'];
+const BR_VI = ['Đã, rồi, chưa, từng', [
+  ['đã', '', 'marks the past, often left out', 'Tôi đã ăn. I ate.'],
+  ['rồi', '', 'already, done (at the end)', 'Tôi ăn rồi. I have eaten.'],
+  ['chưa', '', 'not yet; at the end it asks "yet?"', 'Ăn cơm chưa? Have you eaten yet?'],
+  ['từng', '', 'ever, at least once in your life', 'Tôi từng đi Huế. I have been to Huế.']],
+  'Like Chinese, Vietnamese has no tenses, only markers: rồi works like 了, từng like 过. Answer a chưa? question with rồi (yes) or chưa (not yet), not không.'];
+const BR_TL = ['Na, pa, hindi pa, naka-', [
+  ['na', '', 'already, now: the change has happened', 'Kumain na ako. I have eaten.'],
+  ['pa', '', 'still, yet', 'Gutom pa ako. I am still hungry.'],
+  ['hindi pa', '', 'not yet: the polite no', 'Kumain ka na? Hindi pa. Have you eaten? Not yet.'],
+  ['naka- (nakapunta)', '', 'have been, have managed to', 'Nakapunta ka na sa Coron? Have you been to Coron?']],
+  'Na and pa are tiny but everywhere: na means it has happened, pa means not yet or still. The verb itself also changes shape (kumain ate, kakain will eat).'];
+const BR_CEB = ['Na, pa, wala pa, naka-', [
+  ['na', '', 'already, now: the change has happened', 'Nikaon na ko. I have eaten.'],
+  ['pa', '', 'still, yet', 'Gigutom pa ko. I am still hungry.'],
+  ['wala pa', '', 'not yet: the polite no', 'Nikaon ka na? Wala pa. Have you eaten? Not yet.'],
+  ['naka- (nakaadto)', '', 'have been, have managed to', 'Nakaadto ka na sa Malapascua? Have you been to Malapascua?']],
+  'Same idea as Tagalog: na means it has happened, pa means not yet or still. For things that did not happen, say wala, not dili.'];
+const BRIEF = {
+  zh: { Qingdao: ['了, 过 and 已经: only 已经 has an English word', [
+    ['了', 'le', '"it happened" or "it changed". English shows this with the past tense, not a word', '我吃了。 I ate. 下雨了。 It is raining now.'],
+    ['过', 'guo', '"at least once in my life": an experience', '我去过北京。 I have been to Beijing.'],
+    ['已经', 'yǐ jīng', 'already: sooner than expected; before the verb, with 了 at the end', '我已经吃了。 I already ate.']],
+    'Quick test: it happened? 了. Ever in your life? 过. Already, earlier than expected? 已经…了. To say no, use 没 and drop 了: 我没吃 (I did not eat), 我没去过 (I have never been).'] },
+  id: { Lombok: BR_ID, Manado: BR_ID },
+  vi: { 'Quy Nhơn': BR_VI },
+  tl: { Batangas: BR_TL, Coron: BR_TL },
+  ceb: { Camiguin: BR_CEB, Malapascua: BR_CEB },
+};
+const briefOf = L => (BRIEF[lang] || {})[L.city];
+const briefHtml = b => `<div class="card brief"><h3>Quick brief: ${b[0]}</h3><div class="bl">${b[1].map(r => `<div class="br"><b${X.han ? ' class="han"' : ''}>${r[0]}${r[1] ? `<small>${r[1]}</small>` : ''}</b><div><span>${r[2]}</span><i${X.han ? ' class="han"' : ''}>${r[3]}</i></div></div>`).join('')}</div><p class="tip">${b[2]}</p></div>`;
 // ================= "Known for": what each stop's city is famous for (traditions, food, places); index = stop number =================
 const JB_KNOWN = ['The causeway to Singapore, crossed by hundreds of thousands of people every day', 'Chingay: a yearly night parade of the Old Chinese Temple, with lion dances and giant flags', 'Laksa Johor, made with spaghetti instead of rice noodles'];
 const KNOWN = {

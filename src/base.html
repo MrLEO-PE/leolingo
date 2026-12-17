@@ -113,6 +113,7 @@ body.focus .bar{display:none}
 .stop .city{font:700 1.15rem var(--display)}
 .stop .city span{font:400 .95rem var(--body);color:var(--muted);margin-left:6px}
 details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointer;color:var(--muted)}ul.known,details.known ul{margin:6px 0 0;padding-left:18px;max-width:56ch}
+.brief .bl{display:grid;gap:10px;margin:8px 0}.brief .br{display:grid;grid-template-columns:minmax(80px,auto) 1fr;gap:12px;align-items:baseline;border-bottom:1px dashed var(--grid-soft);padding-bottom:8px}.brief .br b{font-weight:700}.brief .br b.han{font:500 1.4rem/1.2 var(--han)}.brief .br small{display:block;font:400 .75rem var(--body);color:var(--muted)}.brief .br span{display:block}.brief .br i{display:block;font-style:normal;color:var(--muted);font-size:.9rem}.brief .tip{font-size:.92rem;border-left:3px solid var(--seal);padding-left:10px}
 .postcard{margin-top:8px;border-left:3px solid var(--seal);padding:2px 0 2px 12px;font-size:.93rem;max-width:56ch}
 .method{display:grid;gap:14px;margin-top:14px}
 .method div{display:grid;gap:1px;max-width:62ch}
@@ -1752,7 +1753,7 @@ function home() {
     return `<li class="stop ${done ? 'done' : open ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.city}${L.native !== L.city ? `<span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div><div class="muted">${L.topic}</div></div>
       ${open ? `<button class="btn ${done ? 'quiet' : ''}" data-act="lesson" data-i="${i}">${done ? 'Do it again' : 'Start'}</button>` : ''}</div>
-      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}</li>`; }).join('')}</ol>
+      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}${briefOf(L) ? `<details class="known"><summary>Quick brief: ${briefOf(L)[0]}</summary>${briefHtml(briefOf(L))}</details>` : ''}</li>`; }).join('')}</ol>
   <h2>Why the app works this way</h2>
   <div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div>`;
   if (X.han) animate(app.querySelectorAll('.hero .cell'), X.hello);
@@ -1786,7 +1787,7 @@ function writeChars(id) { // skip characters that are taught as words of their o
 }
 const toneable = id => hasAudio() && toneOf(IT[id]) > 0;
 function lessonSteps(L) {
-  const ids = L.items.map(x => x.w), st = [], later = [];
+  const ids = L.items.map(x => x.w), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
   ids.forEach((id, i) => { st.push({ k: 'intro', id }); if (i) st.push(firstStep(ids[i - 1])); });
   st.push(firstStep(ids[ids.length - 1]));
   ids.forEach(id => {
@@ -1875,6 +1876,9 @@ const toneCls = () => 'tones' + (X.tones.n > 4 ? ' six' : '');
 const sylList = it => X.han ? it.py.split(' ') : it.w.split(' ');
 
 const STEP = {
+  brief(st, el) {
+    el.innerHTML = `${briefHtml(briefOf(X.lessons[Q.li]))}<div class="row"><button class="btn primary" data-act="next">Got it</button></div>`;
+  },
   intro(st, el) {
     const it = IT[st.id];
     el.innerHTML = `<p class="prompt">New: ${it.en}</p>

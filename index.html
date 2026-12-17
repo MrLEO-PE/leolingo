@@ -115,6 +115,7 @@ body.focus .bar{display:none}
 .stop .city{font:700 1.15rem var(--display)}
 .stop .city span{font:400 .95rem var(--body);color:var(--muted);margin-left:6px}
 details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointer;color:var(--muted)}ul.known,details.known ul{margin:6px 0 0;padding-left:18px;max-width:56ch}
+.brief .bl{display:grid;gap:10px;margin:8px 0}.brief .br{display:grid;grid-template-columns:minmax(80px,auto) 1fr;gap:12px;align-items:baseline;border-bottom:1px dashed var(--grid-soft);padding-bottom:8px}.brief .br b{font-weight:700}.brief .br b.han{font:500 1.4rem/1.2 var(--han)}.brief .br small{display:block;font:400 .75rem var(--body);color:var(--muted)}.brief .br span{display:block}.brief .br i{display:block;font-style:normal;color:var(--muted);font-size:.9rem}.brief .tip{font-size:.92rem;border-left:3px solid var(--seal);padding-left:10px}
 .postcard{margin-top:8px;border-left:3px solid var(--seal);padding:2px 0 2px 12px;font-size:.93rem;max-width:56ch}
 .method{display:grid;gap:14px;margin-top:14px}
 .method div{display:grid;gap:1px;max-width:62ch}
@@ -1812,7 +1813,7 @@ function home() {
     return `<li class="stop ${done ? 'done' : open ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.city}${L.native !== L.city ? `<span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div><div class="muted">${L.topic}</div></div>
       ${open ? `<button class="btn ${done ? 'quiet' : ''}" data-act="lesson" data-i="${i}">${done ? 'Do it again' : 'Start'}</button>` : ''}</div>
-      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}</li>`; }).join('')}</ol>
+      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}${briefOf(L) ? `<details class="known"><summary>Quick brief: ${briefOf(L)[0]}</summary>${briefHtml(briefOf(L))}</details>` : ''}</li>`; }).join('')}</ol>
   ${backupHtml()}
   <h2>Why the app works this way</h2>
   <div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div>`;
@@ -2929,6 +2930,45 @@ const CEB_STORIES = [
    ['Gutom na siya!','','She is hungry now!']],
    qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she not been yet?',['Siargao','Bohol','Cebu']]] },
 ];
+// ================= quick briefs: little words with no exact English match, explained side by side; keyed by city =================
+// each: [title, rows [word, pronunciation or '', what it does, example], tip]
+const BR_ID = ['Sudah, belum, pernah, baru', [
+  ['sudah / udah', '', 'already, done', 'Udah makan? Have you eaten?'],
+  ['belum', '', 'not yet: the polite no', 'Belum. Not yet (maybe later).'],
+  ['pernah', '', 'ever, at least once in your life', 'Pernah ke Bali? Have you ever been to Bali?'],
+  ['baru', '', 'just, a moment ago', 'Aku baru makan. I have just eaten.']],
+  'Indonesian verbs never change for time: these small words do that job. Answer an udah? question with udah or belum, never tidak.'];
+const BR_VI = ['Đã, rồi, chưa, từng', [
+  ['đã', '', 'marks the past, often left out', 'Tôi đã ăn. I ate.'],
+  ['rồi', '', 'already, done (at the end)', 'Tôi ăn rồi. I have eaten.'],
+  ['chưa', '', 'not yet; at the end it asks "yet?"', 'Ăn cơm chưa? Have you eaten yet?'],
+  ['từng', '', 'ever, at least once in your life', 'Tôi từng đi Huế. I have been to Huế.']],
+  'Like Chinese, Vietnamese has no tenses, only markers: rồi works like 了, từng like 过. Answer a chưa? question with rồi (yes) or chưa (not yet), not không.'];
+const BR_TL = ['Na, pa, hindi pa, naka-', [
+  ['na', '', 'already, now: the change has happened', 'Kumain na ako. I have eaten.'],
+  ['pa', '', 'still, yet', 'Gutom pa ako. I am still hungry.'],
+  ['hindi pa', '', 'not yet: the polite no', 'Kumain ka na? Hindi pa. Have you eaten? Not yet.'],
+  ['naka- (nakapunta)', '', 'have been, have managed to', 'Nakapunta ka na sa Coron? Have you been to Coron?']],
+  'Na and pa are tiny but everywhere: na means it has happened, pa means not yet or still. The verb itself also changes shape (kumain ate, kakain will eat).'];
+const BR_CEB = ['Na, pa, wala pa, naka-', [
+  ['na', '', 'already, now: the change has happened', 'Nikaon na ko. I have eaten.'],
+  ['pa', '', 'still, yet', 'Gigutom pa ko. I am still hungry.'],
+  ['wala pa', '', 'not yet: the polite no', 'Nikaon ka na? Wala pa. Have you eaten? Not yet.'],
+  ['naka- (nakaadto)', '', 'have been, have managed to', 'Nakaadto ka na sa Malapascua? Have you been to Malapascua?']],
+  'Same idea as Tagalog: na means it has happened, pa means not yet or still. For things that did not happen, say wala, not dili.'];
+const BRIEF = {
+  zh: { Qingdao: ['了, 过 and 已经: only 已经 has an English word', [
+    ['了', 'le', '"it happened" or "it changed". English shows this with the past tense, not a word', '我吃了。 I ate. 下雨了。 It is raining now.'],
+    ['过', 'guo', '"at least once in my life": an experience', '我去过北京。 I have been to Beijing.'],
+    ['已经', 'yǐ jīng', 'already: sooner than expected; before the verb, with 了 at the end', '我已经吃了。 I already ate.']],
+    'Quick test: it happened? 了. Ever in your life? 过. Already, earlier than expected? 已经…了. To say no, use 没 and drop 了: 我没吃 (I did not eat), 我没去过 (I have never been).'] },
+  id: { Lombok: BR_ID, Manado: BR_ID },
+  vi: { 'Quy Nhơn': BR_VI },
+  tl: { Batangas: BR_TL, Coron: BR_TL },
+  ceb: { Camiguin: BR_CEB, Malapascua: BR_CEB },
+};
+const briefOf = L => (BRIEF[lang] || {})[L.city];
+const briefHtml = b => `<div class="card brief"><h3>Quick brief: ${b[0]}</h3><div class="bl">${b[1].map(r => `<div class="br"><b${X.han ? ' class="han"' : ''}>${r[0]}${r[1] ? `<small>${r[1]}</small>` : ''}</b><div><span>${r[2]}</span><i${X.han ? ' class="han"' : ''}>${r[3]}</i></div></div>`).join('')}</div><p class="tip">${b[2]}</p></div>`;
 // ================= "Known for": what each stop's city is famous for (traditions, food, places); index = stop number =================
 const JB_KNOWN = ['The causeway to Singapore, crossed by hundreds of thousands of people every day', 'Chingay: a yearly night parade of the Old Chinese Temple, with lion dances and giant flags', 'Laksa Johor, made with spaghetti instead of rice noodles'];
 const KNOWN = {
@@ -3375,7 +3415,7 @@ function writeChars(id) { // skip characters that are taught as words of their o
 }
 const toneable = id => hasAudio() && toneOf(IT[id]) > 0;
 function lessonSteps(L) {
-  const ids = L.items.map(x => x.w), st = [], later = [];
+  const ids = L.items.map(x => x.w), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
   ids.forEach((id, i) => { st.push({ k: 'intro', id }); if (i) st.push(firstStep(ids[i - 1])); });
   st.push(firstStep(ids[ids.length - 1]));
   ids.forEach(id => {
@@ -3464,6 +3504,9 @@ const toneCls = () => 'tones' + (X.tones.n > 4 ? ' six' : '');
 const sylList = it => X.han ? it.py.split(' ') : it.w.split(' ');
 
 const STEP = {
+  brief(st, el) {
+    el.innerHTML = `${briefHtml(briefOf(X.lessons[Q.li]))}<div class="row"><button class="btn primary" data-act="next">Got it</button></div>`;
+  },
   intro(st, el) {
     const it = IT[st.id];
     el.innerHTML = `<p class="prompt">New: ${it.en}</p>
