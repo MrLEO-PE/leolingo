@@ -2010,8 +2010,9 @@ const STEP = {
       $('#bank').innerHTML = tiles.map((t, k) => `<button class="${tl}" data-k="${k}" ${got.includes(k) ? 'disabled' : ''}>${face(t)}</button>`).join('');
       $('#chk').disabled = got.length < tiles.length;
     };
-    $('#bank').onclick = e => { const b = e.target.closest('.tl'); if (b && !b.disabled) { got.push(+b.dataset.k); paint(); } };
-    $('#ans').onclick = e => { const b = e.target.closest('.tl'); if (b) { got.splice(+b.dataset.j, 1); paint(); } };
+    // each tap also plays the word, so sound and sign go together
+    $('#bank').onclick = e => { const b = e.target.closest('.tl'); if (b && !b.disabled) { say(tiles[+b.dataset.k]); got.push(+b.dataset.k); paint(); } };
+    $('#ans').onclick = e => { const b = e.target.closest('.tl'); if (b) { say(tiles[got[+b.dataset.j]]); got.splice(+b.dataset.j, 1); paint(); } };
     $('#chk').onclick = () => {
       const ok = got.map(k => tiles[k]).join('|') === want;
       el.querySelectorAll('.tl,#chk').forEach(b => b.disabled = true);
