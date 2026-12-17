@@ -2205,14 +2205,26 @@ function dtListen(from) {
     return;
   }
   if (!SR) return;
-  const r = new SR(); let heard = '';
-  r.lang = from === 'en' ? 'en-US' : X.lang; r.interimResults = true; r.continuous = false;
-  r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(''); dtLive(heard); };
-  r.onerror = e => { msg.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Microphone blocked: allow it in the browser settings, or type instead.'
-    : e.error === 'network' ? 'Speech recognition needs internet (in Chrome it uses Google, blocked in China). Type instead.' : e.error === 'no-speech' ? 'Nothing heard. Tap and speak again.' : ''; };
-  r.onend = () => { DT.on = false; DT.stop = null; dtBtns(); const t = heard.trim(); t ? dtSend(t, from) : dtLive(null); };
-  DT.stop = () => r.stop(); DT.on = true; dtBtns();
-  try { r.start(); } catch (e) { DT.on = false; DT.stop = null; dtBtns(); }
+  // Wait up to 10 s for the person to start talking: phones end recognition after about 5 s of silence,
+  // so it is restarted until someone speaks or the 10 s are up. Once they talk, it stops 2.5 s after the last word.
+  const WAIT = 10000, PAUSE = 2500, t0 = Date.now();
+  let heard = '', done = '', r = null, quit = false, hush = null, cut = null;
+  const finish = () => { if (quit) return; quit = true; clearTimeout(hush); clearTimeout(cut); try { r.stop(); } catch (e) {}
+    DT.on = false; DT.stop = null; dtBtns(); const t = (done + ' ' + heard).trim(); t ? dtSend(t, from) : (dtLive(null), msg.textContent = msg.textContent || 'Nothing heard. Tap and speak again.'); };
+  const run = () => {
+    r = new SR(); r.lang = from === 'en' ? 'en-US' : X.lang; r.interimResults = true; r.continuous = true;
+    r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(''); dtLive((done + ' ' + heard).trim());
+      clearTimeout(cut); clearTimeout(hush); hush = setTimeout(finish, PAUSE); };
+    r.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; quit = true; clearTimeout(cut); DT.on = false; DT.stop = null; dtBtns(); dtLive(null);
+      msg.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Microphone blocked: allow it in the browser settings, or type instead.'
+        : e.error === 'network' ? 'Speech recognition needs internet (in Chrome it uses Google, blocked in China). Type instead.' : 'Microphone stopped. Tap and speak again.'; };
+    r.onend = () => { if (quit) return; done = (done + ' ' + heard).trim(); heard = '';
+      if (!done && Date.now() - t0 < WAIT - 500) { try { run(); } catch (e) { finish(); } } else finish(); };
+    r.start();
+  };
+  cut = setTimeout(finish, WAIT); // nobody spoke within 10 s
+  DT.stop = finish; DT.on = true; dtBtns();
+  try { run(); } catch (e) { quit = true; clearTimeout(cut); DT.on = false; DT.stop = null; dtBtns(); }
 }
 async function dtSend(src, from) {
   const msg = $('#dtmsg');
