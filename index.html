@@ -136,6 +136,7 @@ details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointe
 .opt:hover:not([disabled]){border-color:var(--ink)}
 .opt .pic{font-size:1.6rem;line-height:1;min-width:1.3em;text-align:center}
 .opt .hz{font:500 1.9rem/1.1 var(--han)}
+.opt .hz{display:inline-grid;justify-items:start}.hzpy{font:400 .7rem/1.2 var(--body);color:var(--muted);letter-spacing:.02em}
 .opt .wd{font:700 1.3rem/1.2 var(--display)}
 .opt.right{border-color:var(--grid);background:var(--grid-soft)}
 .opt.wrong{border-style:dashed;border-color:var(--ink);opacity:.7}
@@ -3479,7 +3480,7 @@ const STEP = {
     if (st.mode === 'listen') { el.innerHTML = `<p class="prompt">What does this mean?</p><div class="row">${listenBtn(it.w)}</div>`; say(it.w); }
     else if (st.mode === 'read') el.innerHTML = `<p class="prompt">What does this mean?</p>${bigText(it)}`;
     else el.innerHTML = `<p class="prompt">Which one means: ${it.en}?</p><div class="big">${it.pic}</div>`;
-    choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}</span>` : `<span class="wd">${o.w}</span>`) : `<span class="pic">${o.pic}</span><span>${o.en}</span>`),
+    choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `<span class="pic">${o.pic}</span><span>${o.en}</span>`),
       k => opts[k] === it, ok => answer(ok, st));
   },
   tone(st, el) {
