@@ -230,7 +230,7 @@ function practiceHtml() {
     ${tile('ear', n && au, 'Ear training', !au ? 'Needs a voice on this phone' : n ? 'Conversations at real speed, no text' : 'Opens after stop 1')}
     ${tile('shadow', n && au, 'Shadowing', !au ? 'Needs a voice on this phone' : n ? 'Say it with the voice, record, compare' : 'Opens after stop 1')}
     ${ST().length ? tile('story', storiesOpen().length, 'Stories', storiesOpen().length ? `${storiesOpen().length} short reads with only words you know` : 'Opens after stop 8') : ''}
-    ${tile('sleep', au, '🌙 Sleep mode', !au ? 'Needs a voice on this phone' : `Night ${((S.sleep && S.sleep.nights) || 0) + 1}: learn 8 words, then soft replay as you fall asleep`)}
+    ${tile('sleep', au, '🌙 Sleep songs', !au ? 'Needs a voice on this phone' : `Night ${((S.sleep && S.sleep.nights) || 0) + 1}: 8 words with a lullaby, then soft cues as you fall asleep`)}
     ${CV().length ? tile('chat', co, 'Conversations', co ? `${co} of ${CV().length} open: reply to a local` : 'Opens after stop 8') : ''}
   </section>`;
 }
