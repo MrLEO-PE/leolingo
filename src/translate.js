@@ -369,3 +369,97 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return void ($('#show').hidden = true);
   const c = e.target.closest('[data-cat]'); if (c) { TQ.cat = c.dataset.cat === 'mine' ? 'mine' : +c.dataset.cat; TQ.q = ''; return translate(); }
 });
+
+// ================= Sleep mode: learn a small set awake, then replay it softly while falling asleep =================
+// Based on targeted memory reactivation research: words heard during light sleep are only strengthened if they were
+// learnt awake just before, and the cue is the foreign word alone. So: same order every night (who, doing words,
+// describing words, sentences), 8 new words a night plus last night's 8 as review, then a soft target-only replay.
+const SLEEP_WHO = ['I, me', 'you', 'he, she', 'we', 'they'];
+const SLEEP_LADDER = [
+  'want', 'like', 'go', 'come', 'eat', 'drink', 'sleep', 'see',
+  'good', 'beautiful', 'happy', 'tired', 'hungry', 'thirsty', 'hot', 'cold',
+  'say', 'have, has', 'know (someone)', 'understand', 'learn, study', 'speak, talk', 'buy', 'wait',
+  'expensive', 'cheap', 'far', 'very', 'new', 'yes', 'not', 'thank you',
+  'give', 'meet', 'help (verb)', 'work (verb)', 'what', 'where', 'today', 'tomorrow',
+  'water', 'coffee', 'tea', 'food', 'name', 'friend', 'family', 'now'];
+const SLEEP_COL = { id: 1, vi: 2, zh: 3, tl: 5, ceb: 6 };
+function sleepWord(key) {
+  const r = coreRows().find(x => x[0] === key); if (!r) return null;
+  return { k: key, w: r[SLEEP_COL[lang]].split('/')[0].trim(), py: lang === 'zh' ? (r[4] || '').split('/')[0].trim() : '', en: key.replace(/ \(.*\)/, '') };
+}
+const SL = { on: false, lock: null };
+function sleepMode() {
+  view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  const st = S.sleep || { pos: 0, last: [], spos: 0, nights: 0 }, m = P.sleepMin || 30;
+  app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button></div>
+  <div class="stack"><h1>🌙 Sleep mode</h1>
+    <p>Night ${st.nights + 1}. Same order every night: <b>who</b> (I, you, we...), then tonight's <b>8 new words</b>, last night's words, then <b>sentences</b>. About 6 minutes: stay awake and repeat after the voice, out loud or in your head.</p>
+    <p>Then the screen goes dark and the voice softly repeats only tonight's words, in ${esc(X.short)}, more and more quietly, and stops by itself. Research on learning during sleep found this kind of soft replay helps you remember words you studied just before sleeping, not brand new ones.</p>
+    <div class="row seg" id="slmin">${[15, 30, 45, 60].map(x => `<button class="btn ${x === m ? 'primary' : 'quiet'}" data-m="${x}">${x} min</button>`).join('')}</div>
+    <div class="row"><button class="btn primary" id="slgo">Start</button></div>
+    <p class="say">Keep the phone plugged in, volume low. The screen stays on but black. ${hasAudio() ? '' : `<b>This phone has no ${esc(X.name)} voice yet, so add one first.</b>`}</p></div>`;
+  $('#slmin').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { P.sleepMin = +b.dataset.m; save(); sleepMode(); } };
+  $('#slgo').onclick = () => sleepRun(st, m);
+}
+function sleepSay(t, en, o = {}) { // one line, resolved when spoken (with a time cap, since some phones never fire onend)
+  return new Promise(res => {
+    if (!hasSynth || !SL.on) return res();
+    const u = new SpeechSynthesisUtterance(t);
+    if (en) { const v = speechSynthesis.getVoices().find(v => /^en[-_](US|GB)/i.test(v.lang)); if (v) u.voice = v; u.lang = 'en-US'; }
+    else { if (voices.length) u.voice = voices[0]; u.lang = voices.length ? voices[0].lang : X.lang; }
+    u.rate = o.rate || 0.7; u.volume = o.vol == null ? 1 : o.vol;
+    const cap = setTimeout(res, 2500 + t.length * (en ? 120 : 450)); u.onend = u.onerror = () => { clearTimeout(cap); res(); };
+    speechSynthesis.speak(u);
+  });
+}
+const sleepWait = ms => new Promise(r => setTimeout(r, ms));
+async function sleepRun(st, minutes) {
+  SL.on = true; const end = Date.now() + minutes * 60000;
+  try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  const relock = async () => { if (SL.on && document.visibilityState === 'visible') try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
+  document.addEventListener('visibilitychange', relock);
+  const who = SLEEP_WHO.map(sleepWord).filter(Boolean);
+  const seq = SLEEP_LADDER.map(sleepWord).filter(Boolean);
+  // after the ladder, the words of the stops you have finished
+  learned().forEach(id => { const it = IT[id]; if (it && !seq.some(x => x.w === it.w)) seq.push({ k: id, w: it.w, py: it.py || '', en: it.en }); });
+  const fresh = Array.from({ length: 8 }, (_, i) => seq[(st.pos + i) % seq.length]);
+  const review = (st.last || []).map(k => seq.find(x => x.k === k)).filter(Boolean);
+  const pool = doneLessons().length ? doneLessons() : [0, 1];
+  const sents = pool.flatMap(li => lessonSents(li)).filter(s => s.tiles.length <= 6);
+  const tonightS = sents.length ? Array.from({ length: Math.min(4, sents.length) }, (_, i) => sents[(st.spos + i) % sents.length]) : [];
+  app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p>
+    <button class="btn quiet slstop" id="slstop">Stop</button></div>`;
+  const show = (ph, x, dim) => { if (view !== 'sleep') return; $('#slph').textContent = ph; $('#slw').innerHTML = x ? esc(x.w) + (x.py ? `<small class="slpy">${esc(x.py)}</small>` : '') : ''; $('#slen').textContent = x && !dim ? x.en : ''; };
+  const stop = () => { SL.on = false; speechSynthesis.cancel(); document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null; };
+  $('#slstop').onclick = () => { stop(); Q = null; render(); };
+  const live = () => SL.on && view === 'sleep' && Date.now() < end;
+  const word = async (ph, x, twice, echo) => { if (!live()) return; show(ph, x);
+    await sleepSay(x.w); await sleepWait(1200); if (twice && live()) { await sleepSay(x.w); await sleepWait(700); }
+    if (!live()) return; await sleepSay(x.en, true); await sleepWait(echo); if (twice && live()) { await sleepSay(x.w); await sleepWait(2200); } };
+  // 1. who: the same anchor every night
+  for (const x of who) await word('1 · Who', x, false, 2200);
+  // 2. tonight's new words, twice through
+  for (const x of fresh) await word('2 · Tonight\'s words: repeat after the voice', x, true, 3000);
+  for (const x of fresh) await word('2 · Tonight\'s words, once more', x, false, 2000);
+  // 3. last night's words
+  for (const x of review) await word('3 · Last night\'s words', x, false, 2000);
+  // 4. sentences
+  for (const s of tonightS) { if (!live()) break; const x = { w: s.hz, py: s.py, en: s.en }; show('4 · Sentences', x);
+    await sleepSay(s.hz, false, { rate: 0.65 }); await sleepWait(1500); await sleepSay(s.en, true); await sleepWait(3500); await sleepSay(s.hz, false, { rate: 0.65 }); await sleepWait(3000); }
+  if (SL.on && view === 'sleep') { // the learning part counts as a night, even if the replay is stopped early
+    S.sleep = { pos: (st.pos + 8) % seq.length, last: fresh.map(x => x.k), spos: st.spos + tonightS.length, nights: st.nights + 1 }; save();
+  }
+  // 5. soft replay: the target word alone, quieter and slower over time, long gaps
+  const cues = [...fresh, ...fresh, ...review, ...tonightS.map(s => ({ w: s.hz, py: s.py, en: s.en }))];
+  const t0 = Date.now();
+  if (live()) { document.querySelector('.sleepscr').classList.add('night'); }
+  for (let i = 0; live(); i++) {
+    const f = Math.min(1, (Date.now() - t0) / Math.max(1, end - t0)), x = cues[i % cues.length];
+    show('5 · Sleep', x, true);
+    await sleepSay(x.w, false, { rate: 0.65, vol: 0.8 - 0.5 * f });
+    await sleepWait(7000 + 5000 * f);
+  }
+  if (SL.on && view === 'sleep') { const gn = sleepWord('good night'); if (gn) { show('', gn, true); await sleepSay(gn.w, false, { rate: 0.6, vol: 0.3 }); } }
+  stop();
+  if (view === 'sleep') { app.innerHTML = `<div class="sleepscr night"><div class="slw">🌙</div><button class="btn quiet slstop" data-act="home">Back</button></div>`; }
+}
