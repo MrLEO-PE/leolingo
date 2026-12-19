@@ -19,6 +19,8 @@ Ten songs follow one traveller down the Leolingo route: Beijing, Xi'an, Chengdu,
 4. Free accounts get only 7 downloads in total, so download only your best ones, or use one Pro month (20 downloads).
 5. Upload the MP3s here with their titles and I'll build the Songs mode.
 
+**Leo's Suno setup (checked 19 Dec 2026):** phone app, Advanced Song, model v6-mini (free), lyrics in characters with [Section] tags, style line pasted as written, title like "你好，北京 (Hello, Beijing)". Keep Instrumental OFF. Do not add the suggested "vocaloid" style chip. In More Options, Exclude Styles: `trap, mumble rap, autotune, vocaloid, heavy reverb, distorted vocals, English vocals`. Weirdness low (about 30%), Style Influence high (about 70%). Vocal Gender: leave empty for duets (songs 1, 7, 8, 9, 10), pick Male or Female for solo songs.
+
 ---
 
 ## 1. 你好，北京 (Hello, Beijing) · Easy · Stop 1
