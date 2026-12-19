@@ -510,6 +510,11 @@ const AMODE = {
   jog: { name: '🏃 Jog', slow: 0.68, norm: 0.85, gap: 0.85, newMax: 4, sing: false, sub: 'Running beat. Mostly recalls of words you have met, few new ones. Say it out loud, or in your head when out of breath. Keeps playing with the screen off or in another app.' },
   bed: { name: '🌙 Bedtime', slow: 0.55, norm: 0.75, gap: 1.1, sing: true, sub: 'Soft music. Learn first (about two thirds of the time, whisper the words), then music fades so you sleep.' } };
 const SL = { on: false, lock: null };
+// difficulty 1 (easy) to 5 (hard), changeable while it plays: pause length, speed, new words per 30 min, gaps between recalls
+const LVL = [null, { p: 1.6, r: 0.9, n: 0.5, i: 0.7, rec: 3 }, { p: 1.3, r: 0.95, n: 0.75, i: 0.85, rec: 2 }, { p: 1, r: 1, n: 1, i: 1, rec: 2 },
+  { p: 0.75, r: 1.08, n: 1.3, i: 1.2, rec: 1 }, { p: 0.55, r: 1.15, n: 1.6, i: 1.4, rec: 0 }];
+const LV = () => LVL[Math.min(5, Math.max(1, P.alvl || 3))];
+function lvlSet(d) { P.alvl = Math.min(5, Math.max(1, (P.alvl || 3) + d)); save(); const e = $('#sllvl'); if (e) e.textContent = 'Level ' + P.alvl + '/5'; }
 const amusOn = md => P['amus_' + md] == null ? md === 'bed' : P['amus_' + md]; // hike/jog: voice only unless music is ticked
 function sleepMode() {
   view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
@@ -524,6 +529,7 @@ function sleepMode() {
     <label class="row"><input type="checkbox" id="amus" ${amusOn(md) ? 'checked' : ''}> Music (quiet, under the voice)</label>
     ${md === 'bed' ? `${st.cued ? `<div class="card" id="slwake"><p>Did the soft words wake you last night?</p><div class="row"><button class="btn" data-w="1">Yes, a bit</button><button class="btn" data-w="0">No</button></div></div>` : ''}
     <label class="row"><input type="checkbox" id="slcue" ${P.cues === false ? '' : 'checked'}> Soft cues while I sleep (cue volume ${Math.round((P.cueVol || 0.35) * 100)}%)</label>` : ''}
+    <p class="say">While it plays: <b>➖ Easier</b> / <b>Harder ➕</b> (also the previous / next buttons on the lock screen or speaker). Harder = shorter pauses, faster voice, no slow version, more new words, you say it in ${esc(X.name)} sooner.</p>
     <div class="row"><button class="btn primary" id="slgo">Start</button></div>
     <p class="say">${md === 'bed' ? 'Volume low. Phone plugged in.' : 'Connect the speaker first. You can lock the phone or open another app: a quiet track keeps the lesson alive, with pause and play on the lock screen. Stop needs a long press so your pocket cannot stop it. Needs mobile data for the voice.'} ${hasAudio() ? '' : `<b>This phone has no ${esc(X.name)} voice yet: add one in its text-to-speech settings first.</b>`}</p></div>`;
   $('#amode').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { P.amode = b.dataset.k; save(); sleepMode(); } };
@@ -585,10 +591,14 @@ async function sleepRun(st, minutes, md = 'bed') {
   const pool = doneLessons().length ? doneLessons() : [0, 1];
   const sents = pool.flatMap(li => lessonSents(li)).filter(s => s.tiles.length <= 6).map(s => ({ w: s.hz, py: s.py, en: s.en, tiles: s.tiles }));
   app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p><p class="slturn" id="slturn"></p><p class="slph" id="slvoice"></p>
+    <div class="row sllv"><button class="btn quiet" id="sleasy">➖ Easier</button><b id="sllvl">Level ${P.alvl || 3}/5</b><button class="btn quiet" id="slhard">Harder ➕</button></div>
     <button class="btn quiet slstop" id="slstop">${md === 'bed' ? 'Stop' : 'Hold to stop'}</button></div>`;
   const show = (ph, x, hideEn) => { if (view !== 'sleep') return; $('#slph').textContent = ph; $('#slw').innerHTML = x ? esc(x.w) + (x.py ? `<small class="slpy">${esc(x.py)}</small>` : '') : ''; $('#slen').textContent = x && !hideEn ? x.en : ''; $('#slturn').textContent = ''; };
   const stop = () => { SL.on = false; speechSynthesis.cancel(); musStop(); bgStop(); if (SL.au) try { SL.au.pause(); } catch (e) {} document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null; };
   const quit = () => { stop(); Q = null; render(); };
+  $('#sleasy').onclick = () => lvlSet(-1); $('#slhard').onclick = () => lvlSet(1);
+  if ('mediaSession' in navigator) try { // lock screen and speaker buttons: next = harder, previous = easier
+    navigator.mediaSession.setActionHandler('nexttrack', () => lvlSet(1)); navigator.mediaSession.setActionHandler('previoustrack', () => lvlSet(-1)); } catch (e) {}
   const sb = $('#slstop');
   if (md === 'bed') sb.onclick = quit;
   else { let ht; sb.onpointerdown = () => { sb.textContent = 'Keep holding...'; ht = setTimeout(quit, 1200); }; // a pocket tap cannot stop it
@@ -596,7 +606,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const live = () => SL.on && view === 'sleep' && Date.now() < end;
   const learning = () => live() && Date.now() < learnEnd;
   const syl = x => X.han ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
-  const turn = async x => { if (!live()) return; $('#slturn').textContent = '🗣 Your turn'; musPing(); await sleepWait(Math.max(1500, SL.dur ? 1.8 * SL.dur + 600 : 1400 + 650 * syl(x)) * M.gap); await pauseGate(); if (view === 'sleep') $('#slturn').textContent = ''; };
+  const turn = async x => { if (!live()) return; $('#slturn').textContent = '🗣 Your turn'; musPing(); await sleepWait(Math.max(1000, SL.dur ? 1.8 * SL.dur + 600 : 1400 + 650 * syl(x)) * M.gap * LV().p); await pauseGate(); if (view === 'sleep') $('#slturn').textContent = ''; };
   const shadow = async x => { await sleepSay(x.w, false, { rate: M.slow }); await turn(x); if (!live()) return;
     await sleepSay(x.w, false, { rate: M.norm }); await turn(x); if (!live() || md === 'bed') return;
     await sleepSay(x.w, false, { rate: M.norm }); await turn(x); };
@@ -613,35 +623,36 @@ async function sleepRun(st, minutes, md = 'bed') {
   // 5 to 7 retrievals in a session beat 1 to 3 (Nakata 2017); saying it aloud helps memory (production effect); trying to
   // say it before hearing the model beat plain repeating; 10 to 15 new items per 30 min; walking at an easy pace is fine.
   async function girRun() {
-    const IV = [30, 120, 360, 900, 2100], now = () => (Date.now() - t0) / 1000, act = []; let newN = 0, sp = st.spos || 0, sinceSent = 0;
+    const IV = [30, 120, 360, 900, 2100], now = () => (Date.now() - t0) / 1000, act = [], recent = []; let newN = 0, sp = st.spos || 0, sinceSent = 0;
     SL.newN = 0; SL.recN = 0;
-    const say = (x, r) => sleepSay(x.w, false, { rate: r });
+    const say = (x, r) => sleepSay(x.w, false, { rate: r === M.norm ? Math.min(1.02, r * LV().r) : r });
     const intro = async x => { // model twice (slow, then normal), meaning, then you repeat twice
-      show('New', x); await say(x, M.slow); await sleepWait(500); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(500);
+      show('New', x); if (P.alvl !== 5) { await say(x, M.slow); await sleepWait(500); } await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(500);
       await say(x, M.norm); await turn(x); if (!live()) return; await say(x, M.norm); await turn(x); };
     const build = async x => { // long sentence: backward build-up, last chunk first, then add the ones before it
       const t = x.tiles || []; if (t.length < 3) return; const j = X.han ? '' : ' ';
       for (let k = t.length - 1; k >= 1 && live(); k -= (t.length > 4 ? 2 : 1)) { const part = { ...x, w: t.slice(k).join(j), py: '' }; show('Build it up', part, true); await say(part, M.slow); await turn(part); } };
-    const ask = async it => { const x = it.x, rec = it.step < 2 && !it.sent; // first recalls: hear it, say the meaning; later: hear English, say it
+    const ask = async it => { const x = it.x, rec = it.step < LV().rec && !it.sent; // first recalls: hear it, say the meaning; later: hear English, say it
       SL.recN++;
-      if (rec) { show('What does it mean?', { ...x, en: '' }); await say(x, M.norm); await sleepWait(3500 * M.gap); await pauseGate(); if (!live()) return; show('', x); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(400); await say(x, M.norm); await turn(x); }
-      else { show('Say it in ' + X.name, { ...x, w: '?', py: '' }); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait((x.sent ? 7000 : 4500) * M.gap); await pauseGate(); if (!live()) return;
-        show('', x); await say(x, M.norm); await turn(x); if (x.sent && live()) { await say(x, M.norm); await turn(x); } } };
+      if (rec) { show('What does it mean?', { ...x, en: '' }); await say(x, M.norm); await sleepWait(3500 * M.gap * LV().p); await pauseGate(); if (!live()) return; show('', x); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(400); await say(x, M.norm); await turn(x); }
+      else { show('Say it in ' + X.name, { ...x, w: '?', py: '' }); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait((x.sent ? 7000 : 4500) * M.gap * LV().p); await pauseGate(); if (!live()) return;
+        show('', x); if ((P.alvl || 3) <= 2) await say(x, M.slow); await say(x, M.norm); await turn(x); if (x.sent && live()) { await say(x, M.norm); await turn(x); } } };
     const add = (x, at) => act.push({ x, step: 0, due: at });
     // Who + last time's words first (they are due at once, spaced a little)
     for (const x of SLEEP_WHO.map(sleepWord).filter(Boolean)) { if (!live()) return; await intro(x); add(x, now() + 60 + act.length * 20); }
     (st.last || []).map(k => seq.find(x => x.k === k)).filter(Boolean).forEach((x, i) => act.push({ x, step: 2, due: now() + 15 + i * 25 }));
     while (live()) {
       await pauseGate(); if (!live()) break;
-      act.sort((a, b) => a.due - b.due); const d = act[0], cap = M.newMax * (now() + 600) / 1800; // about 14 new per 30 min on hike, spread out
-      if (d && d.due <= now()) { await ask(d); d.step++; if (d.step >= IV.length) { act.shift(); if (S.sleep) { S.sleep.mix = [...(S.sleep.mix || []).slice(-60), d.x.k].filter(Boolean); } } else d.due = now() + IV[d.step]; continue; }
+      act.sort((a, b) => a.due - b.due); const d = act[0], cap = M.newMax * LV().n * (now() + 600) / 1800; // about 14 new per 30 min on hike, spread out
+      if (d && d.due <= now()) { recent.push(d); if (recent.length > 4) recent.shift(); await ask(d); d.step++; if (d.step >= IV.length) { act.shift(); if (S.sleep) { S.sleep.mix = [...(S.sleep.mix || []).slice(-60), d.x.k].filter(Boolean); } } else d.due = now() + IV[d.step] * LV().i; continue; }
       if (newN < cap) { // new item: a sentence after every 4 new words, built from what you know
         if (sinceSent >= 4 && sents.length) { const x = { ...sents[sp % sents.length], sent: 1 }; sp++; sinceSent = 0; show('New sentence', x);
           await say(x, M.slow); await turn(x); await sleepSay(x.en, true, { rate: 0.95 }); await build(x); show('Whole sentence', x); await say(x, M.norm); await turn(x); await say(x, M.norm); await turn(x); add(x, now() + 40); }
         else { const x = seq[st.pos % seq.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++;
           st = { ...st, pos: (st.pos + 1) % seq.length, last: [...(st.last || []), x.k].slice(-8), spos: sp }; S.sleep = { ...(S.sleep || {}), ...st }; save(); }
         continue; }
-      if (d) { await ask(d); d.step++; d.due = now() + IV[Math.min(d.step, IV.length - 1)]; } else await sleepWait(2000);
+      const e = act.find(it => !recent.includes(it)); // nothing due and enough new words: ask one early, but never the same item twice in a row
+      if (e) { recent.push(e); if (recent.length > Math.min(4, act.length - 1)) recent.shift(); await ask(e); e.step++; e.due = now() + IV[Math.min(e.step, IV.length - 1)] * LV().i; } else await sleepWait(2000);
     }
   }
   // 1. who
