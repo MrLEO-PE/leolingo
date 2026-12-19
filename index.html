@@ -2469,8 +2469,10 @@ function gtSay(t, en, o) {
   return new Promise(res => {
     const a = SL.au || (SL.au = new Audio()); let done = false;
     const t1 = Date.now(); const fin = ok => { if (done) return; done = true; SL.dur = Date.now() - t1; clearTimeout(cap); a.onended = a.onerror = null; musDuck(false); res(ok); };
-    a.onended = () => fin(true); a.onerror = () => fin(false);
-    a.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + (en ? 'en' : GT_TL[lang] || 'en') + '&q=' + encodeURIComponent(t.slice(0, 100));
+    a.onended = () => fin(true); a.onerror = () => { if (SL.viaWorker !== false && WORKER) SL.wFail = (SL.wFail || 0) + 1; if (SL.wFail >= 2) SL.viaWorker = false; fin(false); };
+    const tl = en ? 'en' : GT_TL[lang] || 'en', q = encodeURIComponent(t.slice(0, 100));
+    // the Cloudflare worker fetches Google's voice for us (more reliable than the phone calling Google directly); the phone voice stops when the screen is off, this one does not
+    a.src = SL.viaWorker !== false && typeof WORKER === 'string' && WORKER ? WORKER + '?tts=1&tl=' + tl + '&q=' + q : 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + q;
     a.playbackRate = Math.max(0.5, Math.min(1.2, (o.rate || 0.8) / 0.85)); a.preservesPitch = true; a.volume = o.vol == null ? 1 : o.vol;
     const cap = setTimeout(() => fin(false), 9000);
     musDuck(true); a.play().catch(() => fin(false));
@@ -2497,11 +2499,11 @@ async function sleepSay(t, en, o = {}) { // one line, resolved when spoken
   if (!en && !SL.gtBad && !useGt) { SL.synthBad = true; if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } }
   voiceTag('⚠ no voice played');
 }
-function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken'; }
+function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken' + (v === 'phone voice' && SL.md !== 'bed' ? ' · ⚠ the phone voice stops when the screen is off' : v === 'Google voice' ? ' · keeps playing with the screen off' : ''); }
 const sleepWait = ms => new Promise(r => setTimeout(r, ms));
 const pauseGate = async () => { while (SL.paused && SL.on) await sleepWait(500); };
 async function sleepRun(st, minutes, md = 'bed') {
-  const M = AMODE[md]; SL.on = true; SL.md = md; SL.n = 0; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
+  const M = AMODE[md]; SL.on = true; SL.md = md; SL.n = 0; SL.wFail = 0; SL.viaWorker = undefined; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
   const learnEnd = md === 'bed' ? t0 + minutes * 60000 * 0.6 : end; // bedtime: learning gets the first 60%, then sleep
   try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
   const relock = async () => { if (SL.on && document.visibilityState === 'visible') try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {} };

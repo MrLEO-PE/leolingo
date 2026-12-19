@@ -15,6 +15,17 @@ export default {
     const cors = { 'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0], 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' };
     const out = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+    // Voice for the audio lessons: GET ?tts=1&tl=id&q=word. Plays in an <audio> element, which sends the page as Referer (no Origin), so check that.
+    const u = new URL(req.url);
+    if (req.method === 'GET' && u.searchParams.get('tts')) {
+      if (!ALLOWED.some(o => (req.headers.get('Referer') || '').startsWith(o + '/'))) return new Response('not allowed', { status: 403 });
+      const tl = u.searchParams.get('tl') || '', q = (u.searchParams.get('q') || '').slice(0, 100);
+      if (!/^[a-zA-Z-]{2,6}$/.test(tl) || !q) return new Response('bad request', { status: 400 });
+      const g = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(q);
+      const r = await fetch(g, { headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36', 'Referer': 'https://translate.google.com/' }, cf: { cacheEverything: true, cacheTtl: 2592000 } });
+      if (!r.ok || !/audio/.test(r.headers.get('Content-Type') || '')) return new Response('tts ' + r.status, { status: 502 });
+      return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=2592000', 'Access-Control-Allow-Origin': '*' } });
+    }
     if (req.method !== 'POST' || !ALLOWED.includes(origin)) return out({ error: 'not allowed' }, 403);
     let b; try { b = await req.json(); } catch (e) { return out({ error: 'bad request' }, 400); }
     const L = NAMES[b.lang], src = String(b.src || '').trim().slice(0, 600);
