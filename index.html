@@ -2326,7 +2326,7 @@ const MUS = { c: null, out: null, t: 0, beat: 0, bpm: 66, lvl: 0.5, run: false, 
 const M_TUNE = [74, 71, 69, 66, 69, 66, 64, 62, 71, 69, 66, 64, 66, 64, 62, 0]; // D major pentatonic, gently falling
 const M_UP = [62, 66, 69, 71, 74, 71, 69, 66, 64, 66, 69, 74, 71, 69, 66, 0]; // same notes, rising and falling, for walking
 const M_PAD = [[50, 57, 62], [47, 54, 59], [43, 50, 55], [45, 52, 57]];
-const MUS_SET = { bed: { bpm: 66, lvl: 0.5 }, hike: { bpm: 100, lvl: 0.28 }, jog: { bpm: 160, lvl: 0.25 } };
+const MUS_SET = { bed: { bpm: 66, lvl: 0.5 }, hike: { bpm: 100, lvl: 0.12 }, jog: { bpm: 160, lvl: 0.12 } };
 const hz = m => 440 * 2 ** ((m - 69) / 12);
 function musCtx() { try { MUS.c = MUS.c || new (window.AudioContext || window.webkitAudioContext)(); MUS.c.resume && MUS.c.resume(); return MUS.c; } catch (e) { return null; } }
 function musStart(mode = 'bed', silent) {
@@ -2390,10 +2390,11 @@ function musStop() { MUS.run = false; clearInterval(MUS.iv); clearInterval(MUS.s
 // Copying a voice out loud right after it (shadowing) is what trains the accent. Words come back 2 words later, then
 // again at the end of the block, then in later blocks (spacing). Bedtime adds the sung version and ends with sleep.
 const AMODE = {
-  hike: { name: '🥾 Hike', slow: 0.55, norm: 0.85, gap: 1.2, sing: false, sub: 'Walking pace music. Say every word out loud after the bell. Goes on until you stop it.' },
+  hike: { name: '🥾 Hike', slow: 0.6, norm: 0.9, gap: 1.0, sing: false, sub: 'Voice first: every word 3 times, say it out loud after each bell. Uses the Google voice when online, so no phone voice is needed. Goes on until you stop it.' },
   jog: { name: '🏃 Jog', slow: 0.6, norm: 0.9, gap: 0.9, sing: false, sub: 'Running beat, shorter pauses. Say it out loud, or in your head when out of breath.' },
   bed: { name: '🌙 Bedtime', slow: 0.55, norm: 0.75, gap: 1.1, sing: true, sub: 'Soft music. Learn first (about two thirds of the time, whisper the words), then music fades so you sleep.' } };
 const SL = { on: false, lock: null };
+const amusOn = md => P['amus_' + md] == null ? md === 'bed' : P['amus_' + md]; // hike/jog: voice only unless music is ticked
 function sleepMode() {
   view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
   const st = S.sleep || { pos: 0, last: [], spos: 0, nights: 0 }, md = AMODE[P.amode] ? P.amode : 'hike', M = AMODE[md];
@@ -2404,35 +2405,58 @@ function sleepMode() {
     <p>${M.sub}</p>
     <ol class="slplan"><li><b>Who:</b> I, you, he, we, they.</li><li><b>Blocks of 8 words:</b> slow, 🔔 you say it, normal speed, 🔔 you say it again, then the English.${M.sing ? ' Then sung.' : ''}</li><li><b>Recall:</b> the English, a pause to answer, then the word.</li><li><b>Sentences:</b> slow, 🔔 repeat, normal, 🔔 repeat.</li><li>Every 3 blocks, a mix of all words so far. You start next time where you stopped (word ${st.pos + 1}).</li></ol>
     <div class="row seg" id="slmin">${mins.map(x => `<button class="btn ${x === m ? 'primary' : 'quiet'}" data-m="${x}">${x ? x + ' min' : 'Until I stop'}</button>`).join('')}</div>
-    <label class="row"><input type="checkbox" id="amus" ${P.amus === false ? '' : 'checked'}> Music</label>
+    <label class="row"><input type="checkbox" id="amus" ${amusOn(md) ? 'checked' : ''}> Music (quiet, under the voice)</label>
     ${md === 'bed' ? `${st.cued ? `<div class="card" id="slwake"><p>Did the soft words wake you last night?</p><div class="row"><button class="btn" data-w="1">Yes, a bit</button><button class="btn" data-w="0">No</button></div></div>` : ''}
     <label class="row"><input type="checkbox" id="slcue" ${P.cues === false ? '' : 'checked'}> Soft cues while I sleep (cue volume ${Math.round((P.cueVol || 0.35) * 100)}%)</label>` : ''}
     <div class="row"><button class="btn primary" id="slgo">Start</button></div>
     <p class="say">${md === 'bed' ? 'Volume low. Phone plugged in.' : 'Connect the speaker first. Keep this page open: the screen stays on but black, and Stop needs a long press so your pocket cannot stop it. Turn the screen off with the power button and the voice may stop.'} ${hasAudio() ? '' : `<b>This phone has no ${esc(X.name)} voice yet: add one in its text-to-speech settings first.</b>`}</p></div>`;
   $('#amode').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { P.amode = b.dataset.k; save(); sleepMode(); } };
   $('#slmin').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { P['amin_' + md] = +b.dataset.m; save(); sleepMode(); } };
-  $('#amus').onchange = e => { P.amus = e.target.checked; save(); };
+  $('#amus').onchange = e => { P['amus_' + md] = e.target.checked; save(); };
   if ($('#slcue')) $('#slcue').onchange = e => { P.cues = e.target.checked; save(); };
   if ($('#slwake')) $('#slwake').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; // people woken by cues remembered those words worse, so turn them down
     if (b.dataset.w === '1') P.cueVol = Math.max(0.1, (P.cueVol || 0.35) * 0.7); delete st.cued; S.sleep = st; save(); sleepMode(); };
-  $('#slgo').onclick = () => { musStart(md, P.amus === false); sleepRun(st, m, md); }; // audio must start from the tap
+  $('#slgo').onclick = () => { SL.au = new Audio(); SL.au.play().catch(() => {}); musStart(md, !amusOn(md)); sleepRun(st, m, md); }; // audio must start from the tap
 }
-function sleepSay(t, en, o = {}) { // one line, resolved when spoken (time cap, since some phones never fire onend)
+// Voice: on hike/jog (and whenever the phone voice fails) Google Translate's free voice plays as normal audio,
+// which needs no voice installed on the phone and keeps playing better than the phone voice. Phone voice is the backup.
+const GT_TL = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'fil', ceb: 'fil' };
+function gtSay(t, en, o) {
   return new Promise(res => {
-    if (!hasSynth || !SL.on) return res();
-    const u = new SpeechSynthesisUtterance(t); SL.u = u; // keep a reference: Chrome drops unreferenced utterances
+    const a = SL.au || (SL.au = new Audio()); let done = false;
+    const fin = ok => { if (done) return; done = true; clearTimeout(cap); a.onended = a.onerror = null; musDuck(false); res(ok); };
+    a.onended = () => fin(true); a.onerror = () => fin(false);
+    a.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + (en ? 'en' : GT_TL[lang] || 'en') + '&q=' + encodeURIComponent(t.slice(0, 190));
+    a.playbackRate = Math.max(0.5, Math.min(1.2, (o.rate || 0.8) / 0.85)); a.preservesPitch = true; a.volume = o.vol == null ? 1 : o.vol;
+    const cap = setTimeout(() => fin(false), 9000);
+    musDuck(true); a.play().catch(() => fin(false));
+  });
+}
+function synthSay(t, en, o) { // phone voice; resolves false when it fails or ends at once (no voice for this language)
+  return new Promise(res => {
+    if (!hasSynth) return res(false);
+    const u = new SpeechSynthesisUtterance(t); SL.u = u; const t1 = Date.now(); // keep a reference: Chrome drops unreferenced utterances
     if (en) { const v = speechSynthesis.getVoices().find(v => /^en[-_](US|GB)/i.test(v.lang)); if (v) u.voice = v; u.lang = 'en-US'; }
     else { if (voices.length) u.voice = voices[0]; u.lang = voices.length ? voices[0].lang : X.lang; }
     u.rate = o.rate || 0.7; u.pitch = o.pitch || 1; u.volume = o.vol == null ? 1 : o.vol;
     musDuck(true);
-    const fin = () => { clearTimeout(cap); musDuck(false); res(); };
-    const cap = setTimeout(fin, 2500 + t.length * (en ? 120 : 450) / (o.rate || 0.7)); u.onend = u.onerror = fin;
-    speechSynthesis.speak(u);
+    const fin = ok => { clearTimeout(cap); musDuck(false); res(ok && Date.now() - t1 > 250); };
+    const cap = setTimeout(() => fin(true), 2500 + t.length * (en ? 120 : 450) / (o.rate || 0.7)); u.onend = () => fin(true); u.onerror = () => fin(false);
+    speechSynthesis.cancel(); speechSynthesis.speak(u); // cancel first: Android sometimes gets stuck with a queued line
   });
 }
+async function sleepSay(t, en, o = {}) { // one line, resolved when spoken
+  if (!SL.on) return;
+  const useGt = navigator.onLine !== false && !SL.gtBad && (SL.md !== 'bed' || SL.synthBad) && !o.pitch;
+  if (useGt) { if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } SL.gtFail = (SL.gtFail || 0) + 1; if (SL.gtFail >= 3) SL.gtBad = true; }
+  if (await synthSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('phone voice'); }
+  if (!en && !SL.gtBad && !useGt) { SL.synthBad = true; if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } }
+  voiceTag('⚠ no voice played');
+}
+function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken'; }
 const sleepWait = ms => new Promise(r => setTimeout(r, ms));
 async function sleepRun(st, minutes, md = 'bed') {
-  const M = AMODE[md]; SL.on = true; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
+  const M = AMODE[md]; SL.on = true; SL.md = md; SL.n = 0; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
   const learnEnd = md === 'bed' ? t0 + minutes * 60000 * 0.6 : end; // bedtime: learning gets the first 60%, then sleep
   try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
   const relock = async () => { if (SL.on && document.visibilityState === 'visible') try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
@@ -2443,7 +2467,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const review = (st.last || []).map(k => seq.find(x => x.k === k)).filter(Boolean);
   const pool = doneLessons().length ? doneLessons() : [0, 1];
   const sents = pool.flatMap(li => lessonSents(li)).filter(s => s.tiles.length <= 6).map(s => ({ w: s.hz, py: s.py, en: s.en }));
-  app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p><p class="slturn" id="slturn"></p>
+  app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p><p class="slturn" id="slturn"></p><p class="slph" id="slvoice"></p>
     <button class="btn quiet slstop" id="slstop">${md === 'bed' ? 'Stop' : 'Hold to stop'}</button></div>`;
   const show = (ph, x, hideEn) => { if (view !== 'sleep') return; $('#slph').textContent = ph; $('#slw').innerHTML = x ? esc(x.w) + (x.py ? `<small class="slpy">${esc(x.py)}</small>` : '') : ''; $('#slen').textContent = x && !hideEn ? x.en : ''; $('#slturn').textContent = ''; };
   const stop = () => { SL.on = false; speechSynthesis.cancel(); musStop(); document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null; };
@@ -2457,6 +2481,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const syl = x => X.han ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
   const turn = async x => { if (!live()) return; $('#slturn').textContent = '🗣 Your turn'; musPing(); await sleepWait((1400 + 650 * syl(x)) * M.gap); if (view === 'sleep') $('#slturn').textContent = ''; };
   const shadow = async x => { await sleepSay(x.w, false, { rate: M.slow }); await turn(x); if (!live()) return;
+    await sleepSay(x.w, false, { rate: M.norm }); await turn(x); if (!live() || md === 'bed') return;
     await sleepSay(x.w, false, { rate: M.norm }); await turn(x); };
   const present = async (ph, x, i) => { if (!learning()) return; show(ph, x);
     await shadow(x); if (!live()) return; await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(900);
