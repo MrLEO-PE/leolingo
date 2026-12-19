@@ -592,7 +592,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const sents = pool.flatMap(li => lessonSents(li)).filter(s => s.tiles.length <= 6).map(s => ({ w: s.hz, py: s.py, en: s.en, tiles: s.tiles }));
   app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p><p class="slturn" id="slturn"></p><p class="slph" id="slvoice"></p>
     <div class="row sllv"><button class="btn quiet" id="sleasy">➖ Easier</button><b id="sllvl">Level ${P.alvl || 3}/5</b><button class="btn quiet" id="slhard">Harder ➕</button></div>
-    <button class="btn quiet slstop" id="slstop">${md === 'bed' ? 'Stop' : 'Hold to stop'}</button></div>`;
+    <div class="slbtns"><button class="btn quiet" id="slpause">⏸ Pause</button><button class="btn quiet slstop" id="slstop">⏹ Stop</button></div></div>`;
   const show = (ph, x, hideEn) => { if (view !== 'sleep') return; $('#slph').textContent = ph; $('#slw').innerHTML = x ? esc(x.w) + (x.py ? `<small class="slpy">${esc(x.py)}</small>` : '') : ''; $('#slen').textContent = x && !hideEn ? x.en : ''; $('#slturn').textContent = ''; };
   const stop = () => { SL.on = false; speechSynthesis.cancel(); musStop(); bgStop(); if (SL.au) try { SL.au.pause(); } catch (e) {} document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null; };
   const quit = () => { stop(); Q = null; render(); };
@@ -600,9 +600,8 @@ async function sleepRun(st, minutes, md = 'bed') {
   if ('mediaSession' in navigator) try { // lock screen and speaker buttons: next = harder, previous = easier
     navigator.mediaSession.setActionHandler('nexttrack', () => lvlSet(1)); navigator.mediaSession.setActionHandler('previoustrack', () => lvlSet(-1)); } catch (e) {}
   const sb = $('#slstop');
-  if (md === 'bed') sb.onclick = quit;
-  else { let ht; sb.onpointerdown = () => { sb.textContent = 'Keep holding...'; ht = setTimeout(quit, 1200); }; // a pocket tap cannot stop it
-    sb.onpointerup = sb.onpointerleave = sb.onpointercancel = () => { clearTimeout(ht); if (SL.on) sb.textContent = 'Hold to stop'; }; }
+  let arm; sb.onclick = () => { if (arm) { clearTimeout(arm); quit(); return; } sb.textContent = 'Tap again to stop'; arm = setTimeout(() => { arm = 0; sb.textContent = '⏹ Stop'; }, 3000); }; // two taps, so a pocket tap cannot stop it
+  const pb = $('#slpause'); pb.onclick = () => { SL.paused = !SL.paused; pb.textContent = SL.paused ? '▶ Resume' : '⏸ Pause'; if (SL.bg) SL.bg[SL.paused ? 'pause' : 'play']().catch(() => {}); if (SL.paused) speechSynthesis.cancel(); };
   const live = () => SL.on && view === 'sleep' && Date.now() < end;
   const learning = () => live() && Date.now() < learnEnd;
   const syl = x => X.han ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
