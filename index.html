@@ -2451,7 +2451,7 @@ function sleepMode() {
     <label class="row"><input type="checkbox" id="amus" ${amusOn(md) ? 'checked' : ''}> Music (quiet, under the voice)</label>
     ${md === 'bed' ? `${st.cued ? `<div class="card" id="slwake"><p>Did the soft words wake you last night?</p><div class="row"><button class="btn" data-w="1">Yes, a bit</button><button class="btn" data-w="0">No</button></div></div>` : ''}
     <label class="row"><input type="checkbox" id="slcue" ${P.cues === false ? '' : 'checked'}> Soft cues while I sleep (cue volume ${Math.round((P.cueVol || 0.35) * 100)}%)</label>` : ''}
-    <p class="say">While it plays: <b>➖ Easier</b> / <b>Harder ➕</b> (also the previous / next buttons on the lock screen or speaker). Harder = shorter pauses, faster voice, no slow version, more new words, you say it in ${esc(X.name)} sooner.</p>
+    <p class="say">While it plays: <b>➖ Easier</b> / <b>Harder ➕</b> (also the previous / next buttons on the lock screen or speaker). Harder = shorter pauses, faster voice, more new words, you say it in ${esc(X.name)} sooner. Levels 4 and 5 skip the basics: words you have not met yet and lots of new sentences.</p>
     <div class="row"><button class="btn primary" id="slgo">Start</button></div>
     <p class="say">${md === 'bed' ? 'Volume low. Phone plugged in.' : 'Connect the speaker first. You can lock the phone or open another app: a quiet track keeps the lesson alive, with pause and play on the lock screen. Stop needs a long press so your pocket cannot stop it. Needs mobile data for the voice.'} ${hasAudio() ? '' : `<b>This phone has no ${esc(X.name)} voice yet: add one in its text-to-speech settings first.</b>`}</p></div>`;
   $('#amode').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { P.amode = b.dataset.k; save(); sleepMode(); } };
@@ -2544,7 +2544,17 @@ async function sleepRun(st, minutes, md = 'bed') {
   // Spacing beats massed repetition, and the first recall must not come right after the model (Karpicke & Roediger 2007);
   // 5 to 7 retrievals in a session beat 1 to 3 (Nakata 2017); saying it aloud helps memory (production effect); trying to
   // say it before hearing the model beat plain repeating; 10 to 15 new items per 30 min; walking at an easy pace is fine.
+  // Levels 4 and 5 change what you learn, not only the pace: no basics, words you have not met yet, and many more sentences
+  // (level 4: a sentence after every 2 new words, level 5: every other item), from every stop and conversation, longest first.
   async function girRun() {
+    const met = new Set([...(S.sleep && S.sleep.met || []), ...seq.slice(0, st.pos).map(x => x.k), ...seq.filter(x => IT[x.k]).map(x => x.k)]);
+    const knownW = new Set([...seq.slice(0, st.pos).map(x => x.w), ...learned().map(id => IT[id] && IT[id].w).filter(Boolean)]);
+    const ladderK = new Set(SLEEP_LADDER.concat(SLEEP_WHO));
+    const spread = (arr, k) => { const n = arr.length, out = []; if (!n) return arr; let st_ = k; while (n % st_ === 0 || st_ % n === 0) st_++; for (let i = 0; i < n; i++) out.push(arr[(i * st_) % n]); return out; }; // mix topics instead of one category after another
+    const hardW = spread(coreRows().filter(r => r[SLEEP_COL[lang]] && !ladderK.has(r[0])).map(r => sleepWord(r[0])).filter(x => x && !met.has(x.k) && !knownW.has(x.w)), 37);
+    const hardS = (() => { const out = [], seen = new Set(sents.map(x => x.w)); X.lessons.forEach((L, li) => lessonSents(li).forEach(x => { if (x.tiles.length >= 3 && x.tiles.length <= 8) out.push({ w: x.hz, py: x.py, en: x.en, tiles: x.tiles, nw: !seen.has(x.hz) }); }));
+      CV().forEach((c, sc) => convSents(sc).forEach(x => { if (x.tiles.length >= 2 && x.tiles.length <= 9) out.push({ w: x.hz, py: x.py, en: x.en, tiles: x.tiles, nw: true }); }));
+      const u = new Map(); out.forEach(x => u.set(x.w, x)); const all = [...u.values()]; return [...spread(all.filter(x => x.nw), 11), ...spread(all.filter(x => !x.nw), 11)]; })();
     const IV = [30, 120, 360, 900, 2100], now = () => (Date.now() - t0) / 1000, act = [], recent = []; let newN = 0, sp = st.spos || 0, sinceSent = 0;
     SL.newN = 0; SL.recN = 0;
     const say = (x, r) => sleepSay(x.w, false, { rate: r === M.norm ? Math.min(1.02, r * LV().r) : r });
@@ -2561,15 +2571,21 @@ async function sleepRun(st, minutes, md = 'bed') {
         show('', x); if ((P.alvl || 3) <= 2) await say(x, M.slow); await say(x, M.norm); await turn(x); if (x.sent && live()) { await say(x, M.norm); await turn(x); } } };
     const add = (x, at) => act.push({ x, step: 0, due: at });
     // Who + last time's words first (they are due at once, spaced a little)
-    for (const x of SLEEP_WHO.map(sleepWord).filter(Boolean)) { if (!live()) return; await intro(x); add(x, now() + 60 + act.length * 20); }
-    (st.last || []).map(k => seq.find(x => x.k === k)).filter(Boolean).forEach((x, i) => act.push({ x, step: 2, due: now() + 15 + i * 25 }));
+    if ((P.alvl || 3) < 4) for (const x of SLEEP_WHO.map(sleepWord).filter(Boolean)) { if (!live()) return; await intro(x); add(x, now() + 60 + act.length * 20); }
+    (st.last || []).map(k => seq.find(x => x.k === k) || sleepWord(k)).filter(Boolean).forEach((x, i) => act.push({ x, step: 2, due: now() + 15 + i * 25 }));
     while (live()) {
       await pauseGate(); if (!live()) break;
       act.sort((a, b) => a.due - b.due); const d = act[0], cap = M.newMax * LV().n * (now() + 600) / 1800; // about 14 new per 30 min on hike, spread out
       if (d && d.due <= now()) { recent.push(d); if (recent.length > 4) recent.shift(); await ask(d); d.step++; if (d.step >= IV.length) { act.shift(); if (S.sleep) { S.sleep.mix = [...(S.sleep.mix || []).slice(-60), d.x.k].filter(Boolean); } } else d.due = now() + IV[d.step] * LV().i; continue; }
       if (newN < cap) { // new item: a sentence after every 4 new words, built from what you know
-        if (sinceSent >= 4 && sents.length) { const x = { ...sents[sp % sents.length], sent: 1 }; sp++; sinceSent = 0; show('New sentence', x);
+        const lv = P.alvl || 3, hard = lv >= 4 && (hardW.length || hardS.length);
+        if (hard ? sinceSent >= (lv === 5 ? 1 : 2) && hardS.length : sinceSent >= 4 && sents.length) {
+          const x = hard ? { ...hardS[(st.hspos || 0) % hardS.length], sent: 1 } : { ...sents[sp % sents.length], sent: 1 };
+          if (hard) { st = { ...st, hspos: (st.hspos || 0) + 1 }; S.sleep = { ...(S.sleep || {}), ...st }; save(); } else sp++;
+          sinceSent = 0; show(hard ? 'New sentence · level ' + lv : 'New sentence', x);
           await say(x, M.slow); await turn(x); await sleepSay(x.en, true, { rate: 0.95 }); await build(x); show('Whole sentence', x); await say(x, M.norm); await turn(x); await say(x, M.norm); await turn(x); add(x, now() + 40); }
+        else if (hard && hardW.length) { const x = hardW[(st.hwpos || 0) % hardW.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++;
+          st = { ...st, hwpos: (st.hwpos || 0) + 1, last: [...(st.last || []), x.k].slice(-8), met: [...(st.met || []), x.k].slice(-400) }; S.sleep = { ...(S.sleep || {}), ...st }; save(); }
         else { const x = seq[st.pos % seq.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++;
           st = { ...st, pos: (st.pos + 1) % seq.length, last: [...(st.last || []), x.k].slice(-8), spos: sp }; S.sleep = { ...(S.sleep || {}), ...st }; save(); }
         continue; }
