@@ -132,7 +132,32 @@ const KNOWN = {
     JB_KNOWN],
 };
 // ================= talk practice: patterns, ear training, shadowing, conversations, daily mix =================
-const pyOf = t => (IT[t] && IT[t].py) || '';
+// pinyin for any Chinese text, without waiting for the big character file: lesson words, then the core dictionary
+// (whole word first, so 还/长/得 get the reading of that word), then character by character, then the character file
+let PYW = null, PYC = null, PYL = null;
+function pyMaps() {
+  if (PYW && PYL === lang) return; PYL = lang; PYW = new Map(); PYC = new Map();
+  const put = (hz, py) => { if (!hz || !py || !/[\u4e00-\u9fff]/.test(hz)) return; if (!PYW.has(hz)) PYW.set(hz, py);
+    const ch = [...hz].filter(c => /[\u4e00-\u9fff]/.test(c)), sy = py.trim().split(/\s+/);
+    if (ch.length === sy.length) ch.forEach((c, i) => { if (!PYC.has(c)) PYC.set(c, sy[i]); }); };
+  // place names on the route, which are not in the dictionary
+  [['北京', 'běi jīng'], ['西安', 'xī ān'], ['成都', 'chéng dū'], ['昆明', 'kūn míng'], ['桂林', 'guì lín'], ['广州', 'guǎng zhōu'], ['杭州', 'háng zhōu'], ['上海', 'shàng hǎi'],
+   ['哈尔滨', 'hā ěr bīn'], ['厦门', 'xià mén'], ['苏州', 'sū zhōu'], ['丽江', 'lì jiāng'], ['武汉', 'wǔ hàn'], ['青岛', 'qīng dǎo'], ['南京', 'nán jīng'], ['深圳', 'shēn zhèn'],
+   ['新山', 'xīn shān'], ['西湖', 'xī hú'], ['外滩', 'wài tān'], ['长城', 'cháng chéng'], ['天安门', 'tiān ān mén'], ['马来西亚', 'mǎ lái xī yà'], ['法国', 'fǎ guó'], ['中国', 'zhōng guó']].forEach(([h, y]) => put(h, y));
+  Object.keys(IT).forEach(k => IT[k] && IT[k].py && put(k, IT[k].py));
+  try { coreRows().forEach(r => { const z = (r[3] || '').split('/'), y = (r[4] || '').split('/'); z.forEach((w, i) => put(w.trim(), (y[i] || y[0] || '').trim())); }); } catch (e) { PYW = null; }
+}
+function pyOf(t) {
+  if (!t) return ''; if (IT[t] && IT[t].py) return IT[t].py;
+  pyMaps(); if (PYW && PYW.has(t)) return PYW.get(t);
+  const hz = [...t].filter(c => /[\u4e00-\u9fff]/.test(c)); if (!hz.length) return '';
+  const out = []; // longest known piece first, so 喝茶 = 喝 + 茶 and 已经 stays one word
+  for (let i = 0; i < hz.length;) { let k = Math.min(4, hz.length - i), hit = '';
+    for (; k > 1; k--) { const w = hz.slice(i, i + k).join(''); const p = (IT[w] && IT[w].py) || (PYW && PYW.get(w)); if (p) { hit = p; break; } }
+    if (!hit) { const c = hz[i]; hit = (IT[c] && IT[c].py) || (PYC && PYC.get(c)) || (typeof zPy === 'function' ? zPy(c) : '') || ''; k = 1; }
+    out.push(hit || '?'); i += k; }
+  return out.join(' ');
+}
 const doneN = () => S.done.length;
 function allDone(n) { for (let i = 0; i < n; i++) if (!S.done.includes(i)) return false; return true; }
 const doneLessons = () => S.done.filter(i => X.lessons[i]);
@@ -236,7 +261,7 @@ function practiceHtml() {
 }
 
 // ---- sentences on the spaced schedule: sentence-building lines, patterns and conversation replies ----
-const tilePy = t => X.han ? (IT[t] ? IT[t].py : [...t].filter(isHan).map(ch => IT[ch] ? IT[ch].py : '·').join(' ')) : '';
+const tilePy = t => X.han ? pyOf(t) : '';
 const mkSent = (en, tiles) => ({ sid: tiles.join('|'), en, tiles, hz: tiles.join(X.han ? '' : ' '), py: tiles.map(tilePy).filter(Boolean).join(' ') });
 function lessonSents(li) {
   const L = X.lessons[li], out = L.builds.map(b => mkSent(b[0], b[1]));

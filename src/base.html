@@ -2010,7 +2010,7 @@ const STEP = {
       <div class="row"><button class="btn primary" id="chk" disabled>Check</button></div>`;
     const tl = X.han ? 'tl han' : 'tl';
     // tiny pinyin under each Chinese tile, always shown, so sound and sign are learnt together
-    const tpy = t => X.han ? pyOf(t) || (typeof zPy === 'function' ? [...t].map(zPy).filter(Boolean).join(' ') : '') : '';
+    const tpy = t => X.han ? pyOf(t) : '';
     const face = t => tpy(t) ? `${t}<small>${tpy(t)}</small>` : t;
     const paint = () => {
       $('#ans').innerHTML = got.map((k, j) => `<button class="${tl}" data-j="${j}">${face(tiles[k])}</button>`).join('');
