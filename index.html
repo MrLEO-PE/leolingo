@@ -52,8 +52,9 @@ body.focus .bar,body.focus .nav{display:none}
 .brand{background:none;border:0;padding:4px;cursor:pointer;min-width:44px;min-height:44px}
 .seal{display:inline-grid;place-items:center;width:34px;height:34px;border:2.5px solid var(--seal);color:var(--seal);border-radius:5px;font:700 15px/1 var(--display);transform:rotate(-4deg)}
 .lng{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;border:2px solid var(--grid-soft);background:var(--sheet);border-radius:12px;padding:6px 14px;cursor:pointer;font:700 1.05rem var(--display)}
-.lng::after{content:"▾";margin-left:auto;color:var(--muted)}
-.gear{min-width:46px;min-height:46px;border:0;background:none;font-size:1.3rem;cursor:pointer}
+.lng::after{content:"▾";margin-left:auto;color:var(--muted)}.lng[aria-expanded="true"]::after{content:"▴"}
+.lng[aria-expanded="true"],.gear[aria-expanded="true"]{background:var(--grid-soft)}
+.gear{border-radius:12px;min-width:46px;min-height:46px;border:0;background:none;font-size:1.3rem;cursor:pointer}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:0 auto;background:var(--sheet);border-top:2px solid var(--grid-soft);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
 .nav button{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:6px 2px;min-height:54px;font-size:.82rem;color:var(--muted);border-radius:10px}
 .nav i{font-style:normal;font-size:1.35rem;line-height:1.2;filter:grayscale(1);opacity:.65}
@@ -1790,13 +1791,25 @@ const due = () => learned().filter(id => isDue(S.items[id], today()));
 function chrome() {
   $('#lng').innerHTML = `<span aria-hidden="true">${X.flag}</span>${X.name}`;
   $('#modes').querySelectorAll('button').forEach(b => { const on = b.dataset.mode === P.mode && view !== 'settings' && view !== 'langs'; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  $('#lng').setAttribute('aria-expanded', view === 'langs'); document.querySelector('.gear').setAttribute('aria-expanded', view === 'settings');
   document.documentElement.lang = lang;
   document.body.classList.remove('focus');
 }
 
 // ================= home: one plan for today, then the route in units =================
 let view = 'home', timer = 0;
-function render() { chrome(); (({ survival, translate, practice })[P.mode] || home)(); }
+// language and settings open over the screen you were on; the same button closes them and puts that screen back as it was
+let BACK = null;
+function toggle(name, open) {
+  if (view === name) { // close
+    const b = BACK; BACK = null; if (!b || b.stale) return render();
+    view = b.view; chrome(); app.replaceChildren(...b.nodes); window.scrollTo(0, b.y);
+    if ($('#dth')) dtFill(); return; // a translation may have arrived meanwhile
+  }
+  if (view !== 'langs' && view !== 'settings') BACK = { view, y: window.scrollY, nodes: [...app.childNodes] };
+  open(); window.scrollTo(0, 0);
+}
+function render() { BACK = null; chrome(); (({ survival, translate, practice })[P.mode] || home)(); }
 const nextStop = () => X.lessons.findIndex((L, i) => !S.done.includes(i));
 const dueN = () => dueAll().reduce((n, a) => n + a.length, 0);
 const planOf = () => S.plan && S.plan.d === today() ? S.plan : (S.plan = { d: today() });
@@ -1876,8 +1889,7 @@ function settings() {
     <h2>Before you travel</h2><p class="say">Run this with internet. It checks that everything works without signal.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div>
     ${X.note ? `<p class="say">${X.note}</p>` : ''}
     <details class="card"><summary><b>Why the app works this way</b></summary><div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div></details>
-    <button class="btn primary" data-act="home">Done</button></div>`;
-  window.scrollTo(0, 0);
+    <button class="btn primary" data-act="settings">Done</button></div>`;
 }
 
 // ================= survival tabs =================
@@ -4386,6 +4398,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]');
   if (s) { if (s.classList.contains('sr')) s.classList.add('shown'); return say(s.dataset.say, s.dataset.vary ? true : undefined); }
   const l = e.target.closest('[data-lang]');
+  if (l && l.dataset.lang === lang && view === 'langs' && P.t) return toggle('langs'); // already on it: just close
   if (l) { if (view === 'session' || view === 'gym' || view === 'speed') { Q = null; clearInterval(timer); } setLang(l.dataset.lang); if (P.mode !== 'translate' && P.mode !== 'survival') P.mode = 'learn'; save(); window.scrollTo(0, 0); return render(); }
   const m = e.target.closest('[data-mode]');
   if (m) { Q = null; clearInterval(timer); P.mode = m.dataset.mode; save(); window.scrollTo(0, 0); return render(); }
@@ -4395,10 +4408,10 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', reviewQueue());
-  else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); settings(); }
-  else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); settings(); }
-  else if (act === 'langs') langPage();
-  else if (act === 'settings') settings();
+  else if (act === 'pyfade') { P.pyfade = P.pyfade === false; if (BACK) BACK.stale = true; save(); settings(); }
+  else if (act === 'nowrite') { P.nowrite = !P.nowrite; if (BACK) BACK.stale = true; save(); settings(); }
+  else if (act === 'langs') toggle('langs', langPage);
+  else if (act === 'settings') toggle('settings', settings);
   else if (act === 'tones') { S.tn = X.han && !S.tn; save(); S.tn || !X.han ? gym() : pairs(); }
   else if (act === 'match') cards();
   else if (act === 'test') start('test', testSteps(+a.dataset.u), +a.dataset.u);
