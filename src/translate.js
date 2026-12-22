@@ -90,7 +90,7 @@ const unent = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&am
 // so check the answer is in the target language and differs from the input, else take the next good match, machine translation first
 const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (to === 'zh-CN' ? /[一-鿿]/.test(t) : to === 'en' ? !/[一-鿿]/.test(t) : true);
 // every web request has a time limit, so a hanging service cannot freeze the chat
-const tfetch = (u, ms = 7000, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+const tfetch = (u, ms = 4500, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   return fetch(u, { ...init, signal: c.signal }).then(r => r.ok ? r.json() : r.text().then(t => { let m = ''; try { m = JSON.parse(t).error || ''; } catch (e) {} throw new Error('HTTP ' + r.status + (m ? ' ' + String(m).slice(0, 90) : '')); }))
     .catch(e => { throw new Error(e && e.name === 'AbortError' ? 'timeout' : e && e.message || 'failed'); }).finally(() => clearTimeout(t)); };
 const mmGet = (q, pair) => tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + pair).then(d => {
@@ -214,7 +214,8 @@ ${src}`, { modelTier: 'quick', cache: false });
     const r = await ask().catch(e => { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e; return ask(); }); // one retry
     return { from: r.from === 'en' ? 'en' : lang, out: String(r.translation || '').trim(), py: X.han ? String(r.pinyin || '') : '', by: 'Claude' };
   }
-  return dtWeb(src, from);
+  const job = dtJob(src, from), r = await job.first;
+  return { ...r, best: r.ai ? null : job.best };
 }
 // offline guess when no service can say which language was typed: mostly known words of this language, or English
 const dtGuess = q => { const t = norm(q).split(/\s+/).filter(Boolean), m = rIndex(); return t.length && t.filter(w => m.has(w)).length * 2 >= t.length ? lang : 'en'; };
@@ -222,40 +223,64 @@ const dtGuess = q => { const t = norm(q).split(/\s+/).filter(Boolean), m = rInde
 const WORKER = 'https://cold-frost-42a3.mrleodance.workers.dev/';
 async function dtClaude(src, from) {
   const ctx = dtHist().slice(-4).map(h => ({ from: h.from === 'en' ? 'en' : lang, src: h.src, out: h.out }));
-  const r = await tfetch(WORKER, 22000, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ src, from, lang, ctx }) });
+  const r = await tfetch(WORKER, 12000, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ src, from, lang, ctx }) }); // text/plain: no CORS pre-check, one round trip less
   const f = r.from === 'en' ? 'en' : lang;
   if (!mmOk(r.translation, src, f === 'en' ? GT[lang] : 'en')) throw new Error('AI: wrong language');
   let py = r.pinyin || '';
   if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.translation : src)].map(zPy).filter(Boolean).join(' '); }
   return { from: f, out: r.translation, py: X.han ? py : '', by: r.by || 'AI' };
 }
-async function dtWeb(src, from) { // Google (with retries and its second address), then MyMemory; the bubble says why Google failed
+async function dtGoogle(src, from) { // Google (with retries and its second address); the caller falls back to MyMemory
   const why = []; let f = from, det = null;
-  if (WORKER) { try { return await dtClaude(src, from); } catch (e) { why.push(e.message === 'timeout' ? 'AI worker: timeout' : 'AI worker: ' + e.message); } }
   if (!f) { // typed text, language unknown: let Google detect it
     det = await gtGet(src, 'auto', 'en').catch(() => gt2Get(src, 'auto', 'en')).catch(() => null);
     f = det && det.from ? (/^en/.test(det.from) ? 'en' : lang) : dtGuess(src);
     if (f === 'en' || !det || !mmOk(det.t, src, 'en')) det = null;
   }
   const to = f === 'en' ? GT[lang] : 'en';
-  try {
+  {
     const r = det || await googleGet(src, f === 'en' ? 'en' : GT[lang], to, why);
     let py = X.han ? (f === 'en' ? r.rmT : r.rmS) : '';
     if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.t : src)].map(zPy).filter(Boolean).join(' '); }
-    return { from: f, out: r.t, py, by: 'Google Translate', why: why.length ? [...new Set(why)].join(', ') : '' };
-  } catch (e) {
-    const out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
-    if (X.han && !ZH) await loadZH().catch(() => {});
-    const zh = f === 'en' ? out : src;
-    return { from: f, out, py: X.han && ZH ? [...zh].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory', why: e.message };
+    return { from: f, out: r.t, py, by: 'Google Translate' };
   }
 }
+async function dtMemory(src, from, why) {
+  const f = from || dtGuess(src), out = await mmGet(src, f === 'en' ? 'en|' + MM[lang] : MM[lang] + '|en');
+  if (X.han && !ZH) await loadZH().catch(() => {});
+  return { from: f, out, py: X.han && ZH ? [...(f === 'en' ? out : src)].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory', why };
+}
+// Speed: phrases the app knows answer at once; otherwise Google and the AI start together, the first answer is shown and read aloud,
+// and the AI's version replaces it when it arrives (it knows the conversation). Same sentence twice = the saved answer.
+function dtKnown(src, from) {
+  const k = norm(src), h = dtHist().slice().reverse().find(h => h.ai && norm(h.src) === k && (!from || h.from === from));
+  if (h) return { from: h.from, out: h.out, py: h.py, by: h.by, ai: true };
+  if (X.han && [...src].some(isHan) ? [...src].filter(isHan).length < 3 : k.split(' ').length < 2) return null; // single words depend on context
+  const L = tIndex().filter(r => r.cat !== 'Dictionary' && r.cat !== 'Learn'), hit = from !== lang && L.find(r => norm(r.en) === k);
+  if (hit) return { from: 'en', out: hit.w, py: hit.py, by: 'phrasebook', ai: true };
+  const back = from !== 'en' && L.find(r => norm(r.w) === k);
+  return back ? { from: lang, out: back.en, py: back.py, by: 'phrasebook', ai: true } : null;
+}
+const JOBS = new Map();
+function dtJob(src, from) { // { first: the quickest good answer, best: the AI's answer or null }
+  const key = lang + '|' + from + '|' + norm(src), known = dtKnown(src, from);
+  if (known) return { first: Promise.resolve(known), best: Promise.resolve(null) };
+  if (JOBS.has(key)) return JOBS.get(key);
+  const ai = WORKER ? dtClaude(src, from).then(r => ({ ...r, ai: true })) : Promise.reject(new Error('no worker')), web = dtGoogle(src, from);
+  const job = { first: Promise.any([ai, web]).catch(e => dtMemory(src, from, ((e && e.errors) || []).map(x => x.message).join(', '))), best: ai.catch(() => null) };
+  job.best.then(b => { if (b) job.first = Promise.resolve(b); }); // started early and the AI is already done: use it straight away
+  JOBS.set(key, job); if (JOBS.size > 40) JOBS.delete(JOBS.keys().next().value);
+  job.first.catch(() => JOBS.delete(key));
+  return job;
+}
+let warmT = 0;
+const dtWarm = () => { if (!WORKER || DT.sample || !navigator.onLine || Date.now() - warmT < 60000) return; warmT = Date.now(); fetch(WORKER).catch(() => {}); }; // open the connection before the first sentence
 // a bubble: English speaker on the right, the other person on the left; the translation is big, the original small
 function dtBub(h, i) {
   const me = h.from === 'en', han = X.han ? ' class="han"' : '', star = me ? { w: h.out, en: h.src, py: h.py } : { w: h.src, en: h.out, py: h.py };
   return `<div class="bub ${me ? 'me' : 'them'}"><small${me ? '' : han}>${esc(h.src)}</small>${!me && h.py ? `<i>${esc(h.py)}</i>` : ''}
     <b${me ? han : ''}>${esc(h.out)}</b>${me && h.py ? `<i>${esc(h.py)}</i>` : ''}
-    <span class="bact"><button class="btn quiet play" data-dtp="${i}" aria-label="Play">&#128266;</button><button class="btn quiet play star" data-star="${esc(JSON.stringify(star))}" aria-label="Save as a card">${isSaved(star.w) ? '★' : '☆'}</button>${h.by && h.by !== 'Claude' ? `<em>${esc(h.by)}${h.why ? ` (${esc(h.why)})` : ''}, may be wrong</em>` : ''}</span></div>`;
+    <span class="bact"><button class="btn quiet play" data-dtp="${i}" aria-label="Play">&#128266;</button><button class="btn quiet play star" data-star="${esc(JSON.stringify(star))}" aria-label="Save as a card">${isSaved(star.w) ? '★' : '☆'}</button>${h.by && h.by !== 'Claude' && h.by !== 'phrasebook' ? `<em>${esc(h.by)}${h.why ? ` (${esc(h.why)})` : ''}, may be wrong</em>` : ''}</span></div>`;
 }
 function dtFill(scroll) {
   const box = $('#dth'); if (!box) return;
@@ -286,15 +311,17 @@ function dtListen(from) {
   }
   if (!SR) return;
   // Wait up to 10 s for the person to start talking: phones end recognition after about 5 s of silence,
-  // so it is restarted until someone speaks or the 10 s are up. Once they talk, it stops 2.5 s after the last word.
-  const WAIT = 10000, PAUSE = 2500, t0 = Date.now();
-  let heard = '', done = '', r = null, quit = false, hush = null, cut = null;
-  const finish = () => { if (quit) return; quit = true; clearTimeout(hush); clearTimeout(cut); try { r.stop(); } catch (e) {}
+  // so it is restarted until someone speaks or the 10 s are up. Once they talk, it stops 1.8 s after the last word,
+  // and the translation already starts after 0.7 s of silence, so the answer is often ready when listening stops.
+  const WAIT = 10000, PAUSE = 1800, t0 = Date.now();
+  let heard = '', done = '', r = null, quit = false, hush = null, cut = null, early = null; dtWarm();
+  const finish = () => { if (quit) return; quit = true; clearTimeout(hush); clearTimeout(cut); clearTimeout(early); try { r.stop(); } catch (e) {}
     DT.on = false; DT.stop = null; dtBtns(); const t = (done + ' ' + heard).trim(); t ? dtSend(t, from) : (dtLive(null), msg.textContent = msg.textContent || 'Nothing heard. Tap and speak again.'); };
   const run = () => {
     r = new SR(); r.lang = from === 'en' ? 'en-US' : X.lang; r.interimResults = true; r.continuous = true;
     r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(''); dtLive((done + ' ' + heard).trim());
-      clearTimeout(cut); clearTimeout(hush); hush = setTimeout(finish, PAUSE); };
+      clearTimeout(cut); clearTimeout(hush); hush = setTimeout(finish, PAUSE);
+      clearTimeout(early); early = setTimeout(() => { const t = (done + ' ' + heard).trim(); if (t && !quit && navigator.onLine) dtJob(t, from).first.catch(() => {}); }, 700); };
     r.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; quit = true; clearTimeout(cut); DT.on = false; DT.stop = null; dtBtns(); dtLive(null);
       msg.textContent = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Microphone blocked: allow it in the browser settings, or type instead.'
         : e.error === 'network' ? 'Speech recognition needs internet (in Chrome it uses Google, blocked in China). Type instead.' : 'Microphone stopped. Tap and speak again.'; };
@@ -308,11 +335,13 @@ function dtListen(from) {
 }
 async function dtSend(src, from) {
   const msg = $('#dtmsg');
-  if (!DT.sample && !navigator.onLine) { dtLive(null); msg.textContent = 'No connection: the conversation translator needs internet. The search below still works offline.'; return; }
+  if (!DT.sample && !navigator.onLine && !dtKnown(src, from)) { dtLive(null); msg.textContent = 'No connection: the conversation translator needs internet. The search below still works offline.'; return; }
   DT.from = from === lang ? lang : 'en'; dtLive(src, true); msg.textContent = '';
   try {
-    const r = await dtAsk(src, from); if (!r.out) throw 0;
-    const h = dtHist(); h.push({ src, ...r, at: Date.now() }); dtSave(h);
+    const { best, ...r } = await dtAsk(src, from), at = Date.now(), lg = lang; if (!r.out) throw 0;
+    const h = dtHist(); h.push({ src, ...r, at }); dtSave(h);
+    if (best) best.then(b => { // the AI's version replaces the quick one, without reading it aloud again
+      if (!b || lang !== lg) return; const h = dtHist(), x = h.find(y => y.at === at); if (x) { Object.assign(x, b, { why: '' }); dtSave(h); if ($('#dth')) dtFill(); } });
     dtLive(null); dtFill(true);
     r.from === 'en' ? say(r.out) : sayEn(r.out);
   } catch (err) {
@@ -325,7 +354,7 @@ function dtGo() { const q = $('#dtq'), src = q.value.trim(); if (!src) return; q
 function dtWire() {
   const q = $('#dtq'), dir = $('#dtdir'), card = $('#dtcard');
   if (DT.dir !== 'auto' && DT.dir !== 'en') DT.dir = lang; // after a language switch
-  dir.textContent = dtLabel();
+  dir.textContent = dtLabel(); dir.hidden = !!X.han; // Chinese and English are told apart by their letters
   dir.onclick = () => { DT.dir = DT.dir === 'auto' ? 'en' : DT.dir === 'en' ? lang : 'auto'; dir.textContent = dtLabel(); };
   $('#dtgo').onclick = dtGo;
   q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); dtGo(); } };
@@ -336,32 +365,32 @@ function dtWire() {
   $('#dth').onclick = e => { const p = e.target.closest('[data-dtp]'); if (!p) return; const h = dtHist()[+p.dataset.dtp]; if (h) h.from === 'en' ? say(h.out) : sayEn(h.out); };
   dtFill(); dtBtns();
 }
-function translate() {
-  view = 'translate'; clearInterval(timer); fb.hidden = true; pn.hidden = true; chrome();
+function translate() { // two halves: talk with someone, or look a word up
+  view = 'translate'; clearInterval(timer); fb.hidden = true; chrome();
+  const dict = P.trv === 'dict';
   app.innerHTML = `<div class="stack">
-    <h2>Translate ${esc(X.short)}</h2>
-    <p class="say">Search any word or phrase in English or ${esc(X.short)}: about 700 everyday words work offline${X.han ? ', plus 16,000 Chinese words' : ''}, and anything else is translated online when you have a connection. Browse the travel phrases, or turn a number into words. Tap a line to hear it. Show fills the screen so you can hold the phone up.</p>
-    <div class="card dtcard" id="dtcard">
-      <div class="dthead"><b>Conversation</b><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><button class="btn quiet play" id="dtfull" type="button">Full screen</button></div>
+    <div class="seg" role="group" aria-label="Translate"><button data-trv="talk" class="${dict ? '' : 'on'}">Talk with someone</button><button data-trv="dict" class="${dict ? 'on' : ''}">Look up a word</button></div>
+    ${dict ? `<input class="pin wide" id="q" type="search" enterkeyhint="search" placeholder="Search in English or ${esc(X.short)}" aria-label="Search" value="${esc(TQ.q)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <nav class="tabs" id="cats"><button data-cat="mine" class="${TQ.cat === 'mine' ? 'on' : ''}">&#9733; Saved</button>${TRAVEL.map((c, i) => `<button data-cat="${i}" class="${i === TQ.cat ? 'on' : ''}">${c[0]}</button>`).join('')}</nav>
+    <div id="tr"></div>
+    <details class="card"><summary><b>Numbers and prices</b></summary>
+      <input class="pin" id="n" inputmode="numeric" maxlength="9" placeholder="1 to 999,999" aria-label="Number" autocomplete="off"><div id="nout"></div></details>${zhCard()}`
+    : `<div class="card dtcard" id="dtcard">
+      <div class="dthead"><b>English and ${esc(X.short)}</b><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><button class="btn quiet play" id="dtfull" type="button">Full screen</button></div>
       <div id="dth"></div>
       <div class="dtbar">
         <div class="dtmics"><button class="mic them" data-dtmic="${esc(lang)}" type="button" hidden${X.han ? ' lang="zh"' : ''}><span>&#127908;</span><span></span></button><span class="mlab"><b>${esc(X.short)}</b> left, <b>English</b> right</span><button class="mic me" data-dtmic="en" type="button" hidden><span>&#127908;</span><span></span></button></div>
-        <p class="say" id="dttip" hidden>No microphone here: type, or use the keyboard mic. On the phone, the GitHub Pages copy of Leolingo has the mic buttons.</p>
-        <div class="row dtrow"><textarea id="dtq" rows="1" placeholder="Or type in English or ${esc(X.short)}…" aria-label="Sentence to translate"></textarea><button class="btn primary" id="dtgo" type="button">Send</button></div>
+        <p class="say" id="dttip" hidden>No microphone here: type, or use the keyboard mic. The website copy of Leolingo has the mic buttons.</p>
+        <div class="row dtrow"><textarea id="dtq" rows="1" placeholder="Or type here" aria-label="Sentence to translate"></textarea><button class="btn primary" id="dtgo" type="button">Send</button></div>
         <div class="row"><button class="btn quiet play" id="dtdir" type="button"></button><p class="say" id="dtmsg" aria-live="polite"></p></div>
-      </div></div>
-    <input class="pin wide" id="q" type="search" enterkeyhint="search" placeholder="Search: beautiful, toilet, ${esc(X.hello)}" value="${esc(TQ.q)}" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <nav class="tabs" id="cats">${TRAVEL.map((c, i) => `<button data-cat="${i}" class="${i === TQ.cat ? 'on' : ''}">${c[0]}</button>`).join('')}<button data-cat="mine" class="${TQ.cat === 'mine' ? 'on' : ''}">&#9733; My cards</button></nav>
-    <div id="tr"></div>
-    <div class="card"><label for="n"><b>Number to words</b></label>
-      <input class="pin" id="n" inputmode="numeric" maxlength="9" placeholder="1 to 999,999, like a price" autocomplete="off"><div id="nout"></div></div>
-    <details class="card"><summary><b>Before you travel: check offline</b></summary><p class="say">Run this with internet, while you can still fix things.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div></details>${zhCard()}</div>`;
+      </div></div>`}</div>`;
+  if (!dict) { dtWire(); dtWarm(); return; }
   $('#q').oninput = e => { TQ.q = e.target.value; fillTr(); };
   $('#n').oninput = fillNum;
-  dtWire();
   if (X.han) { zPad(); $('#zt').oninput = () => loadZH().then(zReader); }
   fillTr();
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-trv]'); if (b) { P.trv = b.dataset.trv; save(); translate(); } });
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-gl]'); if (g) { const row = g.closest('.tr'), nx = row.nextElementSibling;
     if (nx && nx.classList.contains('gl')) nx.remove(); else row.insertAdjacentHTML('afterend', glossHtml(g.dataset.gl)); return; }
@@ -506,9 +535,9 @@ function bgStop() { if (SL.bg) { try { SL.bg.pause(); URL.revokeObjectURL(SL.bg.
 // Copying a voice out loud right after it (shadowing) is what trains the accent. Words come back 2 words later, then
 // again at the end of the block, then in later blocks (spacing). Bedtime adds the sung version and ends with sleep.
 const AMODE = {
-  hike: { name: '🥾 Hike', slow: 0.68, norm: 0.85, gap: 1.0, newMax: 14, sing: false, sub: 'Voice first: every word 3 times, say it out loud after each bell. Words come back after 30 s, 2 min, 6 min, 15 min and 35 min. Uses the Google voice and keeps every clip on the phone, so it also works with weak or no signal once heard. Optional 👎 / 👍 after a word: it never waits for you. Keeps playing with the screen off or in another app.' },
-  jog: { name: '🏃 Jog', slow: 0.68, norm: 0.85, gap: 0.85, newMax: 4, sing: false, sub: 'Running beat. Mostly recalls of words you have met, few new ones. Say it out loud, or in your head when out of breath. Keeps playing with the screen off or in another app.' },
-  bed: { name: '🌙 Bedtime', slow: 0.55, norm: 0.75, gap: 1.1, sing: true, sub: 'Soft music. Learn first (about two thirds of the time, whisper the words), then music fades so you sleep.' } };
+  hike: { name: '🥾 Hike', slow: 0.68, norm: 0.85, gap: 1.0, newMax: 14, sing: false, sub: 'Listen, then say it out loud after each bell. Words come back again and again until they stick.' },
+  jog: { name: '🏃 Jog', slow: 0.68, norm: 0.85, gap: 0.85, newMax: 4, sing: false, sub: 'Running beat. Mostly words you have met, few new ones.' },
+  bed: { name: '🌙 Bedtime', slow: 0.55, norm: 0.75, gap: 1.1, sing: true, sub: 'Learn first, whispering the words. Then the music fades and you sleep.' } };
 const SL = { on: false, lock: null };
 // difficulty 1 (easy) to 5 (hard), changeable while it plays: pause length, speed, new words per 30 min, gaps between recalls
 const LVL = [null, { p: 1.6, r: 0.9, n: 0.5, i: 0.7, rec: 3 }, { p: 1.3, r: 0.95, n: 0.75, i: 0.85, rec: 2 }, { p: 1, r: 1, n: 1, i: 1, rec: 2 },
@@ -517,21 +546,19 @@ const LV = () => LVL[Math.min(5, Math.max(1, P.alvl || 3))];
 function lvlSet(d) { P.alvl = Math.min(5, Math.max(1, (P.alvl || 3) + d)); save(); const e = $('#sllvl'); if (e) e.textContent = 'Level ' + P.alvl + '/5'; }
 const amusOn = md => P['amus_' + md] == null ? md === 'bed' : P['amus_' + md]; // hike/jog: voice only unless music is ticked
 function sleepMode() {
-  view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true;
   const st = S.sleep || { pos: 0, last: [], spos: 0, nights: 0 }, md = AMODE[P.amode] ? P.amode : 'hike', M = AMODE[md];
   const mins = md === 'bed' ? [30, 45, 60] : [30, 60, 120, 0], m = mins.includes(P['amin_' + md]) ? P['amin_' + md] : mins[1];
   app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button></div>
   <div class="stack"><h1>🎧 Audio lessons</h1>
     <div class="row seg" id="amode">${Object.keys(AMODE).map(k => `<button class="btn ${k === md ? 'primary' : 'quiet'}" data-k="${k}">${AMODE[k].name}</button>`).join('')}</div>
     <p>${M.sub}</p>
-    <ol class="slplan"><li><b>Who:</b> I, you, he, we, they.</li><li><b>Blocks of 8 words:</b> slow, 🔔 you say it, normal speed, 🔔 you say it again, then the English.${M.sing ? ' Then sung.' : ''}</li><li><b>Recall:</b> the English, a pause to answer, then the word.</li><li><b>Sentences:</b> slow, 🔔 repeat, normal, 🔔 repeat.</li><li>Every 3 blocks, a mix of all words so far. You start next time where you stopped (word ${st.pos + 1}).</li></ol>
-    <div class="row seg" id="slmin">${mins.map(x => `<button class="btn ${x === m ? 'primary' : 'quiet'}" data-m="${x}">${x ? x + ' min' : 'Until I stop'}</button>`).join('')}</div>
+    <div class="row seg" id="slmin">${mins.map(x => `<button class="btn ${x === m ? 'primary' : 'quiet'}" data-m="${x}">${x ? x + ' min' : 'No limit'}</button>`).join('')}</div>
     <label class="row"><input type="checkbox" id="amus" ${amusOn(md) ? 'checked' : ''}> Music (quiet, under the voice)</label>
     ${md === 'bed' ? `${st.cued ? `<div class="card" id="slwake"><p>Did the soft words wake you last night?</p><div class="row"><button class="btn" data-w="1">Yes, a bit</button><button class="btn" data-w="0">No</button></div></div>` : ''}
     <label class="row"><input type="checkbox" id="slcue" ${P.cues === false ? '' : 'checked'}> Soft cues while I sleep (cue volume ${Math.round((P.cueVol || 0.35) * 100)}%)</label>` : ''}
-    <p class="say">While it plays: <b>➖ Easier</b> / <b>Harder ➕</b> (also the previous / next buttons on the lock screen or speaker). Harder = shorter pauses, faster voice, more new words, you say it in ${esc(X.name)} sooner. Levels 4 and 5 skip the basics: words you have not met yet and lots of new sentences.</p>
     <div class="row"><button class="btn primary" id="slgo">Start</button></div>
-    <p class="say">${md === 'bed' ? 'Volume low. Phone plugged in.' : 'Connect the speaker first. You can lock the phone or open another app: a quiet track keeps the lesson alive, with pause and play on the lock screen. Stop needs a long press so your pocket cannot stop it. Needs mobile data for the voice.'} ${hasAudio() ? '' : `<b>This phone has no ${esc(X.name)} voice yet: add one in its text-to-speech settings first.</b>`}</p></div>`;
+    <p class="say">${md === 'bed' ? 'Volume low, phone plugged in.' : 'Lock the phone or open another app: it keeps playing.'} Too easy or too hard? Change the level while it plays.</p></div>`;
   $('#amode').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { P.amode = b.dataset.k; save(); sleepMode(); } };
   $('#slmin').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { P['amin_' + md] = +b.dataset.m; save(); sleepMode(); } };
   $('#amus').onchange = e => { P['amus_' + md] = e.target.checked; save(); };
@@ -597,6 +624,7 @@ function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · 
 const sleepWait = ms => new Promise(r => setTimeout(r, ms));
 const pauseGate = async () => { while (SL.paused && SL.on) await sleepWait(500); };
 async function sleepRun(st, minutes, md = 'bed') {
+  planMark('t');
   const M = AMODE[md]; SL.on = true; SL.md = md; SL.n = 0; SL.cached = 0; SL.wFail = 0; SL.viaWorker = undefined; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
   const learnEnd = md === 'bed' ? t0 + minutes * 60000 * 0.6 : end; // bedtime: learning gets the first 60%, then sleep
   try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
@@ -639,7 +667,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const recall = async (ph, x) => { if (!learning()) return; show(ph, { ...x, w: '?', py: '' });
     await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(4500 * M.gap); if (!live()) return; show(ph, x);
     await sleepSay(x.w, false, { rate: M.norm }); await turn(x); };
-  if (md !== 'bed') { await girRun(); stop(); if (view === 'sleep') app.innerHTML = `<div class="stack"><h1>Done</h1><p>${SL.newN || 0} new, ${SL.recN || 0} recalls. Next time starts at word ${(S.sleep && S.sleep.pos || 0) + 1}.</p><button class="btn primary" data-act="home">Back</button></div>`; return; }
+  if (md !== 'bed') { await girRun(); stop(); if (view === 'sleep') app.innerHTML = `<div class="stack"><h1>Done</h1><p>${SL.newN || 0} new, ${SL.recN || 0} recalls. </p>${nextHtml()}</div>`; return; }
   // Hike and jog: graduated recall (Pimsleur). Each item comes back after about 30 s, 2 min, 6 min, 15 min, 35 min.
   // Spacing beats massed repetition, and the first recall must not come right after the model (Karpicke & Roediger 2007);
   // 5 to 7 retrievals in a session beat 1 to 3 (Nakata 2017); saying it aloud helps memory (production effect); trying to

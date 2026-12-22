@@ -8,3 +8,5 @@
 If translations stop, check which model names your key can use in AI Studio and set a plain variable GEMINI_MODELS (comma separated, for example gemini-flash-latest) on the worker.
 Backup: add a secret GROQ_API_KEY (console.groq.com > API Keys, free, no card). Groq is tried when Gemini fails.
 Optional: add a secret ANTHROPIC_API_KEY and Claude is tried before Gemini (paid).
+
+Speed (Dec 2026): Groq runs gpt-oss-120b, and gpt-oss-20b joins after 0.9 s; the first good answer wins. The app shows Google's answer meanwhile.

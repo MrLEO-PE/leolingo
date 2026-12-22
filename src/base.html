@@ -36,7 +36,7 @@ html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--t1);outline-offset:2px}
-.shell{max-width:720px;margin:0 auto;padding:12px 16px 140px}
+.shell{max-width:720px;margin:0 auto;padding:12px 16px 120px}
 h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(2rem,7vw,3.1rem);font-weight:700;letter-spacing:-.02em}
 h2{font-size:1.45rem;font-weight:700}
@@ -45,21 +45,22 @@ p{margin:0}
 .muted{color:var(--muted)}
 .han{font-family:var(--han)}
 
-.bar{display:grid;gap:6px;margin-bottom:12px;padding:4px 0 8px;border-bottom:1.5px dashed var(--grid-soft)}
-body.focus .bar{display:none}
-.bar .r1{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand .nm{display:none}
-.seg button{padding:6px 8px}
-.brand{display:flex;align-items:center;gap:10px;font:700 1.15rem var(--display);background:none;border:0;padding:0;cursor:pointer}
-.seal{display:inline-grid;place-items:center;width:30px;height:30px;border:2.5px solid var(--seal);color:var(--seal);border-radius:5px;font:700 15px/1 var(--display);transform:rotate(-4deg)}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+body.focus .bar,body.focus .nav{display:none}
+.brand{background:none;border:0;padding:4px;cursor:pointer;min-width:44px;min-height:44px}
+.seal{display:inline-grid;place-items:center;width:34px;height:34px;border:2.5px solid var(--seal);color:var(--seal);border-radius:5px;font:700 15px/1 var(--display);transform:rotate(-4deg)}
+.lng{flex:1;display:flex;align-items:center;gap:10px;min-height:46px;border:2px solid var(--grid-soft);background:var(--sheet);border-radius:12px;padding:6px 14px;cursor:pointer;font:700 1.05rem var(--display)}
+.lng::after{content:"▾";margin-left:auto;color:var(--muted)}
+.gear{min-width:46px;min-height:46px;border:0;background:none;font-size:1.3rem;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:0 auto;background:var(--sheet);border-top:2px solid var(--grid-soft);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.nav button{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:1px;padding:6px 2px;min-height:54px;font-size:.82rem;color:var(--muted);border-radius:10px}
+.nav i{font-style:normal;font-size:1.35rem;line-height:1.2;filter:grayscale(1);opacity:.65}
+.nav button.on{color:var(--ink);font-weight:700;background:var(--grid-soft)}.nav button.on i{filter:none;opacity:1}
 .seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;flex-wrap:nowrap}
-.seg button{flex:1;border:0;background:var(--sheet);padding:8px 12px;cursor:pointer;min-height:38px;white-space:nowrap;font-size:.9rem}
+.seg button{flex:1;border:0;background:var(--sheet);padding:8px 12px;cursor:pointer;min-height:44px;white-space:nowrap}
 .seg button+button{border-left:2px solid var(--ink)}
+.seg.row{gap:0}.seg .btn{flex:1 1 0;border:0;border-radius:0;padding:8px 4px}.seg .btn.primary{background:var(--ink)}
 .seg button.on{background:var(--ink);color:var(--paper);font-weight:700}
-.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.langs button{padding:8px 2px;font-size:.85rem}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--grid-soft);border-radius:99px;padding:2px 12px;font-size:.88rem;background:var(--sheet);font-variant-numeric:tabular-nums}
 
 .btn{border:2px solid var(--ink);background:var(--sheet);border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:700;min-height:46px}
 .btn:hover{background:var(--grid-soft)}
@@ -90,20 +91,32 @@ body.focus .bar{display:none}
 .v1{color:var(--t0)}.v2{color:var(--t1)}.v3{color:var(--t2)}.v4{color:var(--t3)}.v5{color:var(--t4)}.v6{color:var(--t6)}
 .contour{width:44px;height:26px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* home */
-.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:34px}
-.hero .cells{--s:132px}
-.hero p{max-width:34ch;margin:12px 0 18px}
-@media (max-width:560px){.hero{grid-template-columns:1fr}.hero .cells{--s:104px}}
-.today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:38px}
-@media (max-width:560px){.today{grid-template-columns:1fr}}
+/* home: today's plan, then the units */
+.plan{background:var(--sheet);border:2px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:14px;margin-bottom:30px}
+.plan h1{font-size:1.7rem}
+.plan ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;color:var(--muted)}
+.plan li b{display:block;font:700 1.05rem/1.25 var(--display)}.plan li small{font-size:.88rem}
+.plan li.cur{color:var(--ink)}
+.plan .tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--grid-soft);display:grid;place-items:center;font:700 .85rem var(--display)}
+.plan li.cur .tick{border-color:var(--ink)}.plan li.ok .tick{background:var(--grid);border-color:var(--grid);color:var(--sheet)}
+.btn.big1{width:100%;min-height:58px;font-size:1.1rem}
+details.unit{border-top:2px solid var(--grid-soft);padding:4px 0}details.unit:last-of-type{border-bottom:2px solid var(--grid-soft)}
+details.unit>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 2px;min-height:56px}
+details.unit>summary::-webkit-details-marker{display:none}
+.unit summary b{font:700 1.15rem var(--display)}.unit summary small{color:var(--muted)}.unit summary em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--muted)}
+.unit .progress{grid-column:1/-1;height:6px;border:0;background:var(--grid-soft)}
+.list{display:grid;margin:6px 0 24px}
+.it{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1.5px dashed var(--grid-soft);padding:12px 2px;min-height:62px;cursor:pointer;color:inherit}
+.it i{font-style:normal;font-size:1.6rem;text-align:center}.it b{display:block;font:700 1.08rem/1.25 var(--display)}.it small{color:var(--muted);font-size:.9rem}
+.it::after{content:"›";font-size:1.4rem;color:var(--muted)}.it.on::after{content:"✓"}.it.plain{cursor:default}.it.plain::after{content:""}
 .tile{text-align:left;border:2px solid var(--grid-soft);background:var(--sheet);border-radius:12px;padding:14px;cursor:pointer;display:grid;gap:2px}
 .tile:hover:not([disabled]){border-color:var(--grid)}
 .tile strong{font:700 1.05rem var(--display)}
 .tile span{font-size:.88rem;color:var(--muted)}
 .tile[disabled]{opacity:.55;cursor:not-allowed}
-.route{list-style:none;margin:14px 0 40px;padding:0;border-left:2px dashed var(--grid);margin-left:19px}
-.stop{position:relative;padding:0 0 22px 34px}
+.route{list-style:none;margin:10px 0 18px;padding:0;border-left:2px dashed var(--grid);margin-left:19px}
+.stop{position:relative;padding:0 0 18px 34px}
 .stop:last-child{padding-bottom:0}
 .dot{position:absolute;left:-20px;top:0;width:38px;height:38px;border-radius:50%;border:2px solid var(--grid);background:var(--sheet);display:grid;place-items:center;font:700 .95rem var(--display);font-variant-numeric:tabular-nums}
 .stop.done .dot{border-radius:5px;border-color:var(--seal);color:var(--seal);font:700 15px/1 var(--display);transform:rotate(-5deg)}
@@ -192,8 +205,6 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 4px}
 .sv .sh h2{margin:0}
 .btn.play{min-height:36px;padding:4px 12px;font-size:.85rem;font-weight:700}
-.pn{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1.5px solid var(--grid-soft);z-index:4}
-.pn .btn{flex:1}
 .btn[data-act=voice][aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .pat{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;font-size:1.2rem}.pat .blank{border-bottom:3px solid var(--seal);min-width:2.5em;text-align:center;color:var(--seal);font-weight:700}
 .chat{display:grid;gap:8px}.bub{display:grid;gap:2px;justify-items:start;text-align:left;padding:8px 12px;border-radius:14px;background:var(--sheet);border:2px solid var(--grid);max-width:88%;font:inherit;color:inherit;cursor:pointer}
@@ -210,17 +221,16 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 <body>
 <div class="shell">
   <header class="bar">
-    <div class="r1">
-      <button class="brand" data-act="home"><span class="seal" aria-hidden="true">Leo</span><span class="nm">Leolingo</span></button>
-      <div class="seg" id="modes" role="group" aria-label="Mode"><button data-mode="learn">Learn</button><button data-mode="survival">Survival</button></div>
-    </div>
-    <div class="seg langs" id="langs" role="group" aria-label="Language"></div>
-    <div class="chips" id="chips"></div>
+    <button class="brand" data-mode="learn" aria-label="Leolingo, home"><span class="seal" aria-hidden="true">Leo</span></button>
+    <button class="lng" id="lng" data-act="langs"></button>
+    <button class="gear" data-act="settings" aria-label="Settings">⚙️</button>
   </header>
   <main id="app"></main>
 </div>
 <div class="fb" id="fb" hidden aria-live="polite"></div>
-<div class="pn" id="pn" hidden><button class="btn quiet" id="prev">Previous</button><button class="btn quiet" id="next">Next</button></div>
+<nav class="nav" id="modes" aria-label="Main">
+  <button data-mode="learn"><i aria-hidden="true">🧭</i>Learn</button><button data-mode="practice"><i aria-hidden="true">🎯</i>Practice</button><button data-mode="survival"><i aria-hidden="true">📖</i>Phrases</button><button data-mode="translate"><i aria-hidden="true">💬</i>Translate</button>
+</nav>
 
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script>
@@ -1534,23 +1544,27 @@ const CEB_TABS = [
 
 // ================= languages =================
 const LANGS = {
-  id: { name:'Bahasa Indonesia', short:'Indonesia', lang:'id-ID', voice:/^(id|in)([-_]|$)/i, hello:'Halo', lessons:ID_LESSONS, tabs:ID_TABS, num:idNum,
-        intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
-  vi: { name:'Tiếng Việt', short:'Tiếng Việt', lang:'vi-VN', voice:/^vi/i, hello:'Xin chào', lessons:VI_LESSONS, tabs:VI_TABS, num:viNum, gym:VI_GYM,
+  id: { flag:'🇮🇩', name:'Bahasa Indonesia', short:'Indonesia', lang:'id-ID', voice:/^(id|in)([-_]|$)/i, hello:'Halo', lessons:ID_LESSONS, tabs:ID_TABS, num:idNum },
+  vi: { flag:'🇻🇳', name:'Tiếng Việt', short:'Tiếng Việt', lang:'vi-VN', voice:/^vi/i, hello:'Xin chào', lessons:VI_LESSONS, tabs:VI_TABS, num:viNum, gym:VI_GYM,
         tones:{ n:6, cls:'v', names:['','ngang: flat','huyền: low, falling','sắc: rising','hỏi: dips, rises','ngã: rises, broken','nặng: low, heavy'],
-          path:['','M5 11H39','M5 9L39 20','M5 20L39 4','M5 8C14 24 24 24 39 10','M5 15L19 10M24 16L39 3','M5 12L21 22'], weights:[1,2,3,4,4,5,5,6] },
-        intro:'Seventeen stops of about ten minutes, northern (Hà Nội) speech. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall, say or hear something, with extra work on the six tones.' },
-  zh: { name:'中文 Mandarin', short:'中文', lang:'zh-CN', voice:/^(zh|cmn)/i, hello:'你好', lessons:ZH_LESSONS, tabs:ZH_TABS, num:hanNum, gym:ZH_GYM, han:true,
+          path:['','M5 11H39','M5 9L39 20','M5 20L39 4','M5 8C14 24 24 24 39 10','M5 15L19 10M24 16L39 3','M5 12L21 22'], weights:[1,2,3,4,4,5,5,6] } },
+  zh: { flag:'🇨🇳', name:'中文 Mandarin', short:'中文', lang:'zh-CN', voice:/^(zh|cmn)/i, hello:'你好', lessons:ZH_LESSONS, tabs:ZH_TABS, num:hanNum, gym:ZH_GYM, han:true,
         tones:{ n:4, cls:'t', names:['light, no tone','high and flat','rising','dipping low','falling'],
-          path:['M20 13h4','M5 6H39','M5 21L39 5','M5 9C14 28 22 24 39 6','M5 5L39 21'], weights:[1,2,2,3,3,4] },
-        intro:'Seventeen stops of about ten minutes. Stops 9 to 16 take you from survival to everyday talk, stop 17 is about you. At every step you recall, say or write something, because that is what makes it stay.' },
-  tl: { name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum,
-        intro:'Seventeen stops of about ten minutes across Luzon, Mindoro and Palawan. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something, because that is what makes it stay.' },
+          path:['M20 13h4','M5 6H39','M5 21L39 5','M5 9C14 28 22 24 39 6','M5 5L39 21'], weights:[1,2,2,3,3,4] } },
+  tl: { flag:'🇵🇭', name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum },
   // shortcut: phones have no Cebuano voice, so Bisaya is read by a Filipino voice; swap the regex if one appears
-  ceb: { name:'Bisaya', short:'Bisaya', lang:'fil-PH', voice:/^(ceb|fil|tl)([-_]|$)/i, hello:'Maayong adlaw', lessons:CEB_LESSONS, tabs:CEB_TABS, num:cebNum,
-        intro:'Seventeen stops of about ten minutes across Cebu, Bohol, Siargao and Mindanao. Stops 9 to 16 take you to everyday talk, stop 17 is about you. At every step you recall or say something. Phones have no Bisaya voice yet, so audio uses a Filipino voice.' },
+  ceb: { flag:'🇵🇭', name:'Bisaya', short:'Bisaya', lang:'fil-PH', voice:/^(ceb|fil|tl)([-_]|$)/i, hello:'Maayong adlaw', lessons:CEB_LESSONS, tabs:CEB_TABS, num:cebNum },
 };
+LANGS.vi.note = 'Northern (Hà Nội) pronunciation.';
+LANGS.ceb.note = 'Phones have no Bisaya voice yet, so a Filipino voice reads it.';
 const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb'];
+// stops 18 and up: one plan for every language (data/route/, built by tools/make_route.py)
+['Time and days', 'Where is it?', 'Buying things', 'Family and age', 'Getting around', 'Done, not yet, ever', 'Can, may, would like', 'Weather and feelings', 'About me']
+  .forEach((t, i) => ORDER.forEach(k => { LANGS[k].lessons[8 + i].topic = t; })); // same name for the same stop in every language
+const ROUTE = /*ROUTE*/null, NEWCHARS = /*CHARS*/null;
+ORDER.forEach(k => LANGS[k].lessons.push(...ROUTE[k].L)); Object.assign(CHARS, NEWCHARS);
+// the same four units in every language: [name, what you can do after it, first stop, end]
+const UNITS = [['First words', 'Say hello, count, order, buy', 0, 8], ['Everyday talk', 'Time, places, family, feelings', 8, 17], ['On the road', 'Restaurant, hotel, doctor, plans', 17, 24], ['Real talk', 'Compare, give opinions, tell stories', 24, 30]];
 // normalise items: {w, py, en, pic, hook, li}
 const ITEMS = {};
 for (const k of ORDER) {
@@ -1577,7 +1591,7 @@ const METHOD = [
 ];
 
 // ================= state =================
-const KEY = 'leolingo1', $ = s => document.querySelector(s), app = $('#app'), fb = $('#fb'), pn = $('#pn');
+const KEY = 'leolingo1', $ = s => document.querySelector(s), app = $('#app'), fb = $('#fb');
 const blank = () => ({ items: {}, done: [], streak: 0, last: 0, best: 0, tone: { n: 0, ok: 0, miss: {} } });
 const per = f => Object.fromEntries(ORDER.map(k => [k, f()]));
 const blankAll = () => ({ t: 0, lang: 'id', mode: 'learn', tab: per(() => 0), cover: false, p: per(blank) });
@@ -1586,6 +1600,7 @@ function merge(raw) {
   P.tab = Object.assign(blankAll().tab, P.tab);
   for (const k of ORDER) P.p[k] = Object.assign(blank(), (raw && raw.p && raw.p[k]) || {});
   if (!LANGS[P.lang]) P.lang = 'id';
+  if (P.mode === 'cards') P.mode = 'practice'; // the old Cards tab now lives in Practice
   return P;
 }
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
@@ -1600,7 +1615,6 @@ function save() {
   P.t = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
   clearTimeout(cloudTimer); cloudTimer = setTimeout(push, 1500);
-  chips();
 }
 async function push() { // one write at a time; a later change re-arms the timer
   if (!cloud) return;
@@ -1621,7 +1635,7 @@ async function push() { // one write at a time; a later change re-arms the timer
     if (remote && (remote.t || 0) > (P.t || 0)) {
       P = merge(JSON.parse(JSON.stringify(remote))); setLang(P.lang);
       try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
-      if (view === 'home' || view === 'survival') render();
+      if (view === 'home' || view === 'survival' || view === 'langs') render();
     } else if (P.t) push();
   } catch (e) {}
 })();
@@ -1712,53 +1726,97 @@ const heroWord = w => X.han ? cellsHtml(w) : `<div class="ruled">${txt(w)}</div>
 const bigText = it => X.han ? `<div class="big han">${it.w}</div>` : `<div class="bigw">${txt(it.w)}</div>`;
 const learned = () => Object.keys(S.items).filter(id => IT[id]);
 const due = () => learned().filter(id => isDue(S.items[id], today()));
-function chips() {
-  $('#chips').innerHTML = P.mode !== 'learn' ? '' : (S.streak ? `<span class="chip">Day ${S.streak} in a row</span>` : '') +
-    `<span class="chip">${learned().length} of ${Object.keys(IT).length} words</span>`;
-}
 function chrome() {
-  $('#langs').innerHTML = ORDER.map(k => `<button data-lang="${k}" class="${k === lang ? 'on' : ''}" ${k === 'zh' ? 'lang="zh"' : ''}>${LANGS[k].short}</button>`).join('');
-  $('#modes').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.mode === P.mode));
+  $('#lng').innerHTML = `<span aria-hidden="true">${X.flag}</span>${X.name}`;
+  $('#modes').querySelectorAll('button').forEach(b => { const on = b.dataset.mode === P.mode && view !== 'settings' && view !== 'langs'; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   document.documentElement.lang = lang;
   document.body.classList.remove('focus');
-  chips();
 }
 
-// ================= home (learn route) =================
+// ================= home: one plan for today, then the route in units =================
 let view = 'home', timer = 0;
-function render() { chrome(); P.mode === 'survival' ? survival() : home(); }
+function render() { chrome(); (({ survival, translate, practice })[P.mode] || home)(); }
+const nextStop = () => X.lessons.findIndex((L, i) => !S.done.includes(i));
+const dueN = () => due().length + dueS().length;
+const planOf = () => S.plan && S.plan.d === today() ? S.plan : (S.plan = { d: today() });
+function planMark(k) { planOf()[k] = 1; save(); }
+// three steps a day: review, a new stop, then a few minutes of listening or speaking (a different one each day)
+function plan() {
+  const p = planOf(), n = dueN(), i = nextStop(), out = [];
+  if (n || p.r) out.push({ k: 'r', ok: p.r || !n, t: 'Review', s: `${Math.min(n, 30)} card${n === 1 ? '' : 's'} you are about to forget`, a: 'data-act="review"' });
+  if (i >= 0) out.push({ k: 'n', ok: p.n, t: `Stop ${i + 1}: ${X.lessons[i].topic}`, s: `${X.lessons[i].city}, about 10 minutes`, a: `data-act="lesson" data-i="${i}"` });
+  if (p.n && i >= 0) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
+  if (S.done.length) {
+    const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : [])];
+    const x = T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
+    out.push({ k: 't', ok: p.t, t: x[1], s: x[2] + ', about 5 minutes', a: `data-act="${x[0]}"` });
+  }
+  return out;
+}
+const planNext = () => plan().find(x => !x.ok);
+function unitHtml(u, open) {
+  const [name, sub, a, b] = UNITS[u], ls = X.lessons.slice(a, b), n = ls.filter((L, i) => S.done.includes(a + i)).length, next = nextStop(), best = (S.test || {})[u];
+  return `<details class="unit" ${open ? 'open' : ''}><summary><span><b>Unit ${u + 1}. ${name}</b><br><small>${sub}</small></span><em>${n} / ${b - a}</em><span class="progress"><i style="width:${100 * n / (b - a)}%"></i></span></summary>
+  <ol class="route">${ls.map((L, j) => {
+    const i = a + j, done = S.done.includes(i), on = done || i === next, bf = briefOf(L);
+    return `<li class="stop ${done ? 'done' : on ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
+      <div class="head"><div><div class="city">${L.topic}</div><div class="muted">${L.city}${L.native !== L.city ? ` <span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div></div>
+      ${on ? `<button class="btn ${done ? 'quiet' : 'primary'}" data-act="lesson" data-i="${i}">${done ? 'Again' : 'Start'}</button>` : ''}</div>
+      ${on ? `<details class="known"><summary>About this stop</summary>${bf ? briefHtml(bf) : ''}${done ? `<p class="postcard">${L.card}</p>` : ''}<ul>${((KNOWN[lang] || [])[i] || []).map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}
+    <li class="stop ${best >= 80 ? 'done' : ''}"><span class="dot">${best >= 80 ? 'ok' : '★'}</span><div class="head"><div><div class="city">Unit ${u + 1} test</div>
+      <div class="muted">${best ? `Best: ${best}%. ` : ''}${best >= 80 ? 'Passed' : n === b - a ? '16 questions, 80% to pass' : 'Know this already? Pass it to skip ahead'}</div></div>
+      <button class="btn quiet" data-act="test" data-u="${u}">${best ? 'Again' : 'Take it'}</button></div></li></ol></details>`;
+}
 function home() {
-  view = 'home'; clearInterval(timer); fb.hidden = true; pn.hidden = true; chrome();
-  syncSents(); const LS = X.lessons, next = LS.findIndex((L, i) => !S.done.includes(i)), d = due().length + dueS().length, n = learned().length;
-  const cta = d ? `<button class="btn primary" data-act="review">Review ${d} card${d > 1 ? 's' : ''}</button>`
-    : next >= 0 ? `<button class="btn primary" data-act="lesson" data-i="${next}">Start stop ${next + 1}: ${LS[next].city}</button>`
-    : X.gym ? `<button class="btn primary" data-act="gym">Train your tones</button>` : `<button class="btn primary" data-act="speed">Speed round</button>`;
+  view = 'home'; clearInterval(timer); fb.hidden = true; chrome(); syncSents();
+  const steps = plan(), cur = steps.find(x => !x.ok), next = nextStop(), n = learned().length, uo = next < 0 ? UNITS.length - 1 : UNITS.findIndex(U => next < U[3]);
   app.innerHTML = `
-  ${hasAudio() ? '' : `<p class="notice">This device has no ${X.name} voice yet, so listening steps are skipped. Add one in your phone's text-to-speech settings, or open the page in Chrome or Edge on a computer.</p>`}
-  <section class="hero">
-    <div><h1>${X.name} from zero</h1><p>${X.intro}</p>${cta}</div>
-    ${heroWord(X.hello)}
+  ${hasAudio() ? '' : `<p class="notice">This phone has no ${X.name} voice yet, so listening steps are skipped. Add one in your phone's text-to-speech settings.</p>`}
+  <section class="plan">
+    <div><h1>${!n ? `${X.hello}! Start here` : cur ? 'Today' : 'Done for today ✓'}</h1>
+      <p class="muted">${n ? `${S.streak > 1 ? `Day ${S.streak} in a row. ` : ''}You know ${n} words.` : `${X.lessons.length} short stops, from your first hello to real conversations. One button a day.${X.note ? ' ' + X.note : ''}`}</p></div>
+    ${n ? `<ol>${steps.map((x, i) => `<li class="${x.ok ? 'ok' : x === cur ? 'cur' : ''}"><span class="tick">${x.ok ? '✓' : i + 1}</span><span><b>${x.t}</b><small>${x.ok ? 'Done' : x.s}</small></span></li>`).join('')}</ol>` : ''}
+    ${cur ? `<button class="btn primary big1" ${cur.a}>${n ? (steps[0].ok ? 'Continue' : 'Start') : 'Start my first lesson'}</button>`
+      : next >= 0 ? `<button class="btn big1" data-act="lesson" data-i="${next}">One more stop</button>` : `<button class="btn big1" data-act="mix">Mixed practice</button>`}
   </section>
-  ${X.han ? `<p class="say"><button class="btn quiet" data-act="pyfade" aria-pressed="${P.pyfade !== false}">${P.pyfade === false ? 'Pinyin: always shown. Fade it on words I know' : 'Pinyin: fades on words you know (tap to show). Always show'}</button></p>` : ''}
-  ${X.han ? `<p class="say"><button class="btn quiet" data-act="nowrite" aria-pressed="${!!P.nowrite}">${P.nowrite ? 'Writing steps: off. Turn on' : 'Writing steps: on. Skip them'}</button></p>` : ''}
-  <section class="today">
-    <button class="tile" data-act="review" ${d ? '' : 'disabled'}><strong>Review</strong><span>${d ? d + ' due today' : n ? 'Nothing due today' : 'Opens after stop 1'}</span></button>
-    ${X.gym ? `<button class="tile" data-act="gym" ${hasAudio() ? '' : 'disabled'}><strong>Tone gym</strong><span>${S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right over ' + S.tone.n + ' tones' : '20 tones, two minutes'}</span></button>
-    ${X.han ? `<button class="tile" data-act="pairs" ${hasAudio() ? '' : 'disabled'}><strong>Tone pairs</strong><span>${S.pairs && S.pairs.n ? Math.round(100 * S.pairs.ok / S.pairs.n) + '% right over ' + S.pairs.n + ' words' : 'Two-syllable words, many voices'}</span></button>` : ''}`
-      : `<button class="tile" data-mode="survival"><strong>Survival words</strong><span>Browse, or cover and recall</span></button>`}
-    <button class="tile" data-act="speed" ${n >= 4 ? '' : 'disabled'}><strong>Speed round</strong><span>${n < 4 ? 'Opens after stop 1' : S.best ? 'Best: ' + S.best + ' in 60 seconds' : '60 seconds, beat yourself'}</span></button>
-  </section>
-  ${practiceHtml()}
-  <h2>The route</h2>
-  <ol class="route">${LS.map((L, i) => {
-    const done = S.done.includes(i), open = done || i === next;
-    return `<li class="stop ${done ? 'done' : open ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
-      <div class="head"><div><div class="city">${L.city}${L.native !== L.city ? `<span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div><div class="muted">${L.topic}</div></div>
-      ${open ? `<button class="btn ${done ? 'quiet' : ''}" data-act="lesson" data-i="${i}">${done ? 'Do it again' : 'Start'}</button>` : ''}</div>
-      ${done ? `<p class="postcard">${L.card}</p>` : ''}${knownHtml(i)}${briefOf(L) ? `<details class="known"><summary>Quick brief: ${briefOf(L)[0]}</summary>${briefHtml(briefOf(L))}</details>` : ''}</li>`; }).join('')}</ol>
-  <h2>Why the app works this way</h2>
-  <div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div>`;
-  if (X.han) animate(app.querySelectorAll('.hero .cell'), X.hello);
+  <h2>Your route</h2>
+  ${UNITS.map((U, u) => unitHtml(u, u === uo)).join('')}`;
+}
+
+// ================= practice: what you can do now, grouped by skill =================
+function practice() {
+  view = 'practice'; clearInterval(timer); fb.hidden = true; chrome();
+  const n = learned().length, au = hasAudio() && S.done.length > 0, later = [], d = dueN();
+  const it = (on, act, ic, t, s, when) => on ? `<button class="it" data-act="${act}"><i aria-hidden="true">${ic}</i><span><b>${t}</b><small>${s}</small></span></button>` : (later.push(`${t} (${when})`), '');
+  const grp = (h, rows) => rows.join('') ? `<h2>${h}</h2><div class="list">${rows.join('')}</div>` : '';
+  const html = [
+    grp('Listen', [it(hasAudio(), 'sleep', '🎧', 'Audio lessons', 'Hands free: walking, jogging or in bed', 'needs a voice'), it(au, 'ear', '👂', 'Ear training', 'Conversations at real speed', 'after stop 1'),
+      X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '']),
+    grp('Speak', [it(convOpen().length, 'chat', '🗣️', 'Conversations', `${convOpen().length} of ${CV().length} open`, 'after stop 8'), it(au, 'shadow', '🎙️', 'Shadowing', 'Copy the voice, record, compare', 'after stop 1')]),
+    grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, beat yourself', 'after stop 1')])].join('');
+  app.innerHTML = `<h1>Practice</h1><p class="say" style="margin:6px 0 16px">Not sure? Take the first one.</p>
+    ${d ? `<button class="btn primary big1" data-act="review">Review ${Math.min(d, 30)} card${d === 1 ? '' : 's'}</button>` : n >= 8 ? `<button class="btn primary big1" data-act="mix">Mixed practice: your weak words</button>` : `<button class="btn primary big1" data-act="lesson" data-i="${Math.max(0, nextStop())}">Do your next stop</button>`}
+    <div style="height:26px"></div>${html}${later.length ? `<p class="say">Opens later: ${later.join(', ')}.</p>` : ''}`;
+}
+
+// ================= language page and settings =================
+function langPage() {
+  view = 'langs'; Q = null; clearInterval(timer); fb.hidden = true; chrome(); window.scrollTo(0, 0);
+  if (!P.t) document.body.classList.add('focus');
+  app.innerHTML = `<h1>${P.t ? 'Languages' : 'What do you want to learn?'}</h1><p class="say" style="margin:6px 0 10px">Every language works the same way: 4 units, 30 stops. Switch any time, your progress stays.</p>
+    <div class="list">${ORDER.map(k => { const n = P.p[k].done.length; return `<button class="it ${k === lang && P.t ? 'on' : ''}" data-lang="${k}"><i aria-hidden="true">${LANGS[k].flag}</i><span><b>${LANGS[k].name}</b><small>${n ? `${n} of ${LANGS[k].lessons.length} stops` : k === 'ceb' ? 'Cebu, Bohol, Mindanao' : 'New'}</small></span></button>`; }).join('')}</div>`;
+}
+function settings() {
+  view = 'settings'; Q = null; clearInterval(timer); fb.hidden = true; chrome();
+  const sw = (act, on, t, s) => `<button class="it plain" data-act="${act}" role="switch" aria-checked="${on}" style="cursor:pointer"><i aria-hidden="true">${on ? '🟢' : '⚪'}</i><span><b>${t}: ${on ? 'on' : 'off'}</b><small>${s}</small></span></button>`;
+  app.innerHTML = `<h1>Settings</h1>
+    ${X.han ? `<div class="list">${sw('pyfade', P.pyfade !== false, 'Hide pinyin on words I know', 'Tap a word to see it again')}${sw('nowrite', !P.nowrite, 'Writing characters', 'Stroke practice in lessons and reviews')}</div>` : '<div style="height:14px"></div>'}
+    <div class="stack">${backupHtml()}
+    <h2>Before you travel</h2><p class="say">Run this with internet. It checks that everything works without signal.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div>
+    ${X.note ? `<p class="say">${X.note}</p>` : ''}
+    <details class="card"><summary><b>Why the app works this way</b></summary><div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div></details>
+    <button class="btn primary" data-act="home">Done</button></div>`;
+  window.scrollTo(0, 0);
 }
 
 // ================= survival tabs =================
@@ -1767,15 +1825,13 @@ function survival() {
   const T = X.tabs, cur = Math.max(0, Math.min(T.length - 1, P.tab[lang] || 0));
   app.innerHTML = `<div class="stack">
     ${hasAudio() ? '' : `<p class="notice">Your phone has not listed a ${X.name} voice. Tap a line to try anyway. If nothing plays, turn off silent mode, then add the voice in your phone's text-to-speech settings.</p>`}
-    <div class="row" style="justify-content:space-between"><h2>Survival ${X.short}</h2>
+    <div class="row" style="justify-content:space-between"><h1>Phrases</h1>
       <button class="btn quiet" id="cover" aria-pressed="${!!P.cover}">${P.cover === 'n' ? 'Show all' : P.cover ? 'Cover ' + X.short : 'Cover English'}</button></div>
     <nav class="tabs" id="tabs">${T.map((t, i) => `<button data-tab="${i}" class="${i === cur ? 'on' : ''}">${t[0]}</button>`).join('')}</nav>
     <p class="say">${P.cover === 'n' ? 'Read the English, say it in ' + X.short + ', then tap the line to check and hear it.' : P.cover ? 'Say the meaning, then tap the line to check and hear it.' : 'Tap any line to hear it, or play a whole section.'}</p>
     <div class="sv ${P.cover === 'n' ? 'covered-n' : P.cover ? 'covered' : ''}" id="sv">${T[cur][1].map((sec, si) => `<div class="sh"><h2>${sec[0]}</h2><button class="btn quiet play" data-play="${si}">▶ Play all</button></div>` + sec[1].map(r => {
       const who = /^(Leo|Her):/.exec(r[0]), body = who ? r[0].slice(who[0].length) : r[0];
       return `<button class="sr" data-say="${esc(r[0])}"><b${X.han ? ' class="han"' : ''}>${who ? `<span class="me">${who[1]}:</span>` : ''}${esc(body)}${r[2] ? `<small>${esc(r[2])}</small>` : ''}</b><span>${esc(r[1])}</span><i class="spk" aria-hidden="true">🔊</i></button>`; }).join('')).join('')}</div></div>`;
-  pn.hidden = false;
-  $('#prev').disabled = cur === 0; $('#next').disabled = cur === T.length - 1;
   $('#cover').onclick = () => { P.cover = !P.cover ? true : P.cover === true ? 'n' : false; save(); survival(); };
   const on = $('#tabs .on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
@@ -1788,8 +1844,9 @@ function writeChars(id) { // skip characters that are taught as words of their o
   return X.han && !P.nowrite ? [...new Set(id)].filter(ch => canDraw(ch) && !(id.length > 1 && IT[ch])) : [];
 }
 const toneable = id => hasAudio() && toneOf(IT[id]) > 0;
+const HARD = li => li < 8 ? 0 : li < 17 ? 2 : 3; // extra wrong tiles in sentence building: none in unit 1, more each unit
 function lessonSteps(L) {
-  const ids = L.items.map(x => x.w), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
+  const ids = L.items.map(x => x.w), li = X.lessons.indexOf(L), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
   ids.forEach((id, i) => { st.push({ k: 'intro', id }); if (i) st.push(firstStep(ids[i - 1])); });
   st.push(firstStep(ids[ids.length - 1]));
   ids.forEach(id => {
@@ -1797,12 +1854,26 @@ function lessonSteps(L) {
     const r = Math.random();
     later.push(toneable(id) && r < 0.35 ? { k: 'tone', id } : r < 0.6 ? { k: 'say', id } : r < 0.8 ? { k: 'mc', id, mode: 'pick' } : { k: 'type', id });
   });
+  // three of your weakest older words come back in every lesson
+  learned().filter(id => IT[id].li < li).sort((a, b) => S.items[a].b - S.items[b].b || Math.random() - 0.5).slice(0, 3)
+    .forEach((id, i) => later.push({ k: i ? 'say' : 'type', id, old: true }));
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
-  st.push(...patSteps(X.lessons.indexOf(L)));
-  st.push({ k: 'dialog', li: X.lessons.indexOf(L) });
-  L.builds.forEach(b => st.push({ k: 'build', en: b[0], tiles: b[1] }));
+  st.push(...patSteps(li));
+  st.push({ k: 'dialog', li });
+  // always three sentences to build: the short early stops borrow from their pattern
+  const bs = L.builds.map(b => ({ en: b[0], tiles: b[1] })), id3 = bs.map(b => b.tiles.join('|'));
+  shuffle(lessonSents(li)).forEach(x => { if (bs.length < 3 && !id3.includes(x.sid) && x.tiles.length > 1) bs.push(x); });
+  bs.slice(0, 3).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && i === 1 && hasAudio() }));
+  if (li >= 17) { const s = mkSent(...L.builds[2]); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
   return st;
+}
+// unit test: no help, no second try, 80% to pass. Passing also opens the unit, so nobody has to redo what they know.
+function testSteps(u) {
+  const [, , a, b] = UNITS[u], ls = shuffle(Array.from({ length: b - a }, (_, i) => a + i)), ws = shuffle(ls.flatMap(li => X.lessons[li].items.map(x => x.w)));
+  return shuffle([...ws.slice(0, 4).map(firstStep), ...ws.slice(4, 8).map(id => ({ k: 'type', id })),
+    ...ls.slice(0, 5).map((li, i) => { const x = pick(X.lessons[li].builds); return { k: 'build', en: x[0], tiles: x[1], x: 3, ear: i < 2 && hasAudio() }; }),
+    ...ls.slice(-2).map(li => ({ k: hasAudio() ? 'ear' : 'dialog', li })), { k: 'pattern', li: ls[0], fi: 0 }]);
 }
 function reviewSteps(ids) {
   return shuffle(ids).slice(0, 20).map(id => {
@@ -1818,7 +1889,7 @@ function reviewSteps(ids) {
 function start(kind, steps, li) {
   if (!steps.length) return home();
   Q = { kind, steps, i: 0, li, first: {}, retry: {}, total: steps.length };
-  view = 'session'; document.body.classList.add('focus'); pn.hidden = true; step();
+  view = 'session'; document.body.classList.add('focus'); step();
 }
 function step() {
   fb.hidden = true;
@@ -1839,11 +1910,11 @@ function answer(ok, st, note) {
   if (st.id) {
     if (!(st.id in Q.first)) {
       Q.first[st.id] = ok;
-      if (Q.kind === 'review') { S.items[st.id] = grade(S.items[st.id], ok, today()); save(); }
+      if (Q.kind === 'review' || (st.old && !ok)) { S.items[st.id] = grade(S.items[st.id], ok, today()); save(); }
     }
     const ahead = Q.steps.slice(Q.i + 1), copy = s => s.retry && s.id === st.id;
     if (ok) Q.steps = Q.steps.slice(0, Q.i + 1).concat(ahead.filter(s => !copy(s)));
-    else if (!ahead.some(copy) && (Q.retry[st.id] = (Q.retry[st.id] || 0) + 1) <= 2)
+    else if (Q.kind !== 'test' && !ahead.some(copy) && (Q.retry[st.id] = (Q.retry[st.id] || 0) + 1) <= 2)
       Q.steps.splice(Math.min(Q.i + 3, Q.steps.length), 0, Object.assign({}, st, { outline: true, retry: true }));
   }
   const it = st.id && IT[st.id];
@@ -2004,18 +2075,21 @@ const STEP = {
     const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
   },
   build(st, el) {
-    const sep = X.han ? '' : ' ', want = st.tiles.join('|'); let tiles = shuffle(st.tiles), got = [];
+    const sep = X.han ? '' : ' ', want = st.tiles.join('|'), low = st.tiles.map(t => t.toLowerCase());
+    const more = st.x ? shuffle([...new Set(X.lessons.slice(0, Math.max(...st.tiles.map(t => IT[t] ? IT[t].li : 0), 8) + 1).flatMap(L => L.builds.flatMap(b => b[1])))].filter(t => !low.includes(t.toLowerCase()))).slice(0, st.x) : [];
+    let tiles = shuffle([...st.tiles, ...more]), got = [];
     if (tiles.join('|') === want) tiles.reverse();
-    el.innerHTML = `<p class="prompt">Say it in ${X.short}: ${st.en}</p><div class="tiles answer" id="ans" aria-label="Your sentence"></div><div class="tiles" id="bank"></div>
+    el.innerHTML = `${st.ear ? `<p class="prompt">Build what you hear</p><div class="row">${listenBtn(st.tiles.join(sep))}</div>` : `<p class="prompt">Say it in ${X.short}: ${st.en}</p>`}<div class="tiles answer" id="ans" aria-label="Your sentence"></div><div class="tiles" id="bank"></div>
       <div class="row"><button class="btn primary" id="chk" disabled>Check</button></div>`;
     const tl = X.han ? 'tl han' : 'tl';
     // tiny pinyin under each Chinese tile, always shown, so sound and sign are learnt together
     const tpy = t => X.han ? pyOf(t) : '';
     const face = t => tpy(t) ? `${t}<small>${tpy(t)}</small>` : t;
+    const tell = (ok, line, en) => answer(ok, st, line + (en ? `</span><span>${en}` : ''));
     const paint = () => {
       $('#ans').innerHTML = got.map((k, j) => `<button class="${tl}" data-j="${j}">${face(tiles[k])}</button>`).join('');
       $('#bank').innerHTML = tiles.map((t, k) => `<button class="${tl}" data-k="${k}" ${got.includes(k) ? 'disabled' : ''}>${face(t)}</button>`).join('');
-      $('#chk').disabled = got.length < tiles.length;
+      $('#chk').disabled = more.length ? !got.length : got.length < tiles.length;
     };
     // each tap also plays the word, so sound and sign go together
     $('#bank').onclick = e => { const b = e.target.closest('.tl'); if (b && !b.disabled) { say(tiles[+b.dataset.k]); got.push(+b.dataset.k); paint(); } };
@@ -2023,36 +2097,51 @@ const STEP = {
     $('#chk').onclick = () => {
       const ok = got.map(k => tiles[k]).join('|') === want;
       el.querySelectorAll('.tl,#chk').forEach(b => b.disabled = true);
-      answer(ok, st, X.han ? txt(st.tiles.join(''), st.tiles.map(tpy).join(' ')) : `<span>${st.tiles.join(' ')}</span>`); say(st.tiles.join(sep));
+      tell(ok, X.han ? txt(st.tiles.join(''), st.tiles.map(tpy).join(' ')) : `<span>${st.tiles.join(' ')}</span>`, st.ear || !ok ? st.en : ''); say(st.tiles.join(sep));
     };
-    paint();
+    paint(); if (st.ear) say(st.tiles.join(sep));
   },
 };
+// after any exercise: one clear next step from today's plan
+function nextHtml(again) {
+  const x = planNext();
+  return `<div class="stack">${x ? `<button class="btn primary big1" ${x.a}>Next: ${x.t}</button>` : ''}<div class="row">${again || ''}<button class="btn ${x ? 'quiet' : 'primary'}" data-act="home">${x ? 'Stop here' : 'Done'}</button></div></div>`;
+}
+const PLANKEY = { lesson: 'n', test: 'n', review: 'r', chat: 't', ear: 't', story: 't', pat: 't', mix: 't' };
 function finish() {
   bumpStreak(S, today());
-  const ids = Object.keys(Q.first), right = ids.filter(id => Q.first[id]).length;
-  if (Q.kind === 'lesson') {
-    const L = X.lessons[Q.li];
+  const ids = Object.keys(Q.first), right = ids.filter(id => Q.first[id]).length, kind = Q.kind;
+  if (PLANKEY[kind]) planOf()[PLANKEY[kind]] = 1;
+  if (kind === 'lesson') {
+    const L = X.lessons[Q.li], u = UNITS.findIndex(U => Q.li < U[3]), last = Q.li === UNITS[u][3] - 1;
     if (!S.done.includes(Q.li)) S.done.push(Q.li);
     L.items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = grade(null, true, today()); });
     addSents(lessonSents(Q.li));
     save();
-    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done: ${L.city}</h1>
-      <p>${L.items.length} new words. They come back tomorrow for a first review, then after longer and longer gaps.</p>
-      <div class="card"><h3>Postcard from ${L.city}</h3><p>${L.card}</p></div>
+    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done</h1>
+      <p>${L.items.length} new words. They come back tomorrow, then after longer and longer gaps.</p>
+      <div class="card"><h3>Remember</h3><p>${L.card}</p></div>
       ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
-      <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
-  } else {
+      ${last ? `<button class="btn primary big1" data-act="test" data-u="${u}">Take the Unit ${u + 1} test</button><button class="btn quiet" data-act="home">Later</button>` : nextHtml()}</div>`;
+  } else if (kind === 'test') {
+    const u = Q.li, pct = Math.round(100 * right / ids.length), ok = pct >= 80, [name, , , end] = UNITS[u], fresh = ok ? X.lessons.slice(0, end).map((_, i) => i).filter(i => !S.done.includes(i)) : [];
+    S.test = S.test || {}; S.test[u] = Math.max(S.test[u] || 0, pct);
+    let n = 0; // skipped stops count as done; their words are spread over the next days instead of all at once
+    fresh.forEach(i => { S.done.push(i); X.lessons[i].items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = { b: 2, d: today() + 1 + (n++ % 10) }; }); });
     save();
-    if (Q.kind === 'chat' && Q.steps[0]) addSents(convSents(Q.steps[0].sc));
-    if (Q.kind === 'story') { S.stories = S.stories || {}; S.stories[Q.story] = (S.stories[Q.story] || 0) + 1; }
-    const T = { story: 'Story done', review: 'Review done', mix: 'Daily mix done', pat: 'Patterns done', ear: 'Ear training done', chat: 'Conversation done' };
-    app.innerHTML = `<div class="stack"><h1>${T[Q.kind] || 'Done'}</h1><p class="score">${right} / ${ids.length}</p>
-      <p>right on the first try.${Q.kind === 'review' ? ' Words you knew moved to a longer gap; the others come back tomorrow.' : Q.kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
-      ${Q.kind === 'chat' || Q.kind === 'ear' || Q.kind === 'pat' || Q.kind === 'story' ? `<div class="row"><button class="btn primary" data-act="${Q.kind}">Another one</button></div>` : ''}
-      <div class="row"><button class="btn primary" data-act="home">Back to the route</button></div></div>`;
+    app.innerHTML = `<div class="stack"><h1>${ok ? `Unit ${u + 1} passed` : 'Not yet'}</h1><p class="score">${pct}%</p>
+      <p>${ok ? `${name}: you own it.${fresh.length ? ` ${fresh.length} stop${fresh.length > 1 ? 's' : ''} skipped, their words come back in your reviews.` : ''}` : 'You need 80%. Do a few stops of this unit again, or review, then come back.'}</p>
+      ${ok ? nextHtml() : `<button class="btn primary big1" data-act="test" data-u="${u}">Try again</button><button class="btn quiet" data-act="home">Later</button>`}</div>`;
+  } else {
+    if (kind === 'chat' && Q.steps[0]) addSents(convSents(Q.steps[0].sc));
+    if (kind === 'story') { S.stories = S.stories || {}; S.stories[Q.story] = (S.stories[Q.story] || 0) + 1; }
+    save();
+    const T = { story: 'Story done', review: 'Review done', mix: 'Practice done', pat: 'Patterns done', ear: 'Listening done', chat: 'Conversation done' }, more = kind === 'review' ? dueN() : 1;
+    app.innerHTML = `<div class="stack"><h1>${T[kind] || 'Done'}</h1><p class="score">${right} / ${ids.length}</p>
+      <p>right on the first try.${kind === 'review' ? ' Words you knew come back later; the others come back tomorrow.' : kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
+      ${nextHtml(more && kind !== 'mix' ? `<button class="btn" data-act="${kind}">${kind === 'review' ? `${more} more to review` : 'Another one'}</button>` : '')}</div>`;
   }
-  Q = null; view = 'end';
+  Q = null; view = 'end'; window.scrollTo(0, 0);
 }
 
 // ================= tone pairs: two-syllable words, where tones really get hard =================
@@ -2070,7 +2159,7 @@ function pairPool() {
   return out;
 }
 function pairs() {
-  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
   S.pairs = S.pairs || { n: 0, ok: 0 };
   const pool = pairPool(), missed = []; let n = 0, ok = 0;
   const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1]}</small>`;
@@ -2080,7 +2169,7 @@ function pairs() {
       app.innerHTML = `<div class="stack"><h1>Tone pairs done</h1><p class="score">${ok} / 15</p>
         ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}" data-vary="1">${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
         <p>Tap each one, say it three times tracing both tones with your hand. They will come back more often until you get them.</p>` : '<p>A clean round.</p>'}
-        <div class="row"><button class="btn primary" data-act="pairs">Another 15</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
+        <div class="row"><button class="btn primary" data-act="pairs">Another 15</button><button class="btn" data-act="home">Done</button></div></div>`;
       return;
     }
     const it = pairPick(pool), key = it.t.join('');
@@ -2106,7 +2195,7 @@ function pairs() {
 
 // ================= tone gym: many syllables, voices, pitches and speeds =================
 function gym() {
-  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
   let n = 0, ok = 0;
   const miss = {};
   const trial = () => {
@@ -2117,7 +2206,7 @@ function gym() {
       const worst = Object.keys(miss).sort((a, b) => miss[b] - miss[a])[0];
       app.innerHTML = `<div class="stack"><h1>Tone gym done</h1><p class="score">${ok} / 20</p>
         <p>${worst ? `Most mixed up today: tone ${worst[0]} heard as tone ${worst[1]}. ${contour(+worst[0])} ${contour(+worst[1])}` : 'A clean round.'}</p>
-        <div class="row"><button class="btn primary" data-act="gym">Another 20</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
+        <div class="row"><button class="btn primary" data-act="gym">Another 20</button><button class="btn" data-act="home">Done</button></div></div>`;
       return;
     }
     const row = pick(X.gym), t = pick(X.tones.weights), [say1, label] = row[t - 1]; n++;
@@ -2137,7 +2226,7 @@ function gym() {
 
 // ================= speed round: 60 seconds of fast recognition =================
 function speed() {
-  view = 'speed'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'speed'; document.body.classList.add('focus'); fb.hidden = true;
   const ids = learned(); let score = 0, left = 60;
   app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="timer" style="flex:1"><i id="tm"></i></div><b class="score" style="font-size:1.6rem" id="sc">0</b></div><div class="stack" id="st"></div>`;
   const ask = () => {
@@ -2156,7 +2245,7 @@ function speed() {
     const best = score > S.best; if (best) S.best = score;
     bumpStreak(S, today()); save(); view = 'end';
     app.innerHTML = `<div class="stack"><h1>${best ? 'New best' : 'Time'}</h1><p class="score">${score}</p><p>words recognised in 60 seconds. Your best is ${S.best}.</p>
-      <div class="row"><button class="btn primary" data-act="speed">Go again</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
+      <div class="row"><button class="btn primary" data-act="speed">Go again</button><button class="btn" data-act="home">Done</button></div></div>`;
   }, 1000);
   ask();
 }
@@ -2169,7 +2258,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]');
   if (s) { if (s.classList.contains('sr')) s.classList.add('shown'); return say(s.dataset.say, s.dataset.vary ? true : undefined); }
   const l = e.target.closest('[data-lang]');
-  if (l) { if (view === 'session' || view === 'gym' || view === 'speed') { Q = null; clearInterval(timer); } setLang(l.dataset.lang); save(); return render(); }
+  if (l) { if (view === 'session' || view === 'gym' || view === 'speed') { Q = null; clearInterval(timer); } setLang(l.dataset.lang); if (P.mode !== 'translate' && P.mode !== 'survival') P.mode = 'learn'; save(); window.scrollTo(0, 0); return render(); }
   const m = e.target.closest('[data-mode]');
   if (m) { Q = null; clearInterval(timer); P.mode = m.dataset.mode; save(); window.scrollTo(0, 0); return render(); }
   const t = e.target.closest('[data-tab]'); if (t) return tab(+t.dataset.tab);
@@ -2178,8 +2267,13 @@ document.addEventListener('click', e => {
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
   else if (act === 'review') start('review', shuffle(reviewSteps(due()).concat(sentSteps(dueS()))));
-  else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); render(); }
-  else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); render(); }
+  else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); settings(); }
+  else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); settings(); }
+  else if (act === 'langs') langPage();
+  else if (act === 'settings') settings();
+  else if (act === 'tones') { S.tn = X.han && !S.tn; save(); S.tn || !X.han ? gym() : pairs(); }
+  else if (act === 'match') cards();
+  else if (act === 'test') start('test', testSteps(+a.dataset.u), +a.dataset.u);
   else if (act === 'gym') gym();
   else if (act === 'pairs') pairs();
   else if (act === 'mix') start('mix', mixSteps());
@@ -2193,15 +2287,13 @@ document.addEventListener('click', e => {
   else if (act === 'speed') speed();
   else if (act === 'next' && Q) { Q.i++; step(); }
 });
-$('#prev').onclick = () => tab((P.tab[lang] || 0) - 1);
-$('#next').onclick = () => tab((P.tab[lang] || 0) + 1);
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (view === 'survival' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return tab((P.tab[lang] || 0) + (e.key === 'ArrowLeft' ? -1 : 1));
   if (!/^[1-6]$/.test(e.key)) return;
   const o = document.querySelectorAll('.opt')[+e.key - 1]; if (o && !o.disabled) o.click();
 });
-render();
+P.t ? render() : langPage();
 </script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+# 18 When you do not understand
+w to understand~💡 / slowly~🐢 / one more time, again~🔁 / meaning~💬 / to write~✍️ / English (language)~🔤
+d A~Do you understand? / B~I do not understand. Can you speak slowly? / A~OK, one more time. / B~Thank you. What does this mean?
+q Why does B stop A?~He does not understand~He is hungry~He is lost
+b I do not understand / Can you write it? / Can you say it one more time?
+p I do not understand this. / I do not understand English. / I do not understand him.
+# 19 At the restaurant
+w menu~📋 / delicious~😋 / spicy~🌶️ / meat~🥩 / vegetables~🥬 / to pay, the bill~🧾
+d A~What would you like to eat? / B~I want vegetables, no meat. / A~Is it delicious? / B~Very delicious! I want to pay.
+q What does B not want?~Meat~Vegetables~Water
+b I do not eat meat / May I see the menu? / This is very delicious
+p Too spicy! / Too expensive! / Too hot!
+# 20 At the hotel
+w room~🛏️ / to sleep~😴 / to wake up~⏰ / to shower~🚿 / password~🔑 / broken~🛠️
+d A~Hello, do you have a room? / B~Yes. How many people? / A~Two people. What is the WiFi password? / B~It is here.
+q What does A ask for?~The WiFi password~A taxi~Breakfast
+b I want to sleep / I wake up at seven / The toilet is broken
+p I want to sleep. / I want to shower. / I want to eat.
+# 21 At the doctor
+w doctor~🩺 / to hurt~🤕 / head~🗣️ / stomach~🫃 / fever~🌡️ / medicine~💊
+d A~What is wrong? / B~My head hurts. / A~Do you have a fever? / B~A little. I want to buy medicine.
+q What hurts?~The head~The stomach~The foot
+b My stomach hurts / I want to see a doctor / How much is the medicine?
+p My head hurts. / My stomach hurts. / My foot hurts.
+# 22 Making plans
+w together~👫 / next week~📆 / to travel~✈️ / first~1️⃣ / then~⏭️ / ticket~🎫
+d A~What are you doing next week? / B~I am going travelling. / A~Shall we go together? / B~OK! First we buy tickets.
+q What do they do first?~Buy tickets~Eat~Sleep
+b Tomorrow we go together / First eat, then sleep / I want to buy two tickets
+p Next week I am going travelling. / Next week I am going home. / Next week I am working.
+# 23 What are you doing?
+w busy~🏃 / to wait~⏳ / to study~📚 / to help~🤝 / to look for~🔎 / to read~📖
+d A~What are you doing? / B~I am studying. / A~Are you busy? Can you help me? / B~I am not busy. Wait a moment.
+q What is B doing?~Studying~Sleeping~Eating
+b I am waiting for you / I am looking for the hotel / Can you help me?
+p I am studying. / I am reading. / I am eating.
+# 24 Why, because, but
+w why~❓ / because~💡 / and~➕ / but~↔️ / if~🔀 / maybe~🤷
+d A~Why are you not eating? / B~Because my stomach hurts. / A~But you are drinking water. / B~Maybe I will eat tomorrow.
+q Why is B not eating?~His stomach hurts~It is too expensive~It is too spicy
+b I am tired but not hungry / I want water and rice / If you go, I go too
+p Because I am tired. / Because it is expensive. / Because it is far.
+# 25 Comparing things
+w big~🐘 / high, tall~🏔️ / more ... than~⬆️ / the most~🏆 / the same~🟰 / fast~🐆
+d A~Is this one big? / B~Yes, but that one is bigger. / A~I want the biggest one. / B~OK. The biggest is also the most expensive.
+q Which one does A want?~The biggest~The cheapest~The smallest
+b This is more expensive than that / She is taller than me / The two are the same
+p This one is the biggest. / This one is the most expensive. / This one is the farthest.
+# 26 Clothes and colours
+w clothes~👕 / to wear, to put on~🧥 / colour~🎨 / red~🔴 / black~⚫ / white~⚪
+d A~These clothes are beautiful! / B~What colour would you like? / A~Do you have red? / B~No. We have black and white.
+q Which colour do they not have?~Red~Black~White
+b I like red / May I try it on? / I have no black clothes
+p I want the red one. / I want the black one. / I want the white one.
+# 27 Phone and internet
+w phone~📱 / to call (phone)~📞 / photo~📷 / to send~📤 / number~🔢 / to give~🎁
+d A~What is your phone number? / B~I will give it to you. / A~Can you send me the photo? / B~OK, I am sending it now.
+q What does A want at the end?~The photo~Money~A ticket
+b I will call you tomorrow / My phone is broken / May I take a photo?
+p Can you send me the photo? / Can you send me the address? / Can you send me the number?
+# 28 What do you think?
+w to think, in my opinion~🤔 / interesting~🧐 / difficult~🧗 / easy~🪶 / right, correct~✔️ / wrong~❌
+d A~Do you think this language is difficult? / B~I think it is a bit difficult, but interesting. / A~Is this right? / B~Right! Very good.
+q What does B think of the language?~Difficult but interesting~Easy~Not interesting
+b I think this is easy / This is not right / It is difficult but interesting
+p I think this is expensive. / I think this is delicious. / I think this is difficult.
+# 29 Telling a story
+w after~⏩ / when (at the time)~🕰️ / happy~😄 / to meet~🙋 / to forget~😶‍🌫️ / afraid~😨
+d A~Yesterday I met a friend. / B~Were you happy? / A~Very happy! But I forgot my phone. / B~Where is your phone?
+q What did A forget?~A phone~Money~A ticket
+b When I was here, I was very happy / After eating, we go home / I forgot the password
+p I forgot my phone. / I forgot my ticket. / I forgot my money.
+# 30 See you next time
+w next time~🔜 / to come back~↩️ / gift~🎁 / to hope~🤞 / sad~😢 / have a safe trip~🛫
+d A~I am going home tomorrow. / B~I am a bit sad. / A~I hope to come back. / B~Have a safe trip! This gift is for you.
+q How does B feel?~A bit sad~Hungry~Afraid
+b See you next time / This gift is for you / I hope you are well
+p I hope you come. / I hope it is not cold tomorrow. / I hope it is not expensive.
+= conv 24 Dinner in town
+Hello! How many people?~Two people.
+Here is the menu. Do you eat meat?~I do not eat meat.
+Do you want it spicy?~I do not want it spicy.
+Is it delicious?~Very delicious! I want to pay.
+= conv 24 Making plans
+What are you doing?~I am waiting for you.
+Are you busy tomorrow?~I am not busy. Why?
+Do you want to go together?~OK, we go together.
+What time?~Nine o'clock.
+= conv 30 Buying clothes
+Hello! What are you looking for?~I am looking for clothes.
+What colour do you like?~I like black.
+Black is the most expensive.~OK, I want the red one.
+Is it good?~It is a bit big.
+= conv 30 The last evening
+Are you going home tomorrow?~Yes. I am a bit sad.
+Do you like it here?~I like it here a lot.
+Will you come back?~I hope to come back.
+This gift is for you!~Thank you! See you next time.
+= story 24 The hotel
+I am tired and hungry.
+I am looking for the hotel.
+The hotel has a room, but the toilet is broken!
+First I shower, then I sleep.
+I wake up at nine.
+q What is broken?~The toilet~The phone~The WiFi
+q When does he wake up?~At nine~At six~At ten
+= story 24 My head hurts
+Today my head hurts.
+Maybe I have a fever.
+I go to see the doctor.
+The doctor says: drink water and sleep.
+The medicine is not expensive.
+If I am not sick tomorrow, I will go travelling.
+q What hurts?~The head~The stomach~The foot
+q What does the doctor say?~Drink water and sleep~Eat meat~Go home
+= story 30 The red clothes
+Next week I am meeting a friend.
+I want to buy clothes.
+The red ones are the most beautiful, but the most expensive.
+My friend says: I like black.
+OK, I will buy the black ones.
+q Which ones are the most expensive?~The red ones~The black ones~The white ones
+q What does he buy?~The black ones~The red ones~Nothing
+= story 30 I forgot my phone
+Yesterday I met a friend.
+We ate together.
+The food was delicious, but very spicy.
+After eating, I forgot my phone.
+The phone was at the hotel.
+I am very happy now!
+q How was the food?~Delicious but spicy~Not good~Too expensive
+q Where was the phone?~At the hotel~In the taxi~At home

@@ -29,7 +29,12 @@ const BRIEF = {
     ['了', 'le', '"it happened" or "it changed". English shows this with the past tense, not a word', '我吃了。 I ate. 下雨了。 It is raining now.'],
     ['过', 'guo', '"at least once in my life": an experience', '我去过北京。 I have been to Beijing.'],
     ['已经', 'yǐ jīng', 'already: sooner than expected; before the verb, with 了 at the end', '我已经吃了。 I already ate.']],
-    'Quick test: it happened? 了. Ever in your life? 过. Already, earlier than expected? 已经…了. To say no, use 没 and drop 了: 我没吃 (I did not eat), 我没去过 (I have never been).'] },
+    'Quick test: it happened? 了. Ever in your life? 过. Already, earlier than expected? 已经…了. To say no, use 没 and drop 了: 我没吃 (I did not eat), 我没去过 (I have never been).'],
+    Shenzhen: ['有, 有点 and 过: three things English says with "have" or "a bit"', [
+    ['有', 'yǒu', 'to have, there is; before a thing', '我有一个问题。 I have a question.'],
+    ['有点', 'yǒu diǎn', 'a bit, and I am not happy about it; before an adjective', '今天有点冷。 It is a bit cold today.'],
+    ['过', 'guo', 'have done it before; after the verb', '我去过北京。 I have been to Beijing.']],
+    'Before a thing? 有. Before an adjective? 有点. After a verb? 过.'] },
   id: { Lombok: BR_ID, Manado: BR_ID },
   vi: { 'Quy Nhơn': BR_VI },
   tl: { Batangas: BR_TL, Coron: BR_TL },
@@ -143,7 +148,7 @@ function pyMaps() {
   // place names on the route, which are not in the dictionary
   [['北京', 'běi jīng'], ['西安', 'xī ān'], ['成都', 'chéng dū'], ['昆明', 'kūn míng'], ['桂林', 'guì lín'], ['广州', 'guǎng zhōu'], ['杭州', 'háng zhōu'], ['上海', 'shàng hǎi'],
    ['哈尔滨', 'hā ěr bīn'], ['厦门', 'xià mén'], ['苏州', 'sū zhōu'], ['丽江', 'lì jiāng'], ['武汉', 'wǔ hàn'], ['青岛', 'qīng dǎo'], ['南京', 'nán jīng'], ['深圳', 'shēn zhèn'],
-   ['新山', 'xīn shān'], ['西湖', 'xī hú'], ['外滩', 'wài tān'], ['长城', 'cháng chéng'], ['天安门', 'tiān ān mén'], ['马来西亚', 'mǎ lái xī yà'], ['法国', 'fǎ guó'], ['中国', 'zhōng guó']].forEach(([h, y]) => put(h, y));
+   ['新山', 'xīn shān'], ['两张', 'liǎng zhāng'], ['拍', 'pāi'], ['西湖', 'xī hú'], ['外滩', 'wài tān'], ['长城', 'cháng chéng'], ['天安门', 'tiān ān mén'], ['马来西亚', 'mǎ lái xī yà'], ['法国', 'fǎ guó'], ['中国', 'zhōng guó']].forEach(([h, y]) => put(h, y));
   Object.keys(IT).forEach(k => IT[k] && IT[k].py && put(k, IT[k].py));
   try { coreRows().forEach(r => { const z = (r[3] || '').split('/'), y = (r[4] || '').split('/'); z.forEach((w, i) => put(w.trim(), (y[i] || y[0] || '').trim())); }); } catch (e) { PYW = null; }
 }
@@ -165,6 +170,11 @@ const doneLessons = () => S.done.filter(i => X.lessons[i]);
 const PT = () => ({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS })[lang] || [];
 const CV = () => ({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV })[lang] || [];
 const ST = () => ({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES })[lang] || [];
+ORDER.forEach(k => { // stops 18 and up, from data/route.json
+  const R = ROUTE[k], add = (a, b) => a.push(...b);
+  add({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS }[k], R.P); add({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV }[k], R.C);
+  add({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES }[k], R.S); add(KNOWN[k], R.K);
+});
 const pats = () => doneLessons().filter(i => PT()[i]);
 
 // a pattern: pick the fill that matches the English, then build the sentence with another fill
@@ -206,16 +216,16 @@ function shadowLines() {
   return out;
 }
 function shadow() {
-  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
   SH = { lines: shuffle(shadowLines()).slice(0, 8), i: 0 };
   shadowLine();
 }
 function shadowLine() {
   if (REC.url) { URL.revokeObjectURL(REC.url); REC.url = ''; }
   if (SH.i >= SH.lines.length) {
-    S.shadow = (S.shadow || 0) + SH.lines.length; bumpStreak(S, today()); save();
+    S.shadow = (S.shadow || 0) + SH.lines.length; bumpStreak(S, today()); planMark('t');
     app.innerHTML = `<div class="stack"><h1>Shadowing done</h1><p>${SH.lines.length} lines said aloud. Doing this a few minutes a day trains your mouth, not just your ears.</p>
-      <div class="row"><button class="btn primary" data-act="shadow">Another 8</button><button class="btn" data-act="home">Back to the route</button></div></div>`;
+      ${nextHtml('<button class="btn" data-act="shadow">Another 8</button>')}</div>`;
     return;
   }
   const r = SH.lines[SH.i];
@@ -246,20 +256,6 @@ function pairMark(w, ok) {
   if (ok) { if (S.pmiss[w] > 1) S.pmiss[w]--; else delete S.pmiss[w]; } else S.pmiss[w] = (S.pmiss[w] || 0) + 1;
 }
 
-function practiceHtml() {
-  const n = doneN(), au = hasAudio(), pn_ = pats().length, co = convOpen().length;
-  const tile = (act, on, title, sub) => `<button class="tile" data-act="${act}" ${on ? '' : 'disabled'}><strong>${title}</strong><span>${sub}</span></button>`;
-  return `<h2>Talk practice</h2><section class="today">
-    ${tile('mix', learned().length >= 8, 'Daily mix', learned().length >= 8 ? 'Weak words from every stop, plus patterns' : 'Opens after stop 2')}
-    ${PT().length ? tile('pat', pn_, 'Patterns', pn_ ? `${pn_} sentence frames: swap a word, make a new sentence` : 'Opens after stop 1') : ''}
-    ${tile('ear', n && au, 'Ear training', !au ? 'Needs a voice on this phone' : n ? 'Conversations at real speed, no text' : 'Opens after stop 1')}
-    ${tile('shadow', n && au, 'Shadowing', !au ? 'Needs a voice on this phone' : n ? 'Say it with the voice, record, compare' : 'Opens after stop 1')}
-    ${ST().length ? tile('story', storiesOpen().length, 'Stories', storiesOpen().length ? `${storiesOpen().length} short reads with only words you know` : 'Opens after stop 8') : ''}
-    ${tile('sleep', au, '🎧 Audio lessons', !au ? 'Needs a voice on this phone' : 'Hike, jog or bedtime: hands free, repeat out loud to train your accent')}
-    ${CV().length ? tile('chat', co, 'Conversations', co ? `${co} of ${CV().length} open: reply to a local` : 'Opens after stop 8') : ''}
-  </section>`;
-}
-
 // ---- sentences on the spaced schedule: sentence-building lines, patterns and conversation replies ----
 const tilePy = t => X.han ? pyOf(t) : '';
 const mkSent = (en, tiles) => ({ sid: tiles.join('|'), en, tiles, hz: tiles.join(X.han ? '' : ' '), py: tiles.map(tilePy).filter(Boolean).join(' ') });
@@ -284,7 +280,7 @@ function syncSents() { // stops finished before sentence reviews existed: add th
 function dueS() { const all = sentAll(); return Object.keys(S.sent || {}).filter(k => all[k] && isDue(S.sent[k], today())); }
 function sentSteps(sids) {
   const all = sentAll();
-  return shuffle(sids).slice(0, 10).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, sid: k } : { k: 'say', hz: x.hz, py: x.py, en: x.en, sid: k }; });
+  return shuffle(sids).slice(0, 10).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, sid: k, x: 2 } : { k: 'say', hz: x.hz, py: x.py, en: x.en, sid: k }; });
 }
 
 // ---- stories: short reads that use only words from the stops ----
@@ -315,7 +311,7 @@ function segLine(hz, py) {
 }
 function story() {
   const open = storiesOpen(), seen = S.stories || {}, si = open.slice().sort((a, b) => (seen[a] || 0) - (seen[b] || 0))[0], T = ST()[si];
-  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true; pn.hidden = true;
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
   app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button></div>
     <div class="stack"><h1>${esc(T.t)}</h1><p class="muted">Tap a word for its meaning, a line's 🔊 to hear it. Try to understand before you open the English.</p>
     <div class="row"><button class="btn" id="all">🔊 Play the whole story</button></div>

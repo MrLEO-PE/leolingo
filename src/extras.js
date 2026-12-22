@@ -88,11 +88,11 @@ function myCardsHtml() {
 }
 function practiceCards() {
   const q = shuffle(cardsOf().filter(c => (c.d || 0) <= today())).slice(0, 20), again = new Set();
-  view = 'cards'; clearInterval(timer); fb.hidden = true; pn.hidden = true;
+  view = 'mycards'; document.body.classList.add('focus'); clearInterval(timer); fb.hidden = true;
   let i = 0;
   const rate = ok => { const g = grade(q[i], ok, today()); q[i].b = g.b; q[i].d = g.d; save(); if (!ok && !again.has(q[i])) { again.add(q[i]); q.push(q[i]); } i++; next(); };
   const next = () => {
-    if (i >= q.length) { app.innerHTML = `<div class="stack"><h1>Done</h1><p>${again.size ? 'Missed cards come back tomorrow.' : 'All remembered.'}</p><button class="btn primary" data-mode="translate">Back to Translate</button></div>`; return; }
+    if (i >= q.length) { app.innerHTML = `<div class="stack"><h1>Done</h1><p>${again.size ? 'Missed cards come back tomorrow.' : 'All remembered.'}</p><button class="btn primary" data-mode="translate">Done</button></div>`; return; }
     const c = q[i];
     app.innerHTML = `<div class="top"><button class="btn quiet" data-mode="translate">Leave</button><div class="progress"><i style="width:${100 * i / q.length}%"></i></div></div>
       <div class="card"><p class="muted">How do you say it in ${esc(X.short)}?</p><p class="bigw" style="font-family:var(--body)">${esc(c.en)}</p><div id="ans"></div><div class="row" id="rb"><button class="btn primary" id="rv">Show answer</button></div></div>`;
@@ -172,7 +172,7 @@ async function tripCheck() {
   const out = [], ok = (b, t) => out.push(`<li class="${b ? 'ok' : 'bad'}">${b ? '&#10003;' : '&#10007;'} ${t}</li>`);
   const http = /^https?:/.test(location.protocol), ctl = http && 'serviceWorker' in navigator && navigator.serviceWorker.controller;
   ok(!http || !!ctl, ctl ? 'The app is saved on this phone and opens without signal.' : http ? 'Not saved yet. Stay online with this page open for a minute, then check again.' : 'Opened as a file: it works without signal. Keep the file somewhere safe on the phone.');
-  try { if (navigator.storage && navigator.storage.persist) { const p = await navigator.storage.persist(); ok(p, p ? 'The browser will keep your progress.' : 'The browser may clear progress when space runs low. Save a backup (Learn tab, bottom).'); } } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) { const p = await navigator.storage.persist(); ok(p, p ? 'The browser will keep your progress.' : 'The browser may clear progress when space runs low. Save a backup (Settings).'); } } catch (e) {}
   if (!ZH_INLINE && self.caches) ok(!!(await caches.match('zhdata.js')), 'Chinese data file is saved for offline use.');
   ok(typeof DecompressionStream === 'function', 'This browser can unpack the Chinese data (needs Chrome, or Safari 16.4 and newer).');
   try { await loadZH(); ok(true, 'Chinese handwriting and lookup loaded.'); } catch (e) { ok(false, 'Chinese data did not load.'); }

@@ -32,7 +32,7 @@ CSS = """
 input.pin.wide{max-width:none}
 #dtq{flex:1;width:100%;font:1rem/1.4 var(--body);padding:10px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);color:var(--ink);resize:none;min-height:46px}.dtrow{flex-wrap:nowrap;align-items:stretch}
 .dthead{display:flex;gap:8px;align-items:center}.dthead b{flex:1}
-#dth{display:flex;flex-direction:column;gap:10px;padding:10px 0;max-height:60vh;overflow-y:auto}
+#dth{display:flex;flex-direction:column;gap:10px;padding:10px 0;max-height:max(150px,calc(100dvh - 490px));overflow-y:auto}
 .bub{max-width:88%;padding:8px 12px;border-radius:16px;border:2px solid var(--ink);background:var(--sheet);display:grid;gap:2px}
 .bub.me{align-self:flex-end;background:color-mix(in srgb,#5b86e5 24%,var(--sheet));border-color:transparent;border-bottom-right-radius:4px}.bub.them{align-self:flex-start;background:color-mix(in srgb,var(--muted) 18%,var(--sheet));border-color:transparent;border-bottom-left-radius:4px}
 .bub b{font:600 1.3rem/1.3 var(--display)}.bub .han{font-family:var(--han)}.bub small{color:var(--muted);font-size:.9rem}.bub i{font-style:normal;font-size:.85rem;color:var(--muted)}
@@ -67,12 +67,10 @@ button.zc{cursor:pointer;border-radius:8px}button.zc:hover{background:var(--grid
 .fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fcgrid .opt{justify-content:center;text-align:center;flex-direction:column;gap:2px;min-height:64px}.opt.sel{border-color:var(--ink);background:var(--grid-soft)}.opt.fc.right{opacity:.45}
 """
 s = rd('src/base.html')
-s = sub(s, '<button data-mode="survival">Survival</button>', '<button data-mode="survival">Survival</button><button data-mode="translate">Translate</button><button data-mode="cards">Cards</button>')
 s = sub(s, '@media (prefers-reduced-motion:reduce){*{', CSS + '@media (prefers-reduced-motion:reduce){*{')
 s = sub(s, '<div class="fb" id="fb" hidden', '<div id="show" hidden></div>\n<div class="fb" id="fb" hidden')
-s = sub(s, "function render() { chrome(); P.mode === 'survival' ? survival() : home(); }",
-        "function render() { chrome(); P.mode === 'survival' ? survival() : P.mode === 'translate' ? translate() : P.mode === 'cards' ? cards() : home(); }")
-s = sub(s, '  <h2>Why the app works this way</h2>', '  ${backupHtml()}\n  <h2>Why the app works this way</h2>')
+s = sub(s, '/*ROUTE*/null', rd('data/route.json'))
+s = sub(s, '/*CHARS*/null', rd('data/chars.json'))
 def inject(base, zdata_inline):
     pre = ('const ZH_INLINE = true;\nconst ZHDATA = "' + b64 + '";\n') if zdata_inline else 'const ZH_INLINE = false;\n'
     return sub(base, '// ================= sessions (a lesson', code + pre + zt + '\n// ================= sessions (a lesson')
@@ -83,8 +81,8 @@ o = sub(o, '<link rel="preconnect" href="https://fonts.googleapis.com">\n', '')
 o = re.sub(r'<link href="https://fonts.googleapis.com/[^>]*>\n', '', o)
 o = sub(o, '<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>', '<script>' + hwp.read_text() + '</script>')
 o = sub(o, '<meta name="theme-color" content="#eef4ec">', '<meta name="theme-color" content="#eef4ec">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">')
-reg = "\nrender();\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
-o = sub(o, '\nrender();\n</script>', reg)
+reg = "\nP.t ? render() : langPage();\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
+o = sub(o, '\nP.t ? render() : langPage();\n</script>', reg)
 (R / 'dist/Leolingo-offline-single.html').write_text(inject(o, True))
 (R / 'index.html').write_text(inject(o, False))
 (R / 'zhdata.js').write_text('self.ZHDATA="' + b64 + '";\n')

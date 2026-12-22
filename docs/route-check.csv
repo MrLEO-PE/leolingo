@@ -1,0 +1,1311 @@
+﻿Language,Stop,Kind,Text,Pinyin,English,Correct? (Y/N),Better version
+id,18,word,ngerti,,to understand
+id,18,word,pelan-pelan,,slowly
+id,18,word,sekali lagi,,"one more time, again"
+id,18,word,artinya,,meaning
+id,18,word,tulis,,to write
+id,18,word,bahasa Inggris,,English (language)
+id,18,dialog,Kamu ngerti?,,Do you understand?
+id,18,dialog,Aku nggak ngerti. Bisa pelan-pelan?,,I do not understand. Can you speak slowly?
+id,18,dialog,"Oke, sekali lagi ya.",,"OK, one more time."
+id,18,dialog,Makasih. Ini artinya apa?,,Thank you. What does this mean?
+id,18,sentence,Aku nggak ngerti,,I do not understand
+id,18,sentence,Kamu bisa tulis,,Can you write it?
+id,18,sentence,Kamu bisa bilang sekali lagi,,Can you say it one more time?
+id,18,pattern,Aku nggak ngerti ini,,I do not understand this.
+id,18,pattern,Aku nggak ngerti bahasa Inggris,,I do not understand English.
+id,18,pattern,Aku nggak ngerti dia,,I do not understand him.
+id,19,word,menu,,menu
+id,19,word,enak,,delicious
+id,19,word,pedas,,spicy
+id,19,word,daging,,meat
+id,19,word,sayur,,vegetables
+id,19,word,bayar,,"to pay, the bill"
+id,19,dialog,Mau makan apa?,,What would you like to eat?
+id,19,dialog,"Aku mau sayur, nggak mau daging.",,"I want vegetables, no meat."
+id,19,dialog,Enak?,,Is it delicious?
+id,19,dialog,Enak banget! Aku mau bayar.,,Very delicious! I want to pay.
+id,19,sentence,Aku nggak makan daging,,I do not eat meat
+id,19,sentence,Boleh lihat menu,,May I see the menu?
+id,19,sentence,Ini enak banget,,This is very delicious
+id,19,pattern,Terlalu pedas,,Too spicy!
+id,19,pattern,Terlalu mahal,,Too expensive!
+id,19,pattern,Terlalu panas,,Too hot!
+id,20,word,kamar,,room
+id,20,word,tidur,,to sleep
+id,20,word,bangun,,to wake up
+id,20,word,mandi,,to shower
+id,20,word,kata sandi,,password
+id,20,word,rusak,,broken
+id,20,dialog,"Halo, ada kamar?",,"Hello, do you have a room?"
+id,20,dialog,Ada. Berapa orang?,,Yes. How many people?
+id,20,dialog,Dua orang. Kata sandi WiFi apa?,,Two people. What is the WiFi password?
+id,20,dialog,"Ini, di sini.",,It is here.
+id,20,sentence,Aku mau tidur,,I want to sleep
+id,20,sentence,Aku bangun jam tujuh,,I wake up at seven
+id,20,sentence,Kamar mandi rusak,,The toilet is broken
+id,20,pattern,Aku mau tidur,,I want to sleep.
+id,20,pattern,Aku mau mandi,,I want to shower.
+id,20,pattern,Aku mau makan,,I want to eat.
+id,21,word,dokter,,doctor
+id,21,word,sakit,,to hurt
+id,21,word,kepala,,head
+id,21,word,perut,,stomach
+id,21,word,demam,,fever
+id,21,word,obat,,medicine
+id,21,dialog,Kamu kenapa?,,What is wrong?
+id,21,dialog,Kepala aku sakit.,,My head hurts.
+id,21,dialog,Kamu demam?,,Do you have a fever?
+id,21,dialog,Sedikit. Aku mau beli obat.,,A little. I want to buy medicine.
+id,21,sentence,Perut aku sakit,,My stomach hurts
+id,21,sentence,Aku mau ke dokter,,I want to see a doctor
+id,21,sentence,Obat ini berapa,,How much is the medicine?
+id,21,pattern,Kepala aku sakit,,My head hurts.
+id,21,pattern,Perut aku sakit,,My stomach hurts.
+id,21,pattern,Kaki aku sakit,,My foot hurts.
+id,22,word,bareng,,together
+id,22,word,minggu depan,,next week
+id,22,word,jalan-jalan,,to travel
+id,22,word,dulu,,first
+id,22,word,terus,,then
+id,22,word,tiket,,ticket
+id,22,dialog,Minggu depan kamu ngapain?,,What are you doing next week?
+id,22,dialog,Aku mau jalan-jalan.,,I am going travelling.
+id,22,dialog,"Kita pergi bareng, ya?",,Shall we go together?
+id,22,dialog,Oke! Kita beli tiket dulu.,,OK! First we buy tickets.
+id,22,sentence,Besok kita pergi bareng,,Tomorrow we go together
+id,22,sentence,Makan dulu terus tidur,,"First eat, then sleep"
+id,22,sentence,Aku mau beli dua tiket,,I want to buy two tickets
+id,22,pattern,Minggu depan aku jalan-jalan,,Next week I am going travelling.
+id,22,pattern,Minggu depan aku pulang,,Next week I am going home.
+id,22,pattern,Minggu depan aku kerja,,Next week I am working.
+id,23,word,sibuk,,busy
+id,23,word,tunggu,,to wait
+id,23,word,belajar,,to study
+id,23,word,bantu,,to help
+id,23,word,cari,,to look for
+id,23,word,baca,,to read
+id,23,dialog,Kamu lagi ngapain?,,What are you doing?
+id,23,dialog,Aku lagi belajar.,,I am studying.
+id,23,dialog,Kamu sibuk? Bisa bantu aku?,,Are you busy? Can you help me?
+id,23,dialog,Aku nggak sibuk. Tunggu sebentar.,,I am not busy. Wait a moment.
+id,23,sentence,Aku lagi tunggu kamu,,I am waiting for you
+id,23,sentence,Aku lagi cari hotel,,I am looking for the hotel
+id,23,sentence,Kamu bisa bantu aku,,Can you help me?
+id,23,pattern,Aku lagi belajar,,I am studying.
+id,23,pattern,Aku lagi baca,,I am reading.
+id,23,pattern,Aku lagi makan,,I am eating.
+id,24,word,kenapa,,why
+id,24,word,karena,,because
+id,24,word,dan,,and
+id,24,word,tapi,,but
+id,24,word,kalau,,if
+id,24,word,mungkin,,maybe
+id,24,dialog,Kenapa kamu nggak makan?,,Why are you not eating?
+id,24,dialog,Karena perut aku sakit.,,Because my stomach hurts.
+id,24,dialog,Tapi kamu minum air.,,But you are drinking water.
+id,24,dialog,Mungkin aku makan besok.,,Maybe I will eat tomorrow.
+id,24,sentence,Aku capek tapi nggak lapar,,I am tired but not hungry
+id,24,sentence,Aku mau air dan nasi,,I want water and rice
+id,24,sentence,Kalau kamu pergi aku juga pergi,,"If you go, I go too"
+id,24,pattern,Karena aku capek,,Because I am tired.
+id,24,pattern,Karena mahal,,Because it is expensive.
+id,24,pattern,Karena jauh,,Because it is far.
+id,25,word,besar,,big
+id,25,word,tinggi,,"high, tall"
+id,25,word,lebih,,more ... than
+id,25,word,paling,,the most
+id,25,word,sama,,the same
+id,25,word,cepat,,fast
+id,25,dialog,Ini besar?,,Is this one big?
+id,25,dialog,"Besar, tapi itu lebih besar.",,"Yes, but that one is bigger."
+id,25,dialog,Aku mau yang paling besar.,,I want the biggest one.
+id,25,dialog,Oke. Yang paling besar juga paling mahal.,,OK. The biggest is also the most expensive.
+id,25,sentence,Ini lebih mahal dari itu,,This is more expensive than that
+id,25,sentence,Dia lebih tinggi dari aku,,She is taller than me
+id,25,sentence,Dua-duanya sama,,The two are the same
+id,25,pattern,Ini paling besar,,This one is the biggest.
+id,25,pattern,Ini paling mahal,,This one is the most expensive.
+id,25,pattern,Ini paling jauh,,This one is the farthest.
+id,26,word,baju,,clothes
+id,26,word,pakai,,"to wear, to put on"
+id,26,word,warna,,colour
+id,26,word,merah,,red
+id,26,word,hitam,,black
+id,26,word,putih,,white
+id,26,dialog,Baju ini cantik!,,These clothes are beautiful!
+id,26,dialog,Kamu mau warna apa?,,What colour would you like?
+id,26,dialog,Ada yang merah?,,Do you have red?
+id,26,dialog,Nggak ada. Ada hitam dan putih.,,No. We have black and white.
+id,26,sentence,Aku suka warna merah,,I like red
+id,26,sentence,Boleh coba ini,,May I try it on?
+id,26,sentence,Aku nggak punya baju hitam,,I have no black clothes
+id,26,pattern,Aku mau yang merah,,I want the red one.
+id,26,pattern,Aku mau yang hitam,,I want the black one.
+id,26,pattern,Aku mau yang putih,,I want the white one.
+id,27,word,HP,,phone
+id,27,word,telepon,,to call (phone)
+id,27,word,foto,,photo
+id,27,word,kirim,,to send
+id,27,word,nomor,,number
+id,27,word,kasih,,to give
+id,27,dialog,Nomor HP kamu berapa?,,What is your phone number?
+id,27,dialog,Aku kasih ya.,,I will give it to you.
+id,27,dialog,Bisa kirim foto ke aku?,,Can you send me the photo?
+id,27,dialog,"Oke, aku kirim sekarang.",,"OK, I am sending it now."
+id,27,sentence,Besok aku telepon kamu,,I will call you tomorrow
+id,27,sentence,HP aku rusak,,My phone is broken
+id,27,sentence,Boleh ambil foto,,May I take a photo?
+id,27,pattern,Kamu bisa kirim foto ke aku,,Can you send me the photo?
+id,27,pattern,Kamu bisa kirim alamat ke aku,,Can you send me the address?
+id,27,pattern,Kamu bisa kirim nomor ke aku,,Can you send me the number?
+id,28,word,menurut aku,,"to think, in my opinion"
+id,28,word,menarik,,interesting
+id,28,word,susah,,difficult
+id,28,word,gampang,,easy
+id,28,word,benar,,"right, correct"
+id,28,word,salah,,wrong
+id,28,dialog,"Menurut kamu, bahasa ini susah?",,Do you think this language is difficult?
+id,28,dialog,"Menurut aku agak susah, tapi menarik.",,"I think it is a bit difficult, but interesting."
+id,28,dialog,Ini benar?,,Is this right?
+id,28,dialog,Benar! Bagus banget.,,Right! Very good.
+id,28,sentence,Menurut aku ini gampang,,I think this is easy
+id,28,sentence,Ini nggak benar,,This is not right
+id,28,sentence,Susah tapi menarik,,It is difficult but interesting
+id,28,pattern,Menurut aku ini mahal,,I think this is expensive.
+id,28,pattern,Menurut aku ini enak,,I think this is delicious.
+id,28,pattern,Menurut aku ini susah,,I think this is difficult.
+id,29,word,setelah,,after
+id,29,word,waktu,,when (at the time)
+id,29,word,senang,,happy
+id,29,word,ketemu,,to meet
+id,29,word,lupa,,to forget
+id,29,word,takut,,afraid
+id,29,dialog,Kemarin aku ketemu teman.,,Yesterday I met a friend.
+id,29,dialog,Kamu senang?,,Were you happy?
+id,29,dialog,Senang banget! Tapi aku lupa HP aku.,,Very happy! But I forgot my phone.
+id,29,dialog,HP kamu di mana?,,Where is your phone?
+id,29,sentence,Waktu di sini aku senang banget,,"When I was here, I was very happy"
+id,29,sentence,Setelah makan kita pulang,,"After eating, we go home"
+id,29,sentence,Aku lupa kata sandi,,I forgot the password
+id,29,pattern,Aku lupa HP,,I forgot my phone.
+id,29,pattern,Aku lupa tiket,,I forgot my ticket.
+id,29,pattern,Aku lupa uang,,I forgot my money.
+id,30,word,lain kali,,next time
+id,30,word,balik,,to come back
+id,30,word,oleh-oleh,,gift
+id,30,word,semoga,,to hope
+id,30,word,sedih,,sad
+id,30,word,hati-hati di jalan,,have a safe trip
+id,30,dialog,Besok aku pulang.,,I am going home tomorrow.
+id,30,dialog,Aku agak sedih.,,I am a bit sad.
+id,30,dialog,Semoga aku bisa balik lagi.,,I hope to come back.
+id,30,dialog,Hati-hati di jalan! Ini oleh-oleh buat kamu.,,Have a safe trip! This gift is for you.
+id,30,sentence,Sampai ketemu lain kali,,See you next time
+id,30,sentence,Oleh-oleh ini buat kamu,,This gift is for you
+id,30,sentence,Semoga kamu baik,,I hope you are well
+id,30,pattern,Semoga kamu datang,,I hope you come.
+id,30,pattern,Semoga besok nggak dingin,,I hope it is not cold tomorrow.
+id,30,pattern,Semoga nggak mahal,,I hope it is not expensive.
+id,24,conversation,Halo! Berapa orang?,,Hello! How many people?
+id,24,reply,Dua orang,,Two people.
+id,24,conversation,Ini menunya. Kamu makan daging?,,Here is the menu. Do you eat meat?
+id,24,reply,Aku nggak makan daging,,I do not eat meat.
+id,24,conversation,Mau pedas?,,Do you want it spicy?
+id,24,reply,Aku nggak mau pedas,,I do not want it spicy.
+id,24,conversation,Enak?,,Is it delicious?
+id,24,reply,Enak banget aku mau bayar,,Very delicious! I want to pay.
+id,24,conversation,Kamu lagi ngapain?,,What are you doing?
+id,24,reply,Aku lagi tunggu kamu,,I am waiting for you.
+id,24,conversation,Besok kamu sibuk?,,Are you busy tomorrow?
+id,24,reply,Aku nggak sibuk kenapa,,I am not busy. Why?
+id,24,conversation,Mau pergi bareng?,,Do you want to go together?
+id,24,reply,Oke kita pergi bareng,,"OK, we go together."
+id,24,conversation,Jam berapa?,,What time?
+id,24,reply,Jam sembilan,,Nine o'clock.
+id,30,conversation,Halo! Lagi cari apa?,,Hello! What are you looking for?
+id,30,reply,Aku lagi cari baju,,I am looking for clothes.
+id,30,conversation,Kamu suka warna apa?,,What colour do you like?
+id,30,reply,Aku suka warna hitam,,I like black.
+id,30,conversation,Yang hitam paling mahal.,,Black is the most expensive.
+id,30,reply,Oke aku mau yang merah,,"OK, I want the red one."
+id,30,conversation,Bagus?,,Is it good?
+id,30,reply,Agak besar,,It is a bit big.
+id,30,conversation,Besok kamu pulang?,,Are you going home tomorrow?
+id,30,reply,Iya aku agak sedih,,Yes. I am a bit sad.
+id,30,conversation,Kamu suka di sini?,,Do you like it here?
+id,30,reply,Aku suka banget di sini,,I like it here a lot.
+id,30,conversation,Kamu mau balik lagi?,,Will you come back?
+id,30,reply,Semoga aku bisa balik lagi,,I hope to come back.
+id,30,conversation,Ini oleh-oleh buat kamu!,,This gift is for you!
+id,30,reply,Makasih sampai ketemu lain kali,,Thank you! See you next time.
+id,24,story,Aku capek dan lapar.,,I am tired and hungry.
+id,24,story,Aku lagi cari hotel.,,I am looking for the hotel.
+id,24,story,"Hotel ada kamar, tapi kamar mandi rusak!",,"The hotel has a room, but the toilet is broken!"
+id,24,story,"Aku mandi dulu, terus tidur.",,"First I shower, then I sleep."
+id,24,story,Aku bangun jam sembilan.,,I wake up at nine.
+id,24,story,Hari ini kepala aku sakit.,,Today my head hurts.
+id,24,story,Mungkin aku demam.,,Maybe I have a fever.
+id,24,story,Aku pergi ke dokter.,,I go to see the doctor.
+id,24,story,Dokter bilang: minum air dan tidur.,,The doctor says: drink water and sleep.
+id,24,story,Obat ini nggak mahal.,,The medicine is not expensive.
+id,24,story,"Kalau besok aku nggak sakit, aku mau jalan-jalan.",,"If I am not sick tomorrow, I will go travelling."
+id,30,story,Minggu depan aku ketemu teman.,,Next week I am meeting a friend.
+id,30,story,Aku mau beli baju.,,I want to buy clothes.
+id,30,story,"Yang merah paling cantik, tapi paling mahal.",,"The red ones are the most beautiful, but the most expensive."
+id,30,story,Teman aku bilang: aku suka hitam.,,My friend says: I like black.
+id,30,story,"Oke, aku beli yang hitam.",,"OK, I will buy the black ones."
+id,30,story,Kemarin aku ketemu teman.,,Yesterday I met a friend.
+id,30,story,Kita makan bareng.,,We ate together.
+id,30,story,"Makanan enak, tapi pedas banget.",,"The food was delicious, but very spicy."
+id,30,story,"Setelah makan, aku lupa HP aku.",,"After eating, I forgot my phone."
+id,30,story,HP aku di hotel.,,The phone was at the hotel.
+id,30,story,Sekarang aku senang banget!,,I am very happy now!
+vi,18,word,hiểu,,to understand
+vi,18,word,chậm,,slowly
+vi,18,word,lần nữa,,"one more time, again"
+vi,18,word,nghĩa,,meaning
+vi,18,word,viết,,to write
+vi,18,word,tiếng Anh,,English (language)
+vi,18,dialog,Bạn hiểu không?,,Do you understand?
+vi,18,dialog,Tôi không hiểu. Bạn nói chậm được không?,,I do not understand. Can you speak slowly?
+vi,18,dialog,"Được, tôi nói lần nữa.",,"OK, one more time."
+vi,18,dialog,Cảm ơn. Cái này nghĩa là gì?,,Thank you. What does this mean?
+vi,18,sentence,Tôi không hiểu,,I do not understand
+vi,18,sentence,Bạn viết được không,,Can you write it?
+vi,18,sentence,Bạn nói lần nữa được không,,Can you say it one more time?
+vi,18,pattern,Tôi không hiểu cái này,,I do not understand this.
+vi,18,pattern,Tôi không hiểu tiếng Anh,,I do not understand English.
+vi,18,pattern,Tôi không hiểu anh ấy,,I do not understand him.
+vi,19,word,thực đơn,,menu
+vi,19,word,ngon,,delicious
+vi,19,word,cay,,spicy
+vi,19,word,thịt,,meat
+vi,19,word,rau,,vegetables
+vi,19,word,tính tiền,,"to pay, the bill"
+vi,19,dialog,Bạn muốn ăn gì?,,What would you like to eat?
+vi,19,dialog,"Tôi muốn ăn rau, không ăn thịt.",,"I want vegetables, no meat."
+vi,19,dialog,Ngon không?,,Is it delicious?
+vi,19,dialog,Ngon lắm! Tôi muốn tính tiền.,,Very delicious! I want to pay.
+vi,19,sentence,Tôi không ăn thịt,,I do not eat meat
+vi,19,sentence,Tôi xem thực đơn được không,,May I see the menu?
+vi,19,sentence,Cái này ngon lắm,,This is very delicious
+vi,19,pattern,Cay quá,,Too spicy!
+vi,19,pattern,Đắt quá,,Too expensive!
+vi,19,pattern,Nóng quá,,Too hot!
+vi,20,word,phòng,,room
+vi,20,word,ngủ,,to sleep
+vi,20,word,dậy,,to wake up
+vi,20,word,tắm,,to shower
+vi,20,word,mật khẩu,,password
+vi,20,word,hỏng,,broken
+vi,20,dialog,"Xin chào, có phòng không?",,"Hello, do you have a room?"
+vi,20,dialog,Có. Mấy người?,,Yes. How many people?
+vi,20,dialog,Hai người. Mật khẩu WiFi là gì?,,Two people. What is the WiFi password?
+vi,20,dialog,Ở đây.,,It is here.
+vi,20,sentence,Tôi muốn ngủ,,I want to sleep
+vi,20,sentence,Tôi dậy lúc bảy giờ,,I wake up at seven
+vi,20,sentence,Nhà vệ sinh bị hỏng,,The toilet is broken
+vi,20,pattern,Tôi muốn ngủ,,I want to sleep.
+vi,20,pattern,Tôi muốn tắm,,I want to shower.
+vi,20,pattern,Tôi muốn ăn,,I want to eat.
+vi,21,word,bác sĩ,,doctor
+vi,21,word,đau,,to hurt
+vi,21,word,đầu,,head
+vi,21,word,bụng,,stomach
+vi,21,word,sốt,,fever
+vi,21,word,thuốc,,medicine
+vi,21,dialog,Bạn bị sao vậy?,,What is wrong?
+vi,21,dialog,Tôi bị đau đầu.,,My head hurts.
+vi,21,dialog,Bạn có sốt không?,,Do you have a fever?
+vi,21,dialog,Một chút. Tôi muốn mua thuốc.,,A little. I want to buy medicine.
+vi,21,sentence,Tôi bị đau bụng,,My stomach hurts
+vi,21,sentence,Tôi muốn gặp bác sĩ,,I want to see a doctor
+vi,21,sentence,Thuốc bao nhiêu tiền,,How much is the medicine?
+vi,21,pattern,Tôi bị đau đầu,,My head hurts.
+vi,21,pattern,Tôi bị đau bụng,,My stomach hurts.
+vi,21,pattern,Tôi bị đau chân,,My foot hurts.
+vi,22,word,cùng nhau,,together
+vi,22,word,tuần sau,,next week
+vi,22,word,đi du lịch,,to travel
+vi,22,word,trước tiên,,first
+vi,22,word,sau đó,,then
+vi,22,word,vé,,ticket
+vi,22,dialog,Tuần sau bạn làm gì?,,What are you doing next week?
+vi,22,dialog,Tôi đi du lịch.,,I am going travelling.
+vi,22,dialog,Chúng ta đi cùng nhau nhé?,,Shall we go together?
+vi,22,dialog,Được! Trước tiên chúng ta mua vé.,,OK! First we buy tickets.
+vi,22,sentence,Ngày mai chúng ta đi cùng nhau,,Tomorrow we go together
+vi,22,sentence,Trước tiên ăn sau đó ngủ,,"First eat, then sleep"
+vi,22,sentence,Tôi muốn mua hai vé,,I want to buy two tickets
+vi,22,pattern,Tuần sau tôi đi du lịch,,Next week I am going travelling.
+vi,22,pattern,Tuần sau tôi về nhà,,Next week I am going home.
+vi,22,pattern,Tuần sau tôi làm việc,,Next week I am working.
+vi,23,word,bận,,busy
+vi,23,word,chờ,,to wait
+vi,23,word,học,,to study
+vi,23,word,giúp,,to help
+vi,23,word,tìm,,to look for
+vi,23,word,đọc,,to read
+vi,23,dialog,Bạn đang làm gì?,,What are you doing?
+vi,23,dialog,Tôi đang học.,,I am studying.
+vi,23,dialog,Bạn có bận không? Giúp tôi được không?,,Are you busy? Can you help me?
+vi,23,dialog,Tôi không bận. Chờ một chút.,,I am not busy. Wait a moment.
+vi,23,sentence,Tôi đang chờ bạn,,I am waiting for you
+vi,23,sentence,Tôi đang tìm khách sạn,,I am looking for the hotel
+vi,23,sentence,Bạn giúp tôi được không,,Can you help me?
+vi,23,pattern,Tôi đang học,,I am studying.
+vi,23,pattern,Tôi đang đọc sách,,I am reading.
+vi,23,pattern,Tôi đang ăn,,I am eating.
+vi,24,word,tại sao,,why
+vi,24,word,vì,,because
+vi,24,word,và,,and
+vi,24,word,nhưng,,but
+vi,24,word,nếu,,if
+vi,24,word,có lẽ,,maybe
+vi,24,dialog,Tại sao bạn không ăn?,,Why are you not eating?
+vi,24,dialog,Vì tôi bị đau bụng.,,Because my stomach hurts.
+vi,24,dialog,Nhưng bạn đang uống nước.,,But you are drinking water.
+vi,24,dialog,Có lẽ ngày mai tôi ăn.,,Maybe I will eat tomorrow.
+vi,24,sentence,Tôi mệt nhưng không đói,,I am tired but not hungry
+vi,24,sentence,Tôi muốn nước và cơm,,I want water and rice
+vi,24,sentence,Nếu bạn đi tôi cũng đi,,"If you go, I go too"
+vi,24,pattern,Vì tôi mệt,,Because I am tired.
+vi,24,pattern,Vì đắt,,Because it is expensive.
+vi,24,pattern,Vì xa,,Because it is far.
+vi,25,word,to,,big
+vi,25,word,cao,,"high, tall"
+vi,25,word,hơn,,more ... than
+vi,25,word,nhất,,the most
+vi,25,word,giống nhau,,the same
+vi,25,word,nhanh,,fast
+vi,25,dialog,Cái này to không?,,Is this one big?
+vi,25,dialog,"To, nhưng cái đó to hơn.",,"Yes, but that one is bigger."
+vi,25,dialog,Tôi muốn cái to nhất.,,I want the biggest one.
+vi,25,dialog,Được. Cái to nhất cũng đắt nhất.,,OK. The biggest is also the most expensive.
+vi,25,sentence,Cái này đắt hơn cái đó,,This is more expensive than that
+vi,25,sentence,Cô ấy cao hơn tôi,,She is taller than me
+vi,25,sentence,Hai cái giống nhau,,The two are the same
+vi,25,pattern,Cái này to nhất,,This one is the biggest.
+vi,25,pattern,Cái này đắt nhất,,This one is the most expensive.
+vi,25,pattern,Cái này xa nhất,,This one is the farthest.
+vi,26,word,quần áo,,clothes
+vi,26,word,mặc,,"to wear, to put on"
+vi,26,word,màu,,colour
+vi,26,word,đỏ,,red
+vi,26,word,đen,,black
+vi,26,word,trắng,,white
+vi,26,dialog,Quần áo này đẹp quá!,,These clothes are beautiful!
+vi,26,dialog,Bạn muốn màu gì?,,What colour would you like?
+vi,26,dialog,Có màu đỏ không?,,Do you have red?
+vi,26,dialog,Không có. Có màu đen và màu trắng.,,No. We have black and white.
+vi,26,sentence,Tôi thích màu đỏ,,I like red
+vi,26,sentence,Tôi mặc thử được không,,May I try it on?
+vi,26,sentence,Tôi không có quần áo đen,,I have no black clothes
+vi,26,pattern,Tôi muốn cái màu đỏ,,I want the red one.
+vi,26,pattern,Tôi muốn cái màu đen,,I want the black one.
+vi,26,pattern,Tôi muốn cái màu trắng,,I want the white one.
+vi,27,word,điện thoại,,phone
+vi,27,word,gọi,,to call (phone)
+vi,27,word,ảnh,,photo
+vi,27,word,gửi,,to send
+vi,27,word,số,,number
+vi,27,word,cho,,to give
+vi,27,dialog,Số điện thoại của bạn là gì?,,What is your phone number?
+vi,27,dialog,Tôi cho bạn.,,I will give it to you.
+vi,27,dialog,Bạn gửi ảnh cho tôi được không?,,Can you send me the photo?
+vi,27,dialog,"Được, bây giờ tôi gửi.",,"OK, I am sending it now."
+vi,27,sentence,Ngày mai tôi gọi cho bạn,,I will call you tomorrow
+vi,27,sentence,Điện thoại của tôi bị hỏng,,My phone is broken
+vi,27,sentence,Tôi chụp ảnh được không,,May I take a photo?
+vi,27,pattern,Bạn gửi ảnh cho tôi được không,,Can you send me the photo?
+vi,27,pattern,Bạn gửi địa chỉ cho tôi được không,,Can you send me the address?
+vi,27,pattern,Bạn gửi số cho tôi được không,,Can you send me the number?
+vi,28,word,nghĩ,,"to think, in my opinion"
+vi,28,word,thú vị,,interesting
+vi,28,word,khó,,difficult
+vi,28,word,dễ,,easy
+vi,28,word,đúng,,"right, correct"
+vi,28,word,sai,,wrong
+vi,28,dialog,Bạn nghĩ tiếng Việt có khó không?,,Do you think this language is difficult?
+vi,28,dialog,"Tôi nghĩ hơi khó, nhưng rất thú vị.",,"I think it is a bit difficult, but interesting."
+vi,28,dialog,Cái này đúng không?,,Is this right?
+vi,28,dialog,Đúng! Giỏi lắm.,,Right! Very good.
+vi,28,sentence,Tôi nghĩ cái này dễ,,I think this is easy
+vi,28,sentence,Cái này không đúng,,This is not right
+vi,28,sentence,Khó nhưng thú vị,,It is difficult but interesting
+vi,28,pattern,Tôi nghĩ cái này đắt,,I think this is expensive.
+vi,28,pattern,Tôi nghĩ cái này ngon,,I think this is delicious.
+vi,28,pattern,Tôi nghĩ cái này khó,,I think this is difficult.
+vi,29,word,sau khi,,after
+vi,29,word,khi,,when (at the time)
+vi,29,word,vui,,happy
+vi,29,word,gặp,,to meet
+vi,29,word,quên,,to forget
+vi,29,word,sợ,,afraid
+vi,29,dialog,Hôm qua tôi gặp một người bạn.,,Yesterday I met a friend.
+vi,29,dialog,Bạn có vui không?,,Were you happy?
+vi,29,dialog,Vui lắm! Nhưng tôi quên điện thoại.,,Very happy! But I forgot my phone.
+vi,29,dialog,Điện thoại của bạn ở đâu?,,Where is your phone?
+vi,29,sentence,Khi ở đây tôi rất vui,,"When I was here, I was very happy"
+vi,29,sentence,Sau khi ăn chúng ta về nhà,,"After eating, we go home"
+vi,29,sentence,Tôi quên mật khẩu,,I forgot the password
+vi,29,pattern,Tôi quên điện thoại,,I forgot my phone.
+vi,29,pattern,Tôi quên vé,,I forgot my ticket.
+vi,29,pattern,Tôi quên tiền,,I forgot my money.
+vi,30,word,lần sau,,next time
+vi,30,word,quay lại,,to come back
+vi,30,word,quà,,gift
+vi,30,word,hy vọng,,to hope
+vi,30,word,buồn,,sad
+vi,30,word,đi cẩn thận,,have a safe trip
+vi,30,dialog,Ngày mai tôi về nhà.,,I am going home tomorrow.
+vi,30,dialog,Tôi hơi buồn.,,I am a bit sad.
+vi,30,dialog,Tôi hy vọng sẽ quay lại.,,I hope to come back.
+vi,30,dialog,Đi cẩn thận nhé! Đây là quà cho bạn.,,Have a safe trip! This gift is for you.
+vi,30,sentence,Hẹn gặp lần sau,,See you next time
+vi,30,sentence,Đây là quà cho bạn,,This gift is for you
+vi,30,sentence,Hy vọng bạn khỏe,,I hope you are well
+vi,30,pattern,Hy vọng bạn đến,,I hope you come.
+vi,30,pattern,Hy vọng ngày mai không lạnh,,I hope it is not cold tomorrow.
+vi,30,pattern,Hy vọng không đắt,,I hope it is not expensive.
+vi,24,conversation,Xin chào! Mấy người?,,Hello! How many people?
+vi,24,reply,Hai người,,Two people.
+vi,24,conversation,Đây là thực đơn. Bạn ăn thịt không?,,Here is the menu. Do you eat meat?
+vi,24,reply,Tôi không ăn thịt,,I do not eat meat.
+vi,24,conversation,Bạn muốn cay không?,,Do you want it spicy?
+vi,24,reply,Tôi không muốn cay,,I do not want it spicy.
+vi,24,conversation,Ngon không?,,Is it delicious?
+vi,24,reply,Ngon lắm tôi muốn tính tiền,,Very delicious! I want to pay.
+vi,24,conversation,Bạn đang làm gì?,,What are you doing?
+vi,24,reply,Tôi đang chờ bạn,,I am waiting for you.
+vi,24,conversation,Ngày mai bạn có bận không?,,Are you busy tomorrow?
+vi,24,reply,Tôi không bận tại sao,,I am not busy. Why?
+vi,24,conversation,Bạn muốn đi cùng nhau không?,,Do you want to go together?
+vi,24,reply,Được chúng ta đi cùng nhau,,"OK, we go together."
+vi,24,conversation,Mấy giờ?,,What time?
+vi,24,reply,Chín giờ,,Nine o'clock.
+vi,30,conversation,Xin chào! Bạn đang tìm gì?,,Hello! What are you looking for?
+vi,30,reply,Tôi đang tìm quần áo,,I am looking for clothes.
+vi,30,conversation,Bạn thích màu gì?,,What colour do you like?
+vi,30,reply,Tôi thích màu đen,,I like black.
+vi,30,conversation,Màu đen đắt nhất.,,Black is the most expensive.
+vi,30,reply,Được tôi muốn màu đỏ,,"OK, I want the red one."
+vi,30,conversation,Đẹp không?,,Is it good?
+vi,30,reply,Hơi to,,It is a bit big.
+vi,30,conversation,Ngày mai bạn về nhà à?,,Are you going home tomorrow?
+vi,30,reply,Vâng tôi hơi buồn,,Yes. I am a bit sad.
+vi,30,conversation,Bạn có thích ở đây không?,,Do you like it here?
+vi,30,reply,Tôi rất thích ở đây,,I like it here a lot.
+vi,30,conversation,Bạn sẽ quay lại chứ?,,Will you come back?
+vi,30,reply,Tôi hy vọng sẽ quay lại,,I hope to come back.
+vi,30,conversation,Đây là quà cho bạn!,,This gift is for you!
+vi,30,reply,Cảm ơn hẹn gặp lần sau,,Thank you! See you next time.
+vi,24,story,Tôi mệt và đói.,,I am tired and hungry.
+vi,24,story,Tôi đang tìm khách sạn.,,I am looking for the hotel.
+vi,24,story,"Khách sạn có phòng, nhưng nhà vệ sinh bị hỏng!",,"The hotel has a room, but the toilet is broken!"
+vi,24,story,"Trước tiên tôi tắm, sau đó tôi ngủ.",,"First I shower, then I sleep."
+vi,24,story,Tôi dậy lúc chín giờ.,,I wake up at nine.
+vi,24,story,Hôm nay tôi bị đau đầu.,,Today my head hurts.
+vi,24,story,Có lẽ tôi bị sốt.,,Maybe I have a fever.
+vi,24,story,Tôi đi gặp bác sĩ.,,I go to see the doctor.
+vi,24,story,Bác sĩ nói: uống nước và ngủ.,,The doctor says: drink water and sleep.
+vi,24,story,Thuốc không đắt.,,The medicine is not expensive.
+vi,24,story,"Nếu ngày mai tôi khỏe, tôi sẽ đi du lịch.",,"If I am not sick tomorrow, I will go travelling."
+vi,30,story,Tuần sau tôi gặp một người bạn.,,Next week I am meeting a friend.
+vi,30,story,Tôi muốn mua quần áo.,,I want to buy clothes.
+vi,30,story,"Màu đỏ đẹp nhất, nhưng đắt nhất.",,"The red ones are the most beautiful, but the most expensive."
+vi,30,story,Bạn tôi nói: tôi thích màu đen.,,My friend says: I like black.
+vi,30,story,"Được, tôi mua màu đen.",,"OK, I will buy the black ones."
+vi,30,story,Hôm qua tôi gặp một người bạn.,,Yesterday I met a friend.
+vi,30,story,Chúng tôi ăn cùng nhau.,,We ate together.
+vi,30,story,"Cơm ngon, nhưng rất cay.",,"The food was delicious, but very spicy."
+vi,30,story,"Sau khi ăn, tôi quên điện thoại.",,"After eating, I forgot my phone."
+vi,30,story,Điện thoại ở khách sạn.,,The phone was at the hotel.
+vi,30,story,Bây giờ tôi rất vui!,,I am very happy now!
+zh,18,word,懂,dǒng,to understand
+zh,18,word,慢,màn,slowly
+zh,18,word,再,zài,"one more time, again"
+zh,18,word,意思,yì si,meaning
+zh,18,word,写,xiě,to write
+zh,18,word,英文,yīng wén,English (language)
+zh,18,dialog,你懂吗？,nǐ dǒng ma,Do you understand?
+zh,18,dialog,我不懂。你可以说慢一点吗？,wǒ bù dǒng nǐ kě yǐ shuō màn yì diǎn ma,I do not understand. Can you speak slowly?
+zh,18,dialog,好，我再说。,hǎo wǒ zài shuō,"OK, one more time."
+zh,18,dialog,谢谢。这个是什么意思？,xiè xiè zhè ge shì shén me yì si,Thank you. What does this mean?
+zh,18,sentence,我不懂,wǒ bù dǒng,I do not understand
+zh,18,sentence,你可以写吗,nǐ kě yǐ xiě ma,Can you write it?
+zh,18,sentence,你可以再说吗,nǐ kě yǐ zài shuō ma,Can you say it one more time?
+zh,18,pattern,我不懂这个,wǒ bù dǒng zhè ge,I do not understand this.
+zh,18,pattern,我不懂英文,wǒ bù dǒng yīng wén,I do not understand English.
+zh,18,pattern,我不懂他,wǒ bù dǒng tā,I do not understand him.
+zh,19,word,菜单,cài dān,menu
+zh,19,word,好吃,hǎo chī,delicious
+zh,19,word,辣,là,spicy
+zh,19,word,肉,ròu,meat
+zh,19,word,青菜,qīng cài,vegetables
+zh,19,word,买单,mǎi dān,"to pay, the bill"
+zh,19,dialog,你想吃什么？,nǐ xiǎng chī shén me,What would you like to eat?
+zh,19,dialog,我要青菜，不要肉。,wǒ yào qīng cài bú yào ròu,"I want vegetables, no meat."
+zh,19,dialog,好吃吗？,hǎo chī ma,Is it delicious?
+zh,19,dialog,很好吃！我要买单。,hěn hǎo chī wǒ yào mǎi dān,Very delicious! I want to pay.
+zh,19,sentence,我不吃肉,wǒ bù chī ròu,I do not eat meat
+zh,19,sentence,我可以看菜单吗,wǒ kě yǐ kàn cài dān ma,May I see the menu?
+zh,19,sentence,这个很好吃,zhè ge hěn hǎo chī,This is very delicious
+zh,19,pattern,太辣了,tài là le,Too spicy!
+zh,19,pattern,太贵了,tài guì le,Too expensive!
+zh,19,pattern,太热了,tài rè le,Too hot!
+zh,20,word,房间,fáng jiān,room
+zh,20,word,睡觉,shuì jiào,to sleep
+zh,20,word,起床,qǐ chuáng,to wake up
+zh,20,word,洗澡,xǐ zǎo,to shower
+zh,20,word,密码,mì mǎ,password
+zh,20,word,坏了,huài le,broken
+zh,20,dialog,你好，有房间吗？,nǐ hǎo yǒu fáng jiān ma,"Hello, do you have a room?"
+zh,20,dialog,有。几个人？,yǒu jǐ gè rén,Yes. How many people?
+zh,20,dialog,两个人。WiFi密码是什么？,liǎng gè rén mì mǎ shì shén me,Two people. What is the WiFi password?
+zh,20,dialog,密码在这里。,mì mǎ zài zhè lǐ,It is here.
+zh,20,sentence,我想睡觉,wǒ xiǎng shuì jiào,I want to sleep
+zh,20,sentence,我七点起床,wǒ qī diǎn qǐ chuáng,I wake up at seven
+zh,20,sentence,厕所坏了,cè suǒ huài le,The toilet is broken
+zh,20,pattern,我想睡觉,wǒ xiǎng shuì jiào,I want to sleep.
+zh,20,pattern,我想洗澡,wǒ xiǎng xǐ zǎo,I want to shower.
+zh,20,pattern,我想吃饭,wǒ xiǎng chī fàn,I want to eat.
+zh,21,word,医生,yī shēng,doctor
+zh,21,word,疼,téng,to hurt
+zh,21,word,头,tóu,head
+zh,21,word,肚子,dù zi,stomach
+zh,21,word,发烧,fā shāo,fever
+zh,21,word,药,yào,medicine
+zh,21,dialog,你怎么了？,nǐ zěn me le,What is wrong?
+zh,21,dialog,我头疼。,wǒ tóu téng,My head hurts.
+zh,21,dialog,你发烧吗？,nǐ fā shāo ma,Do you have a fever?
+zh,21,dialog,有一点。我要买药。,yǒu yì diǎn wǒ yào mǎi yào,A little. I want to buy medicine.
+zh,21,sentence,我肚子疼,wǒ dù zi téng,My stomach hurts
+zh,21,sentence,我想看医生,wǒ xiǎng kàn yī shēng,I want to see a doctor
+zh,21,sentence,药多少钱,yào duō shao qián,How much is the medicine?
+zh,21,pattern,我头疼,wǒ tóu téng,My head hurts.
+zh,21,pattern,我肚子疼,wǒ dù zi téng,My stomach hurts.
+zh,21,pattern,我脚疼,wǒ jiǎo téng,My foot hurts.
+zh,22,word,一起,yì qǐ,together
+zh,22,word,下个星期,xià ge xīng qī,next week
+zh,22,word,旅游,lǚ yóu,to travel
+zh,22,word,先,xiān,first
+zh,22,word,然后,rán hòu,then
+zh,22,word,票,piào,ticket
+zh,22,dialog,你下个星期做什么？,nǐ xià ge xīng qī zuò shén me,What are you doing next week?
+zh,22,dialog,我去旅游。,wǒ qù lǚ yóu,I am going travelling.
+zh,22,dialog,我们一起去，好吗？,wǒ men yì qǐ qù hǎo ma,Shall we go together?
+zh,22,dialog,好！我们先买票。,hǎo wǒ men xiān mǎi piào,OK! First we buy tickets.
+zh,22,sentence,我们明天一起去,wǒ men míng tiān yì qǐ qù,Tomorrow we go together
+zh,22,sentence,先吃饭然后睡觉,xiān chī fàn rán hòu shuì jiào,"First eat, then sleep"
+zh,22,sentence,我要买两张票,wǒ yào mǎi liǎng zhāng piào,I want to buy two tickets
+zh,22,pattern,下个星期我去旅游,xià ge xīng qī wǒ qù lǚ yóu,Next week I am going travelling.
+zh,22,pattern,下个星期我回家,xià ge xīng qī wǒ huí jiā,Next week I am going home.
+zh,22,pattern,下个星期我工作,xià ge xīng qī wǒ gōng zuò,Next week I am working.
+zh,23,word,忙,máng,busy
+zh,23,word,等,děng,to wait
+zh,23,word,学习,xué xí,to study
+zh,23,word,帮,bāng,to help
+zh,23,word,找,zhǎo,to look for
+zh,23,word,看书,kàn shū,to read
+zh,23,dialog,你在做什么？,nǐ zài zuò shén me,What are you doing?
+zh,23,dialog,我在学习。,wǒ zài xué xí,I am studying.
+zh,23,dialog,你忙吗？可以帮我吗？,nǐ máng ma kě yǐ bāng wǒ ma,Are you busy? Can you help me?
+zh,23,dialog,我不忙。等一下。,wǒ bù máng děng yí xià,I am not busy. Wait a moment.
+zh,23,sentence,我在等你,wǒ zài děng nǐ,I am waiting for you
+zh,23,sentence,我在找酒店,wǒ zài zhǎo jiǔ diàn,I am looking for the hotel
+zh,23,sentence,你可以帮我吗,nǐ kě yǐ bāng wǒ ma,Can you help me?
+zh,23,pattern,我在学习,wǒ zài xué xí,I am studying.
+zh,23,pattern,我在看书,wǒ zài kàn shū,I am reading.
+zh,23,pattern,我在吃饭,wǒ zài chī fàn,I am eating.
+zh,24,word,为什么,wèi shén me,why
+zh,24,word,因为,yīn wèi,because
+zh,24,word,和,hé,and
+zh,24,word,但是,dàn shì,but
+zh,24,word,如果,rú guǒ,if
+zh,24,word,可能,kě néng,maybe
+zh,24,dialog,你为什么不吃饭？,nǐ wèi shén me bù chī fàn,Why are you not eating?
+zh,24,dialog,因为我肚子疼。,yīn wèi wǒ dù zi téng,Because my stomach hurts.
+zh,24,dialog,但是你在喝水。,dàn shì nǐ zài hē shuǐ,But you are drinking water.
+zh,24,dialog,我可能明天吃。,wǒ kě néng míng tiān chī,Maybe I will eat tomorrow.
+zh,24,sentence,我很累但是不饿,wǒ hěn lèi dàn shì bú è,I am tired but not hungry
+zh,24,sentence,我要水和饭,wǒ yào shuǐ hé fàn,I want water and rice
+zh,24,sentence,如果你去我也去,rú guǒ nǐ qù wǒ yě qù,"If you go, I go too"
+zh,24,pattern,因为我很累,yīn wèi wǒ hěn lèi,Because I am tired.
+zh,24,pattern,因为很贵,yīn wèi hěn guì,Because it is expensive.
+zh,24,pattern,因为很远,yīn wèi hěn yuǎn,Because it is far.
+zh,25,word,大,dà,big
+zh,25,word,高,gāo,"high, tall"
+zh,25,word,比,bǐ,more ... than
+zh,25,word,最,zuì,the most
+zh,25,word,一样,yí yàng,the same
+zh,25,word,快,kuài,fast
+zh,25,dialog,这个大吗？,zhè ge dà ma,Is this one big?
+zh,25,dialog,大，但是那个比这个大。,dà dàn shì nà ge bǐ zhè ge dà,"Yes, but that one is bigger."
+zh,25,dialog,我要最大的。,wǒ yào zuì dà de,I want the biggest one.
+zh,25,dialog,好。最大的也最贵。,hǎo zuì dà de yě zuì guì,OK. The biggest is also the most expensive.
+zh,25,sentence,这个比那个贵,zhè ge bǐ nà ge guì,This is more expensive than that
+zh,25,sentence,她比我高,tā bǐ wǒ gāo,She is taller than me
+zh,25,sentence,两个一样,liǎng gè yí yàng,The two are the same
+zh,25,pattern,这个最大,zhè ge zuì dà,This one is the biggest.
+zh,25,pattern,这个最贵,zhè ge zuì guì,This one is the most expensive.
+zh,25,pattern,这个最远,zhè ge zuì yuǎn,This one is the farthest.
+zh,26,word,衣服,yī fu,clothes
+zh,26,word,穿,chuān,"to wear, to put on"
+zh,26,word,颜色,yán sè,colour
+zh,26,word,红色,hóng sè,red
+zh,26,word,黑色,hēi sè,black
+zh,26,word,白色,bái sè,white
+zh,26,dialog,这件衣服很好看！,zhè jiàn yī fu hěn hǎo kàn,These clothes are beautiful!
+zh,26,dialog,你要什么颜色？,nǐ yào shén me yán sè,What colour would you like?
+zh,26,dialog,有红色吗？,yǒu hóng sè ma,Do you have red?
+zh,26,dialog,没有。有黑色和白色。,méi yǒu yǒu hēi sè hé bái sè,No. We have black and white.
+zh,26,sentence,我喜欢红色,wǒ xǐ huan hóng sè,I like red
+zh,26,sentence,我可以试吗,wǒ kě yǐ shì ma,May I try it on?
+zh,26,sentence,我没有黑色的衣服,wǒ méi yǒu hēi sè de yī fu,I have no black clothes
+zh,26,pattern,我要红色的,wǒ yào hóng sè de,I want the red one.
+zh,26,pattern,我要黑色的,wǒ yào hēi sè de,I want the black one.
+zh,26,pattern,我要白色的,wǒ yào bái sè de,I want the white one.
+zh,27,word,手机,shǒu jī,phone
+zh,27,word,打电话,dǎ diàn huà,to call (phone)
+zh,27,word,照片,zhào piàn,photo
+zh,27,word,发,fā,to send
+zh,27,word,号码,hào mǎ,number
+zh,27,word,给,gěi,to give
+zh,27,dialog,你的手机号码是多少？,nǐ de shǒu jī hào mǎ shì duō shao,What is your phone number?
+zh,27,dialog,我给你。,wǒ gěi nǐ,I will give it to you.
+zh,27,dialog,你可以发照片给我吗？,nǐ kě yǐ fā zhào piàn gěi wǒ ma,Can you send me the photo?
+zh,27,dialog,好，我现在发。,hǎo wǒ xiàn zài fā,"OK, I am sending it now."
+zh,27,sentence,我明天给你打电话,wǒ míng tiān gěi nǐ dǎ diàn huà,I will call you tomorrow
+zh,27,sentence,我的手机坏了,wǒ de shǒu jī huài le,My phone is broken
+zh,27,sentence,我可以拍照片吗,wǒ kě yǐ pāi zhào piàn ma,May I take a photo?
+zh,27,pattern,你可以发照片给我吗,nǐ kě yǐ fā zhào piàn gěi wǒ ma,Can you send me the photo?
+zh,27,pattern,你可以发地址给我吗,nǐ kě yǐ fā dì zhǐ gěi wǒ ma,Can you send me the address?
+zh,27,pattern,你可以发号码给我吗,nǐ kě yǐ fā hào mǎ gěi wǒ ma,Can you send me the number?
+zh,28,word,觉得,jué de,"to think, in my opinion"
+zh,28,word,有意思,yǒu yì si,interesting
+zh,28,word,难,nán,difficult
+zh,28,word,容易,róng yì,easy
+zh,28,word,对,duì,"right, correct"
+zh,28,word,错,cuò,wrong
+zh,28,dialog,你觉得中文难吗？,nǐ jué de zhōng wén nán ma,Do you think this language is difficult?
+zh,28,dialog,我觉得有点难，但是很有意思。,wǒ jué de yǒu diǎn nán dàn shì hěn yǒu yì si,"I think it is a bit difficult, but interesting."
+zh,28,dialog,这个对吗？,zhè ge duì ma,Is this right?
+zh,28,dialog,对！很好。,duì hěn hǎo,Right! Very good.
+zh,28,sentence,我觉得这个很容易,wǒ jué de zhè ge hěn róng yì,I think this is easy
+zh,28,sentence,这个不对,zhè ge bú duì,This is not right
+zh,28,sentence,很难但是很有意思,hěn nán dàn shì hěn yǒu yì si,It is difficult but interesting
+zh,28,pattern,我觉得这个很贵,wǒ jué de zhè ge hěn guì,I think this is expensive.
+zh,28,pattern,我觉得这个很好吃,wǒ jué de zhè ge hěn hǎo chī,I think this is delicious.
+zh,28,pattern,我觉得这个很难,wǒ jué de zhè ge hěn nán,I think this is difficult.
+zh,29,word,以后,yǐ hòu,after
+zh,29,word,的时候,de shí hou,when (at the time)
+zh,29,word,高兴,gāo xìng,happy
+zh,29,word,见面,jiàn miàn,to meet
+zh,29,word,忘了,wàng le,to forget
+zh,29,word,怕,pà,afraid
+zh,29,dialog,我昨天和朋友见面了。,wǒ zuó tiān hé péng you jiàn miàn le,Yesterday I met a friend.
+zh,29,dialog,你高兴吗？,nǐ gāo xìng ma,Were you happy?
+zh,29,dialog,很高兴！但是我忘了手机。,hěn gāo xìng dàn shì wǒ wàng le shǒu jī,Very happy! But I forgot my phone.
+zh,29,dialog,你的手机在哪里？,nǐ de shǒu jī zài nǎ li,Where is your phone?
+zh,29,sentence,我在这里的时候很高兴,wǒ zài zhè lǐ de shí hou hěn gāo xìng,"When I was here, I was very happy"
+zh,29,sentence,吃饭以后我们回家,chī fàn yǐ hòu wǒ men huí jiā,"After eating, we go home"
+zh,29,sentence,我忘了密码,wǒ wàng le mì mǎ,I forgot the password
+zh,29,pattern,我忘了手机,wǒ wàng le shǒu jī,I forgot my phone.
+zh,29,pattern,我忘了票,wǒ wàng le piào,I forgot my ticket.
+zh,29,pattern,我忘了钱,wǒ wàng le qián,I forgot my money.
+zh,30,word,下次,xià cì,next time
+zh,30,word,回来,huí lái,to come back
+zh,30,word,礼物,lǐ wù,gift
+zh,30,word,希望,xī wàng,to hope
+zh,30,word,难过,nán guò,sad
+zh,30,word,一路平安,yí lù píng ān,have a safe trip
+zh,30,dialog,我明天回家。,wǒ míng tiān huí jiā,I am going home tomorrow.
+zh,30,dialog,我有点难过。,wǒ yǒu diǎn nán guò,I am a bit sad.
+zh,30,dialog,我希望下次再回来。,wǒ xī wàng xià cì zài huí lái,I hope to come back.
+zh,30,dialog,一路平安！这个礼物给你。,yí lù píng ān zhè ge lǐ wù gěi nǐ,Have a safe trip! This gift is for you.
+zh,30,sentence,下次见,xià cì jiàn,See you next time
+zh,30,sentence,这个礼物给你,zhè ge lǐ wù gěi nǐ,This gift is for you
+zh,30,sentence,希望你很好,xī wàng nǐ hěn hǎo,I hope you are well
+zh,30,pattern,希望你来,xī wàng nǐ lái,I hope you come.
+zh,30,pattern,希望明天不冷,xī wàng míng tiān bù lěng,I hope it is not cold tomorrow.
+zh,30,pattern,希望不贵,xī wàng bú guì,I hope it is not expensive.
+zh,24,conversation,你好！几个人？,nǐ hǎo jǐ gè rén,Hello! How many people?
+zh,24,reply,两个人,liǎng gè rén,Two people.
+zh,24,conversation,这是菜单。你吃肉吗？,zhè shì cài dān nǐ chī ròu ma,Here is the menu. Do you eat meat?
+zh,24,reply,我不吃肉,wǒ bù chī ròu,I do not eat meat.
+zh,24,conversation,你要辣吗？,nǐ yào là ma,Do you want it spicy?
+zh,24,reply,我不要辣,wǒ bú yào là,I do not want it spicy.
+zh,24,conversation,好吃吗？,hǎo chī ma,Is it delicious?
+zh,24,reply,很好吃我要买单,hěn hǎo chī wǒ yào mǎi dān,Very delicious! I want to pay.
+zh,24,conversation,你在做什么？,nǐ zài zuò shén me,What are you doing?
+zh,24,reply,我在等你,wǒ zài děng nǐ,I am waiting for you.
+zh,24,conversation,你明天忙吗？,nǐ míng tiān máng ma,Are you busy tomorrow?
+zh,24,reply,我不忙为什么,wǒ bù máng wèi shén me,I am not busy. Why?
+zh,24,conversation,你想一起去吗？,nǐ xiǎng yì qǐ qù ma,Do you want to go together?
+zh,24,reply,好我们一起去,hǎo wǒ men yì qǐ qù,"OK, we go together."
+zh,24,conversation,几点？,jǐ diǎn,What time?
+zh,24,reply,九点,jiǔ diǎn,Nine o'clock.
+zh,30,conversation,你好！你在找什么？,nǐ hǎo nǐ zài zhǎo shén me,Hello! What are you looking for?
+zh,30,reply,我在找衣服,wǒ zài zhǎo yī fu,I am looking for clothes.
+zh,30,conversation,你喜欢什么颜色？,nǐ xǐ huan shén me yán sè,What colour do you like?
+zh,30,reply,我喜欢黑色,wǒ xǐ huan hēi sè,I like black.
+zh,30,conversation,黑色的最贵。,hēi sè de zuì guì,Black is the most expensive.
+zh,30,reply,好我要红色的,hǎo wǒ yào hóng sè de,"OK, I want the red one."
+zh,30,conversation,好看吗？,hǎo kàn ma,Is it good?
+zh,30,reply,有点大,yǒu diǎn dà,It is a bit big.
+zh,30,conversation,你明天回家吗？,nǐ míng tiān huí jiā ma,Are you going home tomorrow?
+zh,30,reply,是我有点难过,shì wǒ yǒu diǎn nán guò,Yes. I am a bit sad.
+zh,30,conversation,你喜欢这里吗？,nǐ xǐ huan zhè lǐ ma,Do you like it here?
+zh,30,reply,我很喜欢这里,wǒ hěn xǐ huan zhè lǐ,I like it here a lot.
+zh,30,conversation,你会回来吗？,nǐ huì huí lái ma,Will you come back?
+zh,30,reply,我希望回来,wǒ xī wàng huí lái,I hope to come back.
+zh,30,conversation,这个礼物给你！,zhè ge lǐ wù gěi nǐ,This gift is for you!
+zh,30,reply,谢谢下次见,xiè xiè xià cì jiàn,Thank you! See you next time.
+zh,24,story,我很累，也很饿。,wǒ hěn lèi yě hěn è,I am tired and hungry.
+zh,24,story,我在找酒店。,wǒ zài zhǎo jiǔ diàn,I am looking for the hotel.
+zh,24,story,酒店有房间，但是厕所坏了！,jiǔ diàn yǒu fáng jiān dàn shì cè suǒ huài le,"The hotel has a room, but the toilet is broken!"
+zh,24,story,我先洗澡，然后睡觉。,wǒ xiān xǐ zǎo rán hòu shuì jiào,"First I shower, then I sleep."
+zh,24,story,我九点起床。,wǒ jiǔ diǎn qǐ chuáng,I wake up at nine.
+zh,24,story,今天我头疼。,jīn tiān wǒ tóu téng,Today my head hurts.
+zh,24,story,我可能发烧了。,wǒ kě néng fā shāo le,Maybe I have a fever.
+zh,24,story,我去看医生。,wǒ qù kàn yī shēng,I go to see the doctor.
+zh,24,story,医生说：喝水和睡觉。,yī shēng shuō hē shuǐ hé shuì jiào,The doctor says: drink water and sleep.
+zh,24,story,药不贵。,yào bú guì,The medicine is not expensive.
+zh,24,story,如果明天好了，我去旅游。,rú guǒ míng tiān hǎo le wǒ qù lǚ yóu,"If I am not sick tomorrow, I will go travelling."
+zh,30,story,下个星期我和朋友见面。,xià ge xīng qī wǒ hé péng you jiàn miàn,Next week I am meeting a friend.
+zh,30,story,我想买衣服。,wǒ xiǎng mǎi yī fu,I want to buy clothes.
+zh,30,story,红色的最好看，但是最贵。,hóng sè de zuì hǎo kàn dàn shì zuì guì,"The red ones are the most beautiful, but the most expensive."
+zh,30,story,我朋友说：我喜欢黑色。,wǒ péng you shuō wǒ xǐ huan hēi sè,My friend says: I like black.
+zh,30,story,好，我买黑色的。,hǎo wǒ mǎi hēi sè de,"OK, I will buy the black ones."
+zh,30,story,我昨天和朋友见面了。,wǒ zuó tiān hé péng you jiàn miàn le,Yesterday I met a friend.
+zh,30,story,我们一起吃饭。,wǒ men yì qǐ chī fàn,We ate together.
+zh,30,story,饭很好吃，但是很辣。,fàn hěn hǎo chī dàn shì hěn là,"The food was delicious, but very spicy."
+zh,30,story,吃饭以后，我忘了手机。,chī fàn yǐ hòu wǒ wàng le shǒu jī,"After eating, I forgot my phone."
+zh,30,story,手机在酒店。,shǒu jī zài jiǔ diàn,The phone was at the hotel.
+zh,30,story,我现在很高兴！,wǒ xiàn zài hěn gāo xìng,I am very happy now!
+tl,18,word,naiintindihan,,to understand
+tl,18,word,dahan-dahan,,slowly
+tl,18,word,ulit,,"one more time, again"
+tl,18,word,ibig sabihin,,meaning
+tl,18,word,isulat,,to write
+tl,18,word,Ingles,,English (language)
+tl,18,dialog,Naiintindihan mo ba?,,Do you understand?
+tl,18,dialog,Hindi ko naiintindihan. Pwede bang dahan-dahan?,,I do not understand. Can you speak slowly?
+tl,18,dialog,"Sige, ulit.",,"OK, one more time."
+tl,18,dialog,Salamat. Ano ang ibig sabihin nito?,,Thank you. What does this mean?
+tl,18,sentence,Hindi ko naiintindihan,,I do not understand
+tl,18,sentence,Pwede mo bang isulat,,Can you write it?
+tl,18,sentence,Pwede mo bang sabihin ulit,,Can you say it one more time?
+tl,18,pattern,Hindi ko naiintindihan ito,,I do not understand this.
+tl,18,pattern,Hindi ko naiintindihan ang Ingles,,I do not understand English.
+tl,18,pattern,Hindi ko naiintindihan siya,,I do not understand him.
+tl,19,word,menu,,menu
+tl,19,word,masarap,,delicious
+tl,19,word,maanghang,,spicy
+tl,19,word,karne,,meat
+tl,19,word,gulay,,vegetables
+tl,19,word,magbayad,,"to pay, the bill"
+tl,19,dialog,Ano ang gusto mong kainin?,,What would you like to eat?
+tl,19,dialog,"Gusto ko ng gulay, ayaw ko ng karne.",,"I want vegetables, no meat."
+tl,19,dialog,Masarap ba?,,Is it delicious?
+tl,19,dialog,Sobrang sarap! Gusto ko nang magbayad.,,Very delicious! I want to pay.
+tl,19,sentence,Hindi ako kumakain ng karne,,I do not eat meat
+tl,19,sentence,Pwede bang makita ang menu,,May I see the menu?
+tl,19,sentence,Sobrang sarap nito,,This is very delicious
+tl,19,pattern,Masyadong maanghang,,Too spicy!
+tl,19,pattern,Masyadong mahal,,Too expensive!
+tl,19,pattern,Masyadong mainit,,Too hot!
+tl,20,word,kwarto,,room
+tl,20,word,matulog,,to sleep
+tl,20,word,gumising,,to wake up
+tl,20,word,maligo,,to shower
+tl,20,word,password,,password
+tl,20,word,sira,,broken
+tl,20,dialog,"Hello po, may kwarto ba kayo?",,"Hello, do you have a room?"
+tl,20,dialog,Meron po. Ilang tao?,,Yes. How many people?
+tl,20,dialog,Dalawang tao. Ano ang password ng WiFi?,,Two people. What is the WiFi password?
+tl,20,dialog,Nandito po.,,It is here.
+tl,20,sentence,Gusto kong matulog,,I want to sleep
+tl,20,sentence,Gigising ako ng alas siyete,,I wake up at seven
+tl,20,sentence,Sira ang CR,,The toilet is broken
+tl,20,pattern,Gusto kong matulog,,I want to sleep.
+tl,20,pattern,Gusto kong maligo,,I want to shower.
+tl,20,pattern,Gusto kong kumain,,I want to eat.
+tl,21,word,doktor,,doctor
+tl,21,word,masakit,,to hurt
+tl,21,word,ulo,,head
+tl,21,word,tiyan,,stomach
+tl,21,word,lagnat,,fever
+tl,21,word,gamot,,medicine
+tl,21,dialog,Anong problema?,,What is wrong?
+tl,21,dialog,Masakit ang ulo ko.,,My head hurts.
+tl,21,dialog,May lagnat ka ba?,,Do you have a fever?
+tl,21,dialog,Konti. Gusto kong bumili ng gamot.,,A little. I want to buy medicine.
+tl,21,sentence,Masakit ang tiyan ko,,My stomach hurts
+tl,21,sentence,Gusto kong magpatingin sa doktor,,I want to see a doctor
+tl,21,sentence,Magkano ang gamot,,How much is the medicine?
+tl,21,pattern,Masakit ang ulo ko,,My head hurts.
+tl,21,pattern,Masakit ang tiyan ko,,My stomach hurts.
+tl,21,pattern,Masakit ang paa ko,,My foot hurts.
+tl,22,word,sabay,,together
+tl,22,word,sa susunod na linggo,,next week
+tl,22,word,bumiyahe,,to travel
+tl,22,word,muna,,first
+tl,22,word,tapos,,then
+tl,22,word,tiket,,ticket
+tl,22,dialog,Ano ang gagawin mo sa susunod na linggo?,,What are you doing next week?
+tl,22,dialog,Bibiyahe ako.,,I am going travelling.
+tl,22,dialog,"Sabay tayo, okay ba?",,Shall we go together?
+tl,22,dialog,Sige! Bumili muna tayo ng tiket.,,OK! First we buy tickets.
+tl,22,sentence,Sabay tayong pumunta bukas,,Tomorrow we go together
+tl,22,sentence,Kumain muna tapos matulog,,"First eat, then sleep"
+tl,22,sentence,Gusto kong bumili ng dalawang tiket,,I want to buy two tickets
+tl,22,pattern,Sa susunod na linggo bibiyahe ako,,Next week I am going travelling.
+tl,22,pattern,Sa susunod na linggo uuwi ako,,Next week I am going home.
+tl,22,pattern,Sa susunod na linggo magtatrabaho ako,,Next week I am working.
+tl,23,word,abala,,busy
+tl,23,word,maghintay,,to wait
+tl,23,word,mag-aral,,to study
+tl,23,word,tulungan,,to help
+tl,23,word,maghanap,,to look for
+tl,23,word,magbasa,,to read
+tl,23,dialog,Ano ang ginagawa mo?,,What are you doing?
+tl,23,dialog,Nag-aaral ako.,,I am studying.
+tl,23,dialog,Abala ka ba? Pwede mo ba akong tulungan?,,Are you busy? Can you help me?
+tl,23,dialog,Hindi ako abala. Maghintay ka sandali.,,I am not busy. Wait a moment.
+tl,23,sentence,Naghihintay ako sa iyo,,I am waiting for you
+tl,23,sentence,Naghahanap ako ng hotel,,I am looking for the hotel
+tl,23,sentence,Pwede mo ba akong tulungan,,Can you help me?
+tl,23,pattern,Nag-aaral ako,,I am studying.
+tl,23,pattern,Nagbabasa ako,,I am reading.
+tl,23,pattern,Kumakain ako,,I am eating.
+tl,24,word,bakit,,why
+tl,24,word,kasi,,because
+tl,24,word,at,,and
+tl,24,word,pero,,but
+tl,24,word,kung,,if
+tl,24,word,siguro,,maybe
+tl,24,dialog,Bakit hindi ka kumakain?,,Why are you not eating?
+tl,24,dialog,Kasi masakit ang tiyan ko.,,Because my stomach hurts.
+tl,24,dialog,Pero umiinom ka ng tubig.,,But you are drinking water.
+tl,24,dialog,Siguro kakain ako bukas.,,Maybe I will eat tomorrow.
+tl,24,sentence,Pagod ako pero hindi gutom,,I am tired but not hungry
+tl,24,sentence,Gusto ko ng tubig at kanin,,I want water and rice
+tl,24,sentence,Kung pupunta ka pupunta rin ako,,"If you go, I go too"
+tl,24,pattern,Kasi pagod ako,,Because I am tired.
+tl,24,pattern,Kasi mahal,,Because it is expensive.
+tl,24,pattern,Kasi malayo,,Because it is far.
+tl,25,word,malaki,,big
+tl,25,word,matangkad,,"high, tall"
+tl,25,word,mas,,more ... than
+tl,25,word,pinaka,,the most
+tl,25,word,pareho,,the same
+tl,25,word,mabilis,,fast
+tl,25,dialog,Malaki ba ito?,,Is this one big?
+tl,25,dialog,"Oo, pero mas malaki iyon.",,"Yes, but that one is bigger."
+tl,25,dialog,Gusto ko ang pinakamalaki.,,I want the biggest one.
+tl,25,dialog,Sige. Pinakamahal din ang pinakamalaki.,,OK. The biggest is also the most expensive.
+tl,25,sentence,Mas mahal ito kaysa doon,,This is more expensive than that
+tl,25,sentence,Mas matangkad siya kaysa sa akin,,She is taller than me
+tl,25,sentence,Pareho ang dalawa,,The two are the same
+tl,25,pattern,Pinakamalaki ito,,This one is the biggest.
+tl,25,pattern,Pinakamahal ito,,This one is the most expensive.
+tl,25,pattern,Pinakamalayo ito,,This one is the farthest.
+tl,26,word,damit,,clothes
+tl,26,word,magsuot,,"to wear, to put on"
+tl,26,word,kulay,,colour
+tl,26,word,pula,,red
+tl,26,word,itim,,black
+tl,26,word,puti,,white
+tl,26,dialog,Ang ganda ng damit na ito!,,These clothes are beautiful!
+tl,26,dialog,Anong kulay ang gusto mo?,,What colour would you like?
+tl,26,dialog,May pula ba?,,Do you have red?
+tl,26,dialog,Wala. May itim at puti.,,No. We have black and white.
+tl,26,sentence,Gusto ko ng pula,,I like red
+tl,26,sentence,Pwede ko bang isukat,,May I try it on?
+tl,26,sentence,Wala akong itim na damit,,I have no black clothes
+tl,26,pattern,Gusto ko ang pula,,I want the red one.
+tl,26,pattern,Gusto ko ang itim,,I want the black one.
+tl,26,pattern,Gusto ko ang puti,,I want the white one.
+tl,27,word,cellphone,,phone
+tl,27,word,tumawag,,to call (phone)
+tl,27,word,litrato,,photo
+tl,27,word,ipadala,,to send
+tl,27,word,numero,,number
+tl,27,word,ibigay,,to give
+tl,27,dialog,Ano ang numero ng cellphone mo?,,What is your phone number?
+tl,27,dialog,Ibibigay ko sa iyo.,,I will give it to you.
+tl,27,dialog,Pwede mo bang ipadala ang litrato?,,Can you send me the photo?
+tl,27,dialog,"Sige, ipapadala ko ngayon.",,"OK, I am sending it now."
+tl,27,sentence,Tatawagan kita bukas,,I will call you tomorrow
+tl,27,sentence,Sira ang cellphone ko,,My phone is broken
+tl,27,sentence,Pwede bang kumuha ng litrato,,May I take a photo?
+tl,27,pattern,Pwede mo bang ipadala ang litrato,,Can you send me the photo?
+tl,27,pattern,Pwede mo bang ipadala ang address,,Can you send me the address?
+tl,27,pattern,Pwede mo bang ipadala ang numero,,Can you send me the number?
+tl,28,word,sa tingin ko,,"to think, in my opinion"
+tl,28,word,interesante,,interesting
+tl,28,word,mahirap,,difficult
+tl,28,word,madali,,easy
+tl,28,word,tama,,"right, correct"
+tl,28,word,mali,,wrong
+tl,28,dialog,"Sa tingin mo, mahirap ba ang Tagalog?",,Do you think this language is difficult?
+tl,28,dialog,"Sa tingin ko, medyo mahirap, pero interesante.",,"I think it is a bit difficult, but interesting."
+tl,28,dialog,Tama ba ito?,,Is this right?
+tl,28,dialog,Tama! Magaling!,,Right! Very good.
+tl,28,sentence,Sa tingin ko madali ito,,I think this is easy
+tl,28,sentence,Hindi ito tama,,This is not right
+tl,28,sentence,Mahirap pero interesante,,It is difficult but interesting
+tl,28,pattern,Sa tingin ko mahal ito,,I think this is expensive.
+tl,28,pattern,Sa tingin ko masarap ito,,I think this is delicious.
+tl,28,pattern,Sa tingin ko mahirap ito,,I think this is difficult.
+tl,29,word,pagkatapos,,after
+tl,29,word,noong,,when (at the time)
+tl,29,word,masaya,,happy
+tl,29,word,magkita,,to meet
+tl,29,word,nakalimutan,,to forget
+tl,29,word,takot,,afraid
+tl,29,dialog,"Kahapon, nagkita kami ng kaibigan ko.",,Yesterday I met a friend.
+tl,29,dialog,Masaya ka ba?,,Were you happy?
+tl,29,dialog,Sobrang saya! Pero nakalimutan ko ang cellphone ko.,,Very happy! But I forgot my phone.
+tl,29,dialog,Nasaan ang cellphone mo?,,Where is your phone?
+tl,29,sentence,Noong nandito ako sobrang saya ko,,"When I was here, I was very happy"
+tl,29,sentence,Pagkatapos kumain uuwi tayo,,"After eating, we go home"
+tl,29,sentence,Nakalimutan ko ang password,,I forgot the password
+tl,29,pattern,Nakalimutan ko ang cellphone,,I forgot my phone.
+tl,29,pattern,Nakalimutan ko ang tiket,,I forgot my ticket.
+tl,29,pattern,Nakalimutan ko ang pera,,I forgot my money.
+tl,30,word,sa susunod,,next time
+tl,30,word,bumalik,,to come back
+tl,30,word,pasalubong,,gift
+tl,30,word,sana,,to hope
+tl,30,word,malungkot,,sad
+tl,30,word,ingat sa biyahe,,have a safe trip
+tl,30,dialog,Uuwi ako bukas.,,I am going home tomorrow.
+tl,30,dialog,Medyo malungkot ako.,,I am a bit sad.
+tl,30,dialog,Sana makabalik ako.,,I hope to come back.
+tl,30,dialog,Ingat sa biyahe! Para sa iyo ang pasalubong na ito.,,Have a safe trip! This gift is for you.
+tl,30,sentence,Kita tayo sa susunod,,See you next time
+tl,30,sentence,Para sa iyo ang pasalubong na ito,,This gift is for you
+tl,30,sentence,Sana mabuti ang lagay mo,,I hope you are well
+tl,30,pattern,Sana pumunta ka,,I hope you come.
+tl,30,pattern,Sana hindi malamig bukas,,I hope it is not cold tomorrow.
+tl,30,pattern,Sana hindi mahal,,I hope it is not expensive.
+tl,24,conversation,Hello po! Ilang tao?,,Hello! How many people?
+tl,24,reply,Dalawang tao,,Two people.
+tl,24,conversation,Ito ang menu. Kumakain ka ba ng karne?,,Here is the menu. Do you eat meat?
+tl,24,reply,Hindi ako kumakain ng karne,,I do not eat meat.
+tl,24,conversation,Gusto mo ba ng maanghang?,,Do you want it spicy?
+tl,24,reply,Ayaw ko ng maanghang,,I do not want it spicy.
+tl,24,conversation,Masarap ba?,,Is it delicious?
+tl,24,reply,Sobrang sarap gusto ko nang magbayad,,Very delicious! I want to pay.
+tl,24,conversation,Ano ang ginagawa mo?,,What are you doing?
+tl,24,reply,Naghihintay ako sa iyo,,I am waiting for you.
+tl,24,conversation,Abala ka ba bukas?,,Are you busy tomorrow?
+tl,24,reply,Hindi ako abala bakit,,I am not busy. Why?
+tl,24,conversation,Gusto mo bang sabay tayo?,,Do you want to go together?
+tl,24,reply,Sige sabay tayo,,"OK, we go together."
+tl,24,conversation,Anong oras?,,What time?
+tl,24,reply,Alas nuwebe,,Nine o'clock.
+tl,30,conversation,Hello po! Ano ang hinahanap mo?,,Hello! What are you looking for?
+tl,30,reply,Naghahanap ako ng damit,,I am looking for clothes.
+tl,30,conversation,Anong kulay ang gusto mo?,,What colour do you like?
+tl,30,reply,Gusto ko ng itim,,I like black.
+tl,30,conversation,Pinakamahal ang itim.,,Black is the most expensive.
+tl,30,reply,Sige gusto ko ang pula,,"OK, I want the red one."
+tl,30,conversation,Maganda ba?,,Is it good?
+tl,30,reply,Medyo malaki,,It is a bit big.
+tl,30,conversation,Uuwi ka ba bukas?,,Are you going home tomorrow?
+tl,30,reply,Oo medyo malungkot ako,,Yes. I am a bit sad.
+tl,30,conversation,Gusto mo ba dito?,,Do you like it here?
+tl,30,reply,Gustong-gusto ko dito,,I like it here a lot.
+tl,30,conversation,Babalik ka ba?,,Will you come back?
+tl,30,reply,Sana makabalik ako,,I hope to come back.
+tl,30,conversation,Para sa iyo ang pasalubong na ito!,,This gift is for you!
+tl,30,reply,Salamat kita tayo sa susunod,,Thank you! See you next time.
+tl,24,story,Pagod ako at gutom.,,I am tired and hungry.
+tl,24,story,Naghahanap ako ng hotel.,,I am looking for the hotel.
+tl,24,story,"May kwarto ang hotel, pero sira ang CR!",,"The hotel has a room, but the toilet is broken!"
+tl,24,story,"Maliligo muna ako, tapos matutulog.",,"First I shower, then I sleep."
+tl,24,story,Gigising ako ng alas nuwebe.,,I wake up at nine.
+tl,24,story,Masakit ang ulo ko ngayon.,,Today my head hurts.
+tl,24,story,Siguro may lagnat ako.,,Maybe I have a fever.
+tl,24,story,Pupunta ako sa doktor.,,I go to see the doctor.
+tl,24,story,Sabi ng doktor: uminom ng tubig at matulog.,,The doctor says: drink water and sleep.
+tl,24,story,Hindi mahal ang gamot.,,The medicine is not expensive.
+tl,24,story,"Kung mabuti na ang pakiramdam ko bukas, bibiyahe ako.",,"If I am not sick tomorrow, I will go travelling."
+tl,30,story,"Sa susunod na linggo, magkikita kami ng kaibigan ko.",,Next week I am meeting a friend.
+tl,30,story,Gusto kong bumili ng damit.,,I want to buy clothes.
+tl,30,story,"Pinakamaganda ang pula, pero pinakamahal.",,"The red ones are the most beautiful, but the most expensive."
+tl,30,story,Sabi ng kaibigan ko: gusto ko ng itim.,,My friend says: I like black.
+tl,30,story,"Sige, bibili ako ng itim.",,"OK, I will buy the black ones."
+tl,30,story,"Kahapon, nagkita kami ng kaibigan ko.",,Yesterday I met a friend.
+tl,30,story,Sabay kaming kumain.,,We ate together.
+tl,30,story,"Masarap ang pagkain, pero sobrang anghang.",,"The food was delicious, but very spicy."
+tl,30,story,"Pagkatapos kumain, nakalimutan ko ang cellphone ko.",,"After eating, I forgot my phone."
+tl,30,story,Nasa hotel ang cellphone.,,The phone was at the hotel.
+tl,30,story,Sobrang saya ko ngayon!,,I am very happy now!
+ceb,18,word,kasabot,,to understand
+ceb,18,word,hinay-hinay,,slowly
+ceb,18,word,usab,,"one more time, again"
+ceb,18,word,pasabot,,meaning
+ceb,18,word,isulat,,to write
+ceb,18,word,Iningles,,English (language)
+ceb,18,dialog,Kasabot ka?,,Do you understand?
+ceb,18,dialog,Dili ko kasabot. Pwede hinay-hinay?,,I do not understand. Can you speak slowly?
+ceb,18,dialog,"Sige, usab.",,"OK, one more time."
+ceb,18,dialog,Salamat. Unsa ang pasabot niini?,,Thank you. What does this mean?
+ceb,18,sentence,Dili ko kasabot,,I do not understand
+ceb,18,sentence,Pwede nimo isulat,,Can you write it?
+ceb,18,sentence,Pwede nimo isulti usab,,Can you say it one more time?
+ceb,18,pattern,Dili ko kasabot niini,,I do not understand this.
+ceb,18,pattern,Dili ko kasabot sa Iningles,,I do not understand English.
+ceb,18,pattern,Dili ko kasabot niya,,I do not understand him.
+ceb,19,word,menu,,menu
+ceb,19,word,lami,,delicious
+ceb,19,word,halang,,spicy
+ceb,19,word,karne,,meat
+ceb,19,word,utan,,vegetables
+ceb,19,word,mobayad,,"to pay, the bill"
+ceb,19,dialog,Unsa imong gusto kaonon?,,What would you like to eat?
+ceb,19,dialog,"Gusto ko og utan, dili karne.",,"I want vegetables, no meat."
+ceb,19,dialog,Lami ba?,,Is it delicious?
+ceb,19,dialog,Lami kaayo! Mobayad na ko.,,Very delicious! I want to pay.
+ceb,19,sentence,Dili ko mokaon og karne,,I do not eat meat
+ceb,19,sentence,Pwede makita ang menu,,May I see the menu?
+ceb,19,sentence,Lami kaayo ni,,This is very delicious
+ceb,19,pattern,Halang ra kaayo,,Too spicy!
+ceb,19,pattern,Mahal ra kaayo,,Too expensive!
+ceb,19,pattern,Init ra kaayo,,Too hot!
+ceb,20,word,kwarto,,room
+ceb,20,word,matulog,,to sleep
+ceb,20,word,momata,,to wake up
+ceb,20,word,maligo,,to shower
+ceb,20,word,password,,password
+ceb,20,word,guba,,broken
+ceb,20,dialog,"Hello, naa moy kwarto?",,"Hello, do you have a room?"
+ceb,20,dialog,Naa. Pila ka tawo?,,Yes. How many people?
+ceb,20,dialog,Duha ka tawo. Unsa ang password sa WiFi?,,Two people. What is the WiFi password?
+ceb,20,dialog,Naa diri.,,It is here.
+ceb,20,sentence,Gusto ko matulog,,I want to sleep
+ceb,20,sentence,Momata ko sa alas siyete,,I wake up at seven
+ceb,20,sentence,Guba ang CR,,The toilet is broken
+ceb,20,pattern,Gusto ko matulog,,I want to sleep.
+ceb,20,pattern,Gusto ko maligo,,I want to shower.
+ceb,20,pattern,Gusto ko mokaon,,I want to eat.
+ceb,21,word,doktor,,doctor
+ceb,21,word,sakit,,to hurt
+ceb,21,word,ulo,,head
+ceb,21,word,tiyan,,stomach
+ceb,21,word,hilanat,,fever
+ceb,21,word,tambal,,medicine
+ceb,21,dialog,Unsay problema?,,What is wrong?
+ceb,21,dialog,Sakit akong ulo.,,My head hurts.
+ceb,21,dialog,Naa kay hilanat?,,Do you have a fever?
+ceb,21,dialog,Gamay. Gusto ko mopalit og tambal.,,A little. I want to buy medicine.
+ceb,21,sentence,Sakit akong tiyan,,My stomach hurts
+ceb,21,sentence,Gusto ko moadto sa doktor,,I want to see a doctor
+ceb,21,sentence,Pila ang tambal,,How much is the medicine?
+ceb,21,pattern,Sakit akong ulo,,My head hurts.
+ceb,21,pattern,Sakit akong tiyan,,My stomach hurts.
+ceb,21,pattern,Sakit akong tiil,,My foot hurts.
+ceb,22,word,kuyog,,together
+ceb,22,word,sa sunod semana,,next week
+ceb,22,word,mobiyahe,,to travel
+ceb,22,word,una,,first
+ceb,22,word,dayon,,then
+ceb,22,word,tiket,,ticket
+ceb,22,dialog,Unsay buhaton nimo sa sunod semana?,,What are you doing next week?
+ceb,22,dialog,Mobiyahe ko.,,I am going travelling.
+ceb,22,dialog,"Kuyog ta, ha?",,Shall we go together?
+ceb,22,dialog,"Sige! Una, mopalit ta og tiket.",,OK! First we buy tickets.
+ceb,22,sentence,Magkuyog ta ugma,,Tomorrow we go together
+ceb,22,sentence,Kaon una dayon tulog,,"First eat, then sleep"
+ceb,22,sentence,Gusto ko mopalit og duha ka tiket,,I want to buy two tickets
+ceb,22,pattern,Sa sunod semana mobiyahe ko,,Next week I am going travelling.
+ceb,22,pattern,Sa sunod semana mouli ko,,Next week I am going home.
+ceb,22,pattern,Sa sunod semana motrabaho ko,,Next week I am working.
+ceb,23,word,puliki,,busy
+ceb,23,word,hulat,,to wait
+ceb,23,word,magtuon,,to study
+ceb,23,word,tabangan,,to help
+ceb,23,word,mangita,,to look for
+ceb,23,word,magbasa,,to read
+ceb,23,dialog,Unsa imong gibuhat?,,What are you doing?
+ceb,23,dialog,Nagtuon ko.,,I am studying.
+ceb,23,dialog,Puliki ka? Pwede ko nimo tabangan?,,Are you busy? Can you help me?
+ceb,23,dialog,Dili ko puliki. Hulat kadiyot.,,I am not busy. Wait a moment.
+ceb,23,sentence,Naghulat ko nimo,,I am waiting for you
+ceb,23,sentence,Nangita ko og hotel,,I am looking for the hotel
+ceb,23,sentence,Pwede ko nimo tabangan,,Can you help me?
+ceb,23,pattern,Nagtuon ko,,I am studying.
+ceb,23,pattern,Nagbasa ko,,I am reading.
+ceb,23,pattern,Nagkaon ko,,I am eating.
+ceb,24,word,ngano,,why
+ceb,24,word,kay,,because
+ceb,24,word,ug,,and
+ceb,24,word,pero,,but
+ceb,24,word,kung,,if
+ceb,24,word,basin,,maybe
+ceb,24,dialog,Ngano wala ka nagkaon?,,Why are you not eating?
+ceb,24,dialog,Kay sakit akong tiyan.,,Because my stomach hurts.
+ceb,24,dialog,Pero nag-inom ka og tubig.,,But you are drinking water.
+ceb,24,dialog,Basin mokaon ko ugma.,,Maybe I will eat tomorrow.
+ceb,24,sentence,Kapoy ko pero dili gutom,,I am tired but not hungry
+ceb,24,sentence,Gusto ko og tubig ug kan-on,,I want water and rice
+ceb,24,sentence,Kung moadto ka moadto pud ko,,"If you go, I go too"
+ceb,24,pattern,Kay kapoy ko,,Because I am tired.
+ceb,24,pattern,Kay mahal,,Because it is expensive.
+ceb,24,pattern,Kay layo,,Because it is far.
+ceb,25,word,dako,,big
+ceb,25,word,taas,,"high, tall"
+ceb,25,word,mas,,more ... than
+ceb,25,word,pinaka,,the most
+ceb,25,word,pareho,,the same
+ceb,25,word,paspas,,fast
+ceb,25,dialog,Dako ba kini?,,Is this one big?
+ceb,25,dialog,"Oo, pero mas dako kana.",,"Yes, but that one is bigger."
+ceb,25,dialog,Gusto ko ang pinakadako.,,I want the biggest one.
+ceb,25,dialog,"Sige. Ang pinakadako, pinakamahal pud.",,OK. The biggest is also the most expensive.
+ceb,25,sentence,Mas mahal kini kaysa kana,,This is more expensive than that
+ceb,25,sentence,Mas taas siya kaysa nako,,She is taller than me
+ceb,25,sentence,Pareho ang duha,,The two are the same
+ceb,25,pattern,Pinakadako kini,,This one is the biggest.
+ceb,25,pattern,Pinakamahal kini,,This one is the most expensive.
+ceb,25,pattern,Pinakalayo kini,,This one is the farthest.
+ceb,26,word,sinina,,clothes
+ceb,26,word,mosul-ob,,"to wear, to put on"
+ceb,26,word,kolor,,colour
+ceb,26,word,pula,,red
+ceb,26,word,itom,,black
+ceb,26,word,puti,,white
+ceb,26,dialog,Nindot kaayo ni nga sinina!,,These clothes are beautiful!
+ceb,26,dialog,Unsa nga kolor imong gusto?,,What colour would you like?
+ceb,26,dialog,Naa moy pula?,,Do you have red?
+ceb,26,dialog,Wala. Naay itom ug puti.,,No. We have black and white.
+ceb,26,sentence,Gusto ko og pula,,I like red
+ceb,26,sentence,Pwede nako sukdon,,May I try it on?
+ceb,26,sentence,Wala koy itom nga sinina,,I have no black clothes
+ceb,26,pattern,Gusto ko ang pula,,I want the red one.
+ceb,26,pattern,Gusto ko ang itom,,I want the black one.
+ceb,26,pattern,Gusto ko ang puti,,I want the white one.
+ceb,27,word,cellphone,,phone
+ceb,27,word,tawag,,to call (phone)
+ceb,27,word,litrato,,photo
+ceb,27,word,ipadala,,to send
+ceb,27,word,numero,,number
+ceb,27,word,ihatag,,to give
+ceb,27,dialog,Unsa ang numero sa imong cellphone?,,What is your phone number?
+ceb,27,dialog,Ihatag nako nimo.,,I will give it to you.
+ceb,27,dialog,Pwede nimo ipadala ang litrato?,,Can you send me the photo?
+ceb,27,dialog,"Sige, ipadala nako karon.",,"OK, I am sending it now."
+ceb,27,sentence,Tawagan tika ugma,,I will call you tomorrow
+ceb,27,sentence,Guba ang akong cellphone,,My phone is broken
+ceb,27,sentence,Pwede mokuha og litrato,,May I take a photo?
+ceb,27,pattern,Pwede nimo ipadala ang litrato,,Can you send me the photo?
+ceb,27,pattern,Pwede nimo ipadala ang address,,Can you send me the address?
+ceb,27,pattern,Pwede nimo ipadala ang numero,,Can you send me the number?
+ceb,28,word,sa akong tan-aw,,"to think, in my opinion"
+ceb,28,word,interesante,,interesting
+ceb,28,word,lisod,,difficult
+ceb,28,word,sayon,,easy
+ceb,28,word,sakto,,"right, correct"
+ceb,28,word,sayop,,wrong
+ceb,28,dialog,"Sa imong tan-aw, lisod ba ang Bisaya?",,Do you think this language is difficult?
+ceb,28,dialog,"Sa akong tan-aw, medyo lisod, pero interesante.",,"I think it is a bit difficult, but interesting."
+ceb,28,dialog,Sakto ba kini?,,Is this right?
+ceb,28,dialog,Sakto! Maayo kaayo!,,Right! Very good.
+ceb,28,sentence,Sa akong tan-aw sayon kini,,I think this is easy
+ceb,28,sentence,Dili kini sakto,,This is not right
+ceb,28,sentence,Lisod pero interesante,,It is difficult but interesting
+ceb,28,pattern,Sa akong tan-aw mahal kini,,I think this is expensive.
+ceb,28,pattern,Sa akong tan-aw lami kini,,I think this is delicious.
+ceb,28,pattern,Sa akong tan-aw lisod kini,,I think this is difficult.
+ceb,29,word,pagkahuman,,after
+ceb,29,word,kadtong,,when (at the time)
+ceb,29,word,malipayon,,happy
+ceb,29,word,magkita,,to meet
+ceb,29,word,nakalimot,,to forget
+ceb,29,word,hadlok,,afraid
+ceb,29,dialog,"Gahapon, nagkita mi sa akong higala.",,Yesterday I met a friend.
+ceb,29,dialog,Malipayon ka?,,Were you happy?
+ceb,29,dialog,Malipayon kaayo! Pero nakalimot ko sa akong cellphone.,,Very happy! But I forgot my phone.
+ceb,29,dialog,Asa ang imong cellphone?,,Where is your phone?
+ceb,29,sentence,Kadtong naa ko diri malipayon kaayo ko,,"When I was here, I was very happy"
+ceb,29,sentence,Pagkahuman og kaon mouli ta,,"After eating, we go home"
+ceb,29,sentence,Nakalimot ko sa password,,I forgot the password
+ceb,29,pattern,Nakalimot ko sa cellphone,,I forgot my phone.
+ceb,29,pattern,Nakalimot ko sa tiket,,I forgot my ticket.
+ceb,29,pattern,Nakalimot ko sa kwarta,,I forgot my money.
+ceb,30,word,sa sunod,,next time
+ceb,30,word,mobalik,,to come back
+ceb,30,word,pasalubong,,gift
+ceb,30,word,hinaot,,to hope
+ceb,30,word,guol,,sad
+ceb,30,word,amping sa biyahe,,have a safe trip
+ceb,30,dialog,Mouli ko ugma.,,I am going home tomorrow.
+ceb,30,dialog,Medyo guol ko.,,I am a bit sad.
+ceb,30,dialog,Hinaot makabalik ko.,,I hope to come back.
+ceb,30,dialog,Amping sa biyahe! Para nimo kini nga pasalubong.,,Have a safe trip! This gift is for you.
+ceb,30,sentence,Magkita ta sa sunod,,See you next time
+ceb,30,sentence,Para nimo kini nga pasalubong,,This gift is for you
+ceb,30,sentence,Hinaot maayo ka,,I hope you are well
+ceb,30,pattern,Hinaot moanhi ka,,I hope you come.
+ceb,30,pattern,Hinaot dili bugnaw ugma,,I hope it is not cold tomorrow.
+ceb,30,pattern,Hinaot dili mahal,,I hope it is not expensive.
+ceb,24,conversation,Hello! Pila ka tawo?,,Hello! How many people?
+ceb,24,reply,Duha ka tawo,,Two people.
+ceb,24,conversation,Kini ang menu. Mokaon ka og karne?,,Here is the menu. Do you eat meat?
+ceb,24,reply,Dili ko mokaon og karne,,I do not eat meat.
+ceb,24,conversation,Gusto ka og halang?,,Do you want it spicy?
+ceb,24,reply,Dili ko gusto og halang,,I do not want it spicy.
+ceb,24,conversation,Lami ba?,,Is it delicious?
+ceb,24,reply,Lami kaayo mobayad na ko,,Very delicious! I want to pay.
+ceb,24,conversation,Unsa imong gibuhat?,,What are you doing?
+ceb,24,reply,Naghulat ko nimo,,I am waiting for you.
+ceb,24,conversation,Puliki ka ugma?,,Are you busy tomorrow?
+ceb,24,reply,Dili ko puliki ngano,,I am not busy. Why?
+ceb,24,conversation,Gusto ka mokuyog?,,Do you want to go together?
+ceb,24,reply,Sige magkuyog ta,,"OK, we go together."
+ceb,24,conversation,Unsa nga oras?,,What time?
+ceb,24,reply,Alas nuwebe,,Nine o'clock.
+ceb,30,conversation,Hello! Unsa imong gipangita?,,Hello! What are you looking for?
+ceb,30,reply,Nangita ko og sinina,,I am looking for clothes.
+ceb,30,conversation,Unsa nga kolor imong gusto?,,What colour do you like?
+ceb,30,reply,Gusto ko og itom,,I like black.
+ceb,30,conversation,"Ang itom, pinakamahal.",,Black is the most expensive.
+ceb,30,reply,Sige gusto ko ang pula,,"OK, I want the red one."
+ceb,30,conversation,Nindot ba?,,Is it good?
+ceb,30,reply,Medyo dako,,It is a bit big.
+ceb,30,conversation,Mouli ka ugma?,,Are you going home tomorrow?
+ceb,30,reply,Oo medyo guol ko,,Yes. I am a bit sad.
+ceb,30,conversation,Ganahan ka diri?,,Do you like it here?
+ceb,30,reply,Ganahan kaayo ko diri,,I like it here a lot.
+ceb,30,conversation,Mobalik ka?,,Will you come back?
+ceb,30,reply,Hinaot makabalik ko,,I hope to come back.
+ceb,30,conversation,Para nimo kini nga pasalubong!,,This gift is for you!
+ceb,30,reply,Salamat magkita ta sa sunod,,Thank you! See you next time.
+ceb,24,story,Kapoy ko ug gutom.,,I am tired and hungry.
+ceb,24,story,Nangita ko og hotel.,,I am looking for the hotel.
+ceb,24,story,"Naay kwarto ang hotel, pero guba ang CR!",,"The hotel has a room, but the toilet is broken!"
+ceb,24,story,"Maligo una ko, dayon matulog.",,"First I shower, then I sleep."
+ceb,24,story,Momata ko sa alas nuwebe.,,I wake up at nine.
+ceb,24,story,Sakit akong ulo karon.,,Today my head hurts.
+ceb,24,story,Basin naa koy hilanat.,,Maybe I have a fever.
+ceb,24,story,Moadto ko sa doktor.,,I go to see the doctor.
+ceb,24,story,Ingon sa doktor: inom og tubig ug tulog.,,The doctor says: drink water and sleep.
+ceb,24,story,Dili mahal ang tambal.,,The medicine is not expensive.
+ceb,24,story,"Kung maayo na ko ugma, mobiyahe ko.",,"If I am not sick tomorrow, I will go travelling."
+ceb,30,story,"Sa sunod semana, magkita mi sa akong higala.",,Next week I am meeting a friend.
+ceb,30,story,Gusto ko mopalit og sinina.,,I want to buy clothes.
+ceb,30,story,"Ang pula, pinakanindot, pero pinakamahal.",,"The red ones are the most beautiful, but the most expensive."
+ceb,30,story,Ingon sa akong higala: gusto ko og itom.,,My friend says: I like black.
+ceb,30,story,"Sige, mopalit ko og itom.",,"OK, I will buy the black ones."
+ceb,30,story,"Gahapon, nagkita mi sa akong higala.",,Yesterday I met a friend.
+ceb,30,story,Nagkaon mi og dungan.,,We ate together.
+ceb,30,story,"Lami ang pagkaon, pero halang kaayo.",,"The food was delicious, but very spicy."
+ceb,30,story,"Pagkahuman og kaon, nakalimot ko sa akong cellphone.",,"After eating, I forgot my phone."
+ceb,30,story,Naa sa hotel ang cellphone.,,The phone was at the hotel.
+ceb,30,story,Malipayon kaayo ko karon!,,I am very happy now!

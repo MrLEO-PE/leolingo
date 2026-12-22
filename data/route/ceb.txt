@@ -1,0 +1,137 @@
+18 Lapu-Lapu|Lapu-Lapu
+k Named after the chief who defeated Magellan in 1521 / Handmade guitars from Abuno
+t Pwede nimo …? is "can you …?". Nimo means "by you" and follows the first word.
+w kasabot|Dili ko kasabot: I do not understand. / hinay-hinay|Doubled for softness. Also "take it easy". / usab|Isulti usab: say it again. / pasabot|Unsay pasabot? What does it mean? / isulat|From sulat, a letter. / Iningles|Most people speak some English in Cebu.
+d Kasabot ka? / Dili ko kasabot. Pwede hinay-hinay? / Sige, usab. / Salamat. Unsa ang pasabot niini?
+b Dili+ko+kasabot / Pwede+nimo+isulat / Pwede+nimo+isulti+usab
+p Dili+ko+kasabot+{}|niini / sa Iningles / niya
+19 Carcar|Carcar
+k Chicharon and lechon sold around the market / Old Spanish-era houses
+t Kaayo after a word means very: lami kaayo, very tasty.
+w menu|Same as in English. / lami|The first food word to learn in Cebu. / halang|Dili halang: not spicy. / karne|From Spanish carne. / utan|Law-uy is a clear vegetable soup. / mobayad|From bayad. On a jeepney: Bayad, palihug!
+d Unsa imong gusto kaonon? / Gusto ko og utan, dili karne. / Lami ba? / Lami kaayo! Mobayad na ko.
+b Dili+ko+mokaon+og+karne / Pwede+makita+ang+menu / Lami+kaayo+ni
+p {}+ra+kaayo|Halang / Mahal / Init
+20 Samal|Samal
+k An island of beaches just across from Davao / Millions of fruit bats in the Monfort cave
+t Naa moy …? asks "do you have …?". Answer: naa, or wala.
+w kwarto|From Spanish cuarto. / matulog|Tulog na! Go to sleep! / momata|From mata, eye: to open your eyes. / maligo|For a shower or a swim in the sea. / password|Ask: Unsay password? / guba|Guba ang aircon: the aircon is broken.
+d Hello, naa moy kwarto? / Naa. Pila ka tawo? / Duha ka tawo. Unsa ang password sa WiFi? / Naa diri.
+b Gusto+ko+matulog / Momata+ko+sa+alas siyete / Guba+ang+CR
+p Gusto+ko+{}|matulog / maligo / mokaon
+21 Ormoc|Ormoc
+k Lake Danao, shaped like a violin / Sweet Queen pineapples
+t Sakit akong + body part: sakit akong ulo, my head hurts.
+w doktor|Address them as Dok. / sakit|It hurts, and also illness. / ulo|Labad akong ulo: my head is throbbing. / tiyan|Sakit akong tiyan: I have a stomach ache. / hilanat|Naa koy hilanat: I have a fever. / tambal|Buy it at a botika.
+d Unsay problema? / Sakit akong ulo. / Naa kay hilanat? / Gamay. Gusto ko mopalit og tambal.
+b Sakit+akong+tiyan / Gusto+ko+moadto+sa+doktor / Pila+ang+tambal
+p Sakit+akong+{}|ulo / tiyan / tiil
+22 Mati|Mati
+k Dahican beach, where locals surf and skimboard / Sleeping Dinosaur, a hill shaped like its name
+t Una is first, dayon is then: kaon una, dayon tulog.
+w kuyog|To go along together. Kuyog ta! Come with me! / sa sunod semana|Sunod is next, semana is week. / mobiyahe|From biyahe, a trip. / una|Una ko: I go ahead. / dayon|Also means "come in!" at a door. / tiket|Same as in English.
+d Unsay buhaton nimo sa sunod semana? / Mobiyahe ko. / Kuyog ta, ha? / Sige! Una, mopalit ta og tiket.
+b Magkuyog+ta+ugma / Kaon+una+dayon+tulog / Gusto+ko+mopalit+og+duha+ka+tiket
+p Sa sunod semana+{}+ko|mobiyahe / mouli / motrabaho
+23 Surigao|Surigao
+k The gateway to Siargao and hundreds of islets / Whispering pebbles at Mabua beach
+t Nag- at the start of a verb means it is happening now: nagtuon ko, I am studying.
+w puliki|Many people just say busy. / hulat|Hulat sa: wait a moment. / magtuon|Nagtuon ko og Bisaya: I am studying Bisaya. / tabangan|Tabang! alone is a cry for help. / mangita|From kita, to see. / magbasa|From basa. With a different stress, basa is wet.
+d Unsa imong gibuhat? / Nagtuon ko. / Puliki ka? Pwede ko nimo tabangan? / Dili ko puliki. Hulat kadiyot.
+b Naghulat+ko+nimo / Nangita+ko+og+hotel / Pwede+ko+nimo+tabangan
+p {}+ko|Nagtuon / Nagbasa / Nagkaon
+24 Dapitan|Dapitan
+k The town where José Rizal lived in exile for four years / Clean streets and an old plaza
+t Ngano asks, kay answers. Kay also means "since" in the middle of a sentence.
+w ngano|Ngano man? Why is that? / kay|One short word for because. / ug|Joins words: tubig ug kape. Do not mix it with og. / pero|From Spanish, exactly the same use. / kung|Kung gusto nimo: if you want. / basin|Basin ugma: maybe tomorrow.
+d Ngano wala ka nagkaon? / Kay sakit akong tiyan. / Pero nag-inom ka og tubig. / Basin mokaon ko ugma.
+b Kapoy+ko+pero+dili+gutom / Gusto+ko+og+tubig+ug+kan-on / Kung+moadto+ka+moadto+pud+ko
+p Kay+{}|kapoy ko / mahal / layo
+25 Butuan|Butuan
+k Balangay, wooden boats more than a thousand years old / A gold-working kingdom before Spain came
+t Mas … kaysa compares, pinaka- is the most: pinakadako, the biggest.
+w dako|Dakong salamat: big thanks. / taas|High, tall and also long. / mas|From Spanish más. / pinaka|Glued to the front: pinakalami, the tastiest. / pareho|Pareho ra: it is all the same. / paspas|Paspas! Quick!
+d Dako ba kini? / Oo, pero mas dako kana. / Gusto ko ang pinakadako. / Sige. Ang pinakadako, pinakamahal pud.
+b Mas+mahal+kini+kaysa+kana / Mas+taas+siya+kaysa+nako / Pareho+ang+duha
+p {}+kini|Pinakadako / Pinakamahal / Pinakalayo
+26 Argao|Argao
+k Hablon, cloth woven on wooden looms / Torta, a rich cake baked with coconut wine
+t Nga links a colour to its thing: itom nga sinina, black clothes.
+w sinina|Clothes, or one shirt. / mosul-ob|From sul-ob, to put on. / kolor|From Spanish color. / pula|One of the colours of the flag. / itom|Itom nga kape is black coffee. / puti|The same word as in Tagalog.
+d Nindot kaayo ni nga sinina! / Unsa nga kolor imong gusto? / Naa moy pula? / Wala. Naay itom ug puti.
+b Gusto+ko+og+pula / Pwede+nako+sukdon / Wala+koy+itom+nga+sinina
+p Gusto+ko+ang+{}|pula / itom / puti
+27 Mandaue|Mandaue
+k The furniture makers of Cebu / Bibingka, warm rice cake cooked with coals above and below
+t Tika means "I … you" in one word: tawagan tika, I will call you.
+w cellphone|Texting is a way of life here. / tawag|Tawag lang: just call. / litrato|Many people also say picture. / ipadala|From dala, to carry. / numero|From Spanish. / ihatag|From hatag, to give.
+d Unsa ang numero sa imong cellphone? / Ihatag nako nimo. / Pwede nimo ipadala ang litrato? / Sige, ipadala nako karon.
+b Tawagan+tika+ugma / Guba+ang+akong+cellphone / Pwede+mokuha+og+litrato
+p Pwede+nimo+ipadala+ang+{}|litrato / address / numero
+28 Dipolog|Dipolog
+k Bottled Spanish-style sardines / Thousands of steps up to Linabo Peak
+t Sa akong tan-aw is "in my view". Turn it around with: Sa imong tan-aw?
+w sa akong tan-aw|Tan-aw is a look. / interesante|From Spanish. / lisod|Lisod kaayo! So hard! / sayon|Sayon ra! It is easy! / sakto|Also exact, and "just enough". / sayop|Sayop ko: I am wrong.
+d Sa imong tan-aw, lisod ba ang Bisaya? / Sa akong tan-aw, medyo lisod, pero interesante. / Sakto ba kini? / Sakto! Maayo kaayo!
+b Sa akong tan-aw+sayon+kini / Dili+kini+sakto / Lisod+pero+interesante
+p Sa akong tan-aw+{}+kini|mahal / lami / lisod
+29 Ozamiz|Ozamiz
+k Cotta, a Spanish stone fort by the sea / Fresh seafood from Panguil Bay
+t Pagkahuman is after, kadtong is when for the past: kadtong naa ko diri, when I was here.
+w pagkahuman|Built on human, finished. / kadtong|For the past only. For the future use inig. / malipayon|From lipay, joy. / magkita|Magkita ta ugma: let us meet tomorrow. / nakalimot|Ayaw kalimot: do not forget. / hadlok|Hadlok ko sa iro: I am afraid of dogs.
+d Gahapon, nagkita mi sa akong higala. / Malipayon ka? / Malipayon kaayo! Pero nakalimot ko sa akong cellphone. / Asa ang imong cellphone?
+b Kadtong+naa+ko+diri+malipayon+kaayo+ko / Pagkahuman+og+kaon+mouli+ta / Nakalimot+ko+sa+password
+p Nakalimot+ko+sa+{}|cellphone / tiket / kwarta
+30 Maasin|Maasin
+k The capital of Southern Leyte, close to whale shark waters / A cathedral from the Spanish time
+t You can now eat, sleep, travel, explain and joke in Bisaya. Next step: one short talk with someone every day.
+w sa sunod|Sunod is next. / mobalik|From balik. Balik ha! Come back, OK? / pasalubong|A gift you bring home from a trip. Everyone expects one. / hinaot|Starts a wish. / guol|Ayaw kaguol: do not be sad. / amping sa biyahe|Amping (care) + sa biyahe (on the trip).
+d Mouli ko ugma. / Medyo guol ko. / Hinaot makabalik ko. / Amping sa biyahe! Para nimo kini nga pasalubong.
+b Magkita+ta+sa sunod / Para+nimo+kini nga+pasalubong / Hinaot+maayo+ka
+p Hinaot+{}|moanhi ka / dili bugnaw ugma / dili mahal
+= conv
+Hello! Pila ka tawo?~Duha+ka+tawo
+Kini ang menu. Mokaon ka og karne?~Dili+ko+mokaon+og+karne
+Gusto ka og halang?~Dili+ko+gusto+og+halang
+Lami ba?~Lami+kaayo+mobayad+na+ko
+= conv
+Unsa imong gibuhat?~Naghulat+ko+nimo
+Puliki ka ugma?~Dili+ko+puliki+ngano
+Gusto ka mokuyog?~Sige+magkuyog+ta
+Unsa nga oras?~Alas+nuwebe
+= conv
+Hello! Unsa imong gipangita?~Nangita+ko+og+sinina
+Unsa nga kolor imong gusto?~Gusto+ko+og+itom
+Ang itom, pinakamahal.~Sige+gusto+ko+ang+pula
+Nindot ba?~Medyo+dako
+= conv
+Mouli ka ugma?~Oo+medyo+guol+ko
+Ganahan ka diri?~Ganahan+kaayo+ko+diri
+Mobalik ka?~Hinaot+makabalik+ko
+Para nimo kini nga pasalubong!~Salamat+magkita+ta+sa sunod
+= story
+Kapoy ko ug gutom.
+Nangita ko og hotel.
+Naay kwarto ang hotel, pero guba ang CR!
+Maligo una ko, dayon matulog.
+Momata ko sa alas nuwebe.
+= story
+Sakit akong ulo karon.
+Basin naa koy hilanat.
+Moadto ko sa doktor.
+Ingon sa doktor: inom og tubig ug tulog.
+Dili mahal ang tambal.
+Kung maayo na ko ugma, mobiyahe ko.
+= story
+Sa sunod semana, magkita mi sa akong higala.
+Gusto ko mopalit og sinina.
+Ang pula, pinakanindot, pero pinakamahal.
+Ingon sa akong higala: gusto ko og itom.
+Sige, mopalit ko og itom.
+= story
+Gahapon, nagkita mi sa akong higala.
+Nagkaon mi og dungan.
+Lami ang pagkaon, pero halang kaayo.
+Pagkahuman og kaon, nakalimot ko sa akong cellphone.
+Naa sa hotel ang cellphone.
+Malipayon kaayo ko karon!

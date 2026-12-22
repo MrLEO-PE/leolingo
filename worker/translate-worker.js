@@ -6,8 +6,9 @@ const ALLOWED = ['https://mrleo-pe.github.io']; // shortcut: add a domain here i
 const CLAUDE = 'claude-sonnet-5-5';
 // shortcut: Google's -latest aliases so a retired model name cannot break it; the first one that answers wins. Override with the variable GEMINI_MODELS (comma separated).
 const GEMINI = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
-// Backup when Gemini hits its free limit: Groq (free, no card; secret GROQ_API_KEY from console.groq.com). Override with GROQ_MODELS.
-const GROQ = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'];
+// Groq (free, no card; secret GROQ_API_KEY from console.groq.com): the good model first; if it has not answered after 0.9 s the small,
+// twice as fast one starts too, and the first valid answer wins. Override with GROQ_MODELS. (Groq shut llama-3.3-70b down in August 2026.)
+const GROQ = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'], HEDGE = 900;
 
 export default {
   async fetch(req, env) {
@@ -41,7 +42,7 @@ ${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`;
     const parse = (t, by) => { const m = String(t || '').match(/\{[\s\S]*\}/); const j = JSON.parse(m[0]); if (!j.translation) throw 0;
       return { from: j.from === 'en' ? 'en' : b.lang, translation: String(j.translation), pinyin: String(j.pinyin || ''), by }; };
-    const errs = [], t0 = Date.now(), left = () => 17000 - (Date.now() - t0); // the app waits 22 s, so stop trying in time
+    const errs = [], t0 = Date.now(), left = () => 11000 - (Date.now() - t0); // the app waits 12 s, so stop trying in time
     const call = (u, o, ms) => fetch(u, { ...o, signal: AbortSignal.timeout(Math.max(1000, Math.min(ms, left()))) });
     if (env.ANTHROPIC_API_KEY) try {
       const r = await call('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
@@ -57,13 +58,21 @@ ${src}`;
       if (!r.ok) throw new Error(model + ' ' + r.status);
       return out(parse(((await r.json()).candidates?.[0]?.content?.parts || []).map(c => c.text || '').join(''), 'Gemini'));
     } catch (e) { if (e && e.name === 'TimeoutError') { errs.push(model + ' timeout'); break; } errs.push(String(e && e.message || e)); }
-    if (env.GROQ_API_KEY) for (const model of (env.GROQ_MODELS ? env.GROQ_MODELS.split(',') : GROQ)
-      .map(x => x.trim())) if (left() > 1500) try {
-      const r = await call('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'authorization': 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
-        body: JSON.stringify({ model, temperature: 0.2, max_tokens: 1500, messages: [{ role: 'user', content: prompt }], ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}) }) }, 6000);
-      if (!r.ok) throw new Error(model + ' ' + r.status);
-      return out(parse((await r.json()).choices?.[0]?.message?.content, 'Groq'));
-    } catch (e) { if (e && e.name === 'TimeoutError') { errs.push(model + ' timeout'); break; } errs.push(String(e && e.message || e)); }
+    if (env.GROQ_API_KEY) {
+      const ask = async model => {
+        const r = await call('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'authorization': 'Bearer ' + env.GROQ_API_KEY, 'content-type': 'application/json' },
+          body: JSON.stringify({ model, temperature: 0.2, max_tokens: 800, messages: [{ role: 'user', content: prompt }], ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}) }) }, 6000);
+        if (!r.ok) throw new Error(model + ' ' + r.status);
+        return parse((await r.json()).choices?.[0]?.message?.content, 'Groq');
+      };
+      let failed, won = false; const early = new Promise(ok => { failed = ok; }); // a model that fails at once does not make the next one wait
+      const runs = (env.GROQ_MODELS ? env.GROQ_MODELS.split(',').map(x => x.trim()) : GROQ).map(async (model, i) => {
+        if (i) await Promise.race([new Promise(ok => setTimeout(ok, HEDGE * i)), early]);
+        if (won) return null;
+        try { const r = await ask(model); won = true; return r; } catch (e) { failed(); errs.push(e && e.name === 'TimeoutError' ? model + ' timeout' : String(e && e.message || e)); throw e; }
+      });
+      try { return out(await Promise.any(runs)); } catch (e) {}
+    }
     return out({ error: errs.join('; ') || 'no key set' }, 502);
   },
 };

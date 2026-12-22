@@ -1,0 +1,86 @@
+"""Stops 18 and up. data/route/shared.txt holds the English (one plan for every language), data/route/<lang>.txt the words.
+Checks that every language has the same number of items, lines, builds and fills, then writes data/route.json and docs/route-check.csv.
+Run: python3 tools/make_route.py  (needs pypinyin), then tools/build.py"""
+import csv, json, pathlib, re
+from pypinyin import pinyin, Style, load_phrases_dict
+R = pathlib.Path(__file__).resolve().parent.parent
+D = R / 'data/route'
+LG = ['id', 'vi', 'zh', 'tl', 'ceb']
+sp = lambda s: [x.strip() for x in s.split(' / ')]
+HAN = lambda c: '\u4e00' <= c <= '\u9fff'
+fix = {'朋友': 'péng you', '衣服': 'yī fu', '意思': 'yì si', '喜欢': 'xǐ huan', '为什么': 'wèi shén me', '什么': 'shén me', '怎么': 'zěn me', '多少': 'duō shao', '肚子': 'dù zi',
+       '时候': 'shí hou', '哪里': 'nǎ li', '这里': 'zhè lǐ', '觉得': 'jué de', '两个': 'liǎng gè', '两张': 'liǎng zhāng', '这个': 'zhè ge', '那个': 'nà ge', '几个': 'jǐ gè', '下个': 'xià ge', '一起': 'yì qǐ',
+       '一样': 'yí yàng', '一下': 'yí xià', '一点': 'yì diǎn', '一路': 'yí lù', '不要': 'bú yào', '不是': 'bú shì', '不去': 'bú qù', '不辣': 'bú là', '不对': 'bú duì', '不饿': 'bú è', '不贵': 'bú guì', '医生': 'yī shēng',
+       '我们': 'wǒ men', '说慢': 'shuō màn', '觉得有': 'jué de yǒu', '发给': 'fā gěi', '忘了': 'wàng le', '坏了': 'huài le', '好了': 'hǎo le', '睡觉': 'shuì jiào', '这件': 'zhè jiàn', '还': 'hái', '地址': 'dì zhǐ', '照片': 'zhào piàn', '好吃': 'hǎo chī', '好看': 'hǎo kàn', '找': 'zhǎo', '和': 'hé', '脚': 'jiǎo', '药': 'yào', '头疼': 'tóu téng', '名字': 'míng zi'}
+load_phrases_dict({k: [[s] for s in v.split()] for k, v in fix.items()})
+def py(t):
+    sy = [x[0] for x in pinyin(t, style=Style.TONE, errors=lambda s: []) if x and x[0]]
+    hz = [c for c in t if HAN(c)]; assert len(hz) == len(sy), (t, sy)
+    for i in range(len(hz) - 1):  # 不 is said with a rising tone before a falling one
+        if hz[i] == '不': sy[i] = 'bú' if re.search('[àèìòùǜ]', sy[i + 1]) else 'bù'
+    return ' '.join(sy)
+def parse(lines):
+    stops, extra, cur = {}, [], None
+    for l in lines:
+        l = l.rstrip()
+        if not l or l.startswith('// '): continue
+        m = re.match(r'(?:# )?(\d\d) (.*)', l)
+        if m and not extra: cur = stops[int(m[1])] = {'h': m[2]}
+        elif l.startswith('= '): cur = {'h': l[2:], 'L': []}; extra.append(cur)
+        elif extra: cur['L'].append(l)
+        else: cur[l[0]] = l[2:]
+    return stops, extra
+E, EX = parse((D / 'shared.txt').read_text().split('\n'))
+out, rows = {}, []
+for lg in LG:
+    T, TX = parse((D / (lg + '.txt')).read_text().split('\n'))
+    zh = lg == 'zh'; j = '' if zh else ' '
+    assert sorted(T) == sorted(E) and len(TX) == len(EX), lg
+    L, P, K, C, S = [], [], [], [], []
+    for n in sorted(E):
+        e, t = E[n], T[n]; at = f'{lg} {n}'
+        city, native = t['h'].split('|')
+        ew, tw = [x.split('~') for x in sp(e['w'])], [x.split('|') for x in sp(t['w'])]
+        ed, td, eb, tb, ep = [x.split('~') for x in sp(e['d'])], sp(t['d']), sp(e['b']), sp(t['b']), sp(e['p'])
+        frame, fills = t['p'].split('|'); fills = sp(fills)
+        assert len(ew) == len(tw) == 6, (at, 'items', len(tw)); assert len(ed) == len(td) == 4, (at, 'dialog', len(td))
+        assert len(eb) == len(tb) == 3, (at, 'builds'); assert len(ep) == len(fills) == 3, (at, 'fills'); assert frame.count('{}') == 1, at
+        assert all(len(x) == (3 if zh else 2) for x in tw), (at, tw)
+        if zh: assert all(len(x[1].split()) == sum(map(HAN, x[0])) for x in tw), (at, 'pinyin count')
+        items = [[a[0], a[1], b[0], b[1], a[2]] if zh else [a[0], b[0], b[1], a[1]] for a, b in zip(tw, ew)]
+        q = e['q'].split('~')
+        L.append({'city': city, 'native': native, 'topic': e['h'], 'items': items, 'dialog': {'lines': [[d[0], x, py(x), d[1]] if zh else [d[0], x, d[1]] for d, x in zip(ed, td)], 'q': q[0], 'opts': q[1:]},
+                  'builds': [[a, b.split('+')] for a, b in zip(eb, tb)], 'card': t['t']})
+        P.append({'f': frame.split('+'), 's': [[f, py(f) if zh else '', a] for f, a in zip(fills, ep)]})
+        K.append(sp(t['k']))
+        for a, b in zip(ew, tw): rows.append([lg, n, 'word', b[0], b[1] if zh else '', a[0]])
+        for d, x in zip(ed, td): rows.append([lg, n, 'dialog', x, py(x) if zh else '', d[1]])
+        for a, b in zip(eb, tb): rows.append([lg, n, 'sentence', b.replace('+', j), py(b) if zh else '', a])
+        for f, a in zip(fills, ep): x = frame.replace('+', j).replace('{}', f); rows.append([lg, n, 'pattern', x, py(x) if zh else '', a])
+    for e, t in zip(EX, TX):
+        kind, after, title = e['h'].split(' ', 2); assert t['h'] == kind, (lg, e['h'])
+        body, qs = [l for l in e['L'] if not l.startswith('q ')], [l[2:].split('~') for l in e['L'] if l.startswith('q ')]
+        assert len(body) == len(t['L']), (lg, title, len(body), len(t['L']))
+        if kind == 'conv':
+            turns = []
+            for a, b in zip(body, t['L']):
+                (ea, eb_), (ta, tb_) = a.split('~'), b.split('~'); turns.append([[ta, py(ta) if zh else '', ea], [eb_, tb_.split('+')]])
+                rows.append([lg, after, 'conversation', ta, py(ta) if zh else '', ea]); rows.append([lg, after, 'reply', tb_.replace('+', j), py(tb_) if zh else '', eb_])
+            C.append({'t': title, 'after': int(after), 'turns': turns})
+        else:
+            S.append({'t': title, 'after': int(after), 'lines': [[x, py(x) if zh else '', a] for a, x in zip(body, t['L'])], 'qs': [[q[0], q[1:]] for q in qs]})
+            for a, x in zip(body, t['L']): rows.append([lg, after, 'story', x, py(x) if zh else '', a])
+    out[lg] = {'L': L, 'P': P, 'K': K, 'C': C, 'S': S}
+# strokes for the new characters (hanzi-writer-data), kept in data/chars.json; run with the package folder as argument to refresh
+import sys
+base = set(re.findall(r'"(.)":\{"strokes"', (R / 'src/base.html').read_text()))
+cf = R / 'data/chars.json'; chars = json.loads(cf.read_text()) if cf.exists() else {}
+need = {c for L in out['zh']['L'] for it in L['items'] for c in it[0] if HAN(c)} - base
+if len(sys.argv) > 1:
+    for c in sorted(need - set(chars)): d = json.loads((pathlib.Path(sys.argv[1]) / (c + '.json')).read_text()); chars[c] = {'strokes': d['strokes'], 'medians': d['medians']}
+    cf.write_text(json.dumps({c: chars[c] for c in sorted(need)}, ensure_ascii=False, separators=(',', ':')))
+assert not need - set(chars), ('no strokes for', need - set(chars))
+(R / 'data/route.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+with open(R / 'docs/route-check.csv', 'w', newline='', encoding='utf-8-sig') as f:
+    w = csv.writer(f); w.writerow(['Language', 'Stop', 'Kind', 'Text', 'Pinyin', 'English', 'Correct? (Y/N)', 'Better version']); w.writerows(rows)
+print({k: (len(v['L']), len(v['C']), len(v['S'])) for k, v in out.items()}, len(rows), 'rows')
