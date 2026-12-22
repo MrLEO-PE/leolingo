@@ -89,6 +89,48 @@ w lain kali|Lain (other) + kali (time). / balik|Everyday word for kembali. / ole
 d Besok aku pulang. / Aku agak sedih. / Semoga aku bisa balik lagi. / Hati-hati di jalan! Ini oleh-oleh buat kamu.
 b Sampai+ketemu+lain kali / Oleh-oleh+ini+buat+kamu / Semoga+kamu+baik
 p Semoga+{}|kamu datang / besok nggak dingin / nggak mahal
+31 Banyuwangi|Banyuwangi
+k The blue fire of the Ijen crater, seen before sunrise / The ferry port to Bali
+t Udah + time tells how long: aku udah satu bulan di sini. No "for", no tense.
+w setiap hari|Setiap is every. You also hear tiap hari. / menit|Lima menit lagi: five more minutes. / bulan|Also the moon. / berapa lama|How much + long. / lama|Lama banget! It takes so long! / minggu lalu|Minggu (week) + lalu (past).
+d Udah berapa lama kamu di sini? / Satu bulan. Aku belajar setiap hari. / Berapa menit sehari? / Tiga puluh menit.
+b Aku+belajar+setiap hari / Tunggu+sepuluh+menit / Aku+datang+minggu lalu
+p Aku+udah+{}+di sini|satu bulan / lama / dua minggu
+32 Cirebon|Cirebon
+k Megamendung batik, a pattern of rain clouds / Nasi jamblang, rice served on a teak leaf
+t Jangan + verb means do not: jangan khawatir, do not worry.
+w hilang|For things and for people: gone. / tas|From Dutch, like many everyday words. / paspor|From Dutch too. Keep a photo of it on your phone. / kunci|Also means to lock. / nemu|Everyday word. The formal one is menemukan. / khawatir|Jangan khawatir ya: do not worry, OK?
+d Tas aku hilang! / Jangan khawatir. Hilang di mana? / Mungkin di taksi. Paspor aku di tas. / Aku nemu tas kamu! Ini.
+b Kunci+aku+hilang / Aku+nemu+HP+kamu / Jangan+khawatir
+p Aku+nggak+bisa+nemu+{}+aku|tas / paspor / kunci
+33 Bromo|Gunung Bromo
+k Sunrise over a smoking crater in a sea of sand / The Tengger people throw offerings into the crater every year
+t Add nggak at the end for a quick question: Gunung jauh nggak? Is the mountain far?
+w gunung|Gunung api, fire mountain, is a volcano. / sungai|Many cities grew along one. / jalan|Road, and also to walk. / mendaki|From daki. Pendaki is a hiker. / turun|Also to get off a bus. / hati-hati|Careful! You know it from hati-hati di jalan.
+d Gunungnya tinggi? / Tinggi. Jauh, tapi cantik. / Kita bisa mendaki hari ini? / Bisa, tapi hati-hati waktu turun.
+b Sungai+ini+cantik+banget / Besok+kita+mendaki+gunung / Hati-hati+waktu+turun
+p {}+jauh+nggak|Gunung / Sungai / Hotel
+34 Wae Rebo|Wae Rebo, Flores
+k A mountain village of tall cone-shaped houses / You can only reach it on foot
+t Guests are offered food and drink first. Accept a little: refusing everything can feel cold.
+w masuk|Masuk! is what you hear when you knock. / masak|Masakan is cooking, a dish. / kenyang|Udah kenyang: the only answer that stops more rice. / tambah|Tambah nasi? More rice? / anak|Anak-anak is children. / jangan malu-malu|Malu is shy, ashamed.
+d Halo, masuk! / Makasih! Rumah kamu cantik. / Aku udah masak. Tambah lagi! / Enak banget, tapi aku udah kenyang.
+b Aku+udah+kenyang / Anak+kamu+umur+berapa / Jangan malu-malu+tambah+lagi
+p Aku+bisa+masak+{}|nasi / daging / sayur
+35 Jayapura|Jayapura
+k Lake Sentani and its small green islands / The last big city before Papua New Guinea
+t Penting buat aku: important for me. Buat is the everyday word for untuk, for.
+w mulai|Kita mulai? Shall we start? / latihan|Also training, in sport. / penting|Nggak penting: it does not matter. / hidup|Life, alive, and also switched on. / mimpi|Mimpi indah: sweet dreams. / masa depan|Masa (time) + depan (front): the time in front.
+d Mimpi kamu apa? / Jalan-jalan dan belajar bahasa ini. / Kapan kamu mulai? / Aku udah mulai. Aku latihan setiap hari!
+b Ini+penting+buat+aku / Di+masa depan+aku+mau+tinggal+di sini / Aku+suka+hidup+di sini
+p Aku+mau+mulai+{}|belajar / latihan / kerja
+36 Sabang|Sabang
+k Kilometre zero, the western end of Indonesia / Diving around Weh Island
+t Small words like sebenarnya and misalnya buy you time to think, and they make you sound natural.
+w beneran|Beneran? Really? The easiest way to keep someone talking. / tentu aja|The formal form is tentu saja. / misalnya|From misal, a case. / sebenarnya|From benar, true. / ngomong-ngomong|Ngomong is to talk. Doubled: by the way. / setuju|Setuju! Agreed!
+d Kamu beneran suka di sini? / Tentu aja! Sebenarnya aku mau tinggal di sini. / Beneran? Kenapa? / Misalnya makanan, gunung, dan orang di sini.
+b Ngomong-ngomong+nama+kamu+siapa / Aku+nggak+setuju / Tentu aja+aku+mau+balik
+p Sebenarnya+aku+{}|agak capek / nggak makan daging / nggak ngerti
 = conv
 Halo! Berapa orang?~Dua+orang
 Ini menunya. Kamu makan daging?~Aku+nggak+makan+daging
@@ -135,3 +177,27 @@ Makanan enak, tapi pedas banget.
 Setelah makan, aku lupa HP aku.
 HP aku di hotel.
 Sekarang aku senang banget!
+= conv
+Halo, masuk!~Makasih+rumah+kamu+cantik
+Tambah lagi! Jangan malu-malu.~Enak+banget+tapi+aku+kenyang
+Udah berapa lama kamu di sini?~Aku+udah+dua+minggu+di sini
+Kamu suka di sini?~Tentu aja+aku+mau+balik
+= conv
+Halo! Kamu mau mendaki gunung?~Iya+jauh+nggak
+Nggak jauh. Tapi hati-hati waktu turun.~Makasih+berapa+menit
+Empat puluh menit. Kamu punya air?~Aku+punya+dua+botol+air
+Bagus. Kamu ngomong bagus banget!~Beneran+aku+latihan+setiap hari
+= story
+Kemarin kita mendaki gunung.
+Jalannya jauh, dan aku capek banget.
+Di hotel, aku nggak bisa nemu kunci aku.
+Teman aku bilang: jangan khawatir.
+Kita cari tiga puluh menit.
+Kuncinya di tas aku!
+= story
+Aku udah satu bulan di sini.
+Aku belajar setiap hari, karena ini penting buat aku.
+Susah, tapi teman-teman bantu aku.
+Kemarin teman aku masak buat aku.
+Aku bilang: aku kenyang! Dia bilang: tambah lagi!
+Sebenarnya, aku nggak mau pulang.

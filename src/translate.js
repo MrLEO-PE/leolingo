@@ -285,7 +285,7 @@ function dtBub(h, i) {
 function dtFill(scroll) {
   const box = $('#dth'); if (!box) return;
   const h = dtHist();
-  box.innerHTML = h.length ? h.map(dtBub).join('') : `<p class="say">Tap your button and speak. Each person speaks in turn: the translation appears here and is read aloud.</p>`;
+  box.innerHTML = h.length ? h.map(dtBub).join('') : `<p class="say">Tap your button and speak. Each person speaks in turn: the translation appears here and is read aloud. Tap ☆ to get a line back in tomorrow's Review.</p>`;
   $('#dtclr').hidden = !h.length;
   if (scroll) dtEnd();
 }
@@ -700,7 +700,7 @@ async function sleepRun(st, minutes, md = 'bed') {
     const add = (x, at) => { const it = { x, step: 0, due: at }; act.push(it); SL.last = it; ttsPrefetch(upcoming()); };
     const upcoming = () => [...seq.slice(st.pos, st.pos + 6), ...hardW.slice(st.hwpos || 0, (st.hwpos || 0) + 6)];
     // optional feedback on the item you just heard: the lesson never waits for it
-    SL.fb = v => { const it = SL.last; if (!it) return; it.fbd = true; S.sleep = S.sleep || {};
+    SL.fb = v => { const it = SL.last; if (!it) return; it.fbd = true; S.sleep = S.sleep || {}; if (v < 0) { audioWord(it.x, true); save(); }
       if (v < 0) { it.step = Math.max(0, it.step - 2); it.due = now() + 25; if (!act.includes(it)) act.push(it); if (it.x.k) { S.sleep.miss = [...new Set([...(S.sleep.miss || []), it.x.k])].slice(-30); save(); } }
       else { it.step = Math.min(IV.length - 1, it.step + 1); it.due = now() + IV[it.step] * LV().i * 1.5; if (it.x.k && S.sleep.miss) { S.sleep.miss = S.sleep.miss.filter(k => k !== it.x.k); save(); } }
       const e = $('#slfbmsg'); if (e) { e.textContent = v < 0 ? '↻ ' + it.x.w + ' comes back soon' : '✓ ' + it.x.w + ' comes back later'; clearTimeout(SL.fbt); SL.fbt = setTimeout(() => { if ($('#slfbmsg')) $('#slfbmsg').textContent = ''; }, 4000); } };
@@ -720,9 +720,9 @@ async function sleepRun(st, minutes, md = 'bed') {
           if (hard) { st = { ...st, hspos: (st.hspos || 0) + 1 }; S.sleep = { ...(S.sleep || {}), ...st }; save(); } else sp++;
           sinceSent = 0; show(hard ? 'New sentence · level ' + lv : 'New sentence', x);
           await say(x, M.slow); await turn(x); await sleepSay(x.en, true, { rate: 0.95 }); await build(x); show('Whole sentence', x); await say(x, M.norm); await turn(x); await say(x, M.norm); await turn(x); add(x, now() + 40); }
-        else if (hard && hardW.length) { const x = hardW[(st.hwpos || 0) % hardW.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++;
+        else if (hard && hardW.length) { const x = hardW[(st.hwpos || 0) % hardW.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++; audioWord(x);
           st = { ...st, hwpos: (st.hwpos || 0) + 1, last: [...(st.last || []), x.k].slice(-8), met: [...(st.met || []), x.k].slice(-400) }; S.sleep = { ...(S.sleep || {}), ...st }; save(); }
-        else { const x = seq[st.pos % seq.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++;
+        else { const x = seq[st.pos % seq.length]; await intro(x); add(x, now() + 30); newN++; SL.newN = newN; sinceSent++; audioWord(x);
           st = { ...st, pos: (st.pos + 1) % seq.length, last: [...(st.last || []), x.k].slice(-8), spos: sp }; S.sleep = { ...(S.sleep || {}), ...st }; save(); }
         continue; }
       const e = act.find(it => !recent.includes(it)); // nothing due and enough new words: ask one early, but never the same item twice in a row
@@ -743,7 +743,7 @@ async function sleepRun(st, minutes, md = 'bed') {
       await shadow(x); if (!live()) break; await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(1200);
       await sleepSay(x.w, false, { rate: M.norm }); await turn(x); }
     if (!learning() && Date.now() < learnEnd) break; // stopped in the middle: do not count this block
-    seen.push(...fresh);
+    seen.push(...fresh); fresh.forEach(x => audioWord(x));
     st = { ...st, pos: (st.pos + 8) % seq.length, last: fresh.map(x => x.k), spos: st.spos + 2 };
     S.sleep = { ...st, nights: (S.sleep && S.sleep.nights) || 0 }; save();
     if (blk % 3 === 0) for (const x of shuffle(seen.slice()).slice(0, 10)) await recall('Mix of everything so far', x);

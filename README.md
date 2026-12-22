@@ -5,7 +5,7 @@ Phone language app for Bahasa Indonesia, Vietnamese, Mandarin, Tagalog and Bisay
 Live site (GitHub Pages): https://mrleo-pe.github.io/leolingo/ . Open it once with internet, then Add to Home Screen.
 
 ## Modes
-- Learn: the same route in every language: 4 units, 30 stops, a test per unit, one daily plan. Spaced review, tone gym (Vietnamese, Mandarin), stroke writing (Mandarin).
+- Learn: the same route in every language: 5 units, 36 stops, a test per unit, one daily plan. Spaced review, tone gym (Vietnamese, Mandarin), stroke writing (Mandarin).
 - Survival: quick tabs of lines to tap, hear and self-test.
 - Translate: offline phrasebook, search, numbers to 999,999, big "Show" card, a reply board so the other person can answer by tapping, record yourself, saved cards with spaced practice, and pre-trip check. Mandarin also has a handwriting pad, a character reader and character lookup.
 
@@ -29,4 +29,4 @@ Mandarin character data: Make Me a Hanzi (skishore/makemeahanzi), which derives 
 ## Known gaps
 No word dictionary yet (CC-CEDICT), so the Mandarin reader explains one character at a time. Vietnamese, Tagalog, Bisaya and the phrasebook were written by Claude and need a native check. Tagalog and Bisaya number joining rules above 99 are from memory.
 
-Stops 18 to 30: `data/route/shared.txt` (one English plan) + `data/route/<lang>.txt`; run `python3 tools/make_route.py` (needs pypinyin), then `python3 tools/build.py`.
+Stops 18 to 36: `data/route/shared.txt` (one English plan) + `data/route/<lang>.txt`; run `python3 tools/make_route.py` (needs pypinyin), then `python3 tools/build.py`.

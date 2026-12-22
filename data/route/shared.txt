@@ -76,6 +76,42 @@ d A~I am going home tomorrow. / B~I am a bit sad. / A~I hope to come back. / B~H
 q How does B feel?~A bit sad~Hungry~Afraid
 b See you next time / This gift is for you / I hope you are well
 p I hope you come. / I hope it is not cold tomorrow. / I hope it is not expensive.
+# 31 How long, how often
+w every day~🔂 / minute~⏱️ / month~🗓️ / how long~⏳ / a long time~🐌 / last week~⏮️
+d A~How long have you been here? / B~One month. I study every day. / A~How many minutes a day? / B~Thirty minutes.
+q How long does B study each day?~Thirty minutes~One month~He does not study
+b I study every day / Wait ten minutes / I came last week
+p I have been here for one month. / I have been here for a long time. / I have been here for two weeks.
+# 32 Something is lost
+w to lose, lost~🫥 / bag~👜 / passport~🛂 / key~🗝️ / to find~🔦 / to worry~😟
+d A~I lost my bag! / B~Do not worry. Where did you lose it? / A~Maybe in the taxi. My passport is in the bag. / B~I found it! It is here.
+q What was in the bag?~The passport~The key~The phone
+b I lost my key / I found your phone / Do not worry
+p I cannot find my bag. / I cannot find my passport. / I cannot find my key.
+# 33 On the trail
+w mountain~⛰️ / river~🏞️ / road, path~🛤️ / to climb, to hike up~🧗‍♂️ / to go down~⤵️ / to be careful~⚠️
+d A~Is the mountain high? / B~Yes. It is far, but beautiful. / A~Can we climb it today? / B~Yes, but be careful when you go down.
+q When should they be careful?~Going down~Going up~At the river
+b The river is very beautiful / Tomorrow we climb the mountain / Be careful when you go down
+p Is the mountain far? / Is the river far? / Is the hotel far?
+# 34 At someone's home
+w to come in~🚪 / to cook~👨‍🍳 / full (after eating)~😌 / more~➕ / child~🧒 / do not be shy~🤗
+d A~Hello, come in! / B~Thank you! Your home is beautiful. / A~I cooked. Eat more! / B~It is delicious, but I am full.
+q Why does B stop eating?~He is full~It is too spicy~He does not like it
+b I am already full / How old is your child? / Do not be shy, eat more
+p I can cook rice. / I can cook meat. / I can cook vegetables.
+# 35 Dreams and plans
+w to start~🏁 / to practise~💪 / important~❗ / life~🌱 / dream~🌠 / the future~🔭
+d A~What is your dream? / B~To travel and to learn this language. / A~When do you start? / B~I already started. I practise every day!
+q When does B start?~He already started~Tomorrow~Next week
+b This is important to me / In the future I want to live here / I like life here
+p I want to start studying. / I want to start practising. / I want to start working.
+# 36 Keep the talk going
+w really~😲 / of course~👌 / for example~☝️ / actually~💭 / by the way~↪️ / to agree~🤝
+d A~Do you really like it here? / B~Of course! Actually, I want to live here. / A~Really? Why? / B~For example, the food, the mountains and the people.
+q What does B want?~To live here~To go home~To eat
+b By the way, what is your name? / I do not agree / Of course I want to come back
+p Actually, I am a bit tired. / Actually, I do not eat meat. / Actually, I do not understand.
 = conv 24 Dinner in town
 Hello! How many people?~Two people.
 Here is the menu. Do you eat meat?~I do not eat meat.
@@ -130,3 +166,31 @@ The phone was at the hotel.
 I am very happy now!
 q How was the food?~Delicious but spicy~Not good~Too expensive
 q Where was the phone?~At the hotel~In the taxi~At home
+= conv 36 Dinner with a family
+Hello, come in!~Thank you! Your home is beautiful.
+Eat more! Do not be shy.~It is delicious, but I am full.
+How long have you been here?~I have been here for two weeks.
+Do you like it here?~Of course! I want to come back.
+= conv 36 On the trail
+Hello! Are you climbing the mountain?~Yes. Is it far?
+Not far. But be careful when you go down.~Thank you. How many minutes?
+Forty minutes. Do you have water?~I have two bottles of water.
+Good. You speak very well!~Really? I practise every day.
+= story 36 The lost key
+Yesterday we climbed the mountain.
+The road was long, and I was very tired.
+At the hotel, I could not find my key.
+My friend said: do not worry.
+We looked for thirty minutes.
+The key was in my bag!
+q Where was the key?~In the bag~On the mountain~In the taxi
+q How long did they look?~Thirty minutes~Ten minutes~One day
+= story 36 My life here
+I have been here for one month.
+I study every day, because it is important to me.
+It is difficult, but my friends help me.
+Yesterday a friend cooked for me.
+I said: I am full! He said: eat more!
+Actually, I do not want to go home.
+q Why does he study every day?~It is important to him~He has no friends~It is easy
+q What does the friend say?~Eat more~Go home~Be careful

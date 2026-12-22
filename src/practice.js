@@ -278,9 +278,72 @@ function syncSents() { // stops finished before sentence reviews existed: add th
   doneLessons().forEach(li => lessonSents(li).forEach(x => { if (!S.sent[x.sid]) S.sent[x.sid] = { b: 0, d: today() + (n++ % 7) }; }));
 }
 function dueS() { const all = sentAll(); return Object.keys(S.sent || {}).filter(k => all[k] && isDue(S.sent[k], today())); }
+// ---- one review for everything: lesson words, sentences, saved lines (the star) and words met in audio lessons ----
+// S.xw = { word: { en, py, b, d, a } }: audio words that no finished stop has taught yet
+const savedOf = w => cardsOf().find(c => c.w === w);
+function itOf(id) { // a lesson word, or a saved or audio word in the same shape
+  if (IT[id]) return IT[id]; const x = savedOf(id) || (S.xw || {})[id];
+  return x ? { w: id, py: x.py || '', en: x.en, pic: '', hook: '', li: 0, x: 1 } : undefined;
+}
+function gradeAny(w, ok) { // the same word can sit in several lists: keep them in step
+  if (S.items[w]) S.items[w] = grade(S.items[w], ok, today());
+  for (const c of [savedOf(w), (S.xw || {})[w]]) if (c) Object.assign(c, grade(c, ok, today()));
+}
+function audioWord(x, missed) { // a new word from an audio lesson comes back tomorrow; 15 a day at most, missed ones always
+  if (!x || !x.w || x.sent) return; const xw = S.xw = S.xw || {}, t = today();
+  if (missed && (S.items[x.w] || savedOf(x.w))) gradeAny(x.w, false);
+  if (S.items[x.w] || savedOf(x.w)) return;
+  if (xw[x.w]) { if (missed) Object.assign(xw[x.w], grade(null, false, t)); return; }
+  if (missed || Object.values(xw).filter(c => c.a === t).length < 15) xw[x.w] = { en: x.en, py: x.py || '', b: 0, d: t + 1, a: t };
+}
+const dueAll = () => { const t = today(), saved = cardsOf().filter(c => (c.d || 0) <= t && !S.items[c.w]).map(c => c.w);
+  return [due(), saved, Object.keys(S.xw || {}).filter(w => isDue(S.xw[w], t) && !S.items[w] && !saved.includes(w)), dueS()]; };
+function reviewQueue() { // 30 cards at most, with room for each list; the rest waits for the next round
+  const L = dueAll().map(shuffle), out = [13, 6, 5, 6].map((q, i) => L[i].splice(0, q)); let left = 30 - out.flat().length;
+  L.forEach((a, i) => { const m = a.splice(0, left); out[i].push(...m); left -= m.length; });
+  return shuffle([...reviewSteps(out.slice(0, 3).flat()), ...sentSteps(out[3])]);
+}
+
+// ---- speaking check: the phone listens and shows which words it understood ----
+// Browser speech recognition (Chrome, Safari; needs internet). No Bisaya recogniser exists, and the Claude copy blocks the mic.
+const SPK = { off: false, stop: null };
+const canListen = () => !!SR && !SPK.off && navigator.onLine && lang !== 'ceb' && !(window.claude && claude.use);
+function listenOnce() { // resolves { alts: what it may have heard } or { err }
+  return new Promise(res => {
+    if (hasSynth) speechSynthesis.cancel();
+    if (X.han && !ZH) loadZH().catch(() => {}); // pinyin for whatever characters come back
+    const r = new SR(); let alts = [], err = '', t = 0; r.lang = X.lang; r.interimResults = true; r.maxAlternatives = 5;
+    r.onresult = e => { const rs = [...e.results], pre = rs.slice(0, -1).map(x => x[0].transcript).join(' '); alts = [...rs[rs.length - 1]].map(a => (pre + ' ' + a.transcript).trim()); };
+    r.onerror = e => { err = e.error; };
+    r.onend = () => { clearTimeout(t); SPK.stop = null; res(alts.length ? { alts } : { err }); };
+    SPK.stop = () => { try { r.stop(); } catch (e) {} }; t = setTimeout(() => SPK.stop && SPK.stop(), 9000);
+    try { r.start(); } catch (e) { clearTimeout(t); SPK.stop = null; res({ err: 'failed' }); }
+  });
+}
+const SAME = { id: { enggak: 'nggak', gak: 'nggak', ga: 'nggak', tidak: 'nggak', ngga: 'nggak', sudah: 'udah', aja: 'saja', makasi: 'makasih' } }; // spellings a recogniser prefers
+function near(a, b) { // one letter off in a longer word is the recogniser's spelling, not your mouth
+  if (a === b) return true;
+  if (lang === 'id' && a.length > 3 && b.length > 3 && (a.endsWith(b) || b.endsWith(a))) return true; // mengerti = ngerti, membaca = baca
+  if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++; const s = a.length === b.length ? [1, 1] : a.length > b.length ? [1, 0] : [0, 1]; return a.slice(i + s[0]) === b.slice(i + s[1]);
+}
+function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 understood, 1 right sound but wrong tone, 0 missed; best guess of the recogniser counts
+  const digits = s => s.replace(/\d+/g, n => +n > 0 && +n < 1000000 ? ' ' + BIG[lang](+n) + ' ' : n), words = s => norm(digits(s)).replace(/-/g, ' ').replace(/terima kasih/g, 'makasih').split(' ').filter(Boolean).map(w => (SAME[lang] || {})[w] || w);
+  const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (py || pyOf(hz)).split(' ') : face.map(w => words(w)[0] || w);
+  const cmp = X.han ? (a, b) => { const p = parseSyl(a), q = parseSyl(b); return p.base !== q.base ? 0 : p.tone === q.tone || !p.tone || !q.tone || p.base === 'bu' || p.base === 'yi' ? 2 : 1; }
+    : (a, b) => a === b ? 2 : lang === 'vi' ? (plain(a) === plain(b) ? 1 : 0) : near(a, b) ? 2 : 0;
+  const mark = got => { const n = want.length, m = got.length, D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) { const c = cmp(want[i], got[j]); D[i][j] = Math.max(D[i + 1][j], D[i][j + 1], c ? c + D[i + 1][j + 1] : 0); }
+    const out = new Array(n).fill(0); for (let i = 0, j = 0; i < n && j < m;) { const c = cmp(want[i], got[j]); if (c && D[i][j] === c + D[i + 1][j + 1]) { out[i] = c; i++; j++; } else if (D[i][j] === D[i + 1][j]) i++; else j++; }
+    return out; };
+  let best = null; for (const a of alts) { const k = mark(X.han ? pyOf([...digits(a)].filter(isHan).join('')).split(' ') : words(a)), s = k.reduce((x, y) => x + y, 0) / (2 * want.length); if (!best || s > best.s) best = { k, s, heard: a }; }
+  return { ok: best.s >= 0.75, heard: best.heard, tone: best.k.includes(1), off: face.filter((c, i) => best.k[i] === 1).join(', '),
+    html: X.han ? `<span class="ruby">${face.map((c, i) => `<span class="rb hk${best.k[i] || 0}"><i>${want[i] || ''}</i><b>${c}</b></span>`).join('')}</span>` : face.map((w, i) => `<span class="hk${best.k[i]}">${esc(w)}</span>`).join(' ') };
+}
+
 function sentSteps(sids) {
   const all = sentAll();
-  return shuffle(sids).slice(0, 10).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, sid: k, x: 2 } : { k: 'say', hz: x.hz, py: x.py, en: x.en, sid: k }; });
+  return shuffle(sids).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, sid: k, x: 2 } : { k: 'say', hz: x.hz, py: x.py, en: x.en, sid: k }; });
 }
 
 // ---- stories: short reads that use only words from the stops ----

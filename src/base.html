@@ -211,6 +211,7 @@ input.pin{width:100%;max-width:340px;border:2px solid var(--ink);border-radius:1
 .bub.me{justify-self:end;background:var(--grid-soft);font-size:1.3rem;cursor:default}
 .vrow{padding:8px 0;border-top:1px solid var(--grid-soft)}.vrow .row{margin-top:4px;gap:6px}
 .btn[data-act=vset][aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.hk2{color:var(--grid)}.hk1{text-decoration:underline wavy var(--t2) 2px;text-underline-offset:5px}.hk0{border-bottom:4px dashed var(--seal)}
 .rb.fd i{visibility:hidden}.ruby.show .rb.fd i{visibility:visible}
 .wseg{cursor:pointer;border-radius:6px}.wseg:hover,.wseg.on{background:var(--grid-soft)}
 .story p{margin:0 0 14px}#pitch{width:100%;max-width:340px;height:140px;background:var(--sheet);border:2px solid var(--grid-soft);border-radius:8px}
@@ -1564,7 +1565,7 @@ const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb'];
 const ROUTE = /*ROUTE*/null, NEWCHARS = /*CHARS*/null;
 ORDER.forEach(k => LANGS[k].lessons.push(...ROUTE[k].L)); Object.assign(CHARS, NEWCHARS);
 // the same four units in every language: [name, what you can do after it, first stop, end]
-const UNITS = [['First words', 'Say hello, count, order, buy', 0, 8], ['Everyday talk', 'Time, places, family, feelings', 8, 17], ['On the road', 'Restaurant, hotel, doctor, plans', 17, 24], ['Real talk', 'Compare, give opinions, tell stories', 24, 30]];
+const UNITS = [['First words', 'Say hello, count, order, buy', 0, 8], ['Everyday talk', 'Time, places, family, feelings', 8, 17], ['On the road', 'Restaurant, hotel, doctor, plans', 17, 24], ['Real talk', 'Compare, give opinions, tell stories', 24, 30], ['Like a local', 'Trails, homes, dreams, long talks', 30, 36]];
 // normalise items: {w, py, en, pic, hook, li}
 const ITEMS = {};
 for (const k of ORDER) {
@@ -1737,7 +1738,7 @@ function chrome() {
 let view = 'home', timer = 0;
 function render() { chrome(); (({ survival, translate, practice })[P.mode] || home)(); }
 const nextStop = () => X.lessons.findIndex((L, i) => !S.done.includes(i));
-const dueN = () => due().length + dueS().length;
+const dueN = () => dueAll().reduce((n, a) => n + a.length, 0);
 const planOf = () => S.plan && S.plan.d === today() ? S.plan : (S.plan = { d: today() });
 function planMark(k) { planOf()[k] = 1; save(); }
 // three steps a day: review, a new stop, then a few minutes of listening or speaking (a different one each day)
@@ -1769,12 +1770,12 @@ function unitHtml(u, open) {
 }
 function home() {
   view = 'home'; clearInterval(timer); fb.hidden = true; chrome(); syncSents();
-  const steps = plan(), cur = steps.find(x => !x.ok), next = nextStop(), n = learned().length, uo = next < 0 ? UNITS.length - 1 : UNITS.findIndex(U => next < U[3]);
+  const steps = plan(), cur = steps.find(x => !x.ok), next = nextStop(), n = learned().length, w = n + Object.keys(S.xw || {}).filter(k => !S.items[k]).length, uo = next < 0 ? UNITS.length - 1 : UNITS.findIndex(U => next < U[3]);
   app.innerHTML = `
   ${hasAudio() ? '' : `<p class="notice">This phone has no ${X.name} voice yet, so listening steps are skipped. Add one in your phone's text-to-speech settings.</p>`}
   <section class="plan">
     <div><h1>${!n ? `${X.hello}! Start here` : cur ? 'Today' : 'Done for today ✓'}</h1>
-      <p class="muted">${n ? `${S.streak > 1 ? `Day ${S.streak} in a row. ` : ''}You know ${n} words.` : `${X.lessons.length} short stops, from your first hello to real conversations. One button a day.${X.note ? ' ' + X.note : ''}`}</p></div>
+      <p class="muted">${n ? `${S.streak > 1 ? `Day ${S.streak} in a row. ` : ''}You know ${w} words.` : `${X.lessons.length} short stops, from your first hello to real conversations. One button a day.${X.note ? ' ' + X.note : ''}`}</p></div>
     ${n ? `<ol>${steps.map((x, i) => `<li class="${x.ok ? 'ok' : x === cur ? 'cur' : ''}"><span class="tick">${x.ok ? '✓' : i + 1}</span><span><b>${x.t}</b><small>${x.ok ? 'Done' : x.s}</small></span></li>`).join('')}</ol>` : ''}
     ${cur ? `<button class="btn primary big1" ${cur.a}>${n ? (steps[0].ok ? 'Continue' : 'Start') : 'Start my first lesson'}</button>`
       : next >= 0 ? `<button class="btn big1" data-act="lesson" data-i="${next}">One more stop</button>` : `<button class="btn big1" data-act="mix">Mixed practice</button>`}
@@ -1803,7 +1804,7 @@ function practice() {
 function langPage() {
   view = 'langs'; Q = null; clearInterval(timer); fb.hidden = true; chrome(); window.scrollTo(0, 0);
   if (!P.t) document.body.classList.add('focus');
-  app.innerHTML = `<h1>${P.t ? 'Languages' : 'What do you want to learn?'}</h1><p class="say" style="margin:6px 0 10px">Every language works the same way: 4 units, 30 stops. Switch any time, your progress stays.</p>
+  app.innerHTML = `<h1>${P.t ? 'Languages' : 'What do you want to learn?'}</h1><p class="say" style="margin:6px 0 10px">Every language works the same way: ${UNITS.length} units, ${X.lessons.length} stops. Switch any time, your progress stays.</p>
     <div class="list">${ORDER.map(k => { const n = P.p[k].done.length; return `<button class="it ${k === lang && P.t ? 'on' : ''}" data-lang="${k}"><i aria-hidden="true">${LANGS[k].flag}</i><span><b>${LANGS[k].name}</b><small>${n ? `${n} of ${LANGS[k].lessons.length} stops` : k === 'ceb' ? 'Cebu, Bohol, Mindanao' : 'New'}</small></span></button>`; }).join('')}</div>`;
 }
 function settings() {
@@ -1864,7 +1865,7 @@ function lessonSteps(L) {
   // always three sentences to build: the short early stops borrow from their pattern
   const bs = L.builds.map(b => ({ en: b[0], tiles: b[1] })), id3 = bs.map(b => b.tiles.join('|'));
   shuffle(lessonSents(li)).forEach(x => { if (bs.length < 3 && !id3.includes(x.sid) && x.tiles.length > 1) bs.push(x); });
-  bs.slice(0, 3).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && i === 1 && hasAudio() }));
+  bs.slice(0, 3).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && (i === 1 || (li >= 30 && i === 2)) && hasAudio() }));
   if (li >= 17) { const s = mkSent(...L.builds[2]); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
   return st;
 }
@@ -1876,7 +1877,8 @@ function testSteps(u) {
     ...ls.slice(-2).map(li => ({ k: hasAudio() ? 'ear' : 'dialog', li })), { k: 'pattern', li: ls[0], fi: 0 }]);
 }
 function reviewSteps(ids) {
-  return shuffle(ids).slice(0, 20).map(id => {
+  return shuffle(ids).map(id => {
+    if (!S.items[id]) { const k = multi(id) ? 'say' : pick(['say', 'say', 'pick', hasAudio() ? 'listen' : 'read']); return k === 'say' ? { k, id } : { k: 'mc', id, mode: k }; } // saved lines and audio words
     const kinds = ['read', 'pick', 'type'];
     if (hasAudio()) kinds.push('listen');
     if (writeChars(id).length) kinds.push('write', 'write');
@@ -1910,14 +1912,14 @@ function answer(ok, st, note) {
   if (st.id) {
     if (!(st.id in Q.first)) {
       Q.first[st.id] = ok;
-      if (Q.kind === 'review' || (st.old && !ok)) { S.items[st.id] = grade(S.items[st.id], ok, today()); save(); }
+      if (Q.kind === 'review' || (st.old && !ok)) { gradeAny(st.id, ok); save(); }
     }
     const ahead = Q.steps.slice(Q.i + 1), copy = s => s.retry && s.id === st.id;
     if (ok) Q.steps = Q.steps.slice(0, Q.i + 1).concat(ahead.filter(s => !copy(s)));
     else if (Q.kind !== 'test' && !ahead.some(copy) && (Q.retry[st.id] = (Q.retry[st.id] || 0) + 1) <= 2)
       Q.steps.splice(Math.min(Q.i + 3, Q.steps.length), 0, Object.assign({}, st, { outline: true, retry: true }));
   }
-  const it = st.id && IT[st.id];
+  const it = st.id && itOf(st.id);
   fb.className = 'fb' + (ok ? '' : ' no');
   fb.innerHTML = `<div class="in"><div class="ans"><span class="verdict">${ok ? '✓ Right' : '✗ Not yet'}</span>
     ${it ? `${txt(it.w, it.py)}<span>${it.en}</span>` : ''}${note ? `<span>${note}</span>` : ''}</div>
@@ -1927,7 +1929,7 @@ function answer(ok, st, note) {
   $('#go').focus();
 }
 function options(id, mode) { // three distractors from words met so far; never one that sounds the same when listening
-  const it = IT[id], pool = Object.values(IT).filter(o => (o.li <= it.li || S.items[o.w]) && o.w !== id && o.en !== it.en && !(mode === 'listen' && X.han && o.py === it.py));
+  const it = itOf(id), pool = Object.values(IT).filter(o => (o.li <= it.li || S.items[o.w]) && o.w !== id && o.en !== it.en && !(mode === 'listen' && X.han && o.py === it.py));
   return shuffle([it, ...shuffle(pool).slice(0, 3)]);
 }
 function choices(el, opts, isRight, onDone, cls) {
@@ -1965,11 +1967,11 @@ const STEP = {
     if (X.han) animate(el.querySelectorAll('.cell'), it.w);
   },
   mc(st, el) {
-    const it = IT[st.id], opts = options(st.id, st.mode);
+    const it = itOf(st.id), opts = options(st.id, st.mode), pic = o => it.x ? '' : `<span class="pic">${o.pic}</span>`; // a saved word has no picture: hide them all, or it gives itself away
     if (st.mode === 'listen') { el.innerHTML = `<p class="prompt">What does this mean?</p><div class="row">${listenBtn(it.w)}</div>`; say(it.w); }
     else if (st.mode === 'read') el.innerHTML = `<p class="prompt">What does this mean?</p>${bigText(it)}`;
-    else el.innerHTML = `<p class="prompt">Which one means: ${it.en}?</p><div class="big">${it.pic}</div>`;
-    choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `<span class="pic">${o.pic}</span><span>${o.en}</span>`),
+    else el.innerHTML = `<p class="prompt">Which one means: ${it.en}?</p>${it.x ? '' : `<div class="big">${it.pic}</div>`}`;
+    choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `${pic(o)}<span>${esc(o.en)}</span>`),
       k => opts[k] === it, ok => answer(ok, st));
   },
   tone(st, el) {
@@ -2034,20 +2036,30 @@ const STEP = {
     el.innerHTML = `<p class="prompt">${esc(q)}</p>`;
     choices(el, opts.map(x => `<span>${esc(x)}</span>`), k => opts[k] === o[0], ok => answer(ok, st));
   },
-  say(st, el) {
-    const it = st.id ? IT[st.id] : null, hz = it ? it.w : st.hz, py = it ? it.py : st.py, en = it ? it.en : st.en;
-    el.innerHTML = `<p class="prompt">Say it aloud in ${X.short}, then check</p><div class="bigw">${esc(en)}</div>
-      <div class="row"><button class="btn primary" id="rev">Show answer</button></div><div id="ansr"></div>`;
-    $('#rev').onclick = () => {
-      $('#rev').remove();
-      $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${X.han && py ? ruby(hz, py, true) : esc(hz)}</div></div><p class="prompt">Did you say it?</p>`;
-      say(hz);
-      const b = document.createElement('div'); b.className = 'row';
-      b.innerHTML = '<button class="btn primary" id="yes">✓ Yes, I had it</button><button class="btn" id="no">✗ Not yet</button>';
-      $('#ansr').append(b);
-      const done = ok => { b.querySelectorAll('button').forEach(x => x.disabled = true); answer(ok, st); };
-      $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false);
+  say(st, el) { // the phone listens when it can; you can always mark yourself
+    const it = st.id ? itOf(st.id) : null, hz = it ? it.w : st.hz, py = it ? it.py : st.py, en = it ? it.en : st.en;
+    el.innerHTML = `<p class="prompt">Say it aloud in ${X.short}</p><div class="bigw">${esc(en)}</div>
+      <div class="row" id="srow"></div><p class="say" id="smsg" aria-live="polite"></p><div id="ansr"></div>`;
+    const here = () => Q && Q.steps[Q.i] === st && el.isConnected, row = h => { $('#srow').innerHTML = h; };
+    const done = (ok, note) => { el.querySelectorAll('button').forEach(b => b.disabled = true); answer(ok, st, note); };
+    const mark = card => { // the answer is visible: try again or mark yourself
+      $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${card || (X.han && py ? ruby(hz, py, true) : esc(hz))}</div></div>`;
+      row(`${canListen() && card ? '<button class="btn primary" id="mic">🎤 Try again</button>' : ''}<button class="btn ${card ? '' : 'primary'}" id="yes">✓ I said it right</button><button class="btn" id="no">✗ Not yet</button>`);
+      $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false); if ($('#mic')) $('#mic').onclick = hear;
     };
+    const first = () => { row(`${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">Show answer</button>`);
+      if ($('#mic')) $('#mic').onclick = hear; $('#rev').onclick = () => { $('#smsg').textContent = ''; mark(); say(hz); }; };
+    async function hear() {
+      const b = $('#mic'); if (SPK.stop) return SPK.stop(); // second tap: I am done talking
+      b.textContent = '⏺ Listening, tap when done'; $('#smsg').textContent = '';
+      const r = await listenOnce(); if (!here()) return;
+      if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; $('#ansr').innerHTML = ''; first(); $('#smsg').textContent = r.err === 'not-allowed' ? 'Microphone blocked, so mark yourself. You can allow it in the browser settings.' : 'This browser cannot check your speech, so mark yourself. Chrome can.'; return; }
+      if (!r.alts || !r.alts.length) { b.textContent = '🎤 Try again'; $('#smsg').textContent = 'I heard nothing. Speak a little closer to the phone.'; return; }
+      const g = gradeSpeech(r.alts, hz, py);
+      if (g.ok) { $('#ansr').innerHTML = `<div class="card"><div class="bigw">${g.html}</div></div>`; b.textContent = '🎤 Say it'; return done(true, 'I understood you.' + (g.off ? ` Watch the tone of ${esc(g.off)}.` : '')); }
+      mark(g.html); say(hz); $('#smsg').innerHTML = `I heard: <b${X.han ? ' class="han"' : ''}>${esc(g.heard)}</b>. ${g.tone ? 'Wavy line: right sound, wrong tone. ' : ''}Dashed line: not understood.`;
+    }
+    first();
   },
   pattern(st, el) {
     const p = PT()[st.li], f = p.s[st.fi], opts = shuffle(p.s.slice()), sn = patSentence(p, f);
@@ -2266,7 +2278,7 @@ document.addEventListener('click', e => {
   const act = a.dataset.act;
   if (act === 'home') { Q = null; clearInterval(timer); render(); }
   else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
-  else if (act === 'review') start('review', shuffle(reviewSteps(due()).concat(sentSteps(dueS()))));
+  else if (act === 'review') start('review', reviewQueue());
   else if (act === 'pyfade') { P.pyfade = P.pyfade === false; save(); settings(); }
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; save(); settings(); }
   else if (act === 'langs') langPage();

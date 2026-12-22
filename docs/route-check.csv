@@ -207,6 +207,102 @@ id,30,sentence,Semoga kamu baik,,I hope you are well
 id,30,pattern,Semoga kamu datang,,I hope you come.
 id,30,pattern,Semoga besok nggak dingin,,I hope it is not cold tomorrow.
 id,30,pattern,Semoga nggak mahal,,I hope it is not expensive.
+id,31,word,setiap hari,,every day
+id,31,word,menit,,minute
+id,31,word,bulan,,month
+id,31,word,berapa lama,,how long
+id,31,word,lama,,a long time
+id,31,word,minggu lalu,,last week
+id,31,dialog,Udah berapa lama kamu di sini?,,How long have you been here?
+id,31,dialog,Satu bulan. Aku belajar setiap hari.,,One month. I study every day.
+id,31,dialog,Berapa menit sehari?,,How many minutes a day?
+id,31,dialog,Tiga puluh menit.,,Thirty minutes.
+id,31,sentence,Aku belajar setiap hari,,I study every day
+id,31,sentence,Tunggu sepuluh menit,,Wait ten minutes
+id,31,sentence,Aku datang minggu lalu,,I came last week
+id,31,pattern,Aku udah satu bulan di sini,,I have been here for one month.
+id,31,pattern,Aku udah lama di sini,,I have been here for a long time.
+id,31,pattern,Aku udah dua minggu di sini,,I have been here for two weeks.
+id,32,word,hilang,,"to lose, lost"
+id,32,word,tas,,bag
+id,32,word,paspor,,passport
+id,32,word,kunci,,key
+id,32,word,nemu,,to find
+id,32,word,khawatir,,to worry
+id,32,dialog,Tas aku hilang!,,I lost my bag!
+id,32,dialog,Jangan khawatir. Hilang di mana?,,Do not worry. Where did you lose it?
+id,32,dialog,Mungkin di taksi. Paspor aku di tas.,,Maybe in the taxi. My passport is in the bag.
+id,32,dialog,Aku nemu tas kamu! Ini.,,I found it! It is here.
+id,32,sentence,Kunci aku hilang,,I lost my key
+id,32,sentence,Aku nemu HP kamu,,I found your phone
+id,32,sentence,Jangan khawatir,,Do not worry
+id,32,pattern,Aku nggak bisa nemu tas aku,,I cannot find my bag.
+id,32,pattern,Aku nggak bisa nemu paspor aku,,I cannot find my passport.
+id,32,pattern,Aku nggak bisa nemu kunci aku,,I cannot find my key.
+id,33,word,gunung,,mountain
+id,33,word,sungai,,river
+id,33,word,jalan,,"road, path"
+id,33,word,mendaki,,"to climb, to hike up"
+id,33,word,turun,,to go down
+id,33,word,hati-hati,,to be careful
+id,33,dialog,Gunungnya tinggi?,,Is the mountain high?
+id,33,dialog,"Tinggi. Jauh, tapi cantik.",,"Yes. It is far, but beautiful."
+id,33,dialog,Kita bisa mendaki hari ini?,,Can we climb it today?
+id,33,dialog,"Bisa, tapi hati-hati waktu turun.",,"Yes, but be careful when you go down."
+id,33,sentence,Sungai ini cantik banget,,The river is very beautiful
+id,33,sentence,Besok kita mendaki gunung,,Tomorrow we climb the mountain
+id,33,sentence,Hati-hati waktu turun,,Be careful when you go down
+id,33,pattern,Gunung jauh nggak,,Is the mountain far?
+id,33,pattern,Sungai jauh nggak,,Is the river far?
+id,33,pattern,Hotel jauh nggak,,Is the hotel far?
+id,34,word,masuk,,to come in
+id,34,word,masak,,to cook
+id,34,word,kenyang,,full (after eating)
+id,34,word,tambah,,more
+id,34,word,anak,,child
+id,34,word,jangan malu-malu,,do not be shy
+id,34,dialog,"Halo, masuk!",,"Hello, come in!"
+id,34,dialog,Makasih! Rumah kamu cantik.,,Thank you! Your home is beautiful.
+id,34,dialog,Aku udah masak. Tambah lagi!,,I cooked. Eat more!
+id,34,dialog,"Enak banget, tapi aku udah kenyang.",,"It is delicious, but I am full."
+id,34,sentence,Aku udah kenyang,,I am already full
+id,34,sentence,Anak kamu umur berapa,,How old is your child?
+id,34,sentence,Jangan malu-malu tambah lagi,,"Do not be shy, eat more"
+id,34,pattern,Aku bisa masak nasi,,I can cook rice.
+id,34,pattern,Aku bisa masak daging,,I can cook meat.
+id,34,pattern,Aku bisa masak sayur,,I can cook vegetables.
+id,35,word,mulai,,to start
+id,35,word,latihan,,to practise
+id,35,word,penting,,important
+id,35,word,hidup,,life
+id,35,word,mimpi,,dream
+id,35,word,masa depan,,the future
+id,35,dialog,Mimpi kamu apa?,,What is your dream?
+id,35,dialog,Jalan-jalan dan belajar bahasa ini.,,To travel and to learn this language.
+id,35,dialog,Kapan kamu mulai?,,When do you start?
+id,35,dialog,Aku udah mulai. Aku latihan setiap hari!,,I already started. I practise every day!
+id,35,sentence,Ini penting buat aku,,This is important to me
+id,35,sentence,Di masa depan aku mau tinggal di sini,,In the future I want to live here
+id,35,sentence,Aku suka hidup di sini,,I like life here
+id,35,pattern,Aku mau mulai belajar,,I want to start studying.
+id,35,pattern,Aku mau mulai latihan,,I want to start practising.
+id,35,pattern,Aku mau mulai kerja,,I want to start working.
+id,36,word,beneran,,really
+id,36,word,tentu aja,,of course
+id,36,word,misalnya,,for example
+id,36,word,sebenarnya,,actually
+id,36,word,ngomong-ngomong,,by the way
+id,36,word,setuju,,to agree
+id,36,dialog,Kamu beneran suka di sini?,,Do you really like it here?
+id,36,dialog,Tentu aja! Sebenarnya aku mau tinggal di sini.,,"Of course! Actually, I want to live here."
+id,36,dialog,Beneran? Kenapa?,,Really? Why?
+id,36,dialog,"Misalnya makanan, gunung, dan orang di sini.",,"For example, the food, the mountains and the people."
+id,36,sentence,Ngomong-ngomong nama kamu siapa,,"By the way, what is your name?"
+id,36,sentence,Aku nggak setuju,,I do not agree
+id,36,sentence,Tentu aja aku mau balik,,Of course I want to come back
+id,36,pattern,Sebenarnya aku agak capek,,"Actually, I am a bit tired."
+id,36,pattern,Sebenarnya aku nggak makan daging,,"Actually, I do not eat meat."
+id,36,pattern,Sebenarnya aku nggak ngerti,,"Actually, I do not understand."
 id,24,conversation,Halo! Berapa orang?,,Hello! How many people?
 id,24,reply,Dua orang,,Two people.
 id,24,conversation,Ini menunya. Kamu makan daging?,,Here is the menu. Do you eat meat?
@@ -261,6 +357,34 @@ id,30,story,"Makanan enak, tapi pedas banget.",,"The food was delicious, but ver
 id,30,story,"Setelah makan, aku lupa HP aku.",,"After eating, I forgot my phone."
 id,30,story,HP aku di hotel.,,The phone was at the hotel.
 id,30,story,Sekarang aku senang banget!,,I am very happy now!
+id,36,conversation,"Halo, masuk!",,"Hello, come in!"
+id,36,reply,Makasih rumah kamu cantik,,Thank you! Your home is beautiful.
+id,36,conversation,Tambah lagi! Jangan malu-malu.,,Eat more! Do not be shy.
+id,36,reply,Enak banget tapi aku kenyang,,"It is delicious, but I am full."
+id,36,conversation,Udah berapa lama kamu di sini?,,How long have you been here?
+id,36,reply,Aku udah dua minggu di sini,,I have been here for two weeks.
+id,36,conversation,Kamu suka di sini?,,Do you like it here?
+id,36,reply,Tentu aja aku mau balik,,Of course! I want to come back.
+id,36,conversation,Halo! Kamu mau mendaki gunung?,,Hello! Are you climbing the mountain?
+id,36,reply,Iya jauh nggak,,Yes. Is it far?
+id,36,conversation,Nggak jauh. Tapi hati-hati waktu turun.,,Not far. But be careful when you go down.
+id,36,reply,Makasih berapa menit,,Thank you. How many minutes?
+id,36,conversation,Empat puluh menit. Kamu punya air?,,Forty minutes. Do you have water?
+id,36,reply,Aku punya dua botol air,,I have two bottles of water.
+id,36,conversation,Bagus. Kamu ngomong bagus banget!,,Good. You speak very well!
+id,36,reply,Beneran aku latihan setiap hari,,Really? I practise every day.
+id,36,story,Kemarin kita mendaki gunung.,,Yesterday we climbed the mountain.
+id,36,story,"Jalannya jauh, dan aku capek banget.",,"The road was long, and I was very tired."
+id,36,story,"Di hotel, aku nggak bisa nemu kunci aku.",,"At the hotel, I could not find my key."
+id,36,story,Teman aku bilang: jangan khawatir.,,My friend said: do not worry.
+id,36,story,Kita cari tiga puluh menit.,,We looked for thirty minutes.
+id,36,story,Kuncinya di tas aku!,,The key was in my bag!
+id,36,story,Aku udah satu bulan di sini.,,I have been here for one month.
+id,36,story,"Aku belajar setiap hari, karena ini penting buat aku.",,"I study every day, because it is important to me."
+id,36,story,"Susah, tapi teman-teman bantu aku.",,"It is difficult, but my friends help me."
+id,36,story,Kemarin teman aku masak buat aku.,,Yesterday a friend cooked for me.
+id,36,story,Aku bilang: aku kenyang! Dia bilang: tambah lagi!,,I said: I am full! He said: eat more!
+id,36,story,"Sebenarnya, aku nggak mau pulang.",,"Actually, I do not want to go home."
 vi,18,word,hiểu,,to understand
 vi,18,word,chậm,,slowly
 vi,18,word,lần nữa,,"one more time, again"
@@ -469,6 +593,102 @@ vi,30,sentence,Hy vọng bạn khỏe,,I hope you are well
 vi,30,pattern,Hy vọng bạn đến,,I hope you come.
 vi,30,pattern,Hy vọng ngày mai không lạnh,,I hope it is not cold tomorrow.
 vi,30,pattern,Hy vọng không đắt,,I hope it is not expensive.
+vi,31,word,mỗi ngày,,every day
+vi,31,word,phút,,minute
+vi,31,word,tháng,,month
+vi,31,word,bao lâu,,how long
+vi,31,word,lâu,,a long time
+vi,31,word,tuần trước,,last week
+vi,31,dialog,Bạn ở đây bao lâu rồi?,,How long have you been here?
+vi,31,dialog,Một tháng. Tôi học mỗi ngày.,,One month. I study every day.
+vi,31,dialog,Mỗi ngày bao nhiêu phút?,,How many minutes a day?
+vi,31,dialog,Ba mươi phút.,,Thirty minutes.
+vi,31,sentence,Tôi học mỗi ngày,,I study every day
+vi,31,sentence,Chờ mười phút,,Wait ten minutes
+vi,31,sentence,Tôi đến tuần trước,,I came last week
+vi,31,pattern,Tôi ở đây một tháng rồi,,I have been here for one month.
+vi,31,pattern,Tôi ở đây lâu rồi,,I have been here for a long time.
+vi,31,pattern,Tôi ở đây hai tuần rồi,,I have been here for two weeks.
+vi,32,word,mất,,"to lose, lost"
+vi,32,word,túi,,bag
+vi,32,word,hộ chiếu,,passport
+vi,32,word,chìa khóa,,key
+vi,32,word,tìm thấy,,to find
+vi,32,word,lo,,to worry
+vi,32,dialog,Tôi bị mất túi!,,I lost my bag!
+vi,32,dialog,Đừng lo. Bạn mất ở đâu?,,Do not worry. Where did you lose it?
+vi,32,dialog,Có lẽ trong taxi. Hộ chiếu ở trong túi.,,Maybe in the taxi. My passport is in the bag.
+vi,32,dialog,Tôi tìm thấy rồi! Ở đây.,,I found it! It is here.
+vi,32,sentence,Tôi bị mất chìa khóa,,I lost my key
+vi,32,sentence,Tôi tìm thấy điện thoại của bạn,,I found your phone
+vi,32,sentence,Đừng lo,,Do not worry
+vi,32,pattern,Tôi không tìm thấy túi,,I cannot find my bag.
+vi,32,pattern,Tôi không tìm thấy hộ chiếu,,I cannot find my passport.
+vi,32,pattern,Tôi không tìm thấy chìa khóa,,I cannot find my key.
+vi,33,word,núi,,mountain
+vi,33,word,sông,,river
+vi,33,word,đường,,"road, path"
+vi,33,word,leo,,"to climb, to hike up"
+vi,33,word,xuống,,to go down
+vi,33,word,cẩn thận,,to be careful
+vi,33,dialog,Núi có cao không?,,Is the mountain high?
+vi,33,dialog,"Cao. Xa, nhưng đẹp.",,"Yes. It is far, but beautiful."
+vi,33,dialog,Hôm nay chúng ta leo được không?,,Can we climb it today?
+vi,33,dialog,"Được, nhưng cẩn thận khi xuống.",,"Yes, but be careful when you go down."
+vi,33,sentence,Sông này rất đẹp,,The river is very beautiful
+vi,33,sentence,Ngày mai chúng ta leo núi,,Tomorrow we climb the mountain
+vi,33,sentence,Cẩn thận khi xuống,,Be careful when you go down
+vi,33,pattern,Núi có xa không,,Is the mountain far?
+vi,33,pattern,Sông có xa không,,Is the river far?
+vi,33,pattern,Khách sạn có xa không,,Is the hotel far?
+vi,34,word,vào,,to come in
+vi,34,word,nấu ăn,,to cook
+vi,34,word,no,,full (after eating)
+vi,34,word,thêm,,more
+vi,34,word,con,,child
+vi,34,word,đừng ngại,,do not be shy
+vi,34,dialog,"Xin chào, vào đi!",,"Hello, come in!"
+vi,34,dialog,Cảm ơn! Nhà bạn đẹp quá.,,Thank you! Your home is beautiful.
+vi,34,dialog,Tôi nấu ăn rồi. Ăn thêm đi!,,I cooked. Eat more!
+vi,34,dialog,"Ngon lắm, nhưng tôi no rồi.",,"It is delicious, but I am full."
+vi,34,sentence,Tôi no rồi,,I am already full
+vi,34,sentence,Con bạn mấy tuổi,,How old is your child?
+vi,34,sentence,Đừng ngại ăn thêm đi,,"Do not be shy, eat more"
+vi,34,pattern,Tôi biết nấu cơm,,I can cook rice.
+vi,34,pattern,Tôi biết nấu thịt,,I can cook meat.
+vi,34,pattern,Tôi biết nấu rau,,I can cook vegetables.
+vi,35,word,bắt đầu,,to start
+vi,35,word,luyện tập,,to practise
+vi,35,word,quan trọng,,important
+vi,35,word,cuộc sống,,life
+vi,35,word,ước mơ,,dream
+vi,35,word,tương lai,,the future
+vi,35,dialog,Ước mơ của bạn là gì?,,What is your dream?
+vi,35,dialog,Đi du lịch và học tiếng Việt.,,To travel and to learn this language.
+vi,35,dialog,Khi nào bạn bắt đầu?,,When do you start?
+vi,35,dialog,Tôi bắt đầu rồi. Tôi luyện tập mỗi ngày!,,I already started. I practise every day!
+vi,35,sentence,Cái này quan trọng với tôi,,This is important to me
+vi,35,sentence,Trong tương lai tôi muốn sống ở đây,,In the future I want to live here
+vi,35,sentence,Tôi thích cuộc sống ở đây,,I like life here
+vi,35,pattern,Tôi muốn bắt đầu học,,I want to start studying.
+vi,35,pattern,Tôi muốn bắt đầu luyện tập,,I want to start practising.
+vi,35,pattern,Tôi muốn bắt đầu làm việc,,I want to start working.
+vi,36,word,thật,,really
+vi,36,word,tất nhiên,,of course
+vi,36,word,ví dụ,,for example
+vi,36,word,thật ra,,actually
+vi,36,word,nhân tiện,,by the way
+vi,36,word,đồng ý,,to agree
+vi,36,dialog,Bạn thật sự thích ở đây à?,,Do you really like it here?
+vi,36,dialog,Tất nhiên! Thật ra tôi muốn sống ở đây.,,"Of course! Actually, I want to live here."
+vi,36,dialog,Thật không? Tại sao?,,Really? Why?
+vi,36,dialog,"Ví dụ, món ăn, núi và con người.",,"For example, the food, the mountains and the people."
+vi,36,sentence,Nhân tiện bạn tên là gì,,"By the way, what is your name?"
+vi,36,sentence,Tôi không đồng ý,,I do not agree
+vi,36,sentence,Tất nhiên tôi muốn quay lại,,Of course I want to come back
+vi,36,pattern,Thật ra tôi hơi mệt,,"Actually, I am a bit tired."
+vi,36,pattern,Thật ra tôi không ăn thịt,,"Actually, I do not eat meat."
+vi,36,pattern,Thật ra tôi không hiểu,,"Actually, I do not understand."
 vi,24,conversation,Xin chào! Mấy người?,,Hello! How many people?
 vi,24,reply,Hai người,,Two people.
 vi,24,conversation,Đây là thực đơn. Bạn ăn thịt không?,,Here is the menu. Do you eat meat?
@@ -523,6 +743,34 @@ vi,30,story,"Cơm ngon, nhưng rất cay.",,"The food was delicious, but very sp
 vi,30,story,"Sau khi ăn, tôi quên điện thoại.",,"After eating, I forgot my phone."
 vi,30,story,Điện thoại ở khách sạn.,,The phone was at the hotel.
 vi,30,story,Bây giờ tôi rất vui!,,I am very happy now!
+vi,36,conversation,"Xin chào, vào đi!",,"Hello, come in!"
+vi,36,reply,Cảm ơn nhà bạn đẹp quá,,Thank you! Your home is beautiful.
+vi,36,conversation,Ăn thêm đi! Đừng ngại.,,Eat more! Do not be shy.
+vi,36,reply,Ngon lắm nhưng tôi no rồi,,"It is delicious, but I am full."
+vi,36,conversation,Bạn ở đây bao lâu rồi?,,How long have you been here?
+vi,36,reply,Tôi ở đây hai tuần rồi,,I have been here for two weeks.
+vi,36,conversation,Bạn có thích ở đây không?,,Do you like it here?
+vi,36,reply,Tất nhiên tôi muốn quay lại,,Of course! I want to come back.
+vi,36,conversation,Xin chào! Bạn đi leo núi à?,,Hello! Are you climbing the mountain?
+vi,36,reply,Vâng có xa không,,Yes. Is it far?
+vi,36,conversation,Không xa. Nhưng cẩn thận khi xuống.,,Not far. But be careful when you go down.
+vi,36,reply,Cảm ơn bao nhiêu phút,,Thank you. How many minutes?
+vi,36,conversation,Bốn mươi phút. Bạn có nước không?,,Forty minutes. Do you have water?
+vi,36,reply,Tôi có hai chai nước,,I have two bottles of water.
+vi,36,conversation,Tốt. Bạn nói giỏi lắm!,,Good. You speak very well!
+vi,36,reply,Thật không tôi luyện tập mỗi ngày,,Really? I practise every day.
+vi,36,story,Hôm qua chúng tôi leo núi.,,Yesterday we climbed the mountain.
+vi,36,story,"Đường xa, và tôi rất mệt.",,"The road was long, and I was very tired."
+vi,36,story,"Ở khách sạn, tôi không tìm thấy chìa khóa.",,"At the hotel, I could not find my key."
+vi,36,story,Bạn tôi nói: đừng lo.,,My friend said: do not worry.
+vi,36,story,Chúng tôi tìm ba mươi phút.,,We looked for thirty minutes.
+vi,36,story,Chìa khóa ở trong túi của tôi!,,The key was in my bag!
+vi,36,story,Tôi ở đây một tháng rồi.,,I have been here for one month.
+vi,36,story,"Tôi học mỗi ngày, vì nó quan trọng với tôi.",,"I study every day, because it is important to me."
+vi,36,story,"Khó, nhưng bạn bè giúp tôi.",,"It is difficult, but my friends help me."
+vi,36,story,Hôm qua một người bạn nấu ăn cho tôi.,,Yesterday a friend cooked for me.
+vi,36,story,Tôi nói: tôi no rồi! Anh ấy nói: ăn thêm đi!,,I said: I am full! He said: eat more!
+vi,36,story,"Thật ra, tôi không muốn về nhà.",,"Actually, I do not want to go home."
 zh,18,word,懂,dǒng,to understand
 zh,18,word,慢,màn,slowly
 zh,18,word,再,zài,"one more time, again"
@@ -532,7 +780,7 @@ zh,18,word,英文,yīng wén,English (language)
 zh,18,dialog,你懂吗？,nǐ dǒng ma,Do you understand?
 zh,18,dialog,我不懂。你可以说慢一点吗？,wǒ bù dǒng nǐ kě yǐ shuō màn yì diǎn ma,I do not understand. Can you speak slowly?
 zh,18,dialog,好，我再说。,hǎo wǒ zài shuō,"OK, one more time."
-zh,18,dialog,谢谢。这个是什么意思？,xiè xiè zhè ge shì shén me yì si,Thank you. What does this mean?
+zh,18,dialog,谢谢。这个是什么意思？,xiè xie zhè ge shì shén me yì si,Thank you. What does this mean?
 zh,18,sentence,我不懂,wǒ bù dǒng,I do not understand
 zh,18,sentence,你可以写吗,nǐ kě yǐ xiě ma,Can you write it?
 zh,18,sentence,你可以再说吗,nǐ kě yǐ zài shuō ma,Can you say it one more time?
@@ -731,6 +979,102 @@ zh,30,sentence,希望你很好,xī wàng nǐ hěn hǎo,I hope you are well
 zh,30,pattern,希望你来,xī wàng nǐ lái,I hope you come.
 zh,30,pattern,希望明天不冷,xī wàng míng tiān bù lěng,I hope it is not cold tomorrow.
 zh,30,pattern,希望不贵,xī wàng bú guì,I hope it is not expensive.
+zh,31,word,每天,měi tiān,every day
+zh,31,word,分钟,fēn zhōng,minute
+zh,31,word,月,yuè,month
+zh,31,word,多久,duō jiǔ,how long
+zh,31,word,很久,hěn jiǔ,a long time
+zh,31,word,上个星期,shàng ge xīng qī,last week
+zh,31,dialog,你来这里多久了？,nǐ lái zhè lǐ duō jiǔ le,How long have you been here?
+zh,31,dialog,一个月。我每天学习。,yí gè yuè wǒ měi tiān xué xí,One month. I study every day.
+zh,31,dialog,每天多少分钟？,měi tiān duō shao fēn zhōng,How many minutes a day?
+zh,31,dialog,三十分钟。,sān shí fēn zhōng,Thirty minutes.
+zh,31,sentence,我每天学习,wǒ měi tiān xué xí,I study every day
+zh,31,sentence,等十分钟,děng shí fēn zhōng,Wait ten minutes
+zh,31,sentence,我上个星期来的,wǒ shàng ge xīng qī lái de,I came last week
+zh,31,pattern,我来这里一个月了,wǒ lái zhè lǐ yí gè yuè le,I have been here for one month.
+zh,31,pattern,我来这里很久了,wǒ lái zhè lǐ hěn jiǔ le,I have been here for a long time.
+zh,31,pattern,我来这里两个星期了,wǒ lái zhè lǐ liǎng gè xīng qī le,I have been here for two weeks.
+zh,32,word,丢了,diū le,"to lose, lost"
+zh,32,word,包,bāo,bag
+zh,32,word,护照,hù zhào,passport
+zh,32,word,钥匙,yào shi,key
+zh,32,word,找到,zhǎo dào,to find
+zh,32,word,担心,dān xīn,to worry
+zh,32,dialog,我的包丢了！,wǒ de bāo diū le,I lost my bag!
+zh,32,dialog,别担心。在哪里丢的？,bié dān xīn zài nǎ li diū de,Do not worry. Where did you lose it?
+zh,32,dialog,可能在出租车上。护照在包里。,kě néng zài chū zū chē shàng hù zhào zài bāo lǐ,Maybe in the taxi. My passport is in the bag.
+zh,32,dialog,找到了！在这里。,zhǎo dào le zài zhè lǐ,I found it! It is here.
+zh,32,sentence,我的钥匙丢了,wǒ de yào shi diū le,I lost my key
+zh,32,sentence,我找到你的手机了,wǒ zhǎo dào nǐ de shǒu jī le,I found your phone
+zh,32,sentence,别担心,bié dān xīn,Do not worry
+zh,32,pattern,我找不到包,wǒ zhǎo bú dào bāo,I cannot find my bag.
+zh,32,pattern,我找不到护照,wǒ zhǎo bú dào hù zhào,I cannot find my passport.
+zh,32,pattern,我找不到钥匙,wǒ zhǎo bú dào yào shi,I cannot find my key.
+zh,33,word,山,shān,mountain
+zh,33,word,河,hé,river
+zh,33,word,路,lù,"road, path"
+zh,33,word,爬山,pá shān,"to climb, to hike up"
+zh,33,word,下去,xià qù,to go down
+zh,33,word,小心,xiǎo xīn,to be careful
+zh,33,dialog,山高吗？,shān gāo ma,Is the mountain high?
+zh,33,dialog,很高。路很远，但是很好看。,hěn gāo lù hěn yuǎn dàn shì hěn hǎo kàn,"Yes. It is far, but beautiful."
+zh,33,dialog,今天可以爬山吗？,jīn tiān kě yǐ pá shān ma,Can we climb it today?
+zh,33,dialog,可以，但是下去的时候要小心。,kě yǐ dàn shì xià qù de shí hou yào xiǎo xīn,"Yes, but be careful when you go down."
+zh,33,sentence,河很好看,hé hěn hǎo kàn,The river is very beautiful
+zh,33,sentence,我们明天爬山,wǒ men míng tiān pá shān,Tomorrow we climb the mountain
+zh,33,sentence,下去的时候要小心,xià qù de shí hou yào xiǎo xīn,Be careful when you go down
+zh,33,pattern,山远吗,shān yuǎn ma,Is the mountain far?
+zh,33,pattern,河远吗,hé yuǎn ma,Is the river far?
+zh,33,pattern,酒店远吗,jiǔ diàn yuǎn ma,Is the hotel far?
+zh,34,word,进来,jìn lái,to come in
+zh,34,word,做饭,zuò fàn,to cook
+zh,34,word,饱了,bǎo le,full (after eating)
+zh,34,word,多,duō,more
+zh,34,word,孩子,hái zi,child
+zh,34,word,别客气,bié kè qi,do not be shy
+zh,34,dialog,你好，进来！,nǐ hǎo jìn lái,"Hello, come in!"
+zh,34,dialog,谢谢！你家很好看。,xiè xie nǐ jiā hěn hǎo kàn,Thank you! Your home is beautiful.
+zh,34,dialog,我做饭了。多吃一点！,wǒ zuò fàn le duō chī yì diǎn,I cooked. Eat more!
+zh,34,dialog,很好吃，但是我饱了。,hěn hǎo chī dàn shì wǒ bǎo le,"It is delicious, but I am full."
+zh,34,sentence,我已经饱了,wǒ yǐ jīng bǎo le,I am already full
+zh,34,sentence,你的孩子几岁,nǐ de hái zi jǐ suì,How old is your child?
+zh,34,sentence,别客气多吃一点,bié kè qi duō chī yì diǎn,"Do not be shy, eat more"
+zh,34,pattern,我会做饭,wǒ huì zuò fàn,I can cook rice.
+zh,34,pattern,我会做肉,wǒ huì zuò ròu,I can cook meat.
+zh,34,pattern,我会做青菜,wǒ huì zuò qīng cài,I can cook vegetables.
+zh,35,word,开始,kāi shǐ,to start
+zh,35,word,练习,liàn xí,to practise
+zh,35,word,重要,zhòng yào,important
+zh,35,word,生活,shēng huó,life
+zh,35,word,梦想,mèng xiǎng,dream
+zh,35,word,将来,jiāng lái,the future
+zh,35,dialog,你的梦想是什么？,nǐ de mèng xiǎng shì shén me,What is your dream?
+zh,35,dialog,旅游和学习中文。,lǚ yóu hé xué xí zhōng wén,To travel and to learn this language.
+zh,35,dialog,你什么时候开始？,nǐ shén me shí hou kāi shǐ,When do you start?
+zh,35,dialog,我已经开始了。我每天练习！,wǒ yǐ jīng kāi shǐ le wǒ měi tiān liàn xí,I already started. I practise every day!
+zh,35,sentence,这个对我很重要,zhè ge duì wǒ hěn zhòng yào,This is important to me
+zh,35,sentence,将来我想住在这里,jiāng lái wǒ xiǎng zhù zài zhè lǐ,In the future I want to live here
+zh,35,sentence,我喜欢这里的生活,wǒ xǐ huan zhè lǐ de shēng huó,I like life here
+zh,35,pattern,我想开始学习,wǒ xiǎng kāi shǐ xué xí,I want to start studying.
+zh,35,pattern,我想开始练习,wǒ xiǎng kāi shǐ liàn xí,I want to start practising.
+zh,35,pattern,我想开始工作,wǒ xiǎng kāi shǐ gōng zuò,I want to start working.
+zh,36,word,真的,zhēn de,really
+zh,36,word,当然,dāng rán,of course
+zh,36,word,比如,bǐ rú,for example
+zh,36,word,其实,qí shí,actually
+zh,36,word,对了,duì le,by the way
+zh,36,word,同意,tóng yì,to agree
+zh,36,dialog,你真的喜欢这里吗？,nǐ zhēn de xǐ huan zhè lǐ ma,Do you really like it here?
+zh,36,dialog,当然！其实我想住在这里。,dāng rán qí shí wǒ xiǎng zhù zài zhè lǐ,"Of course! Actually, I want to live here."
+zh,36,dialog,真的吗？为什么？,zhēn de ma wèi shén me,Really? Why?
+zh,36,dialog,比如吃的，山，和朋友。,bǐ rú chī de shān hé péng you,"For example, the food, the mountains and the people."
+zh,36,sentence,对了你叫什么名字,duì le nǐ jiào shén me míng zi,"By the way, what is your name?"
+zh,36,sentence,我不同意,wǒ bù tóng yì,I do not agree
+zh,36,sentence,我当然想回来,wǒ dāng rán xiǎng huí lái,Of course I want to come back
+zh,36,pattern,其实我有点累,qí shí wǒ yǒu diǎn lèi,"Actually, I am a bit tired."
+zh,36,pattern,其实我不吃肉,qí shí wǒ bù chī ròu,"Actually, I do not eat meat."
+zh,36,pattern,其实我不懂,qí shí wǒ bù dǒng,"Actually, I do not understand."
 zh,24,conversation,你好！几个人？,nǐ hǎo jǐ gè rén,Hello! How many people?
 zh,24,reply,两个人,liǎng gè rén,Two people.
 zh,24,conversation,这是菜单。你吃肉吗？,zhè shì cài dān nǐ chī ròu ma,Here is the menu. Do you eat meat?
@@ -762,7 +1106,7 @@ zh,30,reply,我很喜欢这里,wǒ hěn xǐ huan zhè lǐ,I like it here a lot.
 zh,30,conversation,你会回来吗？,nǐ huì huí lái ma,Will you come back?
 zh,30,reply,我希望回来,wǒ xī wàng huí lái,I hope to come back.
 zh,30,conversation,这个礼物给你！,zhè ge lǐ wù gěi nǐ,This gift is for you!
-zh,30,reply,谢谢下次见,xiè xiè xià cì jiàn,Thank you! See you next time.
+zh,30,reply,谢谢下次见,xiè xie xià cì jiàn,Thank you! See you next time.
 zh,24,story,我很累，也很饿。,wǒ hěn lèi yě hěn è,I am tired and hungry.
 zh,24,story,我在找酒店。,wǒ zài zhǎo jiǔ diàn,I am looking for the hotel.
 zh,24,story,酒店有房间，但是厕所坏了！,jiǔ diàn yǒu fáng jiān dàn shì cè suǒ huài le,"The hotel has a room, but the toilet is broken!"
@@ -785,6 +1129,34 @@ zh,30,story,饭很好吃，但是很辣。,fàn hěn hǎo chī dàn shì hěn l�
 zh,30,story,吃饭以后，我忘了手机。,chī fàn yǐ hòu wǒ wàng le shǒu jī,"After eating, I forgot my phone."
 zh,30,story,手机在酒店。,shǒu jī zài jiǔ diàn,The phone was at the hotel.
 zh,30,story,我现在很高兴！,wǒ xiàn zài hěn gāo xìng,I am very happy now!
+zh,36,conversation,你好，进来！,nǐ hǎo jìn lái,"Hello, come in!"
+zh,36,reply,谢谢你家很好看,xiè xie nǐ jiā hěn hǎo kàn,Thank you! Your home is beautiful.
+zh,36,conversation,多吃一点！别客气。,duō chī yì diǎn bié kè qi,Eat more! Do not be shy.
+zh,36,reply,很好吃但是我饱了,hěn hǎo chī dàn shì wǒ bǎo le,"It is delicious, but I am full."
+zh,36,conversation,你来这里多久了？,nǐ lái zhè lǐ duō jiǔ le,How long have you been here?
+zh,36,reply,我来这里两个星期了,wǒ lái zhè lǐ liǎng gè xīng qī le,I have been here for two weeks.
+zh,36,conversation,你喜欢这里吗？,nǐ xǐ huan zhè lǐ ma,Do you like it here?
+zh,36,reply,当然我想回来,dāng rán wǒ xiǎng huí lái,Of course! I want to come back.
+zh,36,conversation,你好！你去爬山吗？,nǐ hǎo nǐ qù pá shān ma,Hello! Are you climbing the mountain?
+zh,36,reply,是远吗,shì yuǎn ma,Yes. Is it far?
+zh,36,conversation,不远。但是下去的时候要小心。,bù yuǎn dàn shì xià qù de shí hou yào xiǎo xīn,Not far. But be careful when you go down.
+zh,36,reply,谢谢多少分钟,xiè xie duō shao fēn zhōng,Thank you. How many minutes?
+zh,36,conversation,四十分钟。你有水吗？,sì shí fēn zhōng nǐ yǒu shuǐ ma,Forty minutes. Do you have water?
+zh,36,reply,我有两瓶水,wǒ yǒu liǎng píng shuǐ,I have two bottles of water.
+zh,36,conversation,好。你中文说得很好！,hǎo nǐ zhōng wén shuō de hěn hǎo,Good. You speak very well!
+zh,36,reply,真的吗我每天练习,zhēn de ma wǒ měi tiān liàn xí,Really? I practise every day.
+zh,36,story,昨天我们去爬山了。,zuó tiān wǒ men qù pá shān le,Yesterday we climbed the mountain.
+zh,36,story,路很远，我很累。,lù hěn yuǎn wǒ hěn lèi,"The road was long, and I was very tired."
+zh,36,story,在酒店，我找不到钥匙。,zài jiǔ diàn wǒ zhǎo bú dào yào shi,"At the hotel, I could not find my key."
+zh,36,story,我朋友说：别担心。,wǒ péng you shuō bié dān xīn,My friend said: do not worry.
+zh,36,story,我们找了三十分钟。,wǒ men zhǎo le sān shí fēn zhōng,We looked for thirty minutes.
+zh,36,story,钥匙在我的包里！,yào shi zài wǒ de bāo lǐ,The key was in my bag!
+zh,36,story,我来这里一个月了。,wǒ lái zhè lǐ yí gè yuè le,I have been here for one month.
+zh,36,story,我每天学习，因为对我很重要。,wǒ měi tiān xué xí yīn wèi duì wǒ hěn zhòng yào,"I study every day, because it is important to me."
+zh,36,story,很难，但是朋友帮我。,hěn nán dàn shì péng you bāng wǒ,"It is difficult, but my friends help me."
+zh,36,story,昨天一个朋友给我做饭了。,zuó tiān yí gè péng you gěi wǒ zuò fàn le,Yesterday a friend cooked for me.
+zh,36,story,我说：我饱了！他说：多吃一点！,wǒ shuō wǒ bǎo le tā shuō duō chī yì diǎn,I said: I am full! He said: eat more!
+zh,36,story,其实，我不想回家。,qí shí wǒ bù xiǎng huí jiā,"Actually, I do not want to go home."
 tl,18,word,naiintindihan,,to understand
 tl,18,word,dahan-dahan,,slowly
 tl,18,word,ulit,,"one more time, again"
@@ -993,6 +1365,102 @@ tl,30,sentence,Sana mabuti ang lagay mo,,I hope you are well
 tl,30,pattern,Sana pumunta ka,,I hope you come.
 tl,30,pattern,Sana hindi malamig bukas,,I hope it is not cold tomorrow.
 tl,30,pattern,Sana hindi mahal,,I hope it is not expensive.
+tl,31,word,araw-araw,,every day
+tl,31,word,minuto,,minute
+tl,31,word,buwan,,month
+tl,31,word,gaano katagal,,how long
+tl,31,word,matagal,,a long time
+tl,31,word,nakaraang linggo,,last week
+tl,31,dialog,Gaano katagal ka na dito?,,How long have you been here?
+tl,31,dialog,Isang buwan. Nag-aaral ako araw-araw.,,One month. I study every day.
+tl,31,dialog,Ilang minuto araw-araw?,,How many minutes a day?
+tl,31,dialog,Tatlumpung minuto.,,Thirty minutes.
+tl,31,sentence,Nag-aaral ako araw-araw,,I study every day
+tl,31,sentence,Maghintay ka ng sampung minuto,,Wait ten minutes
+tl,31,sentence,Dumating ako noong nakaraang linggo,,I came last week
+tl,31,pattern,Isang buwan na ako dito,,I have been here for one month.
+tl,31,pattern,Matagal na ako dito,,I have been here for a long time.
+tl,31,pattern,Dalawang linggo na ako dito,,I have been here for two weeks.
+tl,32,word,nawala,,"to lose, lost"
+tl,32,word,bag,,bag
+tl,32,word,pasaporte,,passport
+tl,32,word,susi,,key
+tl,32,word,mahanap,,to find
+tl,32,word,mag-alala,,to worry
+tl,32,dialog,Nawala ang bag ko!,,I lost my bag!
+tl,32,dialog,Huwag kang mag-alala. Saan nawala?,,Do not worry. Where did you lose it?
+tl,32,dialog,Siguro sa taxi. Nasa bag ang pasaporte ko.,,Maybe in the taxi. My passport is in the bag.
+tl,32,dialog,Nahanap ko na! Nandito.,,I found it! It is here.
+tl,32,sentence,Nawala ang susi ko,,I lost my key
+tl,32,sentence,Nahanap ko ang cellphone mo,,I found your phone
+tl,32,sentence,Huwag kang mag-alala,,Do not worry
+tl,32,pattern,Hindi ko mahanap ang bag ko,,I cannot find my bag.
+tl,32,pattern,Hindi ko mahanap ang pasaporte ko,,I cannot find my passport.
+tl,32,pattern,Hindi ko mahanap ang susi ko,,I cannot find my key.
+tl,33,word,bundok,,mountain
+tl,33,word,ilog,,river
+tl,33,word,daan,,"road, path"
+tl,33,word,umakyat,,"to climb, to hike up"
+tl,33,word,bumaba,,to go down
+tl,33,word,mag-ingat,,to be careful
+tl,33,dialog,Mataas ba ang bundok?,,Is the mountain high?
+tl,33,dialog,"Oo. Malayo, pero maganda.",,"Yes. It is far, but beautiful."
+tl,33,dialog,Pwede ba tayong umakyat ngayon?,,Can we climb it today?
+tl,33,dialog,"Pwede, pero mag-ingat ka sa pagbaba.",,"Yes, but be careful when you go down."
+tl,33,sentence,Sobrang ganda ng ilog,,The river is very beautiful
+tl,33,sentence,Aakyat tayo sa bundok bukas,,Tomorrow we climb the mountain
+tl,33,sentence,Mag-ingat ka sa pagbaba,,Be careful when you go down
+tl,33,pattern,Malayo ba ang bundok,,Is the mountain far?
+tl,33,pattern,Malayo ba ang ilog,,Is the river far?
+tl,33,pattern,Malayo ba ang hotel,,Is the hotel far?
+tl,34,word,pasok,,to come in
+tl,34,word,magluto,,to cook
+tl,34,word,busog,,full (after eating)
+tl,34,word,pa,,more
+tl,34,word,anak,,child
+tl,34,word,huwag kang mahiya,,do not be shy
+tl,34,dialog,"Hello, pasok ka!",,"Hello, come in!"
+tl,34,dialog,Salamat! Ang ganda ng bahay mo.,,Thank you! Your home is beautiful.
+tl,34,dialog,Nagluto ako. Kumain ka pa!,,I cooked. Eat more!
+tl,34,dialog,"Sobrang sarap, pero busog na ako.",,"It is delicious, but I am full."
+tl,34,sentence,Busog na ako,,I am already full
+tl,34,sentence,Ilang taon na ang anak mo,,How old is your child?
+tl,34,sentence,Huwag kang mahiya kumain ka pa,,"Do not be shy, eat more"
+tl,34,pattern,Marunong akong magluto ng kanin,,I can cook rice.
+tl,34,pattern,Marunong akong magluto ng karne,,I can cook meat.
+tl,34,pattern,Marunong akong magluto ng gulay,,I can cook vegetables.
+tl,35,word,magsimula,,to start
+tl,35,word,magsanay,,to practise
+tl,35,word,mahalaga,,important
+tl,35,word,buhay,,life
+tl,35,word,pangarap,,dream
+tl,35,word,hinaharap,,the future
+tl,35,dialog,Ano ang pangarap mo?,,What is your dream?
+tl,35,dialog,Bumiyahe at mag-aral ng Tagalog.,,To travel and to learn this language.
+tl,35,dialog,Kailan ka magsisimula?,,When do you start?
+tl,35,dialog,Nagsimula na ako. Nagsasanay ako araw-araw!,,I already started. I practise every day!
+tl,35,sentence,Mahalaga ito sa akin,,This is important to me
+tl,35,sentence,Sa hinaharap gusto kong tumira dito,,In the future I want to live here
+tl,35,sentence,Gusto ko ang buhay dito,,I like life here
+tl,35,pattern,Gusto kong magsimulang mag-aral,,I want to start studying.
+tl,35,pattern,Gusto kong magsimulang magsanay,,I want to start practising.
+tl,35,pattern,Gusto kong magsimulang magtrabaho,,I want to start working.
+tl,36,word,talaga,,really
+tl,36,word,siyempre,,of course
+tl,36,word,halimbawa,,for example
+tl,36,word,sa totoo lang,,actually
+tl,36,word,nga pala,,by the way
+tl,36,word,sang-ayon,,to agree
+tl,36,dialog,Gusto mo ba talaga dito?,,Do you really like it here?
+tl,36,dialog,"Siyempre! Sa totoo lang, gusto kong tumira dito.",,"Of course! Actually, I want to live here."
+tl,36,dialog,Talaga? Bakit?,,Really? Why?
+tl,36,dialog,"Halimbawa, ang pagkain, ang bundok at ang mga tao.",,"For example, the food, the mountains and the people."
+tl,36,sentence,Nga pala ano ang pangalan mo,,"By the way, what is your name?"
+tl,36,sentence,Hindi ako sang-ayon,,I do not agree
+tl,36,sentence,Siyempre gusto kong bumalik,,Of course I want to come back
+tl,36,pattern,"Sa totoo lang, medyo pagod ako",,"Actually, I am a bit tired."
+tl,36,pattern,"Sa totoo lang, hindi ako kumakain ng karne",,"Actually, I do not eat meat."
+tl,36,pattern,"Sa totoo lang, hindi ko naiintindihan",,"Actually, I do not understand."
 tl,24,conversation,Hello po! Ilang tao?,,Hello! How many people?
 tl,24,reply,Dalawang tao,,Two people.
 tl,24,conversation,Ito ang menu. Kumakain ka ba ng karne?,,Here is the menu. Do you eat meat?
@@ -1047,6 +1515,34 @@ tl,30,story,"Masarap ang pagkain, pero sobrang anghang.",,"The food was deliciou
 tl,30,story,"Pagkatapos kumain, nakalimutan ko ang cellphone ko.",,"After eating, I forgot my phone."
 tl,30,story,Nasa hotel ang cellphone.,,The phone was at the hotel.
 tl,30,story,Sobrang saya ko ngayon!,,I am very happy now!
+tl,36,conversation,"Hello, pasok ka!",,"Hello, come in!"
+tl,36,reply,Salamat ang ganda ng bahay mo,,Thank you! Your home is beautiful.
+tl,36,conversation,Kumain ka pa! Huwag kang mahiya.,,Eat more! Do not be shy.
+tl,36,reply,Sobrang sarap pero busog na ako,,"It is delicious, but I am full."
+tl,36,conversation,Gaano katagal ka na dito?,,How long have you been here?
+tl,36,reply,Dalawang linggo na ako dito,,I have been here for two weeks.
+tl,36,conversation,Gusto mo ba dito?,,Do you like it here?
+tl,36,reply,Siyempre gusto kong bumalik,,Of course! I want to come back.
+tl,36,conversation,Hello! Aakyat ka ba sa bundok?,,Hello! Are you climbing the mountain?
+tl,36,reply,Oo malayo ba,,Yes. Is it far?
+tl,36,conversation,Hindi malayo. Pero mag-ingat ka sa pagbaba.,,Not far. But be careful when you go down.
+tl,36,reply,Salamat ilang minuto,,Thank you. How many minutes?
+tl,36,conversation,Apatnapung minuto. May tubig ka ba?,,Forty minutes. Do you have water?
+tl,36,reply,May dalawang bote ako ng tubig,,I have two bottles of water.
+tl,36,conversation,Mabuti. Ang galing mong magsalita!,,Good. You speak very well!
+tl,36,reply,Talaga nagsasanay ako araw-araw,,Really? I practise every day.
+tl,36,story,Umakyat kami sa bundok kahapon.,,Yesterday we climbed the mountain.
+tl,36,story,"Malayo ang daan, at sobrang pagod ako.",,"The road was long, and I was very tired."
+tl,36,story,"Sa hotel, hindi ko mahanap ang susi ko.",,"At the hotel, I could not find my key."
+tl,36,story,Sabi ng kaibigan ko: huwag kang mag-alala.,,My friend said: do not worry.
+tl,36,story,Naghanap kami ng tatlumpung minuto.,,We looked for thirty minutes.
+tl,36,story,Nasa bag ko ang susi!,,The key was in my bag!
+tl,36,story,Isang buwan na ako dito.,,I have been here for one month.
+tl,36,story,"Nag-aaral ako araw-araw, kasi mahalaga ito sa akin.",,"I study every day, because it is important to me."
+tl,36,story,"Mahirap, pero tinutulungan ako ng mga kaibigan ko.",,"It is difficult, but my friends help me."
+tl,36,story,"Kahapon, nagluto ang isang kaibigan para sa akin.",,Yesterday a friend cooked for me.
+tl,36,story,Sabi ko: busog na ako! Sabi niya: kumain ka pa!,,I said: I am full! He said: eat more!
+tl,36,story,"Sa totoo lang, ayaw kong umuwi.",,"Actually, I do not want to go home."
 ceb,18,word,kasabot,,to understand
 ceb,18,word,hinay-hinay,,slowly
 ceb,18,word,usab,,"one more time, again"
@@ -1255,6 +1751,102 @@ ceb,30,sentence,Hinaot maayo ka,,I hope you are well
 ceb,30,pattern,Hinaot moanhi ka,,I hope you come.
 ceb,30,pattern,Hinaot dili bugnaw ugma,,I hope it is not cold tomorrow.
 ceb,30,pattern,Hinaot dili mahal,,I hope it is not expensive.
+ceb,31,word,kada adlaw,,every day
+ceb,31,word,minuto,,minute
+ceb,31,word,bulan,,month
+ceb,31,word,unsa kadugay,,how long
+ceb,31,word,dugay,,a long time
+ceb,31,word,niaging semana,,last week
+ceb,31,dialog,Unsa na ka kadugay diri?,,How long have you been here?
+ceb,31,dialog,Usa ka bulan. Nagtuon ko kada adlaw.,,One month. I study every day.
+ceb,31,dialog,Pila ka minuto kada adlaw?,,How many minutes a day?
+ceb,31,dialog,Katloan ka minuto.,,Thirty minutes.
+ceb,31,sentence,Nagtuon ko kada adlaw,,I study every day
+ceb,31,sentence,Hulat og napulo ka minuto,,Wait ten minutes
+ceb,31,sentence,Miabot ko niaging semana,,I came last week
+ceb,31,pattern,Usa ka bulan na ko diri,,I have been here for one month.
+ceb,31,pattern,Dugay na ko diri,,I have been here for a long time.
+ceb,31,pattern,Duha ka semana na ko diri,,I have been here for two weeks.
+ceb,32,word,nawala,,"to lose, lost"
+ceb,32,word,bag,,bag
+ceb,32,word,pasaporte,,passport
+ceb,32,word,yawe,,key
+ceb,32,word,nakit-an,,to find
+ceb,32,word,mabalaka,,to worry
+ceb,32,dialog,Nawala akong bag!,,I lost my bag!
+ceb,32,dialog,Ayaw kabalaka. Asa nawala?,,Do not worry. Where did you lose it?
+ceb,32,dialog,Basin sa taxi. Naa sa bag akong pasaporte.,,Maybe in the taxi. My passport is in the bag.
+ceb,32,dialog,Nakit-an na nako! Naa diri.,,I found it! It is here.
+ceb,32,sentence,Nawala akong yawe,,I lost my key
+ceb,32,sentence,Nakit-an nako ang imong cellphone,,I found your phone
+ceb,32,sentence,Ayaw kabalaka,,Do not worry
+ceb,32,pattern,Dili nako makita ang akong bag,,I cannot find my bag.
+ceb,32,pattern,Dili nako makita ang akong pasaporte,,I cannot find my passport.
+ceb,32,pattern,Dili nako makita ang akong yawe,,I cannot find my key.
+ceb,33,word,bukid,,mountain
+ceb,33,word,suba,,river
+ceb,33,word,dalan,,"road, path"
+ceb,33,word,mosaka,,"to climb, to hike up"
+ceb,33,word,monaog,,to go down
+ceb,33,word,pag-amping,,to be careful
+ceb,33,dialog,Taas ba ang bukid?,,Is the mountain high?
+ceb,33,dialog,"Oo. Layo, pero nindot.",,"Yes. It is far, but beautiful."
+ceb,33,dialog,Pwede ta mosaka karon?,,Can we climb it today?
+ceb,33,dialog,"Pwede, pero pag-amping kung monaog ka.",,"Yes, but be careful when you go down."
+ceb,33,sentence,Nindot kaayo ang suba,,The river is very beautiful
+ceb,33,sentence,Mosaka ta sa bukid ugma,,Tomorrow we climb the mountain
+ceb,33,sentence,Pag-amping kung monaog ka,,Be careful when you go down
+ceb,33,pattern,Layo ba ang bukid,,Is the mountain far?
+ceb,33,pattern,Layo ba ang suba,,Is the river far?
+ceb,33,pattern,Layo ba ang hotel,,Is the hotel far?
+ceb,34,word,sulod,,to come in
+ceb,34,word,magluto,,to cook
+ceb,34,word,busog,,full (after eating)
+ceb,34,word,pa,,more
+ceb,34,word,anak,,child
+ceb,34,word,ayaw kaulaw,,do not be shy
+ceb,34,dialog,"Hello, sulod!",,"Hello, come in!"
+ceb,34,dialog,Salamat! Nindot ang imong balay.,,Thank you! Your home is beautiful.
+ceb,34,dialog,Nagluto ko. Kaon pa!,,I cooked. Eat more!
+ceb,34,dialog,"Lami kaayo, pero busog na ko.",,"It is delicious, but I am full."
+ceb,34,sentence,Busog na ko,,I am already full
+ceb,34,sentence,Pila na ang edad sa imong anak,,How old is your child?
+ceb,34,sentence,Ayaw kaulaw kaon pa,,"Do not be shy, eat more"
+ceb,34,pattern,Kahibalo ko magluto og kan-on,,I can cook rice.
+ceb,34,pattern,Kahibalo ko magluto og karne,,I can cook meat.
+ceb,34,pattern,Kahibalo ko magluto og utan,,I can cook vegetables.
+ceb,35,word,magsugod,,to start
+ceb,35,word,magpraktis,,to practise
+ceb,35,word,importante,,important
+ceb,35,word,kinabuhi,,life
+ceb,35,word,damgo,,dream
+ceb,35,word,umaabot,,the future
+ceb,35,dialog,Unsa imong damgo?,,What is your dream?
+ceb,35,dialog,Mobiyahe ug magtuon og Bisaya.,,To travel and to learn this language.
+ceb,35,dialog,Kanus-a ka magsugod?,,When do you start?
+ceb,35,dialog,Nagsugod na ko. Nagpraktis ko kada adlaw!,,I already started. I practise every day!
+ceb,35,sentence,Importante kini para nako,,This is important to me
+ceb,35,sentence,Sa umaabot gusto ko mopuyo diri,,In the future I want to live here
+ceb,35,sentence,Ganahan ko sa kinabuhi diri,,I like life here
+ceb,35,pattern,Gusto ko magsugod og tuon,,I want to start studying.
+ceb,35,pattern,Gusto ko magsugod og praktis,,I want to start practising.
+ceb,35,pattern,Gusto ko magsugod og trabaho,,I want to start working.
+ceb,36,word,tinuod,,really
+ceb,36,word,siyempre,,of course
+ceb,36,word,pananglitan,,for example
+ceb,36,word,sa tinuod lang,,actually
+ceb,36,word,diay,,by the way
+ceb,36,word,mouyon,,to agree
+ceb,36,dialog,"Tinuod, ganahan ka diri?",,Do you really like it here?
+ceb,36,dialog,"Siyempre! Sa tinuod lang, gusto ko mopuyo diri.",,"Of course! Actually, I want to live here."
+ceb,36,dialog,Tinuod? Ngano?,,Really? Why?
+ceb,36,dialog,"Pananglitan, ang pagkaon, ang bukid ug ang mga tawo.",,"For example, the food, the mountains and the people."
+ceb,36,sentence,Unsa diay imong ngalan,,"By the way, what is your name?"
+ceb,36,sentence,Dili ko mouyon,,I do not agree
+ceb,36,sentence,Siyempre gusto ko mobalik,,Of course I want to come back
+ceb,36,pattern,"Sa tinuod lang, medyo kapoy ko",,"Actually, I am a bit tired."
+ceb,36,pattern,"Sa tinuod lang, dili ko mokaon og karne",,"Actually, I do not eat meat."
+ceb,36,pattern,"Sa tinuod lang, dili ko kasabot",,"Actually, I do not understand."
 ceb,24,conversation,Hello! Pila ka tawo?,,Hello! How many people?
 ceb,24,reply,Duha ka tawo,,Two people.
 ceb,24,conversation,Kini ang menu. Mokaon ka og karne?,,Here is the menu. Do you eat meat?
@@ -1309,3 +1901,31 @@ ceb,30,story,"Lami ang pagkaon, pero halang kaayo.",,"The food was delicious, bu
 ceb,30,story,"Pagkahuman og kaon, nakalimot ko sa akong cellphone.",,"After eating, I forgot my phone."
 ceb,30,story,Naa sa hotel ang cellphone.,,The phone was at the hotel.
 ceb,30,story,Malipayon kaayo ko karon!,,I am very happy now!
+ceb,36,conversation,"Hello, sulod!",,"Hello, come in!"
+ceb,36,reply,Salamat nindot ang imong balay,,Thank you! Your home is beautiful.
+ceb,36,conversation,Kaon pa! Ayaw kaulaw.,,Eat more! Do not be shy.
+ceb,36,reply,Lami kaayo pero busog na ko,,"It is delicious, but I am full."
+ceb,36,conversation,Unsa na ka kadugay diri?,,How long have you been here?
+ceb,36,reply,Duha ka semana na ko diri,,I have been here for two weeks.
+ceb,36,conversation,Ganahan ka diri?,,Do you like it here?
+ceb,36,reply,Siyempre gusto ko mobalik,,Of course! I want to come back.
+ceb,36,conversation,Hello! Mosaka ka sa bukid?,,Hello! Are you climbing the mountain?
+ceb,36,reply,Oo layo ba,,Yes. Is it far?
+ceb,36,conversation,Dili layo. Pero pag-amping kung monaog ka.,,Not far. But be careful when you go down.
+ceb,36,reply,Salamat pila ka minuto,,Thank you. How many minutes?
+ceb,36,conversation,Kwarenta minutos. Naa kay tubig?,,Forty minutes. Do you have water?
+ceb,36,reply,Naa koy duha ka botelya nga tubig,,I have two bottles of water.
+ceb,36,conversation,Maayo. Maayo kaayo ka mosulti!,,Good. You speak very well!
+ceb,36,reply,Tinuod nagpraktis ko kada adlaw,,Really? I practise every day.
+ceb,36,story,Misaka mi sa bukid gahapon.,,Yesterday we climbed the mountain.
+ceb,36,story,"Layo ang dalan, ug kapoy kaayo ko.",,"The road was long, and I was very tired."
+ceb,36,story,"Sa hotel, dili nako makita ang akong yawe.",,"At the hotel, I could not find my key."
+ceb,36,story,Ingon sa akong higala: ayaw kabalaka.,,My friend said: do not worry.
+ceb,36,story,Nangita mi og katloan ka minuto.,,We looked for thirty minutes.
+ceb,36,story,Naa sa akong bag ang yawe!,,The key was in my bag!
+ceb,36,story,Usa ka bulan na ko diri.,,I have been here for one month.
+ceb,36,story,"Nagtuon ko kada adlaw, kay importante kini para nako.",,"I study every day, because it is important to me."
+ceb,36,story,"Lisod, pero gitabangan ko sa akong mga higala.",,"It is difficult, but my friends help me."
+ceb,36,story,"Gahapon, nagluto ang usa ka higala para nako.",,Yesterday a friend cooked for me.
+ceb,36,story,Ingon ko: busog na ko! Ingon siya: kaon pa!,,I said: I am full! He said: eat more!
+ceb,36,story,"Sa tinuod lang, dili ko gusto mouli.",,"Actually, I do not want to go home."

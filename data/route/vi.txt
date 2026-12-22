@@ -89,6 +89,48 @@ w lần sau|Lần (time) + sau (next). / quay lại|Quay (turn) + lại (back). 
 d Ngày mai tôi về nhà. / Tôi hơi buồn. / Tôi hy vọng sẽ quay lại. / Đi cẩn thận nhé! Đây là quà cho bạn.
 b Hẹn+gặp+lần sau / Đây+là+quà+cho+bạn / Hy vọng+bạn+khỏe
 p Hy vọng+{}|bạn đến / ngày mai không lạnh / không đắt
+31 Lạng Sơn|Lạng Sơn
+k Busy markets a few kilometres from China / Roast duck with leaves of the mắc mật tree
+t Time + rồi tells how long: một tháng rồi, for a month now. Lâu rồi, it has been long.
+w mỗi ngày|Mỗi is every, each. / phút|Năm phút nữa: five more minutes. / tháng|Tháng một is January: month one. / bao lâu|Bao (how much) + lâu (long). / lâu|Lâu quá! It takes so long! / tuần trước|Trước is before. Tuần sau is next week.
+d Bạn ở đây bao lâu rồi? / Một tháng. Tôi học mỗi ngày. / Mỗi ngày bao nhiêu phút? / Ba mươi phút.
+b Tôi+học+mỗi ngày / Chờ+mười+phút / Tôi+đến+tuần trước
+p Tôi+ở+đây+{}+rồi|một tháng / lâu / hai tuần
+32 Vinh|Vinh
+k The gateway to Kim Liên, home village of Hồ Chí Minh / Eel soup with turmeric for breakfast
+t Đừng + verb means do not: đừng lo, do not worry. Bị mất means lost, with bad luck.
+w mất|Also used for time: mất mười phút, it takes ten minutes. / túi|Rising tone. Also a pocket. / hộ chiếu|Hotels ask for it at check-in. / chìa khóa|Khóa alone is a lock, or to lock. / tìm thấy|Tìm (look for) + thấy (see): found. / lo|Flat tone. Đừng lo! Do not worry!
+d Tôi bị mất túi! / Đừng lo. Bạn mất ở đâu? / Có lẽ trong taxi. Hộ chiếu ở trong túi. / Tôi tìm thấy rồi! Ở đây.
+b Tôi+bị+mất+chìa khóa / Tôi+tìm thấy+điện thoại+của+bạn / Đừng+lo
+p Tôi+không+tìm thấy+{}|túi / hộ chiếu / chìa khóa
+33 Tam Đảo|Tam Đảo
+k A misty hill town from French times, with a stone church / Chayote shoots fried with garlic
+t Có … không? works with adjectives too: Núi có cao không? Is the mountain high?
+w núi|Rising tone. Leo núi is to climb a mountain. / sông|Sông Hồng, the Red River, runs through Hà Nội. / đường|Road, and also sugar. The context tells you. / leo|Flat tone. Easy to remember: L-E-O. / xuống|Lên is up, xuống is down. / cẩn thận|You know it from đi cẩn thận.
+d Núi có cao không? / Cao. Xa, nhưng đẹp. / Hôm nay chúng ta leo được không? / Được, nhưng cẩn thận khi xuống.
+b Sông+này+rất+đẹp / Ngày mai+chúng ta+leo+núi / Cẩn thận+khi+xuống
+p {}+có+xa+không|Núi / Sông / Khách sạn
+34 Mộc Châu|Mộc Châu
+k Green tea hills and white plum blossom in January / Fresh milk from the highland farms
+t đi at the end of a verb invites: ăn đi! Go on, eat! It is warm, not rude.
+w vào|Mời vào is please come in. / nấu ăn|Nấu (cook) + ăn (eat). / no|Flat tone. No rồi! I am full! Nothing to do with English "no". / thêm|Ăn thêm đi! Eat some more! / con|Your child. Children also call themselves con. / đừng ngại|Đừng (do not) + ngại (shy).
+d Xin chào, vào đi! / Cảm ơn! Nhà bạn đẹp quá. / Tôi nấu ăn rồi. Ăn thêm đi! / Ngon lắm, nhưng tôi no rồi.
+b Tôi+no+rồi / Con+bạn+mấy+tuổi / Đừng ngại+ăn+thêm+đi
+p Tôi+biết+nấu+{}|cơm / thịt / rau
+35 Cà Mau|Cà Mau
+k The southern tip of the Vietnamese mainland / Mangrove forests and mud crabs
+t Quan trọng với tôi: important to me. Với is with, and here it means to or for.
+w bắt đầu|Bắt đầu nhé? Shall we start? / luyện tập|Thể dục, luyện tập: words of the gym too. / quan trọng|Không quan trọng: it does not matter. / cuộc sống|Sống is to live. Cuộc makes it a thing. / ước mơ|Ước is to wish, mơ is to dream. / tương lai|Trong tương lai: in the future.
+d Ước mơ của bạn là gì? / Đi du lịch và học tiếng Việt. / Khi nào bạn bắt đầu? / Tôi bắt đầu rồi. Tôi luyện tập mỗi ngày!
+b Cái này+quan trọng+với+tôi / Trong+tương lai+tôi+muốn+sống+ở+đây / Tôi+thích+cuộc sống+ở+đây
+p Tôi+muốn+bắt đầu+{}|học / luyện tập / làm việc
+36 Bạc Liêu|Bạc Liêu
+k The home of a famous southern song, Dạ cổ hoài lang / Rows of wind turbines standing in the sea
+t Small words like thật ra and ví dụ buy you time to think, and they make you sound natural.
+w thật|Thật không? Really? The easiest way to keep someone talking. / tất nhiên|People also say đương nhiên. / ví dụ|Often written VD. / thật ra|Built on thật, true. / nhân tiện|Opens a new topic. / đồng ý|Đồng (same) + ý (idea).
+d Bạn thật sự thích ở đây à? / Tất nhiên! Thật ra tôi muốn sống ở đây. / Thật không? Tại sao? / Ví dụ, món ăn, núi và con người.
+b Nhân tiện+bạn+tên+là+gì / Tôi+không+đồng ý / Tất nhiên+tôi+muốn+quay lại
+p Thật ra+tôi+{}|hơi mệt / không ăn thịt / không hiểu
 = conv
 Xin chào! Mấy người?~Hai+người
 Đây là thực đơn. Bạn ăn thịt không?~Tôi+không+ăn+thịt
@@ -135,3 +177,27 @@ Cơm ngon, nhưng rất cay.
 Sau khi ăn, tôi quên điện thoại.
 Điện thoại ở khách sạn.
 Bây giờ tôi rất vui!
+= conv
+Xin chào, vào đi!~Cảm ơn+nhà+bạn+đẹp+quá
+Ăn thêm đi! Đừng ngại.~Ngon+lắm+nhưng+tôi+no+rồi
+Bạn ở đây bao lâu rồi?~Tôi+ở+đây+hai+tuần+rồi
+Bạn có thích ở đây không?~Tất nhiên+tôi+muốn+quay lại
+= conv
+Xin chào! Bạn đi leo núi à?~Vâng+có+xa+không
+Không xa. Nhưng cẩn thận khi xuống.~Cảm ơn+bao nhiêu+phút
+Bốn mươi phút. Bạn có nước không?~Tôi+có+hai+chai+nước
+Tốt. Bạn nói giỏi lắm!~Thật+không+tôi+luyện tập+mỗi ngày
+= story
+Hôm qua chúng tôi leo núi.
+Đường xa, và tôi rất mệt.
+Ở khách sạn, tôi không tìm thấy chìa khóa.
+Bạn tôi nói: đừng lo.
+Chúng tôi tìm ba mươi phút.
+Chìa khóa ở trong túi của tôi!
+= story
+Tôi ở đây một tháng rồi.
+Tôi học mỗi ngày, vì nó quan trọng với tôi.
+Khó, nhưng bạn bè giúp tôi.
+Hôm qua một người bạn nấu ăn cho tôi.
+Tôi nói: tôi no rồi! Anh ấy nói: ăn thêm đi!
+Thật ra, tôi không muốn về nhà.

@@ -62,49 +62,29 @@ function cebBig(n) {
 }
 const BIG = { id: idBig, vi: viBig, zh: zhBig, tl: tlBig, ceb: cebBig };
 
-// ---- my cards: starred phrases and your own, practised with the same 1/3/7/16/35 day gaps ----
+// ---- saved lines: starred phrases and your own; they come back in the daily review ----
 const cardsOf = () => ((P.cards = P.cards || {})[lang] = P.cards[lang] || []);
 const isSaved = w => cardsOf().some(c => c.w === w);
 function toggleCard(r) {
   const L = cardsOf(), i = L.findIndex(c => c.w === r.w);
-  if (i >= 0) L.splice(i, 1); else L.push({ w: r.w, en: r.en, py: r.py || '', b: 0, d: today() });
+  if (i >= 0) L.splice(i, 1); else L.push({ w: r.w, en: r.en, py: r.py || '', b: 0, d: today() + 1 });
   save();
 }
 function addCard() {
   const w = $('#cw').value.trim(), en = $('#ce').value.trim(), py = $('#cp') ? $('#cp').value.trim() : '';
   if (!w || !en) return;
-  if (!isSaved(w)) { cardsOf().push({ w, en, py, b: 0, d: today() }); save(); }
+  if (!isSaved(w)) { cardsOf().push({ w, en, py, b: 0, d: today() + 1 }); save(); }
   fillTr();
 }
 function myCardsHtml() {
-  const L = cardsOf(), due = L.filter(c => (c.d || 0) <= today()).length;
-  return `<p class="say">Cards for ${esc(X.short)}. Tap the star on any line to save it, or add your own, like your hotel address.</p>
-    <div class="row"><button class="btn primary" data-act="cards" ${due ? '' : 'disabled'}>${due ? 'Practise ' + due + ' due' : L.length ? 'Nothing due today' : 'No cards yet'}</button></div>
+  const L = cardsOf();
+  return `<p class="say">${L.length ? 'These lines come back in your daily Review.' : 'Nothing saved yet.'} Tap ☆ on any line to save it, or add your own, like your hotel address.</p>
     ${L.map(c => trRow({ w: c.w, en: c.en, py: c.py })).join('')}
     <details class="card"><summary><b>Add your own card</b></summary>
       <input class="pin wide${X.han ? ' han' : ''}" id="cw" placeholder="In ${esc(X.short)}: your hotel address, an allergy, a name" autocomplete="off">
       ${X.han ? '<input class="pin wide" id="cp" placeholder="Pinyin, one syllable per character (optional)" autocomplete="off">' : ''}
       <input class="pin wide" id="ce" placeholder="In English" autocomplete="off"><div class="row"><button class="btn primary" id="cadd">Save card</button></div></details>`;
 }
-function practiceCards() {
-  const q = shuffle(cardsOf().filter(c => (c.d || 0) <= today())).slice(0, 20), again = new Set();
-  view = 'mycards'; document.body.classList.add('focus'); clearInterval(timer); fb.hidden = true;
-  let i = 0;
-  const rate = ok => { const g = grade(q[i], ok, today()); q[i].b = g.b; q[i].d = g.d; save(); if (!ok && !again.has(q[i])) { again.add(q[i]); q.push(q[i]); } i++; next(); };
-  const next = () => {
-    if (i >= q.length) { app.innerHTML = `<div class="stack"><h1>Done</h1><p>${again.size ? 'Missed cards come back tomorrow.' : 'All remembered.'}</p><button class="btn primary" data-mode="translate">Done</button></div>`; return; }
-    const c = q[i];
-    app.innerHTML = `<div class="top"><button class="btn quiet" data-mode="translate">Leave</button><div class="progress"><i style="width:${100 * i / q.length}%"></i></div></div>
-      <div class="card"><p class="muted">How do you say it in ${esc(X.short)}?</p><p class="bigw" style="font-family:var(--body)">${esc(c.en)}</p><div id="ans"></div><div class="row" id="rb"><button class="btn primary" id="rv">Show answer</button></div></div>`;
-    $('#rv').onclick = () => {
-      $('#ans').innerHTML = txt(c.w, c.py) + ` <button class="btn quiet" data-say="${esc(c.w)}">Listen</button>`; say(c.w);
-      $('#rb').innerHTML = '<button class="btn primary" id="gi">Got it</button><button class="btn" id="ag">Again</button>';
-      $('#gi').onclick = () => rate(true); $('#ag').onclick = () => rate(false);
-    };
-  };
-  next();
-}
-
 // ---- show card: listen, record yourself, and let the other person answer by tapping ----
 const REPLY = [ // [English, id, vi, zh, pinyin, tl, ceb]; written by Claude, like the phrasebook: worth a native check
  ['Yes','Ya','Vâng','是的','shì de','Oo','Oo'],
@@ -186,8 +166,9 @@ async function tripCheck() {
 
 // ---- backup ----
 let PENDING = null;
+const backupName = () => 'leolingo-backup-' + new Date().toISOString().slice(0, 10) + '.json';
 const backupHtml = () => `<h2>Your progress</h2>
-  <p class="say">Progress and saved cards live on this phone only. Save a copy now and then, or use it to move between the app copy and the offline copy.</p>
+  <p class="say">${window.claude && claude.use ? 'Progress follows your Claude account when you are signed in.' : 'Progress lives on this phone only.'} Save a copy now and then, or use one to move your progress between the website and the Claude copy.</p>
   <div class="row"><button class="btn" data-act="export">Save backup</button><label class="btn quiet" for="imp">Restore backup</label><input id="imp" type="file" accept="application/json,.json" hidden></div><p class="say" id="bmsg"></p>`;
 document.addEventListener('change', e => {
   if (e.target.id !== 'imp' || !e.target.files[0]) return;
@@ -198,10 +179,14 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => {
   const act = (e.target.closest('[data-act]') || {}).dataset;
-  if (act && act.act === 'cards') return practiceCards();
+  if (act && act.act === 'export' && window.claude && claude.use) { // the Claude copy blocks plain downloads: use its own save
+    claude.use('downloads').then(d => { if (!d) throw 0; return d.save({ filename: backupName(), data: JSON.stringify(P) }); })
+      .then(() => { $('#bmsg').textContent = 'Backup saved.'; }).catch(e => { $('#bmsg').textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not possible in this view. Open Leolingo in the browser and try again.'; });
+    return;
+  }
   if (act && act.act === 'export') {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P)], { type: 'application/json' }));
-    a.download = 'leolingo-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    a.download = backupName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('#bmsg').textContent = 'Backup saved to your downloads.'; return;
   }
   if (act && act.act === 'doimport' && PENDING) { P = merge(PENDING); PENDING = null; setLang(P.lang); save(); return render(); }

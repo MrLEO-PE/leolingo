@@ -89,6 +89,48 @@ w sa susunod|Short for sa susunod na pagkakataon, next chance. / bumalik|Balik k
 d Uuwi ako bukas. / Medyo malungkot ako. / Sana makabalik ako. / Ingat sa biyahe! Para sa iyo ang pasalubong na ito.
 b Kita+tayo+sa susunod / Para sa iyo+ang+pasalubong+na ito / Sana+mabuti+ang+lagay+mo
 p Sana+{}|pumunta ka / hindi malamig bukas / hindi mahal
+31 Tarlac|Tarlac
+k Treks to the crater lake of Mount Pinatubo / A giant statue of Christ at the Monasterio de Tarlac
+t Time + na tells how long: Isang buwan na ako dito, I have been here for a month.
+w araw-araw|Araw is day. Doubled: every day. / minuto|From Spanish. Sandali lang is just a moment. / buwan|Also the moon. / gaano katagal|Gaano (how much) + katagal (long). / matagal|Ang tagal! It takes so long! / nakaraang linggo|Nakaraan is past.
+d Gaano katagal ka na dito? / Isang buwan. Nag-aaral ako araw-araw. / Ilang minuto araw-araw? / Tatlumpung minuto.
+b Nag-aaral+ako+araw-araw / Maghintay+ka+ng+sampung+minuto / Dumating+ako+noong+nakaraang linggo
+p {}+na+ako+dito|Isang buwan / Matagal / Dalawang linggo
+32 Olongapo|Olongapo
+k Jeepneys painted in one colour for each route / Beaches and pine coves a short boat ride away
+t Huwag + verb means do not: Huwag kang mag-alala, do not worry. Kang is ka with a link.
+w nawala|From wala, nothing there: it became gone. / bag|Same as in English. / pasaporte|From Spanish. / susi|Nasaan ang susi ko? Where is my key? / mahanap|Naghahanap is looking for, nahanap is found. / mag-alala|Huwag kang mag-alala: do not worry.
+d Nawala ang bag ko! / Huwag kang mag-alala. Saan nawala? / Siguro sa taxi. Nasa bag ang pasaporte ko. / Nahanap ko na! Nandito.
+b Nawala+ang+susi+ko / Nahanap+ko+ang+cellphone+mo / Huwag+kang+mag-alala
+p Hindi+ko+mahanap+ang+{}+ko|bag / pasaporte / susi
+33 Mount Pulag|Bundok Pulag
+k The highest mountain in Luzon, above a sea of clouds / Grassland of dwarf bamboo at the top
+t Malayo ba …? Put ba after the first word and any sentence becomes a question.
+w bundok|English borrowed it: the boondocks. / ilog|Taga-ilog, people of the river, gave Tagalog its name. / daan|Also means to pass by, and hundred. / umakyat|From akyat. Also used for stairs. / bumaba|From baba. On a jeepney: Baba po! / mag-ingat|You know ingat, take care.
+d Mataas ba ang bundok? / Oo. Malayo, pero maganda. / Pwede ba tayong umakyat ngayon? / Pwede, pero mag-ingat ka sa pagbaba.
+b Sobrang+ganda+ng+ilog / Aakyat+tayo+sa+bundok+bukas / Mag-ingat+ka+sa+pagbaba
+p Malayo+ba+ang+{}|bundok / ilog / hotel
+34 Buscalan|Buscalan, Kalinga
+k Whang-Od, who tattoos with a thorn and a bamboo stick / Rice terraces and mountain coffee
+t Kain tayo! Let us eat! People say it to anyone who walks in. A smile and "Salamat, busog pa ako" is a fine answer.
+w pasok|Pasok po! Please come in! / magluto|From luto. Lutong bahay is home cooking. / busog|Busog na ako: I am full. / pa|More, still: Kain pa! Eat more! / anak|Your child, at any age. / huwag kang mahiya|Hiya, shyness, is a big word in this culture.
+d Hello, pasok ka! / Salamat! Ang ganda ng bahay mo. / Nagluto ako. Kumain ka pa! / Sobrang sarap, pero busog na ako.
+b Busog+na+ako / Ilang+taon+na+ang+anak+mo / Huwag kang mahiya+kumain+ka+pa
+p Marunong+akong+magluto+ng+{}|kanin / karne / gulay
+35 Laoag|Laoag
+k The sand dunes of La Paz, crossed by 4x4 / A bell tower that sinks a little every year
+t Mahalaga ito sa akin: this is important to me. Sa akin is to me, sa iyo is to you.
+w magsimula|Simulan na natin! Let us start! / magsanay|Also to train, in sport. / mahalaga|From halaga, value. / buhay|Life, and also alive. / pangarap|A dream you work for. The one at night is panaginip. / hinaharap|From harap, front: what is in front.
+d Ano ang pangarap mo? / Bumiyahe at mag-aral ng Tagalog. / Kailan ka magsisimula? / Nagsimula na ako. Nagsasanay ako araw-araw!
+b Mahalaga+ito+sa+akin / Sa+hinaharap+gusto+kong+tumira+dito / Gusto+ko+ang+buhay+dito
+p Gusto+kong+magsimulang+{}|mag-aral / magsanay / magtrabaho
+36 Pagudpud|Pagudpud
+k White sand at the northern end of Luzon / Tall windmills along the beach at Bangui
+t Small words like sa totoo lang and halimbawa buy you time to think, and they make you sound natural.
+w talaga|Talaga? Really? The easiest way to keep someone talking. / siyempre|From Spanish siempre (always), but here it means of course. / halimbawa|Also an example in a schoolbook. / sa totoo lang|Totoo is true. / nga pala|Opens a new topic you just remembered. / sang-ayon|Sang-ayon ako: I agree.
+d Gusto mo ba talaga dito? / Siyempre! Sa totoo lang, gusto kong tumira dito. / Talaga? Bakit? / Halimbawa, ang pagkain, ang bundok at ang mga tao.
+b Nga pala+ano+ang+pangalan+mo / Hindi+ako+sang-ayon / Siyempre+gusto+kong+bumalik
+p Sa totoo lang,+{}|medyo pagod ako / hindi ako kumakain ng karne / hindi ko naiintindihan
 = conv
 Hello po! Ilang tao?~Dalawang+tao
 Ito ang menu. Kumakain ka ba ng karne?~Hindi+ako+kumakain+ng+karne
@@ -135,3 +177,27 @@ Masarap ang pagkain, pero sobrang anghang.
 Pagkatapos kumain, nakalimutan ko ang cellphone ko.
 Nasa hotel ang cellphone.
 Sobrang saya ko ngayon!
+= conv
+Hello, pasok ka!~Salamat+ang+ganda+ng+bahay+mo
+Kumain ka pa! Huwag kang mahiya.~Sobrang+sarap+pero+busog+na+ako
+Gaano katagal ka na dito?~Dalawang+linggo+na+ako+dito
+Gusto mo ba dito?~Siyempre+gusto+kong+bumalik
+= conv
+Hello! Aakyat ka ba sa bundok?~Oo+malayo+ba
+Hindi malayo. Pero mag-ingat ka sa pagbaba.~Salamat+ilang+minuto
+Apatnapung minuto. May tubig ka ba?~May+dalawang+bote+ako+ng+tubig
+Mabuti. Ang galing mong magsalita!~Talaga+nagsasanay+ako+araw-araw
+= story
+Umakyat kami sa bundok kahapon.
+Malayo ang daan, at sobrang pagod ako.
+Sa hotel, hindi ko mahanap ang susi ko.
+Sabi ng kaibigan ko: huwag kang mag-alala.
+Naghanap kami ng tatlumpung minuto.
+Nasa bag ko ang susi!
+= story
+Isang buwan na ako dito.
+Nag-aaral ako araw-araw, kasi mahalaga ito sa akin.
+Mahirap, pero tinutulungan ako ng mga kaibigan ko.
+Kahapon, nagluto ang isang kaibigan para sa akin.
+Sabi ko: busog na ako! Sabi niya: kumain ka pa!
+Sa totoo lang, ayaw kong umuwi.

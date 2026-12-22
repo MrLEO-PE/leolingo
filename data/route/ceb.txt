@@ -89,6 +89,48 @@ w sa sunod|Sunod is next. / mobalik|From balik. Balik ha! Come back, OK? / pasal
 d Mouli ko ugma. / Medyo guol ko. / Hinaot makabalik ko. / Amping sa biyahe! Para nimo kini nga pasalubong.
 b Magkita+ta+sa sunod / Para+nimo+kini nga+pasalubong / Hinaot+maayo+ka
 p Hinaot+{}|moanhi ka / dili bugnaw ugma / dili mahal
+31 Toledo|Toledo
+k The ferry across the strait to Negros / An old copper mining town on the west coast of Cebu
+t Time + na tells how long: Usa ka bulan na ko diri, I have been here for a month.
+w kada adlaw|Kada is every, from Spanish cada. / minuto|From Spanish. Kadiyot lang is just a moment. / bulan|Also the moon. / unsa kadugay|Unsa (what) + kadugay (length of time). / dugay|Dugay kaayo! It takes so long! / niaging semana|Niagi is passed.
+d Unsa na ka kadugay diri? / Usa ka bulan. Nagtuon ko kada adlaw. / Pila ka minuto kada adlaw? / Katloan ka minuto.
+b Nagtuon+ko+kada adlaw / Hulat+og+napulo+ka+minuto / Miabot+ko+niaging semana
+p {}+na+ko+diri|Usa ka bulan / Dugay / Duha ka semana
+32 Bogo|Bogo
+k Pintos, sweet corn steamed in its own leaves / Capitancillo, a tiny island with an old lighthouse
+t Ayaw + verb means do not: Ayaw kabalaka, do not worry.
+w nawala|From wala, nothing there: it became gone. / bag|Same as in English. / pasaporte|From Spanish. / yawe|From Spanish llave. / nakit-an|Built on kita, to see. / mabalaka|Ayaw kabalaka: do not worry.
+d Nawala akong bag! / Ayaw kabalaka. Asa nawala? / Basin sa taxi. Naa sa bag akong pasaporte. / Nakit-an na nako! Naa diri.
+b Nawala+akong+yawe / Nakit-an+nako+ang+imong+cellphone / Ayaw+kabalaka
+p Dili+nako+makita+ang+akong+{}|bag / pasaporte / yawe
+33 Mount Apo|Bukid Apo
+k The highest mountain in the Philippines / Its forests are home to the Philippine eagle
+t Layo ba …? Put ba after the first word and any sentence becomes a question.
+w bukid|In Tagalog bukid is a farm field. In Bisaya it is a mountain. / suba|Maligo sa suba: to swim in the river. / dalan|Also a street in town. / mosaka|From saka. Also used for stairs. / monaog|From naog. On a jeepney: Manaog ko! I get off! / pag-amping|You know amping, take care.
+d Taas ba ang bukid? / Oo. Layo, pero nindot. / Pwede ta mosaka karon? / Pwede, pero pag-amping kung monaog ka.
+b Nindot+kaayo+ang+suba / Mosaka+ta+sa+bukid+ugma / Pag-amping+kung+monaog+ka
+p Layo+ba+ang+{}|bukid / suba / hotel
+34 Loboc|Loboc
+k Lunch on a boat along the green Loboc River / A children's choir known around the world
+t Mangaon ta! Let us eat! People say it to anyone who walks in. A smile and "Salamat, busog pa ko" is a fine answer.
+w sulod|Sulod mo! Come in, all of you! / magluto|From luto. / busog|Busog na ko: I am full. / pa|More, still: Kaon pa! Eat more! / anak|Your child, at any age. / ayaw kaulaw|Ulaw is shyness.
+d Hello, sulod! / Salamat! Nindot ang imong balay. / Nagluto ko. Kaon pa! / Lami kaayo, pero busog na ko.
+b Busog+na+ko / Pila+na+ang+edad+sa+imong+anak / Ayaw kaulaw+kaon+pa
+p Kahibalo+ko+magluto+og+{}|kan-on / karne / utan
+35 Digos|Digos
+k Cool highland farms in Kapatagan, below Mount Apo / Fruit stands with mango, durian and marang
+t Importante kini para nako: this is important for me. Para nimo is for you.
+w magsugod|Sugdan na nato! Let us start! / magpraktis|From English and Spanish, used every day. / importante|From Spanish. / kinabuhi|Life. Buhi is alive. / damgo|For the night and for your plans. / umaabot|What is arriving: from abot, to arrive.
+d Unsa imong damgo? / Mobiyahe ug magtuon og Bisaya. / Kanus-a ka magsugod? / Nagsugod na ko. Nagpraktis ko kada adlaw!
+b Importante+kini+para+nako / Sa+umaabot+gusto+ko+mopuyo+diri / Ganahan+ko+sa+kinabuhi+diri
+p Gusto+ko+magsugod+og+{}|tuon / praktis / trabaho
+36 Dalaguete|Dalaguete
+k Osmeña Peak, the highest point of Cebu / Vegetable farms that feed the whole island
+t Small words like sa tinuod lang and pananglitan buy you time to think, and they make you sound natural.
+w tinuod|Tinuod? Really? The easiest way to keep someone talking. / siyempre|From Spanish siempre (always), but here it means of course. / pananglitan|Also an example in a schoolbook. / sa tinuod lang|Built on tinuod, true. / diay|Goes second: Unsa diay imong ngalan? It also shows surprise. / mouyon|From uyon. Uyon ko: I agree.
+d Tinuod, ganahan ka diri? / Siyempre! Sa tinuod lang, gusto ko mopuyo diri. / Tinuod? Ngano? / Pananglitan, ang pagkaon, ang bukid ug ang mga tawo.
+b Unsa+diay+imong+ngalan / Dili+ko+mouyon / Siyempre+gusto+ko+mobalik
+p Sa tinuod lang,+{}|medyo kapoy ko / dili ko mokaon og karne / dili ko kasabot
 = conv
 Hello! Pila ka tawo?~Duha+ka+tawo
 Kini ang menu. Mokaon ka og karne?~Dili+ko+mokaon+og+karne
@@ -135,3 +177,27 @@ Lami ang pagkaon, pero halang kaayo.
 Pagkahuman og kaon, nakalimot ko sa akong cellphone.
 Naa sa hotel ang cellphone.
 Malipayon kaayo ko karon!
+= conv
+Hello, sulod!~Salamat+nindot+ang+imong+balay
+Kaon pa! Ayaw kaulaw.~Lami+kaayo+pero+busog+na+ko
+Unsa na ka kadugay diri?~Duha+ka+semana+na+ko+diri
+Ganahan ka diri?~Siyempre+gusto+ko+mobalik
+= conv
+Hello! Mosaka ka sa bukid?~Oo+layo+ba
+Dili layo. Pero pag-amping kung monaog ka.~Salamat+pila+ka+minuto
+Kwarenta minutos. Naa kay tubig?~Naa+koy+duha+ka+botelya+nga+tubig
+Maayo. Maayo kaayo ka mosulti!~Tinuod+nagpraktis+ko+kada adlaw
+= story
+Misaka mi sa bukid gahapon.
+Layo ang dalan, ug kapoy kaayo ko.
+Sa hotel, dili nako makita ang akong yawe.
+Ingon sa akong higala: ayaw kabalaka.
+Nangita mi og katloan ka minuto.
+Naa sa akong bag ang yawe!
+= story
+Usa ka bulan na ko diri.
+Nagtuon ko kada adlaw, kay importante kini para nako.
+Lisod, pero gitabangan ko sa akong mga higala.
+Gahapon, nagluto ang usa ka higala para nako.
+Ingon ko: busog na ko! Ingon siya: kaon pa!
+Sa tinuod lang, dili ko gusto mouli.

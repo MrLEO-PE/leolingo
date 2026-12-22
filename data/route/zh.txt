@@ -89,6 +89,48 @@ w 下次|xià cì|下 (next) + 次 (time). 下次见! See you next time. / 回�
 d 我明天回家。 / 我有点难过。 / 我希望下次再回来。 / 一路平安！这个礼物给你。
 b 下次+见 / 这个+礼物+给+你 / 希望+你+很+好
 p 希望+{}|你来 / 明天不冷 / 不贵
+31 Yangshuo|阳朔 Yángshuò
+k Cycling between limestone hills and rice fields / Beer fish, cooked with tomatoes and local beer
+t How long goes after the verb: 我来一个月了, I have been here for a month. When goes before it: 我每天学习.
+w 每天|měi tiān|每 is every. 每个人 is everybody. / 分钟|fēn zhōng|分 (part) + 钟 (clock). / 月|yuè|The moon. 一月 is January, 一个月 is one month. / 多久|duō jiǔ|How much + long time. / 很久|hěn jiǔ|好久不见, long time no see, uses the same 久. / 上个星期|shàng ge xīng qī|上 is up, so last. 下 is down, so next.
+d 你来这里多久了？ / 一个月。我每天学习。 / 每天多少分钟？ / 三十分钟。
+b 我+每天+学习 / 等+十+分钟 / 我+上个星期+来+的
+p 我+来+这里+{}+了|一个月 / 很久 / 两个星期
+32 Urumqi|乌鲁木齐 Wūlǔmùqí
+k One of the farthest big cities in the world from any ocean / The Grand Bazaar, with fresh naan bread and dried fruit
+t 找 is to look for, 找到 is to find, 找不到 is cannot find. One small word changes the result.
+w 丢了|diū le|To lose a thing. 我丢了手机, I lost my phone. / 包|bāo|Something wrapped up. 包子 is a stuffed bun. / 护照|hù zhào|Protect + 照 from 照片, photo. / 钥匙|yào shi|钅 (metal) on the left. / 找到|zhǎo dào|Look for + arrive: found. / 担心|dān xīn|To carry a heart. 别担心, do not worry.
+d 我的包丢了！ / 别担心。在哪里丢的？ / 可能在出租车上。护照在包里。 / 找到了！在这里。
+b 我+的+钥匙+丢了 / 我+找到+你+的+手机+了 / 别+担心
+p 我+找不到+{}|包 / 护照 / 钥匙
+33 Huangshan|黄山 Huángshān
+k Pine trees growing straight out of the rock / A sea of clouds, painted in ink for centuries
+t … 的时候 is when: 下去的时候, when going down. 要小心 is a kind warning, not an order.
+w 山|shān|A picture of three peaks. / 河|hé|氵 (water) on the left. / 路|lù|足 (foot) on the left: where feet go. / 爬山|pá shān|Climb + mountain. Chinese people use it for hiking too. / 下去|xià qù|Down + go. 下来 is come down. / 小心|xiǎo xīn|Small + heart. You will see it on signs everywhere.
+d 山高吗？ / 很高。路很远，但是很好看。 / 今天可以爬山吗？ / 可以，但是下去的时候要小心。
+b 河+很+好看 / 我们+明天+爬山 / 下去+的时候+要+小心
+p {}+远+吗|山 / 河 / 酒店
+34 Fenghuang|凤凰 Fènghuáng
+k Wooden houses on stilts above the Tuo River / Silver jewellery of the Miao people
+t 别 + verb means do not: 别客气, do not be polite. At the table you will hear 多吃一点 again and again.
+w 进来|jìn lái|Enter + come. 请进 is please come in. / 做饭|zuò fàn|Make + food. / 饱了|bǎo le|饣 (food) + 包 (wrapped): well stuffed. / 多|duō|Two evenings 夕夕: many days. Before a verb: more. / 孩子|hái zi|子 (child) twice. / 别客气|bié kè qi|Do not act like a guest.
+d 你好，进来！ / 谢谢！你家很好看。 / 我做饭了。多吃一点！ / 很好吃，但是我饱了。
+b 我+已经+饱了 / 你+的+孩子+几+岁 / 别客气+多+吃+一点
+p 我+会+做+{}|饭 / 肉 / 青菜
+35 Lhasa|拉萨 Lāsà
+k The Potala Palace, winter home of the Dalai Lamas / 3,650 metres high, called the city of sunlight
+t 对我 is "to me": 这个对我很重要, this is important to me. The person comes before the adjective.
+w 开始|kāi shǐ|开 is open. 我们开始吧! Let us start! / 练习|liàn xí|习 again, as in 学习. / 重要|zhòng yào|Heavy + want: it weighs a lot. / 生活|shēng huó|Birth + alive. / 梦想|mèng xiǎng|Dream + 想 (to want, to think). / 将来|jiāng lái|What will come: 来.
+d 你的梦想是什么？ / 旅游和学习中文。 / 你什么时候开始？ / 我已经开始了。我每天练习！
+b 这个+对+我+很+重要 / 将来+我+想+住+在+这里 / 我+喜欢+这里+的+生活
+p 我+想+开始+{}|学习 / 练习 / 工作
+36 Changsha|长沙 Chángshā
+k Black stinky tofu that tastes better than it smells / A giant statue of the young Mao on Orange Island
+t Small words like 当然, 其实 and 比如 buy you time to think, and they make you sound natural.
+w 真的|zhēn de|真的吗? Really? The easiest way to keep someone talking. / 当然|dāng rán|当然可以! Of course you can! / 比如|bǐ rú|比 (compare) + 如 (like), as in 如果. / 其实|qí shí|实 is solid, true. / 对了|duì le|"Right!" It opens a new topic you just remembered. / 同意|tóng yì|Same + idea.
+d 你真的喜欢这里吗？ / 当然！其实我想住在这里。 / 真的吗？为什么？ / 比如吃的，山，和朋友。
+b 对了+你+叫+什么+名字 / 我+不+同意 / 我+当然+想+回来
+p 其实+我+{}|有点累 / 不吃肉 / 不懂
 = conv
 你好！几个人？~两个+人
 这是菜单。你吃肉吗？~我+不+吃+肉
@@ -135,3 +177,27 @@ p 希望+{}|你来 / 明天不冷 / 不贵
 吃饭以后，我忘了手机。
 手机在酒店。
 我现在很高兴！
+= conv
+你好，进来！~谢谢+你+家+很+好看
+多吃一点！别客气。~很+好吃+但是+我+饱了
+你来这里多久了？~我+来+这里+两个星期+了
+你喜欢这里吗？~当然+我+想+回来
+= conv
+你好！你去爬山吗？~是+远+吗
+不远。但是下去的时候要小心。~谢谢+多少+分钟
+四十分钟。你有水吗？~我+有+两+瓶+水
+好。你中文说得很好！~真的吗+我+每天+练习
+= story
+昨天我们去爬山了。
+路很远，我很累。
+在酒店，我找不到钥匙。
+我朋友说：别担心。
+我们找了三十分钟。
+钥匙在我的包里！
+= story
+我来这里一个月了。
+我每天学习，因为对我很重要。
+很难，但是朋友帮我。
+昨天一个朋友给我做饭了。
+我说：我饱了！他说：多吃一点！
+其实，我不想回家。

@@ -11,7 +11,8 @@ HAN = lambda c: '\u4e00' <= c <= '\u9fff'
 fix = {'朋友': 'péng you', '衣服': 'yī fu', '意思': 'yì si', '喜欢': 'xǐ huan', '为什么': 'wèi shén me', '什么': 'shén me', '怎么': 'zěn me', '多少': 'duō shao', '肚子': 'dù zi',
        '时候': 'shí hou', '哪里': 'nǎ li', '这里': 'zhè lǐ', '觉得': 'jué de', '两个': 'liǎng gè', '两张': 'liǎng zhāng', '这个': 'zhè ge', '那个': 'nà ge', '几个': 'jǐ gè', '下个': 'xià ge', '一起': 'yì qǐ',
        '一样': 'yí yàng', '一下': 'yí xià', '一点': 'yì diǎn', '一路': 'yí lù', '不要': 'bú yào', '不是': 'bú shì', '不去': 'bú qù', '不辣': 'bú là', '不对': 'bú duì', '不饿': 'bú è', '不贵': 'bú guì', '医生': 'yī shēng',
-       '我们': 'wǒ men', '说慢': 'shuō màn', '觉得有': 'jué de yǒu', '发给': 'fā gěi', '忘了': 'wàng le', '坏了': 'huài le', '好了': 'hǎo le', '睡觉': 'shuì jiào', '这件': 'zhè jiàn', '还': 'hái', '地址': 'dì zhǐ', '照片': 'zhào piàn', '好吃': 'hǎo chī', '好看': 'hǎo kàn', '找': 'zhǎo', '和': 'hé', '脚': 'jiǎo', '药': 'yào', '头疼': 'tóu téng', '名字': 'míng zi'}
+       '我们': 'wǒ men', '说慢': 'shuō màn', '觉得有': 'jué de yǒu', '发给': 'fā gěi', '忘了': 'wàng le', '坏了': 'huài le', '好了': 'hǎo le', '睡觉': 'shuì jiào', '这件': 'zhè jiàn', '还': 'hái', '地址': 'dì zhǐ', '照片': 'zhào piàn', '好吃': 'hǎo chī', '好看': 'hǎo kàn', '找': 'zhǎo', '和': 'hé', '脚': 'jiǎo', '药': 'yào', '头疼': 'tóu téng', '名字': 'míng zi',
+       '谢谢': 'xiè xie', '一个月': 'yí gè yuè', '一个朋友': 'yí gè péng you', '两个星期': 'liǎng gè xīng qī', '上个星期': 'shàng ge xīng qī', '钥匙': 'yào shi', '孩子': 'hái zi', '别客气': 'bié kè qi', '找不到': 'zhǎo bú dào', '说得': 'shuō de', '什么时候': 'shén me shí hou', '包里': 'bāo lǐ', '车上': 'chē shàng', '吃的': 'chī de', '真的': 'zhēn de', '对了': 'duì le', '饱了': 'bǎo le', '丢了': 'diū le', '丢的': 'diū de', '重要': 'zhòng yào', '一点': 'yì diǎn', '找了': 'zhǎo le'}
 load_phrases_dict({k: [[s] for s in v.split()] for k, v in fix.items()})
 def py(t):
     sy = [x[0] for x in pinyin(t, style=Style.TONE, errors=lambda s: []) if x and x[0]]
