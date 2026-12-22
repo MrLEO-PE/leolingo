@@ -140,15 +140,18 @@ const KNOWN = {
 // pinyin for any Chinese text, without waiting for the big character file: lesson words, then the core dictionary
 // (whole word first, so 还/长/得 get the reading of that word), then character by character, then the character file
 let PYW = null, PYC = null, PYL = null;
+// the dictionary writes gōngzuò as one block: cut it into gōng zuò, one syllable per character
+const PYV = 'aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ', PYSYL = new RegExp(`[^${PYV}\\s'’]*[${PYV}]+(?:ng(?![${PYV}])|n(?![${PYV}])|r(?![${PYV}]))?`, 'gi');
+const cutPy = (hz, py) => { const n = [...hz].filter(isHan).length; if (py.trim().split(/\s+/).length === n) return py; const s = py.match(PYSYL) || []; return s.length === n ? s.join(' ') : py; };
 function pyMaps() {
   if (PYW && PYL === lang) return; PYL = lang; PYW = new Map(); PYC = new Map();
-  const put = (hz, py) => { if (!hz || !py || !/[\u4e00-\u9fff]/.test(hz)) return; if (!PYW.has(hz)) PYW.set(hz, py);
+  const put = (hz, py) => { if (!hz || !py || !/[\u4e00-\u9fff]/.test(hz)) return; py = cutPy(hz, py); if (!PYW.has(hz)) PYW.set(hz, py);
     const ch = [...hz].filter(c => /[\u4e00-\u9fff]/.test(c)), sy = py.trim().split(/\s+/);
     if (ch.length === sy.length) ch.forEach((c, i) => { if (!PYC.has(c)) PYC.set(c, sy[i]); }); };
   // place names on the route, which are not in the dictionary
   [['北京', 'běi jīng'], ['西安', 'xī ān'], ['成都', 'chéng dū'], ['昆明', 'kūn míng'], ['桂林', 'guì lín'], ['广州', 'guǎng zhōu'], ['杭州', 'háng zhōu'], ['上海', 'shàng hǎi'],
    ['哈尔滨', 'hā ěr bīn'], ['厦门', 'xià mén'], ['苏州', 'sū zhōu'], ['丽江', 'lì jiāng'], ['武汉', 'wǔ hàn'], ['青岛', 'qīng dǎo'], ['南京', 'nán jīng'], ['深圳', 'shēn zhèn'],
-   ['新山', 'xīn shān'], ['两张', 'liǎng zhāng'], ['拍', 'pāi'], ['西湖', 'xī hú'], ['外滩', 'wài tān'], ['长城', 'cháng chéng'], ['天安门', 'tiān ān mén'], ['马来西亚', 'mǎ lái xī yà'], ['法国', 'fǎ guó'], ['中国', 'zhōng guó']].forEach(([h, y]) => put(h, y));
+   ['新山', 'xīn shān'], ['两张', 'liǎng zhāng'], ['拍', 'pāi'], ['得', 'de'], ['下个', 'xià ge'], ['西湖', 'xī hú'], ['外滩', 'wài tān'], ['长城', 'cháng chéng'], ['天安门', 'tiān ān mén'], ['马来西亚', 'mǎ lái xī yà'], ['法国', 'fǎ guó'], ['中国', 'zhōng guó']].forEach(([h, y]) => put(h, y));
   Object.keys(IT).forEach(k => IT[k] && IT[k].py && put(k, IT[k].py));
   try { coreRows().forEach(r => { const z = (r[3] || '').split('/'), y = (r[4] || '').split('/'); z.forEach((w, i) => put(w.trim(), (y[i] || y[0] || '').trim())); }); } catch (e) { PYW = null; }
 }
@@ -260,7 +263,7 @@ function pairMark(w, ok) {
 const tilePy = t => X.han ? pyOf(t) : '';
 const mkSent = (en, tiles) => ({ sid: tiles.join('|'), en, tiles, hz: tiles.join(X.han ? '' : ' '), py: tiles.map(tilePy).filter(Boolean).join(' ') });
 function lessonSents(li) {
-  const L = X.lessons[li], out = L.builds.map(b => mkSent(b[0], b[1]));
+  const L = X.lessons[li], out = L.builds.concat(L.mix || []).map(b => mkSent(b[0], b[1]));
   const p = PT()[li]; if (p) p.s.forEach(f => out.push(mkSent(f[2], p.f.map(t => t === '{}' ? f[0] : t))));
   return out;
 }
@@ -329,7 +332,7 @@ function near(a, b) { // one letter off in a longer word is the recogniser's spe
 }
 function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 understood, 1 right sound but wrong tone, 0 missed; best guess of the recogniser counts
   const digits = s => s.replace(/\d+/g, n => +n > 0 && +n < 1000000 ? ' ' + BIG[lang](+n) + ' ' : n), words = s => norm(digits(s)).replace(/-/g, ' ').replace(/terima kasih/g, 'makasih').split(' ').filter(Boolean).map(w => (SAME[lang] || {})[w] || w);
-  const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (py || pyOf(hz)).split(' ') : face.map(w => words(w)[0] || w);
+  const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (cutPy(hz, py || '').split(' ').length === face.length ? cutPy(hz, py) : pyOf(hz)).split(' ') : face.map(w => words(w)[0] || w);
   const cmp = X.han ? (a, b) => { const p = parseSyl(a), q = parseSyl(b); return p.base !== q.base ? 0 : p.tone === q.tone || !p.tone || !q.tone || p.base === 'bu' || p.base === 'yi' ? 2 : 1; }
     : (a, b) => a === b ? 2 : lang === 'vi' ? (plain(a) === plain(b) ? 1 : 0) : near(a, b) ? 2 : 0;
   const mark = got => { const n = want.length, m = got.length, D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));

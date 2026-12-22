@@ -30,3 +30,5 @@ Mandarin character data: Make Me a Hanzi (skishore/makemeahanzi), which derives 
 No word dictionary yet (CC-CEDICT), so the Mandarin reader explains one character at a time. Vietnamese, Tagalog, Bisaya and the phrasebook were written by Claude and need a native check. Tagalog and Bisaya number joining rules above 99 are from memory.
 
 Stops 18 to 36: `data/route/shared.txt` (one English plan) + `data/route/<lang>.txt`; run `python3 tools/make_route.py` (needs pypinyin), then `python3 tools/build.py`.
+
+Mixed sentences that reuse words across stops: `data/route/mix.txt`, same build steps.

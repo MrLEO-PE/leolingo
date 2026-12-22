@@ -1866,14 +1866,16 @@ function lessonSteps(L) {
   const bs = L.builds.map(b => ({ en: b[0], tiles: b[1] })), id3 = bs.map(b => b.tiles.join('|'));
   shuffle(lessonSents(li)).forEach(x => { if (bs.length < 3 && !id3.includes(x.sid) && x.tiles.length > 1) bs.push(x); });
   bs.slice(0, 3).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && (i === 1 || (li >= 30 && i === 2)) && hasAudio() }));
-  if (li >= 17) { const s = mkSent(...L.builds[2]); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
+  const mx = shuffle(L.mix || []); // new words together with words from earlier stops: one to build, one to say
+  if (mx[0]) st.push({ k: 'build', en: mx[0][0], tiles: mx[0][1], x: HARD(li) });
+  if (li >= 17) { const s = mkSent(...(mx[1] || L.builds[2])); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
   return st;
 }
 // unit test: no help, no second try, 80% to pass. Passing also opens the unit, so nobody has to redo what they know.
 function testSteps(u) {
   const [, , a, b] = UNITS[u], ls = shuffle(Array.from({ length: b - a }, (_, i) => a + i)), ws = shuffle(ls.flatMap(li => X.lessons[li].items.map(x => x.w)));
   return shuffle([...ws.slice(0, 4).map(firstStep), ...ws.slice(4, 8).map(id => ({ k: 'type', id })),
-    ...ls.slice(0, 5).map((li, i) => { const x = pick(X.lessons[li].builds); return { k: 'build', en: x[0], tiles: x[1], x: 3, ear: i < 2 && hasAudio() }; }),
+    ...ls.slice(0, 5).map((li, i) => { const x = pick(X.lessons[li].builds.concat(X.lessons[li].mix || [])); return { k: 'build', en: x[0], tiles: x[1], x: 3, ear: i < 2 && hasAudio() }; }),
     ...ls.slice(-2).map(li => ({ k: hasAudio() ? 'ear' : 'dialog', li })), { k: 'pattern', li: ls[0], fi: 0 }]);
 }
 function reviewSteps(ids) {
@@ -2036,9 +2038,9 @@ const STEP = {
     el.innerHTML = `<p class="prompt">${esc(q)}</p>`;
     choices(el, opts.map(x => `<span>${esc(x)}</span>`), k => opts[k] === o[0], ok => answer(ok, st));
   },
-  say(st, el) { // the phone listens when it can; you can always mark yourself
-    const it = st.id ? itOf(st.id) : null, hz = it ? it.w : st.hz, py = it ? it.py : st.py, en = it ? it.en : st.en;
-    el.innerHTML = `<p class="prompt">Say it aloud in ${X.short}</p><div class="bigw">${esc(en)}</div>
+  say(st, el, o) { // the phone listens when it can; you can always mark yourself. o: a conversation reply, with tiles as the way out
+    const it = st.id ? itOf(st.id) : null, { hz, py, en } = o || (it ? { hz: it.w, py: it.py, en: it.en } : st);
+    el.innerHTML = `<p class="prompt">${o ? 'Answer out loud' : `Say it aloud in ${X.short}`}</p><div class="bigw">${esc(en)}</div>
       <div class="row" id="srow"></div><p class="say" id="smsg" aria-live="polite"></p><div id="ansr"></div>`;
     const here = () => Q && Q.steps[Q.i] === st && el.isConnected, row = h => { $('#srow').innerHTML = h; };
     const done = (ok, note) => { el.querySelectorAll('button').forEach(b => b.disabled = true); answer(ok, st, note); };
@@ -2047,13 +2049,13 @@ const STEP = {
       row(`${canListen() && card ? '<button class="btn primary" id="mic">🎤 Try again</button>' : ''}<button class="btn ${card ? '' : 'primary'}" id="yes">✓ I said it right</button><button class="btn" id="no">✗ Not yet</button>`);
       $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false); if ($('#mic')) $('#mic').onclick = hear;
     };
-    const first = () => { row(`${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">Show answer</button>`);
-      if ($('#mic')) $('#mic').onclick = hear; $('#rev').onclick = () => { $('#smsg').textContent = ''; mark(); say(hz); }; };
+    const first = () => { row(`${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">${o ? 'Use tiles' : 'Show answer'}</button>`);
+      if ($('#mic')) $('#mic').onclick = hear; $('#rev').onclick = o ? o.tiles : () => { $('#smsg').textContent = ''; mark(); say(hz); }; };
     async function hear() {
       const b = $('#mic'); if (SPK.stop) return SPK.stop(); // second tap: I am done talking
       b.textContent = '⏺ Listening, tap when done'; $('#smsg').textContent = '';
       const r = await listenOnce(); if (!here()) return;
-      if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; $('#ansr').innerHTML = ''; first(); $('#smsg').textContent = r.err === 'not-allowed' ? 'Microphone blocked, so mark yourself. You can allow it in the browser settings.' : 'This browser cannot check your speech, so mark yourself. Chrome can.'; return; }
+      if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; if (o) return o.tiles(); $('#ansr').innerHTML = ''; first(); $('#smsg').textContent = r.err === 'not-allowed' ? 'Microphone blocked, so mark yourself. You can allow it in the browser settings.' : 'This browser cannot check your speech, so mark yourself. Chrome can.'; return; }
       if (!r.alts || !r.alts.length) { b.textContent = '🎤 Try again'; $('#smsg').textContent = 'I heard nothing. Speak a little closer to the phone.'; return; }
       const g = gradeSpeech(r.alts, hz, py);
       if (g.ok) { $('#ansr').innerHTML = `<div class="card"><div class="bigw">${g.html}</div></div>`; b.textContent = '🎤 Say it'; return done(true, 'I understood you.' + (g.off ? ` Watch the tone of ${esc(g.off)}.` : '')); }
@@ -2082,9 +2084,10 @@ const STEP = {
     const C = CV()[st.sc], T = C.turns, them = T[st.t][0];
     const bub = (l, me) => me ? `<div class="bub me${X.han ? ' han' : ''}">${esc(l[1].join(X.han ? '' : ' '))}</div>`
       : `<button class="bub" data-say="${esc(l[0])}"><span>${txt(l[0], l[1])}</span><small class="muted">${esc(l[2])}</small></button>`;
-    el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep"></div>`;
+    el.innerHTML = `<p class="prompt">${esc(C.t)}</p><div class="chat">${T.slice(0, st.t).map(x => bub(x[0]) + bub(x[1], true)).join('')}${bub(them)}</div><div id="rep" class="stack"></div>`;
     say(them[0]);
-    const sub = $('#rep'); STEP.build({ k: 'build', en: T[st.t][1][0], tiles: T[st.t][1][1] }, sub);
+    const sub = $('#rep'), r = mkSent(...T[st.t][1]), tiles = () => STEP.build({ k: 'build', en: r.en, tiles: r.tiles }, sub);
+    canListen() ? STEP.say(st, sub, { ...r, tiles }) : tiles(); // speak first, like in real life
   },
   build(st, el) {
     const sep = X.han ? '' : ' ', want = st.tiles.join('|'), low = st.tiles.map(t => t.toLowerCase());

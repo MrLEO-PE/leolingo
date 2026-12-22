@@ -32,6 +32,12 @@ def parse(lines):
         else: cur[l[0]] = l[2:]
     return stops, extra
 E, EX = parse((D / 'shared.txt').read_text().split('\n'))
+# mixed sentences: words of several stops together (data/route/mix.txt)
+MIX, cur = [], None
+for l in (D / 'mix.txt').read_text().split('\n'):
+    if l.startswith('## '): n, en = l[3:].split(' ', 1); cur = {'n': int(n), 'en': en}; MIX.append(cur)
+    elif l and not l.startswith('//'): k, t = l.split(' ', 1); cur[k] = t.split('+')
+for m in MIX: assert all(2 <= len(m[k]) <= 9 for k in LG) and m['n'] in E, m
 out, rows = {}, []
 for lg in LG:
     T, TX = parse((D / (lg + '.txt')).read_text().split('\n'))
@@ -51,12 +57,14 @@ for lg in LG:
         items = [[a[0], a[1], b[0], b[1], a[2]] if zh else [a[0], b[0], b[1], a[1]] for a, b in zip(tw, ew)]
         q = e['q'].split('~')
         L.append({'city': city, 'native': native, 'topic': e['h'], 'items': items, 'dialog': {'lines': [[d[0], x, py(x), d[1]] if zh else [d[0], x, d[1]] for d, x in zip(ed, td)], 'q': q[0], 'opts': q[1:]},
-                  'builds': [[a, b.split('+')] for a, b in zip(eb, tb)], 'card': t['t']})
+                  'builds': [[a, b.split('+')] for a, b in zip(eb, tb)], 'mix': [[m['en'], m[lg]] for m in MIX if m['n'] == n], 'card': t['t']})
         P.append({'f': frame.split('+'), 's': [[f, py(f) if zh else '', a] for f, a in zip(fills, ep)]})
         K.append(sp(t['k']))
         for a, b in zip(ew, tw): rows.append([lg, n, 'word', b[0], b[1] if zh else '', a[0]])
         for d, x in zip(ed, td): rows.append([lg, n, 'dialog', x, py(x) if zh else '', d[1]])
         for a, b in zip(eb, tb): rows.append([lg, n, 'sentence', b.replace('+', j), py(b) if zh else '', a])
+        for m in MIX:
+            if m['n'] == n: x = j.join(m[lg]); rows.append([lg, n, 'mixed', x, py(x) if zh else '', m['en']])
         for f, a in zip(fills, ep): x = frame.replace('+', j).replace('{}', f); rows.append([lg, n, 'pattern', x, py(x) if zh else '', a])
     for e, t in zip(EX, TX):
         kind, after, title = e['h'].split(' ', 2); assert t['h'] == kind, (lg, e['h'])

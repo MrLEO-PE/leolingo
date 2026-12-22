@@ -28,6 +28,8 @@ id,19,dialog,Enak banget! Aku mau bayar.,,Very delicious! I want to pay.
 id,19,sentence,Aku nggak makan daging,,I do not eat meat
 id,19,sentence,Boleh lihat menu,,May I see the menu?
 id,19,sentence,Ini enak banget,,This is very delicious
+id,19,mixed,Aku nggak ngerti menunya,,I do not understand the menu
+id,19,mixed,Ada menu bahasa Inggris,,Do you have a menu in English?
 id,19,pattern,Terlalu pedas,,Too spicy!
 id,19,pattern,Terlalu mahal,,Too expensive!
 id,19,pattern,Terlalu panas,,Too hot!
@@ -44,6 +46,8 @@ id,20,dialog,"Ini, di sini.",,It is here.
 id,20,sentence,Aku mau tidur,,I want to sleep
 id,20,sentence,Aku bangun jam tujuh,,I wake up at seven
 id,20,sentence,Kamar mandi rusak,,The toilet is broken
+id,20,mixed,Kamu bisa tulis kata sandinya,,Can you write the password?
+id,20,mixed,Sayurnya nggak pedas,,The vegetables are not spicy
 id,20,pattern,Aku mau tidur,,I want to sleep.
 id,20,pattern,Aku mau mandi,,I want to shower.
 id,20,pattern,Aku mau makan,,I want to eat.
@@ -60,6 +64,8 @@ id,21,dialog,Sedikit. Aku mau beli obat.,,A little. I want to buy medicine.
 id,21,sentence,Perut aku sakit,,My stomach hurts
 id,21,sentence,Aku mau ke dokter,,I want to see a doctor
 id,21,sentence,Obat ini berapa,,How much is the medicine?
+id,21,mixed,Dokternya ngomong pelan-pelan,,The doctor speaks slowly
+id,21,mixed,Perut aku sakit aku nggak mau daging,,"My stomach hurts, I do not want meat"
 id,21,pattern,Kepala aku sakit,,My head hurts.
 id,21,pattern,Perut aku sakit,,My stomach hurts.
 id,21,pattern,Kaki aku sakit,,My foot hurts.
@@ -76,6 +82,8 @@ id,22,dialog,Oke! Kita beli tiket dulu.,,OK! First we buy tickets.
 id,22,sentence,Besok kita pergi bareng,,Tomorrow we go together
 id,22,sentence,Makan dulu terus tidur,,"First eat, then sleep"
 id,22,sentence,Aku mau beli dua tiket,,I want to buy two tickets
+id,22,mixed,Bayar dulu terus makan,,"First pay, then eat"
+id,22,mixed,Minggu depan aku ke dokter,,Next week I am going to see the doctor
 id,22,pattern,Minggu depan aku jalan-jalan,,Next week I am going travelling.
 id,22,pattern,Minggu depan aku pulang,,Next week I am going home.
 id,22,pattern,Minggu depan aku kerja,,Next week I am working.
@@ -92,6 +100,8 @@ id,23,dialog,Aku nggak sibuk. Tunggu sebentar.,,I am not busy. Wait a moment.
 id,23,sentence,Aku lagi tunggu kamu,,I am waiting for you
 id,23,sentence,Aku lagi cari hotel,,I am looking for the hotel
 id,23,sentence,Kamu bisa bantu aku,,Can you help me?
+id,23,mixed,Kamu bisa bantu aku tulis ini,,Can you help me write it?
+id,23,mixed,Aku lagi cari obat,,I am looking for medicine
 id,23,pattern,Aku lagi belajar,,I am studying.
 id,23,pattern,Aku lagi baca,,I am reading.
 id,23,pattern,Aku lagi makan,,I am eating.
@@ -108,6 +118,8 @@ id,24,dialog,Mungkin aku makan besok.,,Maybe I will eat tomorrow.
 id,24,sentence,Aku capek tapi nggak lapar,,I am tired but not hungry
 id,24,sentence,Aku mau air dan nasi,,I want water and rice
 id,24,sentence,Kalau kamu pergi aku juga pergi,,"If you go, I go too"
+id,24,mixed,Aku mau tidur karena demam,,I want to sleep because I have a fever
+id,24,mixed,Kalau kamu sibuk aku bisa tunggu,,"If you are busy, I can wait"
 id,24,pattern,Karena aku capek,,Because I am tired.
 id,24,pattern,Karena mahal,,Because it is expensive.
 id,24,pattern,Karena jauh,,Because it is far.
@@ -124,6 +136,9 @@ id,25,dialog,Oke. Yang paling besar juga paling mahal.,,OK. The biggest is also 
 id,25,sentence,Ini lebih mahal dari itu,,This is more expensive than that
 id,25,sentence,Dia lebih tinggi dari aku,,She is taller than me
 id,25,sentence,Dua-duanya sama,,The two are the same
+id,25,mixed,Kamar ini lebih besar dari yang itu,,This room is bigger than that one
+id,25,mixed,Taksi cepat tapi mahal,,"The taxi is fast, but expensive"
+id,25,mixed,Artinya sama,,The meaning is the same
 id,25,pattern,Ini paling besar,,This one is the biggest.
 id,25,pattern,Ini paling mahal,,This one is the most expensive.
 id,25,pattern,Ini paling jauh,,This one is the farthest.
@@ -140,6 +155,8 @@ id,26,dialog,Nggak ada. Ada hitam dan putih.,,No. We have black and white.
 id,26,sentence,Aku suka warna merah,,I like red
 id,26,sentence,Boleh coba ini,,May I try it on?
 id,26,sentence,Aku nggak punya baju hitam,,I have no black clothes
+id,26,mixed,Baju putih paling mahal,,The white clothes are the most expensive
+id,26,mixed,Kenapa kamu pakai baju hitam,,Why are you wearing black?
 id,26,pattern,Aku mau yang merah,,I want the red one.
 id,26,pattern,Aku mau yang hitam,,I want the black one.
 id,26,pattern,Aku mau yang putih,,I want the white one.
@@ -156,6 +173,8 @@ id,27,dialog,"Oke, aku kirim sekarang.",,"OK, I am sending it now."
 id,27,sentence,Besok aku telepon kamu,,I will call you tomorrow
 id,27,sentence,HP aku rusak,,My phone is broken
 id,27,sentence,Boleh ambil foto,,May I take a photo?
+id,27,mixed,Aku kasih tiketnya ke kamu,,I will give you the ticket
+id,27,mixed,Kamu bisa bilang nomornya sekali lagi,,Can you say the number one more time?
 id,27,pattern,Kamu bisa kirim foto ke aku,,Can you send me the photo?
 id,27,pattern,Kamu bisa kirim alamat ke aku,,Can you send me the address?
 id,27,pattern,Kamu bisa kirim nomor ke aku,,Can you send me the number?
@@ -172,6 +191,9 @@ id,28,dialog,Benar! Bagus banget.,,Right! Very good.
 id,28,sentence,Menurut aku ini gampang,,I think this is easy
 id,28,sentence,Ini nggak benar,,This is not right
 id,28,sentence,Susah tapi menarik,,It is difficult but interesting
+id,28,mixed,Menurut aku foto ini bagus,,I think this photo is beautiful
+id,28,mixed,Baca buku susah tapi menarik,,"Reading is difficult, but interesting"
+id,28,mixed,Nomor ini salah,,This number is wrong
 id,28,pattern,Menurut aku ini mahal,,I think this is expensive.
 id,28,pattern,Menurut aku ini enak,,I think this is delicious.
 id,28,pattern,Menurut aku ini susah,,I think this is difficult.
@@ -188,6 +210,9 @@ id,29,dialog,HP kamu di mana?,,Where is your phone?
 id,29,sentence,Waktu di sini aku senang banget,,"When I was here, I was very happy"
 id,29,sentence,Setelah makan kita pulang,,"After eating, we go home"
 id,29,sentence,Aku lupa kata sandi,,I forgot the password
+id,29,mixed,Kepala aku sakit waktu bangun,,My head hurt when I woke up
+id,29,mixed,Setelah makan aku telepon kamu,,"After eating, I will call you"
+id,29,mixed,Aku takut sama dokter,,I am afraid of the doctor
 id,29,pattern,Aku lupa HP,,I forgot my phone.
 id,29,pattern,Aku lupa tiket,,I forgot my ticket.
 id,29,pattern,Aku lupa uang,,I forgot my money.
@@ -204,6 +229,9 @@ id,30,dialog,Hati-hati di jalan! Ini oleh-oleh buat kamu.,,Have a safe trip! Thi
 id,30,sentence,Sampai ketemu lain kali,,See you next time
 id,30,sentence,Oleh-oleh ini buat kamu,,This gift is for you
 id,30,sentence,Semoga kamu baik,,I hope you are well
+id,30,mixed,Lain kali kita jalan-jalan bareng,,Next time we travel together
+id,30,mixed,Aku sedih karena kamu pulang,,I am sad because you are going home
+id,30,mixed,Kamar ini benar nggak,,Is this the right room?
 id,30,pattern,Semoga kamu datang,,I hope you come.
 id,30,pattern,Semoga besok nggak dingin,,I hope it is not cold tomorrow.
 id,30,pattern,Semoga nggak mahal,,I hope it is not expensive.
@@ -220,6 +248,10 @@ id,31,dialog,Tiga puluh menit.,,Thirty minutes.
 id,31,sentence,Aku belajar setiap hari,,I study every day
 id,31,sentence,Tunggu sepuluh menit,,Wait ten minutes
 id,31,sentence,Aku datang minggu lalu,,I came last week
+id,31,mixed,Aku bangun jam enam setiap hari,,I wake up at six every day
+id,31,mixed,Kita udah lama nggak ketemu,,We have not met for a long time
+id,31,mixed,Berapa lama kita tunggu,,How long do we wait?
+id,31,mixed,Hati-hati di jalan sampai ketemu bulan depan,,"Have a safe trip, see you next month"
 id,31,pattern,Aku udah satu bulan di sini,,I have been here for one month.
 id,31,pattern,Aku udah lama di sini,,I have been here for a long time.
 id,31,pattern,Aku udah dua minggu di sini,,I have been here for two weeks.
@@ -236,6 +268,9 @@ id,32,dialog,Aku nemu tas kamu! Ini.,,I found it! It is here.
 id,32,sentence,Kunci aku hilang,,I lost my key
 id,32,sentence,Aku nemu HP kamu,,I found your phone
 id,32,sentence,Jangan khawatir,,Do not worry
+id,32,mixed,Jangan lupa kunci kamu,,Do not forget your key
+id,32,mixed,Aku suka warna tas ini,,I like the colour of this bag
+id,32,mixed,Jangan khawatir ini gampang,,"Do not worry, it is easy"
 id,32,pattern,Aku nggak bisa nemu tas aku,,I cannot find my bag.
 id,32,pattern,Aku nggak bisa nemu paspor aku,,I cannot find my passport.
 id,32,pattern,Aku nggak bisa nemu kunci aku,,I cannot find my key.
@@ -252,6 +287,10 @@ id,33,dialog,"Bisa, tapi hati-hati waktu turun.",,"Yes, but be careful when you 
 id,33,sentence,Sungai ini cantik banget,,The river is very beautiful
 id,33,sentence,Besok kita mendaki gunung,,Tomorrow we climb the mountain
 id,33,sentence,Hati-hati waktu turun,,Be careful when you go down
+id,33,mixed,Kaki aku sakit karena jalannya jauh,,"My foot hurts, because the road is long"
+id,33,mixed,Minggu lalu kita mendaki gunung,,We climbed the mountain last week
+id,33,mixed,Paspor aku hilang di jalan,,I lost my passport on the road
+id,33,mixed,Kamu bisa kirim foto gunung ke aku,,Can you send me the photo of the mountain?
 id,33,pattern,Gunung jauh nggak,,Is the mountain far?
 id,33,pattern,Sungai jauh nggak,,Is the river far?
 id,33,pattern,Hotel jauh nggak,,Is the hotel far?
@@ -268,6 +307,9 @@ id,34,dialog,"Enak banget, tapi aku udah kenyang.",,"It is delicious, but I am f
 id,34,sentence,Aku udah kenyang,,I am already full
 id,34,sentence,Anak kamu umur berapa,,How old is your child?
 id,34,sentence,Jangan malu-malu tambah lagi,,"Do not be shy, eat more"
+id,34,mixed,Anak aku takut sama sungai,,My child is afraid of the river
+id,34,mixed,Setelah masak kita makan bareng,,"After cooking, we eat together"
+id,34,mixed,Oleh-oleh ini buat anak kamu,,This gift is for your child
 id,34,pattern,Aku bisa masak nasi,,I can cook rice.
 id,34,pattern,Aku bisa masak daging,,I can cook meat.
 id,34,pattern,Aku bisa masak sayur,,I can cook vegetables.
@@ -284,6 +326,8 @@ id,35,dialog,Aku udah mulai. Aku latihan setiap hari!,,I already started. I prac
 id,35,sentence,Ini penting buat aku,,This is important to me
 id,35,sentence,Di masa depan aku mau tinggal di sini,,In the future I want to live here
 id,35,sentence,Aku suka hidup di sini,,I like life here
+id,35,mixed,Bulan depan aku mulai kerja,,I start work next month
+id,35,mixed,Aku latihan sama anak aku setiap hari,,I practise with my child every day
 id,35,pattern,Aku mau mulai belajar,,I want to start studying.
 id,35,pattern,Aku mau mulai latihan,,I want to start practising.
 id,35,pattern,Aku mau mulai kerja,,I want to start working.
@@ -300,6 +344,14 @@ id,36,dialog,"Misalnya makanan, gunung, dan orang di sini.",,"For example, the f
 id,36,sentence,Ngomong-ngomong nama kamu siapa,,"By the way, what is your name?"
 id,36,sentence,Aku nggak setuju,,I do not agree
 id,36,sentence,Tentu aja aku mau balik,,Of course I want to come back
+id,36,mixed,Sebenarnya mimpi aku jalan-jalan,,"Actually, my dream is to travel"
+id,36,mixed,Tentu aja aku bisa bantu kamu,,Of course I can help you
+id,36,mixed,Menurut aku hidup di sini menarik,,I think life here is interesting
+id,36,mixed,Di masa depan semoga aku bisa balik,,"In the future, I hope to come back"
+id,36,mixed,Ngomong-ngomong kamu udah nemu tas kamu,,"By the way, did you find your bag?"
+id,36,mixed,Kalau kamu setuju kita mulai,,"If you agree, we start"
+id,36,mixed,Ini beneran penting,,This is really important
+id,36,mixed,Misalnya aku baca setiap hari,,"For example, I read every day"
 id,36,pattern,Sebenarnya aku agak capek,,"Actually, I am a bit tired."
 id,36,pattern,Sebenarnya aku nggak makan daging,,"Actually, I do not eat meat."
 id,36,pattern,Sebenarnya aku nggak ngerti,,"Actually, I do not understand."
@@ -414,6 +466,8 @@ vi,19,dialog,Ngon lắm! Tôi muốn tính tiền.,,Very delicious! I want to pa
 vi,19,sentence,Tôi không ăn thịt,,I do not eat meat
 vi,19,sentence,Tôi xem thực đơn được không,,May I see the menu?
 vi,19,sentence,Cái này ngon lắm,,This is very delicious
+vi,19,mixed,Tôi không hiểu thực đơn,,I do not understand the menu
+vi,19,mixed,Có thực đơn tiếng Anh không,,Do you have a menu in English?
 vi,19,pattern,Cay quá,,Too spicy!
 vi,19,pattern,Đắt quá,,Too expensive!
 vi,19,pattern,Nóng quá,,Too hot!
@@ -430,6 +484,8 @@ vi,20,dialog,Ở đây.,,It is here.
 vi,20,sentence,Tôi muốn ngủ,,I want to sleep
 vi,20,sentence,Tôi dậy lúc bảy giờ,,I wake up at seven
 vi,20,sentence,Nhà vệ sinh bị hỏng,,The toilet is broken
+vi,20,mixed,Bạn viết mật khẩu được không,,Can you write the password?
+vi,20,mixed,Rau này không cay,,The vegetables are not spicy
 vi,20,pattern,Tôi muốn ngủ,,I want to sleep.
 vi,20,pattern,Tôi muốn tắm,,I want to shower.
 vi,20,pattern,Tôi muốn ăn,,I want to eat.
@@ -446,6 +502,8 @@ vi,21,dialog,Một chút. Tôi muốn mua thuốc.,,A little. I want to buy medi
 vi,21,sentence,Tôi bị đau bụng,,My stomach hurts
 vi,21,sentence,Tôi muốn gặp bác sĩ,,I want to see a doctor
 vi,21,sentence,Thuốc bao nhiêu tiền,,How much is the medicine?
+vi,21,mixed,Bác sĩ nói chậm,,The doctor speaks slowly
+vi,21,mixed,Tôi đau bụng tôi không muốn ăn thịt,,"My stomach hurts, I do not want meat"
 vi,21,pattern,Tôi bị đau đầu,,My head hurts.
 vi,21,pattern,Tôi bị đau bụng,,My stomach hurts.
 vi,21,pattern,Tôi bị đau chân,,My foot hurts.
@@ -462,6 +520,8 @@ vi,22,dialog,Được! Trước tiên chúng ta mua vé.,,OK! First we buy ticke
 vi,22,sentence,Ngày mai chúng ta đi cùng nhau,,Tomorrow we go together
 vi,22,sentence,Trước tiên ăn sau đó ngủ,,"First eat, then sleep"
 vi,22,sentence,Tôi muốn mua hai vé,,I want to buy two tickets
+vi,22,mixed,Trước tiên tính tiền sau đó ăn,,"First pay, then eat"
+vi,22,mixed,Tuần sau tôi đi gặp bác sĩ,,Next week I am going to see the doctor
 vi,22,pattern,Tuần sau tôi đi du lịch,,Next week I am going travelling.
 vi,22,pattern,Tuần sau tôi về nhà,,Next week I am going home.
 vi,22,pattern,Tuần sau tôi làm việc,,Next week I am working.
@@ -478,6 +538,8 @@ vi,23,dialog,Tôi không bận. Chờ một chút.,,I am not busy. Wait a moment
 vi,23,sentence,Tôi đang chờ bạn,,I am waiting for you
 vi,23,sentence,Tôi đang tìm khách sạn,,I am looking for the hotel
 vi,23,sentence,Bạn giúp tôi được không,,Can you help me?
+vi,23,mixed,Bạn giúp tôi viết được không,,Can you help me write it?
+vi,23,mixed,Tôi đang tìm thuốc,,I am looking for medicine
 vi,23,pattern,Tôi đang học,,I am studying.
 vi,23,pattern,Tôi đang đọc sách,,I am reading.
 vi,23,pattern,Tôi đang ăn,,I am eating.
@@ -494,6 +556,8 @@ vi,24,dialog,Có lẽ ngày mai tôi ăn.,,Maybe I will eat tomorrow.
 vi,24,sentence,Tôi mệt nhưng không đói,,I am tired but not hungry
 vi,24,sentence,Tôi muốn nước và cơm,,I want water and rice
 vi,24,sentence,Nếu bạn đi tôi cũng đi,,"If you go, I go too"
+vi,24,mixed,Tôi muốn ngủ vì bị sốt,,I want to sleep because I have a fever
+vi,24,mixed,Nếu bạn bận tôi có thể chờ,,"If you are busy, I can wait"
 vi,24,pattern,Vì tôi mệt,,Because I am tired.
 vi,24,pattern,Vì đắt,,Because it is expensive.
 vi,24,pattern,Vì xa,,Because it is far.
@@ -510,6 +574,9 @@ vi,25,dialog,Được. Cái to nhất cũng đắt nhất.,,OK. The biggest is a
 vi,25,sentence,Cái này đắt hơn cái đó,,This is more expensive than that
 vi,25,sentence,Cô ấy cao hơn tôi,,She is taller than me
 vi,25,sentence,Hai cái giống nhau,,The two are the same
+vi,25,mixed,Phòng này to hơn phòng đó,,This room is bigger than that one
+vi,25,mixed,Taxi nhanh nhưng đắt,,"The taxi is fast, but expensive"
+vi,25,mixed,Nghĩa giống nhau,,The meaning is the same
 vi,25,pattern,Cái này to nhất,,This one is the biggest.
 vi,25,pattern,Cái này đắt nhất,,This one is the most expensive.
 vi,25,pattern,Cái này xa nhất,,This one is the farthest.
@@ -526,6 +593,8 @@ vi,26,dialog,Không có. Có màu đen và màu trắng.,,No. We have black and 
 vi,26,sentence,Tôi thích màu đỏ,,I like red
 vi,26,sentence,Tôi mặc thử được không,,May I try it on?
 vi,26,sentence,Tôi không có quần áo đen,,I have no black clothes
+vi,26,mixed,Quần áo trắng đắt nhất,,The white clothes are the most expensive
+vi,26,mixed,Tại sao bạn mặc màu đen,,Why are you wearing black?
 vi,26,pattern,Tôi muốn cái màu đỏ,,I want the red one.
 vi,26,pattern,Tôi muốn cái màu đen,,I want the black one.
 vi,26,pattern,Tôi muốn cái màu trắng,,I want the white one.
@@ -542,6 +611,8 @@ vi,27,dialog,"Được, bây giờ tôi gửi.",,"OK, I am sending it now."
 vi,27,sentence,Ngày mai tôi gọi cho bạn,,I will call you tomorrow
 vi,27,sentence,Điện thoại của tôi bị hỏng,,My phone is broken
 vi,27,sentence,Tôi chụp ảnh được không,,May I take a photo?
+vi,27,mixed,Tôi cho bạn vé,,I will give you the ticket
+vi,27,mixed,Bạn nói số lần nữa được không,,Can you say the number one more time?
 vi,27,pattern,Bạn gửi ảnh cho tôi được không,,Can you send me the photo?
 vi,27,pattern,Bạn gửi địa chỉ cho tôi được không,,Can you send me the address?
 vi,27,pattern,Bạn gửi số cho tôi được không,,Can you send me the number?
@@ -558,6 +629,9 @@ vi,28,dialog,Đúng! Giỏi lắm.,,Right! Very good.
 vi,28,sentence,Tôi nghĩ cái này dễ,,I think this is easy
 vi,28,sentence,Cái này không đúng,,This is not right
 vi,28,sentence,Khó nhưng thú vị,,It is difficult but interesting
+vi,28,mixed,Tôi nghĩ ảnh này đẹp,,I think this photo is beautiful
+vi,28,mixed,Đọc sách khó nhưng thú vị,,"Reading is difficult, but interesting"
+vi,28,mixed,Số này sai,,This number is wrong
 vi,28,pattern,Tôi nghĩ cái này đắt,,I think this is expensive.
 vi,28,pattern,Tôi nghĩ cái này ngon,,I think this is delicious.
 vi,28,pattern,Tôi nghĩ cái này khó,,I think this is difficult.
@@ -574,6 +648,9 @@ vi,29,dialog,Điện thoại của bạn ở đâu?,,Where is your phone?
 vi,29,sentence,Khi ở đây tôi rất vui,,"When I was here, I was very happy"
 vi,29,sentence,Sau khi ăn chúng ta về nhà,,"After eating, we go home"
 vi,29,sentence,Tôi quên mật khẩu,,I forgot the password
+vi,29,mixed,Tôi bị đau đầu khi dậy,,My head hurt when I woke up
+vi,29,mixed,Sau khi ăn tôi gọi cho bạn,,"After eating, I will call you"
+vi,29,mixed,Tôi sợ bác sĩ,,I am afraid of the doctor
 vi,29,pattern,Tôi quên điện thoại,,I forgot my phone.
 vi,29,pattern,Tôi quên vé,,I forgot my ticket.
 vi,29,pattern,Tôi quên tiền,,I forgot my money.
@@ -590,6 +667,9 @@ vi,30,dialog,Đi cẩn thận nhé! Đây là quà cho bạn.,,Have a safe trip!
 vi,30,sentence,Hẹn gặp lần sau,,See you next time
 vi,30,sentence,Đây là quà cho bạn,,This gift is for you
 vi,30,sentence,Hy vọng bạn khỏe,,I hope you are well
+vi,30,mixed,Lần sau chúng ta đi du lịch cùng nhau,,Next time we travel together
+vi,30,mixed,Tôi buồn vì bạn về nhà,,I am sad because you are going home
+vi,30,mixed,Phòng này đúng không,,Is this the right room?
 vi,30,pattern,Hy vọng bạn đến,,I hope you come.
 vi,30,pattern,Hy vọng ngày mai không lạnh,,I hope it is not cold tomorrow.
 vi,30,pattern,Hy vọng không đắt,,I hope it is not expensive.
@@ -606,6 +686,10 @@ vi,31,dialog,Ba mươi phút.,,Thirty minutes.
 vi,31,sentence,Tôi học mỗi ngày,,I study every day
 vi,31,sentence,Chờ mười phút,,Wait ten minutes
 vi,31,sentence,Tôi đến tuần trước,,I came last week
+vi,31,mixed,Tôi dậy lúc sáu giờ mỗi ngày,,I wake up at six every day
+vi,31,mixed,Lâu rồi chúng ta không gặp nhau,,We have not met for a long time
+vi,31,mixed,Chúng ta chờ bao lâu,,How long do we wait?
+vi,31,mixed,Đi cẩn thận hẹn gặp tháng sau,,"Have a safe trip, see you next month"
 vi,31,pattern,Tôi ở đây một tháng rồi,,I have been here for one month.
 vi,31,pattern,Tôi ở đây lâu rồi,,I have been here for a long time.
 vi,31,pattern,Tôi ở đây hai tuần rồi,,I have been here for two weeks.
@@ -622,6 +706,9 @@ vi,32,dialog,Tôi tìm thấy rồi! Ở đây.,,I found it! It is here.
 vi,32,sentence,Tôi bị mất chìa khóa,,I lost my key
 vi,32,sentence,Tôi tìm thấy điện thoại của bạn,,I found your phone
 vi,32,sentence,Đừng lo,,Do not worry
+vi,32,mixed,Đừng quên chìa khóa,,Do not forget your key
+vi,32,mixed,Tôi thích màu của túi này,,I like the colour of this bag
+vi,32,mixed,Đừng lo dễ lắm,,"Do not worry, it is easy"
 vi,32,pattern,Tôi không tìm thấy túi,,I cannot find my bag.
 vi,32,pattern,Tôi không tìm thấy hộ chiếu,,I cannot find my passport.
 vi,32,pattern,Tôi không tìm thấy chìa khóa,,I cannot find my key.
@@ -638,6 +725,10 @@ vi,33,dialog,"Được, nhưng cẩn thận khi xuống.",,"Yes, but be careful 
 vi,33,sentence,Sông này rất đẹp,,The river is very beautiful
 vi,33,sentence,Ngày mai chúng ta leo núi,,Tomorrow we climb the mountain
 vi,33,sentence,Cẩn thận khi xuống,,Be careful when you go down
+vi,33,mixed,Tôi đau chân vì đường xa,,"My foot hurts, because the road is long"
+vi,33,mixed,Tuần trước chúng ta leo núi,,We climbed the mountain last week
+vi,33,mixed,Tôi bị mất hộ chiếu trên đường,,I lost my passport on the road
+vi,33,mixed,Bạn gửi ảnh núi cho tôi được không,,Can you send me the photo of the mountain?
 vi,33,pattern,Núi có xa không,,Is the mountain far?
 vi,33,pattern,Sông có xa không,,Is the river far?
 vi,33,pattern,Khách sạn có xa không,,Is the hotel far?
@@ -654,6 +745,9 @@ vi,34,dialog,"Ngon lắm, nhưng tôi no rồi.",,"It is delicious, but I am ful
 vi,34,sentence,Tôi no rồi,,I am already full
 vi,34,sentence,Con bạn mấy tuổi,,How old is your child?
 vi,34,sentence,Đừng ngại ăn thêm đi,,"Do not be shy, eat more"
+vi,34,mixed,Con tôi sợ sông,,My child is afraid of the river
+vi,34,mixed,Sau khi nấu ăn chúng ta ăn cùng nhau,,"After cooking, we eat together"
+vi,34,mixed,Đây là quà cho con bạn,,This gift is for your child
 vi,34,pattern,Tôi biết nấu cơm,,I can cook rice.
 vi,34,pattern,Tôi biết nấu thịt,,I can cook meat.
 vi,34,pattern,Tôi biết nấu rau,,I can cook vegetables.
@@ -670,6 +764,8 @@ vi,35,dialog,Tôi bắt đầu rồi. Tôi luyện tập mỗi ngày!,,I already
 vi,35,sentence,Cái này quan trọng với tôi,,This is important to me
 vi,35,sentence,Trong tương lai tôi muốn sống ở đây,,In the future I want to live here
 vi,35,sentence,Tôi thích cuộc sống ở đây,,I like life here
+vi,35,mixed,Tháng sau tôi bắt đầu làm việc,,I start work next month
+vi,35,mixed,Tôi luyện tập với con tôi mỗi ngày,,I practise with my child every day
 vi,35,pattern,Tôi muốn bắt đầu học,,I want to start studying.
 vi,35,pattern,Tôi muốn bắt đầu luyện tập,,I want to start practising.
 vi,35,pattern,Tôi muốn bắt đầu làm việc,,I want to start working.
@@ -686,6 +782,14 @@ vi,36,dialog,"Ví dụ, món ăn, núi và con người.",,"For example, the foo
 vi,36,sentence,Nhân tiện bạn tên là gì,,"By the way, what is your name?"
 vi,36,sentence,Tôi không đồng ý,,I do not agree
 vi,36,sentence,Tất nhiên tôi muốn quay lại,,Of course I want to come back
+vi,36,mixed,Thật ra ước mơ của tôi là đi du lịch,,"Actually, my dream is to travel"
+vi,36,mixed,Tất nhiên tôi có thể giúp bạn,,Of course I can help you
+vi,36,mixed,Tôi nghĩ cuộc sống ở đây thú vị,,I think life here is interesting
+vi,36,mixed,Trong tương lai tôi hy vọng sẽ quay lại,,"In the future, I hope to come back"
+vi,36,mixed,Nhân tiện bạn tìm thấy túi chưa,,"By the way, did you find your bag?"
+vi,36,mixed,Nếu bạn đồng ý chúng ta bắt đầu,,"If you agree, we start"
+vi,36,mixed,Cái này thật sự quan trọng,,This is really important
+vi,36,mixed,Ví dụ tôi đọc sách mỗi ngày,,"For example, I read every day"
 vi,36,pattern,Thật ra tôi hơi mệt,,"Actually, I am a bit tired."
 vi,36,pattern,Thật ra tôi không ăn thịt,,"Actually, I do not eat meat."
 vi,36,pattern,Thật ra tôi không hiểu,,"Actually, I do not understand."
@@ -800,6 +904,8 @@ zh,19,dialog,很好吃！我要买单。,hěn hǎo chī wǒ yào mǎi dān,Very 
 zh,19,sentence,我不吃肉,wǒ bù chī ròu,I do not eat meat
 zh,19,sentence,我可以看菜单吗,wǒ kě yǐ kàn cài dān ma,May I see the menu?
 zh,19,sentence,这个很好吃,zhè ge hěn hǎo chī,This is very delicious
+zh,19,mixed,我看不懂菜单,wǒ kàn bù dǒng cài dān,I do not understand the menu
+zh,19,mixed,有英文菜单吗,yǒu yīng wén cài dān ma,Do you have a menu in English?
 zh,19,pattern,太辣了,tài là le,Too spicy!
 zh,19,pattern,太贵了,tài guì le,Too expensive!
 zh,19,pattern,太热了,tài rè le,Too hot!
@@ -816,6 +922,8 @@ zh,20,dialog,密码在这里。,mì mǎ zài zhè lǐ,It is here.
 zh,20,sentence,我想睡觉,wǒ xiǎng shuì jiào,I want to sleep
 zh,20,sentence,我七点起床,wǒ qī diǎn qǐ chuáng,I wake up at seven
 zh,20,sentence,厕所坏了,cè suǒ huài le,The toilet is broken
+zh,20,mixed,你可以写密码吗,nǐ kě yǐ xiě mì mǎ ma,Can you write the password?
+zh,20,mixed,青菜不辣,qīng cài bú là,The vegetables are not spicy
 zh,20,pattern,我想睡觉,wǒ xiǎng shuì jiào,I want to sleep.
 zh,20,pattern,我想洗澡,wǒ xiǎng xǐ zǎo,I want to shower.
 zh,20,pattern,我想吃饭,wǒ xiǎng chī fàn,I want to eat.
@@ -832,6 +940,8 @@ zh,21,dialog,有一点。我要买药。,yǒu yì diǎn wǒ yào mǎi yào,A lit
 zh,21,sentence,我肚子疼,wǒ dù zi téng,My stomach hurts
 zh,21,sentence,我想看医生,wǒ xiǎng kàn yī shēng,I want to see a doctor
 zh,21,sentence,药多少钱,yào duō shao qián,How much is the medicine?
+zh,21,mixed,医生说得很慢,yī shēng shuō de hěn màn,The doctor speaks slowly
+zh,21,mixed,我肚子疼不想吃肉,wǒ dù zi téng bù xiǎng chī ròu,"My stomach hurts, I do not want meat"
 zh,21,pattern,我头疼,wǒ tóu téng,My head hurts.
 zh,21,pattern,我肚子疼,wǒ dù zi téng,My stomach hurts.
 zh,21,pattern,我脚疼,wǒ jiǎo téng,My foot hurts.
@@ -848,6 +958,8 @@ zh,22,dialog,好！我们先买票。,hǎo wǒ men xiān mǎi piào,OK! First we
 zh,22,sentence,我们明天一起去,wǒ men míng tiān yì qǐ qù,Tomorrow we go together
 zh,22,sentence,先吃饭然后睡觉,xiān chī fàn rán hòu shuì jiào,"First eat, then sleep"
 zh,22,sentence,我要买两张票,wǒ yào mǎi liǎng zhāng piào,I want to buy two tickets
+zh,22,mixed,先买单然后吃饭,xiān mǎi dān rán hòu chī fàn,"First pay, then eat"
+zh,22,mixed,下个星期我去看医生,xià ge xīng qī wǒ qù kàn yī shēng,Next week I am going to see the doctor
 zh,22,pattern,下个星期我去旅游,xià ge xīng qī wǒ qù lǚ yóu,Next week I am going travelling.
 zh,22,pattern,下个星期我回家,xià ge xīng qī wǒ huí jiā,Next week I am going home.
 zh,22,pattern,下个星期我工作,xià ge xīng qī wǒ gōng zuò,Next week I am working.
@@ -864,6 +976,8 @@ zh,23,dialog,我不忙。等一下。,wǒ bù máng děng yí xià,I am not busy
 zh,23,sentence,我在等你,wǒ zài děng nǐ,I am waiting for you
 zh,23,sentence,我在找酒店,wǒ zài zhǎo jiǔ diàn,I am looking for the hotel
 zh,23,sentence,你可以帮我吗,nǐ kě yǐ bāng wǒ ma,Can you help me?
+zh,23,mixed,你可以帮我写吗,nǐ kě yǐ bāng wǒ xiě ma,Can you help me write it?
+zh,23,mixed,我在找药,wǒ zài zhǎo yào,I am looking for medicine
 zh,23,pattern,我在学习,wǒ zài xué xí,I am studying.
 zh,23,pattern,我在看书,wǒ zài kàn shū,I am reading.
 zh,23,pattern,我在吃饭,wǒ zài chī fàn,I am eating.
@@ -880,6 +994,8 @@ zh,24,dialog,我可能明天吃。,wǒ kě néng míng tiān chī,Maybe I will e
 zh,24,sentence,我很累但是不饿,wǒ hěn lèi dàn shì bú è,I am tired but not hungry
 zh,24,sentence,我要水和饭,wǒ yào shuǐ hé fàn,I want water and rice
 zh,24,sentence,如果你去我也去,rú guǒ nǐ qù wǒ yě qù,"If you go, I go too"
+zh,24,mixed,我想睡觉因为我发烧,wǒ xiǎng shuì jiào yīn wèi wǒ fā shāo,I want to sleep because I have a fever
+zh,24,mixed,如果你忙我可以等,rú guǒ nǐ máng wǒ kě yǐ děng,"If you are busy, I can wait"
 zh,24,pattern,因为我很累,yīn wèi wǒ hěn lèi,Because I am tired.
 zh,24,pattern,因为很贵,yīn wèi hěn guì,Because it is expensive.
 zh,24,pattern,因为很远,yīn wèi hěn yuǎn,Because it is far.
@@ -896,6 +1012,9 @@ zh,25,dialog,好。最大的也最贵。,hǎo zuì dà de yě zuì guì,OK. The 
 zh,25,sentence,这个比那个贵,zhè ge bǐ nà ge guì,This is more expensive than that
 zh,25,sentence,她比我高,tā bǐ wǒ gāo,She is taller than me
 zh,25,sentence,两个一样,liǎng gè yí yàng,The two are the same
+zh,25,mixed,这个房间比那个大,zhè ge fáng jiān bǐ nà ge dà,This room is bigger than that one
+zh,25,mixed,出租车很快但是很贵,chū zū chē hěn kuài dàn shì hěn guì,"The taxi is fast, but expensive"
+zh,25,mixed,意思一样,yì si yí yàng,The meaning is the same
 zh,25,pattern,这个最大,zhè ge zuì dà,This one is the biggest.
 zh,25,pattern,这个最贵,zhè ge zuì guì,This one is the most expensive.
 zh,25,pattern,这个最远,zhè ge zuì yuǎn,This one is the farthest.
@@ -912,6 +1031,8 @@ zh,26,dialog,没有。有黑色和白色。,méi yǒu yǒu hēi sè hé bái sè
 zh,26,sentence,我喜欢红色,wǒ xǐ huan hóng sè,I like red
 zh,26,sentence,我可以试吗,wǒ kě yǐ shì ma,May I try it on?
 zh,26,sentence,我没有黑色的衣服,wǒ méi yǒu hēi sè de yī fu,I have no black clothes
+zh,26,mixed,白色的衣服最贵,bái sè de yī fu zuì guì,The white clothes are the most expensive
+zh,26,mixed,你为什么穿黑色的衣服,nǐ wèi shén me chuān hēi sè de yī fu,Why are you wearing black?
 zh,26,pattern,我要红色的,wǒ yào hóng sè de,I want the red one.
 zh,26,pattern,我要黑色的,wǒ yào hēi sè de,I want the black one.
 zh,26,pattern,我要白色的,wǒ yào bái sè de,I want the white one.
@@ -928,6 +1049,8 @@ zh,27,dialog,好，我现在发。,hǎo wǒ xiàn zài fā,"OK, I am sending it 
 zh,27,sentence,我明天给你打电话,wǒ míng tiān gěi nǐ dǎ diàn huà,I will call you tomorrow
 zh,27,sentence,我的手机坏了,wǒ de shǒu jī huài le,My phone is broken
 zh,27,sentence,我可以拍照片吗,wǒ kě yǐ pāi zhào piàn ma,May I take a photo?
+zh,27,mixed,我给你票,wǒ gěi nǐ piào,I will give you the ticket
+zh,27,mixed,你可以再说号码吗,nǐ kě yǐ zài shuō hào mǎ ma,Can you say the number one more time?
 zh,27,pattern,你可以发照片给我吗,nǐ kě yǐ fā zhào piàn gěi wǒ ma,Can you send me the photo?
 zh,27,pattern,你可以发地址给我吗,nǐ kě yǐ fā dì zhǐ gěi wǒ ma,Can you send me the address?
 zh,27,pattern,你可以发号码给我吗,nǐ kě yǐ fā hào mǎ gěi wǒ ma,Can you send me the number?
@@ -944,6 +1067,9 @@ zh,28,dialog,对！很好。,duì hěn hǎo,Right! Very good.
 zh,28,sentence,我觉得这个很容易,wǒ jué de zhè ge hěn róng yì,I think this is easy
 zh,28,sentence,这个不对,zhè ge bú duì,This is not right
 zh,28,sentence,很难但是很有意思,hěn nán dàn shì hěn yǒu yì si,It is difficult but interesting
+zh,28,mixed,我觉得这个照片很好看,wǒ jué de zhè ge zhào piàn hěn hǎo kàn,I think this photo is beautiful
+zh,28,mixed,看书很难但是很有意思,kàn shū hěn nán dàn shì hěn yǒu yì si,"Reading is difficult, but interesting"
+zh,28,mixed,这个号码错了,zhè ge hào mǎ cuò le,This number is wrong
 zh,28,pattern,我觉得这个很贵,wǒ jué de zhè ge hěn guì,I think this is expensive.
 zh,28,pattern,我觉得这个很好吃,wǒ jué de zhè ge hěn hǎo chī,I think this is delicious.
 zh,28,pattern,我觉得这个很难,wǒ jué de zhè ge hěn nán,I think this is difficult.
@@ -960,6 +1086,9 @@ zh,29,dialog,你的手机在哪里？,nǐ de shǒu jī zài nǎ li,Where is your
 zh,29,sentence,我在这里的时候很高兴,wǒ zài zhè lǐ de shí hou hěn gāo xìng,"When I was here, I was very happy"
 zh,29,sentence,吃饭以后我们回家,chī fàn yǐ hòu wǒ men huí jiā,"After eating, we go home"
 zh,29,sentence,我忘了密码,wǒ wàng le mì mǎ,I forgot the password
+zh,29,mixed,我起床的时候头疼,wǒ qǐ chuáng de shí hou tóu téng,My head hurt when I woke up
+zh,29,mixed,吃饭以后我给你打电话,chī fàn yǐ hòu wǒ gěi nǐ dǎ diàn huà,"After eating, I will call you"
+zh,29,mixed,我怕医生,wǒ pà yī shēng,I am afraid of the doctor
 zh,29,pattern,我忘了手机,wǒ wàng le shǒu jī,I forgot my phone.
 zh,29,pattern,我忘了票,wǒ wàng le piào,I forgot my ticket.
 zh,29,pattern,我忘了钱,wǒ wàng le qián,I forgot my money.
@@ -976,6 +1105,9 @@ zh,30,dialog,一路平安！这个礼物给你。,yí lù píng ān zhè ge lǐ 
 zh,30,sentence,下次见,xià cì jiàn,See you next time
 zh,30,sentence,这个礼物给你,zhè ge lǐ wù gěi nǐ,This gift is for you
 zh,30,sentence,希望你很好,xī wàng nǐ hěn hǎo,I hope you are well
+zh,30,mixed,下次我们一起去旅游,xià cì wǒ men yì qǐ qù lǚ yóu,Next time we travel together
+zh,30,mixed,我很难过因为你要回家,wǒ hěn nán guò yīn wèi nǐ yào huí jiā,I am sad because you are going home
+zh,30,mixed,这个房间对吗,zhè ge fáng jiān duì ma,Is this the right room?
 zh,30,pattern,希望你来,xī wàng nǐ lái,I hope you come.
 zh,30,pattern,希望明天不冷,xī wàng míng tiān bù lěng,I hope it is not cold tomorrow.
 zh,30,pattern,希望不贵,xī wàng bú guì,I hope it is not expensive.
@@ -992,6 +1124,10 @@ zh,31,dialog,三十分钟。,sān shí fēn zhōng,Thirty minutes.
 zh,31,sentence,我每天学习,wǒ měi tiān xué xí,I study every day
 zh,31,sentence,等十分钟,děng shí fēn zhōng,Wait ten minutes
 zh,31,sentence,我上个星期来的,wǒ shàng ge xīng qī lái de,I came last week
+zh,31,mixed,我每天六点起床,wǒ měi tiān liù diǎn qǐ chuáng,I wake up at six every day
+zh,31,mixed,我们很久没见面了,wǒ men hěn jiǔ méi jiàn miàn le,We have not met for a long time
+zh,31,mixed,我们要等多久,wǒ men yào děng duō jiǔ,How long do we wait?
+zh,31,mixed,一路平安下个月见,yí lù píng ān xià ge yuè jiàn,"Have a safe trip, see you next month"
 zh,31,pattern,我来这里一个月了,wǒ lái zhè lǐ yí gè yuè le,I have been here for one month.
 zh,31,pattern,我来这里很久了,wǒ lái zhè lǐ hěn jiǔ le,I have been here for a long time.
 zh,31,pattern,我来这里两个星期了,wǒ lái zhè lǐ liǎng gè xīng qī le,I have been here for two weeks.
@@ -1008,6 +1144,9 @@ zh,32,dialog,找到了！在这里。,zhǎo dào le zài zhè lǐ,I found it! It
 zh,32,sentence,我的钥匙丢了,wǒ de yào shi diū le,I lost my key
 zh,32,sentence,我找到你的手机了,wǒ zhǎo dào nǐ de shǒu jī le,I found your phone
 zh,32,sentence,别担心,bié dān xīn,Do not worry
+zh,32,mixed,别忘了你的钥匙,bié wàng le nǐ de yào shi,Do not forget your key
+zh,32,mixed,我喜欢这个包的颜色,wǒ xǐ huan zhè ge bāo de yán sè,I like the colour of this bag
+zh,32,mixed,别担心很容易,bié dān xīn hěn róng yì,"Do not worry, it is easy"
 zh,32,pattern,我找不到包,wǒ zhǎo bú dào bāo,I cannot find my bag.
 zh,32,pattern,我找不到护照,wǒ zhǎo bú dào hù zhào,I cannot find my passport.
 zh,32,pattern,我找不到钥匙,wǒ zhǎo bú dào yào shi,I cannot find my key.
@@ -1024,6 +1163,10 @@ zh,33,dialog,可以，但是下去的时候要小心。,kě yǐ dàn shì xià q
 zh,33,sentence,河很好看,hé hěn hǎo kàn,The river is very beautiful
 zh,33,sentence,我们明天爬山,wǒ men míng tiān pá shān,Tomorrow we climb the mountain
 zh,33,sentence,下去的时候要小心,xià qù de shí hou yào xiǎo xīn,Be careful when you go down
+zh,33,mixed,我脚疼因为路很远,wǒ jiǎo téng yīn wèi lù hěn yuǎn,"My foot hurts, because the road is long"
+zh,33,mixed,我们上个星期去爬山了,wǒ men shàng ge xīng qī qù pá shān le,We climbed the mountain last week
+zh,33,mixed,我的护照在路上丢了,wǒ de hù zhào zài lù shàng diū le,I lost my passport on the road
+zh,33,mixed,你可以发山的照片给我吗,nǐ kě yǐ fā shān de zhào piàn gěi wǒ ma,Can you send me the photo of the mountain?
 zh,33,pattern,山远吗,shān yuǎn ma,Is the mountain far?
 zh,33,pattern,河远吗,hé yuǎn ma,Is the river far?
 zh,33,pattern,酒店远吗,jiǔ diàn yuǎn ma,Is the hotel far?
@@ -1040,6 +1183,9 @@ zh,34,dialog,很好吃，但是我饱了。,hěn hǎo chī dàn shì wǒ bǎo le
 zh,34,sentence,我已经饱了,wǒ yǐ jīng bǎo le,I am already full
 zh,34,sentence,你的孩子几岁,nǐ de hái zi jǐ suì,How old is your child?
 zh,34,sentence,别客气多吃一点,bié kè qi duō chī yì diǎn,"Do not be shy, eat more"
+zh,34,mixed,我的孩子怕河,wǒ de hái zi pà hé,My child is afraid of the river
+zh,34,mixed,做饭以后我们一起吃,zuò fàn yǐ hòu wǒ men yì qǐ chī,"After cooking, we eat together"
+zh,34,mixed,这个礼物给你的孩子,zhè ge lǐ wù gěi nǐ de hái zi,This gift is for your child
 zh,34,pattern,我会做饭,wǒ huì zuò fàn,I can cook rice.
 zh,34,pattern,我会做肉,wǒ huì zuò ròu,I can cook meat.
 zh,34,pattern,我会做青菜,wǒ huì zuò qīng cài,I can cook vegetables.
@@ -1056,6 +1202,8 @@ zh,35,dialog,我已经开始了。我每天练习！,wǒ yǐ jīng kāi shǐ le 
 zh,35,sentence,这个对我很重要,zhè ge duì wǒ hěn zhòng yào,This is important to me
 zh,35,sentence,将来我想住在这里,jiāng lái wǒ xiǎng zhù zài zhè lǐ,In the future I want to live here
 zh,35,sentence,我喜欢这里的生活,wǒ xǐ huan zhè lǐ de shēng huó,I like life here
+zh,35,mixed,我下个月开始工作,wǒ xià ge yuè kāi shǐ gōng zuò,I start work next month
+zh,35,mixed,我每天和孩子练习,wǒ měi tiān hé hái zi liàn xí,I practise with my child every day
 zh,35,pattern,我想开始学习,wǒ xiǎng kāi shǐ xué xí,I want to start studying.
 zh,35,pattern,我想开始练习,wǒ xiǎng kāi shǐ liàn xí,I want to start practising.
 zh,35,pattern,我想开始工作,wǒ xiǎng kāi shǐ gōng zuò,I want to start working.
@@ -1072,6 +1220,14 @@ zh,36,dialog,比如吃的，山，和朋友。,bǐ rú chī de shān hé péng y
 zh,36,sentence,对了你叫什么名字,duì le nǐ jiào shén me míng zi,"By the way, what is your name?"
 zh,36,sentence,我不同意,wǒ bù tóng yì,I do not agree
 zh,36,sentence,我当然想回来,wǒ dāng rán xiǎng huí lái,Of course I want to come back
+zh,36,mixed,其实我的梦想是旅游,qí shí wǒ de mèng xiǎng shì lǚ yóu,"Actually, my dream is to travel"
+zh,36,mixed,我当然可以帮你,wǒ dāng rán kě yǐ bāng nǐ,Of course I can help you
+zh,36,mixed,我觉得这里的生活很有意思,wǒ jué de zhè lǐ de shēng huó hěn yǒu yì si,I think life here is interesting
+zh,36,mixed,将来我希望再回来,jiāng lái wǒ xī wàng zài huí lái,"In the future, I hope to come back"
+zh,36,mixed,对了你找到你的包了吗,duì le nǐ zhǎo dào nǐ de bāo le ma,"By the way, did you find your bag?"
+zh,36,mixed,如果你同意我们就开始,rú guǒ nǐ tóng yì wǒ men jiù kāi shǐ,"If you agree, we start"
+zh,36,mixed,这个真的很重要,zhè ge zhēn de hěn zhòng yào,This is really important
+zh,36,mixed,比如我每天看书,bǐ rú wǒ měi tiān kàn shū,"For example, I read every day"
 zh,36,pattern,其实我有点累,qí shí wǒ yǒu diǎn lèi,"Actually, I am a bit tired."
 zh,36,pattern,其实我不吃肉,qí shí wǒ bù chī ròu,"Actually, I do not eat meat."
 zh,36,pattern,其实我不懂,qí shí wǒ bù dǒng,"Actually, I do not understand."
@@ -1186,6 +1342,8 @@ tl,19,dialog,Sobrang sarap! Gusto ko nang magbayad.,,Very delicious! I want to p
 tl,19,sentence,Hindi ako kumakain ng karne,,I do not eat meat
 tl,19,sentence,Pwede bang makita ang menu,,May I see the menu?
 tl,19,sentence,Sobrang sarap nito,,This is very delicious
+tl,19,mixed,Hindi ko naiintindihan ang menu,,I do not understand the menu
+tl,19,mixed,May menu ba kayo sa Ingles,,Do you have a menu in English?
 tl,19,pattern,Masyadong maanghang,,Too spicy!
 tl,19,pattern,Masyadong mahal,,Too expensive!
 tl,19,pattern,Masyadong mainit,,Too hot!
@@ -1202,6 +1360,8 @@ tl,20,dialog,Nandito po.,,It is here.
 tl,20,sentence,Gusto kong matulog,,I want to sleep
 tl,20,sentence,Gigising ako ng alas siyete,,I wake up at seven
 tl,20,sentence,Sira ang CR,,The toilet is broken
+tl,20,mixed,Pwede mo bang isulat ang password,,Can you write the password?
+tl,20,mixed,Hindi maanghang ang gulay,,The vegetables are not spicy
 tl,20,pattern,Gusto kong matulog,,I want to sleep.
 tl,20,pattern,Gusto kong maligo,,I want to shower.
 tl,20,pattern,Gusto kong kumain,,I want to eat.
@@ -1218,6 +1378,8 @@ tl,21,dialog,Konti. Gusto kong bumili ng gamot.,,A little. I want to buy medicin
 tl,21,sentence,Masakit ang tiyan ko,,My stomach hurts
 tl,21,sentence,Gusto kong magpatingin sa doktor,,I want to see a doctor
 tl,21,sentence,Magkano ang gamot,,How much is the medicine?
+tl,21,mixed,Dahan-dahan magsalita ang doktor,,The doctor speaks slowly
+tl,21,mixed,Masakit ang tiyan ko ayaw ko ng karne,,"My stomach hurts, I do not want meat"
 tl,21,pattern,Masakit ang ulo ko,,My head hurts.
 tl,21,pattern,Masakit ang tiyan ko,,My stomach hurts.
 tl,21,pattern,Masakit ang paa ko,,My foot hurts.
@@ -1234,6 +1396,8 @@ tl,22,dialog,Sige! Bumili muna tayo ng tiket.,,OK! First we buy tickets.
 tl,22,sentence,Sabay tayong pumunta bukas,,Tomorrow we go together
 tl,22,sentence,Kumain muna tapos matulog,,"First eat, then sleep"
 tl,22,sentence,Gusto kong bumili ng dalawang tiket,,I want to buy two tickets
+tl,22,mixed,Magbayad muna tapos kumain,,"First pay, then eat"
+tl,22,mixed,Pupunta ako sa doktor sa susunod na linggo,,Next week I am going to see the doctor
 tl,22,pattern,Sa susunod na linggo bibiyahe ako,,Next week I am going travelling.
 tl,22,pattern,Sa susunod na linggo uuwi ako,,Next week I am going home.
 tl,22,pattern,Sa susunod na linggo magtatrabaho ako,,Next week I am working.
@@ -1250,6 +1414,8 @@ tl,23,dialog,Hindi ako abala. Maghintay ka sandali.,,I am not busy. Wait a momen
 tl,23,sentence,Naghihintay ako sa iyo,,I am waiting for you
 tl,23,sentence,Naghahanap ako ng hotel,,I am looking for the hotel
 tl,23,sentence,Pwede mo ba akong tulungan,,Can you help me?
+tl,23,mixed,Pwede mo ba akong tulungang isulat ito,,Can you help me write it?
+tl,23,mixed,Naghahanap ako ng gamot,,I am looking for medicine
 tl,23,pattern,Nag-aaral ako,,I am studying.
 tl,23,pattern,Nagbabasa ako,,I am reading.
 tl,23,pattern,Kumakain ako,,I am eating.
@@ -1266,6 +1432,8 @@ tl,24,dialog,Siguro kakain ako bukas.,,Maybe I will eat tomorrow.
 tl,24,sentence,Pagod ako pero hindi gutom,,I am tired but not hungry
 tl,24,sentence,Gusto ko ng tubig at kanin,,I want water and rice
 tl,24,sentence,Kung pupunta ka pupunta rin ako,,"If you go, I go too"
+tl,24,mixed,Gusto kong matulog kasi may lagnat ako,,I want to sleep because I have a fever
+tl,24,mixed,Kung abala ka pwede akong maghintay,,"If you are busy, I can wait"
 tl,24,pattern,Kasi pagod ako,,Because I am tired.
 tl,24,pattern,Kasi mahal,,Because it is expensive.
 tl,24,pattern,Kasi malayo,,Because it is far.
@@ -1282,6 +1450,9 @@ tl,25,dialog,Sige. Pinakamahal din ang pinakamalaki.,,OK. The biggest is also th
 tl,25,sentence,Mas mahal ito kaysa doon,,This is more expensive than that
 tl,25,sentence,Mas matangkad siya kaysa sa akin,,She is taller than me
 tl,25,sentence,Pareho ang dalawa,,The two are the same
+tl,25,mixed,Mas malaki ang kwartong ito kaysa doon,,This room is bigger than that one
+tl,25,mixed,Mabilis ang taxi pero mahal,,"The taxi is fast, but expensive"
+tl,25,mixed,Pareho ang ibig sabihin,,The meaning is the same
 tl,25,pattern,Pinakamalaki ito,,This one is the biggest.
 tl,25,pattern,Pinakamahal ito,,This one is the most expensive.
 tl,25,pattern,Pinakamalayo ito,,This one is the farthest.
@@ -1298,6 +1469,8 @@ tl,26,dialog,Wala. May itim at puti.,,No. We have black and white.
 tl,26,sentence,Gusto ko ng pula,,I like red
 tl,26,sentence,Pwede ko bang isukat,,May I try it on?
 tl,26,sentence,Wala akong itim na damit,,I have no black clothes
+tl,26,mixed,Pinakamahal ang puting damit,,The white clothes are the most expensive
+tl,26,mixed,Bakit ka nakasuot ng itim,,Why are you wearing black?
 tl,26,pattern,Gusto ko ang pula,,I want the red one.
 tl,26,pattern,Gusto ko ang itim,,I want the black one.
 tl,26,pattern,Gusto ko ang puti,,I want the white one.
@@ -1314,6 +1487,8 @@ tl,27,dialog,"Sige, ipapadala ko ngayon.",,"OK, I am sending it now."
 tl,27,sentence,Tatawagan kita bukas,,I will call you tomorrow
 tl,27,sentence,Sira ang cellphone ko,,My phone is broken
 tl,27,sentence,Pwede bang kumuha ng litrato,,May I take a photo?
+tl,27,mixed,Ibibigay ko sa iyo ang tiket,,I will give you the ticket
+tl,27,mixed,Pwede mo bang ulitin ang numero,,Can you say the number one more time?
 tl,27,pattern,Pwede mo bang ipadala ang litrato,,Can you send me the photo?
 tl,27,pattern,Pwede mo bang ipadala ang address,,Can you send me the address?
 tl,27,pattern,Pwede mo bang ipadala ang numero,,Can you send me the number?
@@ -1330,6 +1505,9 @@ tl,28,dialog,Tama! Magaling!,,Right! Very good.
 tl,28,sentence,Sa tingin ko madali ito,,I think this is easy
 tl,28,sentence,Hindi ito tama,,This is not right
 tl,28,sentence,Mahirap pero interesante,,It is difficult but interesting
+tl,28,mixed,Sa tingin ko maganda ang litratong ito,,I think this photo is beautiful
+tl,28,mixed,Mahirap magbasa pero interesante,,"Reading is difficult, but interesting"
+tl,28,mixed,Mali ang numerong ito,,This number is wrong
 tl,28,pattern,Sa tingin ko mahal ito,,I think this is expensive.
 tl,28,pattern,Sa tingin ko masarap ito,,I think this is delicious.
 tl,28,pattern,Sa tingin ko mahirap ito,,I think this is difficult.
@@ -1346,6 +1524,9 @@ tl,29,dialog,Nasaan ang cellphone mo?,,Where is your phone?
 tl,29,sentence,Noong nandito ako sobrang saya ko,,"When I was here, I was very happy"
 tl,29,sentence,Pagkatapos kumain uuwi tayo,,"After eating, we go home"
 tl,29,sentence,Nakalimutan ko ang password,,I forgot the password
+tl,29,mixed,Masakit ang ulo ko noong gumising ako,,My head hurt when I woke up
+tl,29,mixed,Pagkatapos kumain tatawagan kita,,"After eating, I will call you"
+tl,29,mixed,Takot ako sa doktor,,I am afraid of the doctor
 tl,29,pattern,Nakalimutan ko ang cellphone,,I forgot my phone.
 tl,29,pattern,Nakalimutan ko ang tiket,,I forgot my ticket.
 tl,29,pattern,Nakalimutan ko ang pera,,I forgot my money.
@@ -1362,6 +1543,9 @@ tl,30,dialog,Ingat sa biyahe! Para sa iyo ang pasalubong na ito.,,Have a safe tr
 tl,30,sentence,Kita tayo sa susunod,,See you next time
 tl,30,sentence,Para sa iyo ang pasalubong na ito,,This gift is for you
 tl,30,sentence,Sana mabuti ang lagay mo,,I hope you are well
+tl,30,mixed,Sa susunod sabay tayong bumiyahe,,Next time we travel together
+tl,30,mixed,Malungkot ako kasi uuwi ka na,,I am sad because you are going home
+tl,30,mixed,Tama ba ang kwartong ito,,Is this the right room?
 tl,30,pattern,Sana pumunta ka,,I hope you come.
 tl,30,pattern,Sana hindi malamig bukas,,I hope it is not cold tomorrow.
 tl,30,pattern,Sana hindi mahal,,I hope it is not expensive.
@@ -1378,6 +1562,10 @@ tl,31,dialog,Tatlumpung minuto.,,Thirty minutes.
 tl,31,sentence,Nag-aaral ako araw-araw,,I study every day
 tl,31,sentence,Maghintay ka ng sampung minuto,,Wait ten minutes
 tl,31,sentence,Dumating ako noong nakaraang linggo,,I came last week
+tl,31,mixed,Gumigising ako ng alas sais araw-araw,,I wake up at six every day
+tl,31,mixed,Matagal na tayong hindi nagkikita,,We have not met for a long time
+tl,31,mixed,Gaano katagal tayo maghihintay,,How long do we wait?
+tl,31,mixed,Ingat sa biyahe kita tayo sa susunod na buwan,,"Have a safe trip, see you next month"
 tl,31,pattern,Isang buwan na ako dito,,I have been here for one month.
 tl,31,pattern,Matagal na ako dito,,I have been here for a long time.
 tl,31,pattern,Dalawang linggo na ako dito,,I have been here for two weeks.
@@ -1394,6 +1582,9 @@ tl,32,dialog,Nahanap ko na! Nandito.,,I found it! It is here.
 tl,32,sentence,Nawala ang susi ko,,I lost my key
 tl,32,sentence,Nahanap ko ang cellphone mo,,I found your phone
 tl,32,sentence,Huwag kang mag-alala,,Do not worry
+tl,32,mixed,Huwag mong kalimutan ang susi mo,,Do not forget your key
+tl,32,mixed,Gusto ko ang kulay ng bag na ito,,I like the colour of this bag
+tl,32,mixed,Huwag kang mag-alala madali lang,,"Do not worry, it is easy"
 tl,32,pattern,Hindi ko mahanap ang bag ko,,I cannot find my bag.
 tl,32,pattern,Hindi ko mahanap ang pasaporte ko,,I cannot find my passport.
 tl,32,pattern,Hindi ko mahanap ang susi ko,,I cannot find my key.
@@ -1410,6 +1601,10 @@ tl,33,dialog,"Pwede, pero mag-ingat ka sa pagbaba.",,"Yes, but be careful when y
 tl,33,sentence,Sobrang ganda ng ilog,,The river is very beautiful
 tl,33,sentence,Aakyat tayo sa bundok bukas,,Tomorrow we climb the mountain
 tl,33,sentence,Mag-ingat ka sa pagbaba,,Be careful when you go down
+tl,33,mixed,Masakit ang paa ko kasi malayo ang daan,,"My foot hurts, because the road is long"
+tl,33,mixed,Umakyat tayo sa bundok noong nakaraang linggo,,We climbed the mountain last week
+tl,33,mixed,Nawala ang pasaporte ko sa daan,,I lost my passport on the road
+tl,33,mixed,Pwede mo bang ipadala ang litrato ng bundok,,Can you send me the photo of the mountain?
 tl,33,pattern,Malayo ba ang bundok,,Is the mountain far?
 tl,33,pattern,Malayo ba ang ilog,,Is the river far?
 tl,33,pattern,Malayo ba ang hotel,,Is the hotel far?
@@ -1426,6 +1621,9 @@ tl,34,dialog,"Sobrang sarap, pero busog na ako.",,"It is delicious, but I am ful
 tl,34,sentence,Busog na ako,,I am already full
 tl,34,sentence,Ilang taon na ang anak mo,,How old is your child?
 tl,34,sentence,Huwag kang mahiya kumain ka pa,,"Do not be shy, eat more"
+tl,34,mixed,Takot ang anak ko sa ilog,,My child is afraid of the river
+tl,34,mixed,Pagkatapos magluto sabay tayong kumain,,"After cooking, we eat together"
+tl,34,mixed,Para sa anak mo ang pasalubong na ito,,This gift is for your child
 tl,34,pattern,Marunong akong magluto ng kanin,,I can cook rice.
 tl,34,pattern,Marunong akong magluto ng karne,,I can cook meat.
 tl,34,pattern,Marunong akong magluto ng gulay,,I can cook vegetables.
@@ -1442,6 +1640,8 @@ tl,35,dialog,Nagsimula na ako. Nagsasanay ako araw-araw!,,I already started. I p
 tl,35,sentence,Mahalaga ito sa akin,,This is important to me
 tl,35,sentence,Sa hinaharap gusto kong tumira dito,,In the future I want to live here
 tl,35,sentence,Gusto ko ang buhay dito,,I like life here
+tl,35,mixed,Magsisimula akong magtrabaho sa susunod na buwan,,I start work next month
+tl,35,mixed,Nagsasanay ako araw-araw kasama ang anak ko,,I practise with my child every day
 tl,35,pattern,Gusto kong magsimulang mag-aral,,I want to start studying.
 tl,35,pattern,Gusto kong magsimulang magsanay,,I want to start practising.
 tl,35,pattern,Gusto kong magsimulang magtrabaho,,I want to start working.
@@ -1458,6 +1658,14 @@ tl,36,dialog,"Halimbawa, ang pagkain, ang bundok at ang mga tao.",,"For example,
 tl,36,sentence,Nga pala ano ang pangalan mo,,"By the way, what is your name?"
 tl,36,sentence,Hindi ako sang-ayon,,I do not agree
 tl,36,sentence,Siyempre gusto kong bumalik,,Of course I want to come back
+tl,36,mixed,Sa totoo lang pangarap kong bumiyahe,,"Actually, my dream is to travel"
+tl,36,mixed,Siyempre pwede kitang tulungan,,Of course I can help you
+tl,36,mixed,Sa tingin ko interesante ang buhay dito,,I think life here is interesting
+tl,36,mixed,Sa hinaharap sana makabalik ako,,"In the future, I hope to come back"
+tl,36,mixed,Nga pala nahanap mo ba ang bag mo,,"By the way, did you find your bag?"
+tl,36,mixed,Kung sang-ayon ka magsimula na tayo,,"If you agree, we start"
+tl,36,mixed,Mahalaga talaga ito,,This is really important
+tl,36,mixed,Halimbawa nagbabasa ako araw-araw,,"For example, I read every day"
 tl,36,pattern,"Sa totoo lang, medyo pagod ako",,"Actually, I am a bit tired."
 tl,36,pattern,"Sa totoo lang, hindi ako kumakain ng karne",,"Actually, I do not eat meat."
 tl,36,pattern,"Sa totoo lang, hindi ko naiintindihan",,"Actually, I do not understand."
@@ -1572,6 +1780,8 @@ ceb,19,dialog,Lami kaayo! Mobayad na ko.,,Very delicious! I want to pay.
 ceb,19,sentence,Dili ko mokaon og karne,,I do not eat meat
 ceb,19,sentence,Pwede makita ang menu,,May I see the menu?
 ceb,19,sentence,Lami kaayo ni,,This is very delicious
+ceb,19,mixed,Dili ko kasabot sa menu,,I do not understand the menu
+ceb,19,mixed,Naa moy menu sa Iningles,,Do you have a menu in English?
 ceb,19,pattern,Halang ra kaayo,,Too spicy!
 ceb,19,pattern,Mahal ra kaayo,,Too expensive!
 ceb,19,pattern,Init ra kaayo,,Too hot!
@@ -1588,6 +1798,8 @@ ceb,20,dialog,Naa diri.,,It is here.
 ceb,20,sentence,Gusto ko matulog,,I want to sleep
 ceb,20,sentence,Momata ko sa alas siyete,,I wake up at seven
 ceb,20,sentence,Guba ang CR,,The toilet is broken
+ceb,20,mixed,Pwede nimo isulat ang password,,Can you write the password?
+ceb,20,mixed,Dili halang ang utan,,The vegetables are not spicy
 ceb,20,pattern,Gusto ko matulog,,I want to sleep.
 ceb,20,pattern,Gusto ko maligo,,I want to shower.
 ceb,20,pattern,Gusto ko mokaon,,I want to eat.
@@ -1604,6 +1816,8 @@ ceb,21,dialog,Gamay. Gusto ko mopalit og tambal.,,A little. I want to buy medici
 ceb,21,sentence,Sakit akong tiyan,,My stomach hurts
 ceb,21,sentence,Gusto ko moadto sa doktor,,I want to see a doctor
 ceb,21,sentence,Pila ang tambal,,How much is the medicine?
+ceb,21,mixed,Hinay-hinay mosulti ang doktor,,The doctor speaks slowly
+ceb,21,mixed,Sakit akong tiyan dili ko gusto og karne,,"My stomach hurts, I do not want meat"
 ceb,21,pattern,Sakit akong ulo,,My head hurts.
 ceb,21,pattern,Sakit akong tiyan,,My stomach hurts.
 ceb,21,pattern,Sakit akong tiil,,My foot hurts.
@@ -1620,6 +1834,8 @@ ceb,22,dialog,"Sige! Una, mopalit ta og tiket.",,OK! First we buy tickets.
 ceb,22,sentence,Magkuyog ta ugma,,Tomorrow we go together
 ceb,22,sentence,Kaon una dayon tulog,,"First eat, then sleep"
 ceb,22,sentence,Gusto ko mopalit og duha ka tiket,,I want to buy two tickets
+ceb,22,mixed,Una mobayad dayon mokaon,,"First pay, then eat"
+ceb,22,mixed,Moadto ko sa doktor sa sunod semana,,Next week I am going to see the doctor
 ceb,22,pattern,Sa sunod semana mobiyahe ko,,Next week I am going travelling.
 ceb,22,pattern,Sa sunod semana mouli ko,,Next week I am going home.
 ceb,22,pattern,Sa sunod semana motrabaho ko,,Next week I am working.
@@ -1636,6 +1852,8 @@ ceb,23,dialog,Dili ko puliki. Hulat kadiyot.,,I am not busy. Wait a moment.
 ceb,23,sentence,Naghulat ko nimo,,I am waiting for you
 ceb,23,sentence,Nangita ko og hotel,,I am looking for the hotel
 ceb,23,sentence,Pwede ko nimo tabangan,,Can you help me?
+ceb,23,mixed,Pwede ko nimo tabangan og sulat,,Can you help me write it?
+ceb,23,mixed,Nangita ko og tambal,,I am looking for medicine
 ceb,23,pattern,Nagtuon ko,,I am studying.
 ceb,23,pattern,Nagbasa ko,,I am reading.
 ceb,23,pattern,Nagkaon ko,,I am eating.
@@ -1652,6 +1870,8 @@ ceb,24,dialog,Basin mokaon ko ugma.,,Maybe I will eat tomorrow.
 ceb,24,sentence,Kapoy ko pero dili gutom,,I am tired but not hungry
 ceb,24,sentence,Gusto ko og tubig ug kan-on,,I want water and rice
 ceb,24,sentence,Kung moadto ka moadto pud ko,,"If you go, I go too"
+ceb,24,mixed,Gusto ko matulog kay naa koy hilanat,,I want to sleep because I have a fever
+ceb,24,mixed,Kung puliki ka pwede ko mohulat,,"If you are busy, I can wait"
 ceb,24,pattern,Kay kapoy ko,,Because I am tired.
 ceb,24,pattern,Kay mahal,,Because it is expensive.
 ceb,24,pattern,Kay layo,,Because it is far.
@@ -1668,6 +1888,9 @@ ceb,25,dialog,"Sige. Ang pinakadako, pinakamahal pud.",,OK. The biggest is also 
 ceb,25,sentence,Mas mahal kini kaysa kana,,This is more expensive than that
 ceb,25,sentence,Mas taas siya kaysa nako,,She is taller than me
 ceb,25,sentence,Pareho ang duha,,The two are the same
+ceb,25,mixed,Mas dako kini nga kwarto kaysa kana,,This room is bigger than that one
+ceb,25,mixed,Paspas ang taxi pero mahal,,"The taxi is fast, but expensive"
+ceb,25,mixed,Pareho ang pasabot,,The meaning is the same
 ceb,25,pattern,Pinakadako kini,,This one is the biggest.
 ceb,25,pattern,Pinakamahal kini,,This one is the most expensive.
 ceb,25,pattern,Pinakalayo kini,,This one is the farthest.
@@ -1684,6 +1907,8 @@ ceb,26,dialog,Wala. Naay itom ug puti.,,No. We have black and white.
 ceb,26,sentence,Gusto ko og pula,,I like red
 ceb,26,sentence,Pwede nako sukdon,,May I try it on?
 ceb,26,sentence,Wala koy itom nga sinina,,I have no black clothes
+ceb,26,mixed,Pinakamahal ang puti nga sinina,,The white clothes are the most expensive
+ceb,26,mixed,Ngano nagsul-ob ka og itom,,Why are you wearing black?
 ceb,26,pattern,Gusto ko ang pula,,I want the red one.
 ceb,26,pattern,Gusto ko ang itom,,I want the black one.
 ceb,26,pattern,Gusto ko ang puti,,I want the white one.
@@ -1700,6 +1925,8 @@ ceb,27,dialog,"Sige, ipadala nako karon.",,"OK, I am sending it now."
 ceb,27,sentence,Tawagan tika ugma,,I will call you tomorrow
 ceb,27,sentence,Guba ang akong cellphone,,My phone is broken
 ceb,27,sentence,Pwede mokuha og litrato,,May I take a photo?
+ceb,27,mixed,Ihatag nako nimo ang tiket,,I will give you the ticket
+ceb,27,mixed,Pwede nimo isulti usab ang numero,,Can you say the number one more time?
 ceb,27,pattern,Pwede nimo ipadala ang litrato,,Can you send me the photo?
 ceb,27,pattern,Pwede nimo ipadala ang address,,Can you send me the address?
 ceb,27,pattern,Pwede nimo ipadala ang numero,,Can you send me the number?
@@ -1716,6 +1943,9 @@ ceb,28,dialog,Sakto! Maayo kaayo!,,Right! Very good.
 ceb,28,sentence,Sa akong tan-aw sayon kini,,I think this is easy
 ceb,28,sentence,Dili kini sakto,,This is not right
 ceb,28,sentence,Lisod pero interesante,,It is difficult but interesting
+ceb,28,mixed,Sa akong tan-aw nindot kini nga litrato,,I think this photo is beautiful
+ceb,28,mixed,Lisod ang pagbasa pero interesante,,"Reading is difficult, but interesting"
+ceb,28,mixed,Sayop kini nga numero,,This number is wrong
 ceb,28,pattern,Sa akong tan-aw mahal kini,,I think this is expensive.
 ceb,28,pattern,Sa akong tan-aw lami kini,,I think this is delicious.
 ceb,28,pattern,Sa akong tan-aw lisod kini,,I think this is difficult.
@@ -1732,6 +1962,9 @@ ceb,29,dialog,Asa ang imong cellphone?,,Where is your phone?
 ceb,29,sentence,Kadtong naa ko diri malipayon kaayo ko,,"When I was here, I was very happy"
 ceb,29,sentence,Pagkahuman og kaon mouli ta,,"After eating, we go home"
 ceb,29,sentence,Nakalimot ko sa password,,I forgot the password
+ceb,29,mixed,Sakit akong ulo kadtong nimata ko,,My head hurt when I woke up
+ceb,29,mixed,Pagkahuman og kaon tawagan tika,,"After eating, I will call you"
+ceb,29,mixed,Hadlok ko sa doktor,,I am afraid of the doctor
 ceb,29,pattern,Nakalimot ko sa cellphone,,I forgot my phone.
 ceb,29,pattern,Nakalimot ko sa tiket,,I forgot my ticket.
 ceb,29,pattern,Nakalimot ko sa kwarta,,I forgot my money.
@@ -1748,6 +1981,9 @@ ceb,30,dialog,Amping sa biyahe! Para nimo kini nga pasalubong.,,Have a safe trip
 ceb,30,sentence,Magkita ta sa sunod,,See you next time
 ceb,30,sentence,Para nimo kini nga pasalubong,,This gift is for you
 ceb,30,sentence,Hinaot maayo ka,,I hope you are well
+ceb,30,mixed,Sa sunod magkuyog ta og biyahe,,Next time we travel together
+ceb,30,mixed,Guol ko kay mouli ka na,,I am sad because you are going home
+ceb,30,mixed,Sakto ba kini nga kwarto,,Is this the right room?
 ceb,30,pattern,Hinaot moanhi ka,,I hope you come.
 ceb,30,pattern,Hinaot dili bugnaw ugma,,I hope it is not cold tomorrow.
 ceb,30,pattern,Hinaot dili mahal,,I hope it is not expensive.
@@ -1764,6 +2000,10 @@ ceb,31,dialog,Katloan ka minuto.,,Thirty minutes.
 ceb,31,sentence,Nagtuon ko kada adlaw,,I study every day
 ceb,31,sentence,Hulat og napulo ka minuto,,Wait ten minutes
 ceb,31,sentence,Miabot ko niaging semana,,I came last week
+ceb,31,mixed,Momata ko sa alas sais kada adlaw,,I wake up at six every day
+ceb,31,mixed,Dugay na ta wala magkita,,We have not met for a long time
+ceb,31,mixed,Unsa kadugay ta maghulat,,How long do we wait?
+ceb,31,mixed,Amping sa biyahe magkita ta sa sunod bulan,,"Have a safe trip, see you next month"
 ceb,31,pattern,Usa ka bulan na ko diri,,I have been here for one month.
 ceb,31,pattern,Dugay na ko diri,,I have been here for a long time.
 ceb,31,pattern,Duha ka semana na ko diri,,I have been here for two weeks.
@@ -1780,6 +2020,9 @@ ceb,32,dialog,Nakit-an na nako! Naa diri.,,I found it! It is here.
 ceb,32,sentence,Nawala akong yawe,,I lost my key
 ceb,32,sentence,Nakit-an nako ang imong cellphone,,I found your phone
 ceb,32,sentence,Ayaw kabalaka,,Do not worry
+ceb,32,mixed,Ayaw kalimot sa imong yawe,,Do not forget your key
+ceb,32,mixed,Ganahan ko sa kolor niini nga bag,,I like the colour of this bag
+ceb,32,mixed,Ayaw kabalaka sayon ra,,"Do not worry, it is easy"
 ceb,32,pattern,Dili nako makita ang akong bag,,I cannot find my bag.
 ceb,32,pattern,Dili nako makita ang akong pasaporte,,I cannot find my passport.
 ceb,32,pattern,Dili nako makita ang akong yawe,,I cannot find my key.
@@ -1796,6 +2039,10 @@ ceb,33,dialog,"Pwede, pero pag-amping kung monaog ka.",,"Yes, but be careful whe
 ceb,33,sentence,Nindot kaayo ang suba,,The river is very beautiful
 ceb,33,sentence,Mosaka ta sa bukid ugma,,Tomorrow we climb the mountain
 ceb,33,sentence,Pag-amping kung monaog ka,,Be careful when you go down
+ceb,33,mixed,Sakit akong tiil kay layo ang dalan,,"My foot hurts, because the road is long"
+ceb,33,mixed,Misaka ta sa bukid niaging semana,,We climbed the mountain last week
+ceb,33,mixed,Nawala akong pasaporte sa dalan,,I lost my passport on the road
+ceb,33,mixed,Pwede nimo ipadala ang litrato sa bukid,,Can you send me the photo of the mountain?
 ceb,33,pattern,Layo ba ang bukid,,Is the mountain far?
 ceb,33,pattern,Layo ba ang suba,,Is the river far?
 ceb,33,pattern,Layo ba ang hotel,,Is the hotel far?
@@ -1812,6 +2059,9 @@ ceb,34,dialog,"Lami kaayo, pero busog na ko.",,"It is delicious, but I am full."
 ceb,34,sentence,Busog na ko,,I am already full
 ceb,34,sentence,Pila na ang edad sa imong anak,,How old is your child?
 ceb,34,sentence,Ayaw kaulaw kaon pa,,"Do not be shy, eat more"
+ceb,34,mixed,Hadlok akong anak sa suba,,My child is afraid of the river
+ceb,34,mixed,Pagkahuman og luto magdungan ta og kaon,,"After cooking, we eat together"
+ceb,34,mixed,Para sa imong anak kini nga pasalubong,,This gift is for your child
 ceb,34,pattern,Kahibalo ko magluto og kan-on,,I can cook rice.
 ceb,34,pattern,Kahibalo ko magluto og karne,,I can cook meat.
 ceb,34,pattern,Kahibalo ko magluto og utan,,I can cook vegetables.
@@ -1828,6 +2078,8 @@ ceb,35,dialog,Nagsugod na ko. Nagpraktis ko kada adlaw!,,I already started. I pr
 ceb,35,sentence,Importante kini para nako,,This is important to me
 ceb,35,sentence,Sa umaabot gusto ko mopuyo diri,,In the future I want to live here
 ceb,35,sentence,Ganahan ko sa kinabuhi diri,,I like life here
+ceb,35,mixed,Magsugod ko og trabaho sa sunod bulan,,I start work next month
+ceb,35,mixed,Nagpraktis ko kada adlaw uban sa akong anak,,I practise with my child every day
 ceb,35,pattern,Gusto ko magsugod og tuon,,I want to start studying.
 ceb,35,pattern,Gusto ko magsugod og praktis,,I want to start practising.
 ceb,35,pattern,Gusto ko magsugod og trabaho,,I want to start working.
@@ -1844,6 +2096,14 @@ ceb,36,dialog,"Pananglitan, ang pagkaon, ang bukid ug ang mga tawo.",,"For examp
 ceb,36,sentence,Unsa diay imong ngalan,,"By the way, what is your name?"
 ceb,36,sentence,Dili ko mouyon,,I do not agree
 ceb,36,sentence,Siyempre gusto ko mobalik,,Of course I want to come back
+ceb,36,mixed,Sa tinuod lang damgo nako ang mobiyahe,,"Actually, my dream is to travel"
+ceb,36,mixed,Siyempre pwede tika tabangan,,Of course I can help you
+ceb,36,mixed,Sa akong tan-aw interesante ang kinabuhi diri,,I think life here is interesting
+ceb,36,mixed,Sa umaabot hinaot makabalik ko,,"In the future, I hope to come back"
+ceb,36,mixed,Nakit-an na ba diay nimo ang imong bag,,"By the way, did you find your bag?"
+ceb,36,mixed,Kung mouyon ka magsugod na ta,,"If you agree, we start"
+ceb,36,mixed,Tinuod nga importante kini,,This is really important
+ceb,36,mixed,Pananglitan nagbasa ko kada adlaw,,"For example, I read every day"
 ceb,36,pattern,"Sa tinuod lang, medyo kapoy ko",,"Actually, I am a bit tired."
 ceb,36,pattern,"Sa tinuod lang, dili ko mokaon og karne",,"Actually, I do not eat meat."
 ceb,36,pattern,"Sa tinuod lang, dili ko kasabot",,"Actually, I do not understand."

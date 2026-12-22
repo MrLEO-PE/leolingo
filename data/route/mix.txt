@@ -1,0 +1,314 @@
+// Mixed sentences: words from different stops together, so every new word comes back in a new sentence.
+// Block = "## stop English", then one line per language (tiles joined by +). A sentence opens after that stop.
+## 19 I do not understand the menu
+id Aku+nggak+ngerti+menunya
+vi Tôi+không+hiểu+thực đơn
+zh 我+看不懂+菜单
+tl Hindi+ko+naiintindihan+ang+menu
+ceb Dili+ko+kasabot+sa+menu
+## 19 Do you have a menu in English?
+id Ada+menu+bahasa Inggris
+vi Có+thực đơn+tiếng Anh+không
+zh 有+英文+菜单+吗
+tl May+menu+ba+kayo+sa+Ingles
+ceb Naa+moy+menu+sa+Iningles
+## 20 Can you write the password?
+id Kamu+bisa+tulis+kata sandinya
+vi Bạn+viết+mật khẩu+được+không
+zh 你+可以+写+密码+吗
+tl Pwede+mo+bang+isulat+ang+password
+ceb Pwede+nimo+isulat+ang+password
+## 20 The vegetables are not spicy
+id Sayurnya+nggak+pedas
+vi Rau+này+không+cay
+zh 青菜+不+辣
+tl Hindi+maanghang+ang+gulay
+ceb Dili+halang+ang+utan
+## 21 The doctor speaks slowly
+id Dokternya+ngomong+pelan-pelan
+vi Bác sĩ+nói+chậm
+zh 医生+说+得+很+慢
+tl Dahan-dahan+magsalita+ang+doktor
+ceb Hinay-hinay+mosulti+ang+doktor
+## 21 My stomach hurts, I do not want meat
+id Perut+aku+sakit+aku+nggak+mau+daging
+vi Tôi+đau+bụng+tôi+không+muốn+ăn+thịt
+zh 我+肚子+疼+不+想+吃+肉
+tl Masakit+ang+tiyan+ko+ayaw+ko+ng+karne
+ceb Sakit+akong+tiyan+dili+ko+gusto+og+karne
+## 22 First pay, then eat
+id Bayar+dulu+terus+makan
+vi Trước tiên+tính tiền+sau đó+ăn
+zh 先+买单+然后+吃饭
+tl Magbayad+muna+tapos+kumain
+ceb Una+mobayad+dayon+mokaon
+## 22 Next week I am going to see the doctor
+id Minggu depan+aku+ke+dokter
+vi Tuần sau+tôi+đi+gặp+bác sĩ
+zh 下个星期+我+去+看+医生
+tl Pupunta+ako+sa+doktor+sa susunod na linggo
+ceb Moadto+ko+sa+doktor+sa sunod semana
+## 23 Can you help me write it?
+id Kamu+bisa+bantu+aku+tulis+ini
+vi Bạn+giúp+tôi+viết+được+không
+zh 你+可以+帮+我+写+吗
+tl Pwede+mo+ba+akong+tulungang+isulat+ito
+ceb Pwede+ko+nimo+tabangan+og+sulat
+## 23 I am looking for medicine
+id Aku+lagi+cari+obat
+vi Tôi+đang+tìm+thuốc
+zh 我+在+找+药
+tl Naghahanap+ako+ng+gamot
+ceb Nangita+ko+og+tambal
+## 24 I want to sleep because I have a fever
+id Aku+mau+tidur+karena+demam
+vi Tôi+muốn+ngủ+vì+bị+sốt
+zh 我+想+睡觉+因为+我+发烧
+tl Gusto+kong+matulog+kasi+may+lagnat+ako
+ceb Gusto+ko+matulog+kay+naa+koy+hilanat
+## 24 If you are busy, I can wait
+id Kalau+kamu+sibuk+aku+bisa+tunggu
+vi Nếu+bạn+bận+tôi+có thể+chờ
+zh 如果+你+忙+我+可以+等
+tl Kung+abala+ka+pwede+akong+maghintay
+ceb Kung+puliki+ka+pwede+ko+mohulat
+## 25 This room is bigger than that one
+id Kamar+ini+lebih+besar+dari+yang+itu
+vi Phòng+này+to+hơn+phòng+đó
+zh 这个+房间+比+那个+大
+tl Mas+malaki+ang+kwartong+ito+kaysa+doon
+ceb Mas+dako+kini nga+kwarto+kaysa+kana
+## 25 The taxi is fast, but expensive
+id Taksi+cepat+tapi+mahal
+vi Taxi+nhanh+nhưng+đắt
+zh 出租车+很+快+但是+很+贵
+tl Mabilis+ang+taxi+pero+mahal
+ceb Paspas+ang+taxi+pero+mahal
+## 25 The meaning is the same
+id Artinya+sama
+vi Nghĩa+giống nhau
+zh 意思+一样
+tl Pareho+ang+ibig sabihin
+ceb Pareho+ang+pasabot
+## 26 The white clothes are the most expensive
+id Baju+putih+paling+mahal
+vi Quần áo+trắng+đắt+nhất
+zh 白色+的+衣服+最+贵
+tl Pinakamahal+ang+puting+damit
+ceb Pinakamahal+ang+puti+nga+sinina
+## 26 Why are you wearing black?
+id Kenapa+kamu+pakai+baju+hitam
+vi Tại sao+bạn+mặc+màu+đen
+zh 你+为什么+穿+黑色+的+衣服
+tl Bakit+ka+nakasuot+ng+itim
+ceb Ngano+nagsul-ob+ka+og+itom
+## 27 I will give you the ticket
+id Aku+kasih+tiketnya+ke+kamu
+vi Tôi+cho+bạn+vé
+zh 我+给+你+票
+tl Ibibigay+ko+sa+iyo+ang+tiket
+ceb Ihatag+nako+nimo+ang+tiket
+## 27 Can you say the number one more time?
+id Kamu+bisa+bilang+nomornya+sekali lagi
+vi Bạn+nói+số+lần nữa+được+không
+zh 你+可以+再+说+号码+吗
+tl Pwede+mo+bang+ulitin+ang+numero
+ceb Pwede+nimo+isulti+usab+ang+numero
+## 28 I think this photo is beautiful
+id Menurut aku+foto+ini+bagus
+vi Tôi+nghĩ+ảnh+này+đẹp
+zh 我+觉得+这个+照片+很+好看
+tl Sa tingin ko+maganda+ang+litratong+ito
+ceb Sa akong tan-aw+nindot+kini nga+litrato
+## 28 Reading is difficult, but interesting
+id Baca+buku+susah+tapi+menarik
+vi Đọc+sách+khó+nhưng+thú vị
+zh 看书+很+难+但是+很+有意思
+tl Mahirap+magbasa+pero+interesante
+ceb Lisod+ang+pagbasa+pero+interesante
+## 28 This number is wrong
+id Nomor+ini+salah
+vi Số+này+sai
+zh 这个+号码+错了
+tl Mali+ang+numerong+ito
+ceb Sayop+kini nga+numero
+## 29 My head hurt when I woke up
+id Kepala+aku+sakit+waktu+bangun
+vi Tôi+bị+đau+đầu+khi+dậy
+zh 我+起床+的时候+头+疼
+tl Masakit+ang+ulo+ko+noong+gumising+ako
+ceb Sakit+akong+ulo+kadtong+nimata+ko
+## 29 After eating, I will call you
+id Setelah+makan+aku+telepon+kamu
+vi Sau khi+ăn+tôi+gọi+cho+bạn
+zh 吃饭+以后+我+给+你+打电话
+tl Pagkatapos+kumain+tatawagan+kita
+ceb Pagkahuman+og+kaon+tawagan+tika
+## 29 I am afraid of the doctor
+id Aku+takut+sama+dokter
+vi Tôi+sợ+bác sĩ
+zh 我+怕+医生
+tl Takot+ako+sa+doktor
+ceb Hadlok+ko+sa+doktor
+## 30 Next time we travel together
+id Lain kali+kita+jalan-jalan+bareng
+vi Lần sau+chúng ta+đi du lịch+cùng nhau
+zh 下次+我们+一起+去+旅游
+tl Sa susunod+sabay+tayong+bumiyahe
+ceb Sa sunod+magkuyog+ta+og+biyahe
+## 30 I am sad because you are going home
+id Aku+sedih+karena+kamu+pulang
+vi Tôi+buồn+vì+bạn+về+nhà
+zh 我+很+难过+因为+你+要+回家
+tl Malungkot+ako+kasi+uuwi+ka+na
+ceb Guol+ko+kay+mouli+ka+na
+## 31 I wake up at six every day
+id Aku+bangun+jam+enam+setiap hari
+vi Tôi+dậy+lúc+sáu+giờ+mỗi ngày
+zh 我+每天+六+点+起床
+tl Gumigising+ako+ng+alas sais+araw-araw
+ceb Momata+ko+sa+alas sais+kada adlaw
+## 31 We have not met for a long time
+id Kita+udah+lama+nggak+ketemu
+vi Lâu+rồi+chúng ta+không+gặp+nhau
+zh 我们+很久+没+见面+了
+tl Matagal+na+tayong+hindi+nagkikita
+ceb Dugay+na+ta+wala+magkita
+## 31 How long do we wait?
+id Berapa lama+kita+tunggu
+vi Chúng ta+chờ+bao lâu
+zh 我们+要+等+多久
+tl Gaano katagal+tayo+maghihintay
+ceb Unsa kadugay+ta+maghulat
+## 31 Have a safe trip, see you next month
+id Hati-hati di jalan+sampai+ketemu+bulan+depan
+vi Đi cẩn thận+hẹn+gặp+tháng+sau
+zh 一路平安+下个+月+见
+tl Ingat sa biyahe+kita+tayo+sa+susunod+na+buwan
+ceb Amping sa biyahe+magkita+ta+sa+sunod+bulan
+## 32 Do not forget your key
+id Jangan+lupa+kunci+kamu
+vi Đừng+quên+chìa khóa
+zh 别+忘了+你+的+钥匙
+tl Huwag+mong+kalimutan+ang+susi+mo
+ceb Ayaw+kalimot+sa+imong+yawe
+## 32 I like the colour of this bag
+id Aku+suka+warna+tas+ini
+vi Tôi+thích+màu+của+túi+này
+zh 我+喜欢+这个+包+的+颜色
+tl Gusto+ko+ang+kulay+ng+bag+na+ito
+ceb Ganahan+ko+sa+kolor+niini nga+bag
+## 32 Do not worry, it is easy
+id Jangan+khawatir+ini+gampang
+vi Đừng+lo+dễ+lắm
+zh 别+担心+很+容易
+tl Huwag+kang+mag-alala+madali+lang
+ceb Ayaw+kabalaka+sayon+ra
+## 33 My foot hurts, because the road is long
+id Kaki+aku+sakit+karena+jalannya+jauh
+vi Tôi+đau+chân+vì+đường+xa
+zh 我+脚+疼+因为+路+很+远
+tl Masakit+ang+paa+ko+kasi+malayo+ang+daan
+ceb Sakit+akong+tiil+kay+layo+ang+dalan
+## 33 We climbed the mountain last week
+id Minggu lalu+kita+mendaki+gunung
+vi Tuần trước+chúng ta+leo+núi
+zh 我们+上个星期+去+爬山+了
+tl Umakyat+tayo+sa+bundok+noong+nakaraang linggo
+ceb Misaka+ta+sa+bukid+niaging semana
+## 33 I lost my passport on the road
+id Paspor+aku+hilang+di+jalan
+vi Tôi+bị+mất+hộ chiếu+trên+đường
+zh 我+的+护照+在+路上+丢了
+tl Nawala+ang+pasaporte+ko+sa+daan
+ceb Nawala+akong+pasaporte+sa+dalan
+## 34 My child is afraid of the river
+id Anak+aku+takut+sama+sungai
+vi Con+tôi+sợ+sông
+zh 我+的+孩子+怕+河
+tl Takot+ang+anak+ko+sa+ilog
+ceb Hadlok+akong+anak+sa+suba
+## 34 After cooking, we eat together
+id Setelah+masak+kita+makan+bareng
+vi Sau khi+nấu ăn+chúng ta+ăn+cùng nhau
+zh 做饭+以后+我们+一起+吃
+tl Pagkatapos+magluto+sabay+tayong+kumain
+ceb Pagkahuman+og+luto+magdungan+ta+og+kaon
+## 34 This gift is for your child
+id Oleh-oleh+ini+buat+anak+kamu
+vi Đây+là+quà+cho+con+bạn
+zh 这个+礼物+给+你+的+孩子
+tl Para+sa+anak+mo+ang+pasalubong+na+ito
+ceb Para+sa+imong+anak+kini nga+pasalubong
+## 35 I start work next month
+id Bulan+depan+aku+mulai+kerja
+vi Tháng+sau+tôi+bắt đầu+làm việc
+zh 我+下个+月+开始+工作
+tl Magsisimula+akong+magtrabaho+sa+susunod+na+buwan
+ceb Magsugod+ko+og+trabaho+sa+sunod+bulan
+## 35 I practise with my child every day
+id Aku+latihan+sama+anak+aku+setiap hari
+vi Tôi+luyện tập+với+con+tôi+mỗi ngày
+zh 我+每天+和+孩子+练习
+tl Nagsasanay+ako+araw-araw+kasama+ang+anak+ko
+ceb Nagpraktis+ko+kada adlaw+uban+sa+akong+anak
+## 36 Actually, my dream is to travel
+id Sebenarnya+mimpi+aku+jalan-jalan
+vi Thật ra+ước mơ+của+tôi+là+đi du lịch
+zh 其实+我+的+梦想+是+旅游
+tl Sa totoo lang+pangarap+kong+bumiyahe
+ceb Sa tinuod lang+damgo+nako+ang+mobiyahe
+## 36 Of course I can help you
+id Tentu aja+aku+bisa+bantu+kamu
+vi Tất nhiên+tôi+có thể+giúp+bạn
+zh 我+当然+可以+帮+你
+tl Siyempre+pwede+kitang+tulungan
+ceb Siyempre+pwede+tika+tabangan
+## 36 I think life here is interesting
+id Menurut aku+hidup+di sini+menarik
+vi Tôi+nghĩ+cuộc sống+ở+đây+thú vị
+zh 我+觉得+这里+的+生活+很+有意思
+tl Sa tingin ko+interesante+ang+buhay+dito
+ceb Sa akong tan-aw+interesante+ang+kinabuhi+diri
+## 36 In the future, I hope to come back
+id Di+masa depan+semoga+aku+bisa+balik
+vi Trong+tương lai+tôi+hy vọng+sẽ+quay lại
+zh 将来+我+希望+再+回来
+tl Sa+hinaharap+sana+makabalik+ako
+ceb Sa umaabot+hinaot+makabalik+ko
+## 36 By the way, did you find your bag?
+id Ngomong-ngomong+kamu+udah+nemu+tas+kamu
+vi Nhân tiện+bạn+tìm thấy+túi+chưa
+zh 对了+你+找到+你+的+包+了+吗
+tl Nga pala+nahanap+mo+ba+ang+bag+mo
+ceb Nakit-an+na+ba+diay+nimo+ang+imong+bag
+## 36 If you agree, we start
+id Kalau+kamu+setuju+kita+mulai
+vi Nếu+bạn+đồng ý+chúng ta+bắt đầu
+zh 如果+你+同意+我们+就+开始
+tl Kung+sang-ayon+ka+magsimula+na+tayo
+ceb Kung+mouyon+ka+magsugod+na+ta
+## 36 This is really important
+id Ini+beneran+penting
+vi Cái này+thật+sự+quan trọng
+zh 这个+真的+很+重要
+tl Mahalaga+talaga+ito
+ceb Tinuod+nga+importante+kini
+## 36 For example, I read every day
+id Misalnya+aku+baca+setiap hari
+vi Ví dụ+tôi+đọc+sách+mỗi ngày
+zh 比如+我+每天+看书
+tl Halimbawa+nagbabasa+ako+araw-araw
+ceb Pananglitan+nagbasa+ko+kada adlaw
+## 30 Is this the right room?
+id Kamar+ini+benar+nggak
+vi Phòng+này+đúng+không
+zh 这个+房间+对+吗
+tl Tama+ba+ang+kwartong+ito
+ceb Sakto+ba+kini nga+kwarto
+## 33 Can you send me the photo of the mountain?
+id Kamu+bisa+kirim+foto+gunung+ke+aku
+vi Bạn+gửi+ảnh+núi+cho+tôi+được+không
+zh 你+可以+发+山+的+照片+给+我+吗
+tl Pwede+mo+bang+ipadala+ang+litrato+ng+bundok
+ceb Pwede+nimo+ipadala+ang+litrato+sa+bukid

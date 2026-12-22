@@ -86,4 +86,6 @@ o = sub(o, '\nP.t ? render() : langPage();\n</script>', reg)
 (R / 'dist/Leolingo-offline-single.html').write_text(inject(o, True))
 (R / 'index.html').write_text(inject(o, False))
 (R / 'zhdata.js').write_text('self.ZHDATA="' + b64 + '";\n')
+import hashlib  # the service worker keeps zhdata.js between updates while its content stays the same
+sw = R / 'sw.js'; sw.write_text(re.sub(r"leolingo-zh-[0-9a-f]+", 'leolingo-zh-' + hashlib.sha256((R / 'zhdata.js').read_bytes()).hexdigest()[:16], sw.read_text(), count=1))
 print('ok')
