@@ -130,8 +130,8 @@ details.unit>summary::-webkit-details-marker{display:none}
 .stop .city span{font:400 .95rem var(--body);color:var(--muted);margin-left:6px}
 details.known{margin-top:6px;font-size:.9rem}details.known summary{cursor:pointer;color:var(--muted)}ul.known,details.known ul{margin:6px 0 0;padding-left:18px;max-width:56ch}
 .brief .bl{display:grid;gap:10px;margin:8px 0}.brief .br{display:grid;grid-template-columns:minmax(80px,auto) 1fr;gap:12px;align-items:baseline;border-bottom:1px dashed var(--grid-soft);padding-bottom:8px}.brief .br b{font-weight:700}.brief .br b.han{font:500 1.4rem/1.2 var(--han)}.brief .br small{display:block;font:400 .75rem var(--body);color:var(--muted)}.brief .br span{display:block}.brief .br i{display:block;font-style:normal;color:var(--muted);font-size:.9rem}.brief .tip{font-size:.92rem;border-left:3px solid var(--seal);padding-left:10px}
-.sleepscr{position:fixed;inset:0;z-index:20;background:#000;color:#cfd8d2;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}.sleepscr .slph{font-size:.85rem;opacity:.5;margin:0}.sleepscr .slw{font:600 2.4rem/1.3 var(--display);opacity:.85}.sleepscr .slw.han{font-family:var(--han)}.sleepscr .slen{opacity:.55;margin:0;min-height:1.4em}.sleepscr .slleave{position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;opacity:.6;color:#cfd8d2;border-color:#444;background:#000}.sleepscr .slbtns{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;display:flex;gap:12px;justify-content:center}.sleepscr .slbtns .btn{opacity:.6;color:#cfd8d2;border-color:#444;background:#000;min-width:130px}.sleepscr.night .slw,.sleepscr.night .slen{opacity:.12}.slplan{margin:0;padding-left:20px}.slplan li{margin:4px 0}
-.sleepscr .sllv{gap:14px;align-items:center;justify-content:center;margin-top:8px}.sleepscr .sllv .btn{color:#cfd8d2;border-color:#444;background:#000}.sleepscr .slturn{margin:0;min-height:1.4em;color:#7fd49a;font-weight:600}.sleepscr .slpy{display:block;font:400 .9rem/1.4 var(--body);opacity:.7}
+.sleepscr{position:fixed;inset:0;z-index:20;background:#000;color:#cfd8d2;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}.sleepscr .slph{font-size:.85rem;opacity:.5;margin:0}.sleepscr .slw{font:600 2.4rem/1.3 var(--display);opacity:.85}.sleepscr .slw.han{font-family:var(--han)}.sleepscr .slen{opacity:.55;margin:0;min-height:1.4em}.sleepscr .slleave{position:fixed;top:calc(16px + env(safe-area-inset-top));left:16px;opacity:.6;color:#cfd8d2;border-color:#444;background:#000}.sleepscr .slbtns{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;display:flex;gap:12px;justify-content:center}.sleepscr .slbtns .btn{color:#cfd8d2;border-color:#444;background:#000;min-width:200px;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.15rem}.sleepscr.paused .slw,.sleepscr.paused .slen{opacity:.3}.sleepscr.paused .slbtns .btn{border-color:#7fd49a;color:#7fd49a}.sleepscr.night .slw,.sleepscr.night .slen{opacity:.12}.slplan{margin:0;padding-left:20px}.slplan li{margin:4px 0}
+.sleepscr .sllv{gap:10px;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;margin-top:8px}.sleepscr .sllv .btn{padding-inline:10px;color:#cfd8d2;border-color:#444;background:#000}.sleepscr .slturn{margin:0;min-height:1.4em;color:#7fd49a;font-weight:600}.sleepscr .slpy{display:block;font:400 .9rem/1.4 var(--body);opacity:.7}
 .postcard{margin-top:8px;border-left:3px solid var(--seal);padding:2px 0 2px 12px;font-size:.93rem;max-width:56ch}
 .method{display:grid;gap:14px;margin-top:14px}
 .method div{display:grid;gap:1px;max-width:62ch}
@@ -1817,7 +1817,7 @@ function practice() {
     grp('Listen', [it(hasAudio(), 'sleep', '🎧', 'Audio lessons', 'Hands free: walking, jogging or in bed', 'needs a voice'), it(au, 'ear', '👂', 'Ear training', 'Conversations at real speed', 'after stop 1'),
       X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '']),
     grp('Speak', [it(convOpen().length, 'chat', '🗣️', 'Conversations', `${convOpen().length} of ${CV().length} open`, 'after stop 8'), it(au, 'shadow', '🎙️', 'Shadowing', 'Copy the voice, record, compare', 'after stop 1')]),
-    grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, beat yourself', 'after stop 1')])].join('');
+    grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, both ways, out loud', 'after stop 1')])].join('');
   app.innerHTML = `<h1>Practice</h1><p class="say" style="margin:6px 0 16px">Not sure? Take the first one.</p>
     ${d ? `<button class="btn primary big1" data-act="review">Review ${Math.min(d, 30)} card${d === 1 ? '' : 's'}</button>` : n >= 8 ? `<button class="btn primary big1" data-act="mix">Mixed practice: your weak words</button>` : `<button class="btn primary big1" data-act="lesson" data-i="${Math.max(0, nextStop())}">Do your next stop</button>`}
     <div style="height:26px"></div>${html}${later.length ? `<p class="say">Opens later: ${later.join(', ')}.</p>` : ''}`;
@@ -2314,27 +2314,35 @@ function gym() {
   trial();
 }
 
-// ================= speed round: 60 seconds of fast recognition =================
+// ================= speed round: 60 seconds, both directions, words and short sentences, always spoken =================
 function speed() {
   view = 'speed'; document.body.classList.add('focus'); fb.hidden = true;
-  const ids = learned(); let score = 0, left = 60;
+  const ids = learned(), sents = Object.values(sentAll()).filter(x => x.tiles.length > 1 && x.tiles.length < 6); let score = 0, left = 60, hold = false, n = 0;
   app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="timer" style="flex:1"><i id="tm"></i></div><b class="score" style="font-size:1.6rem" id="sc">0</b></div><div class="stack" id="st"></div>`;
   const ask = () => {
-    const it = IT[pick(ids)], other = IT[pick(ids.filter(id => IT[id].en !== it.en))], opts = shuffle([it, other]);
-    $('#st').innerHTML = bigText(it);
-    choices($('#st'), opts.map(o => `<span class="pic">${o.pic}</span><span>${o.en}</span>`), k => opts[k] === it, ok => {
+    const out = n++ % 2, sn = n % 4 > 1 && sents.length > 1 && Math.random() < 0.6; // out: English first, you find the word
+    const pool = sn ? sents.map(x => ({ w: x.hz, py: x.py, en: x.en })) : ids.map(id => IT[id]), same = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const it = pick(pool), other = pick(pool.filter(o => o.w !== it.w && same(o.en) !== same(it.en))), opts = shuffle([it, other]);
+    const pic = o => o.pic ? `<span class="pic">${o.pic}</span>` : '', big = sn ? `<div class="bigw${X.han ? ' han' : ''}">${esc(it.w)}</div>` : bigText(it);
+    $('#st').innerHTML = out ? `<p class="prompt">Say it in ${X.short}, then tap it</p><div class="row">${pic(it)}<div class="bigw">${esc(it.en)}</div></div>` : `<p class="prompt">What does it mean?</p>${big}`;
+    if (!out) say(it.w);
+    choices($('#st'), opts.map(o => !out ? `${pic(o)}<span>${esc(o.en)}</span>` : X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${esc(o.w)}</span>`), k => opts[k] === it, ok => {
       if (ok) $('#sc').textContent = ++score;
-      setTimeout(() => { if (view === 'speed' && left > 0) ask(); }, ok ? 120 : 700);
+      if (out || !ok) say(it.w);
+      hold = true; const t0 = Date.now(), w = setInterval(() => { // the clock waits until the word has been said
+        const t = Date.now() - t0; if (view === 'speed' && t < 3500 && (t < (out || !ok ? 800 : 150) || (hasSynth && speechSynthesis.speaking))) return;
+        clearInterval(w); hold = false; if (view === 'speed' && left > 0 && $('#sc')) ask();
+      }, 60);
     });
   };
   clearInterval(timer);
   timer = setInterval(() => {
-    left--; const tm = $('#tm'); if (tm) tm.style.width = (100 * left / 60) + '%';
+    if (hold) return; left--; const tm = $('#tm'); if (tm) tm.style.width = (100 * left / 60) + '%';
     if (left > 0) return;
     clearInterval(timer);
     const best = score > S.best; if (best) S.best = score;
     bumpStreak(S, today()); save(); view = 'end';
-    app.innerHTML = `<div class="stack"><h1>${best ? 'New best' : 'Time'}</h1><p class="score">${score}</p><p>words recognised in 60 seconds. Your best is ${S.best}.</p>
+    app.innerHTML = `<div class="stack"><h1>${best ? 'New best' : 'Time'}</h1><p class="score">${score}</p><p>right in 60 seconds. Your best is ${S.best}.</p>
       <div class="row"><button class="btn primary" data-act="speed">Go again</button><button class="btn" data-act="home">Done</button></div></div>`;
   }, 1000);
   ask();

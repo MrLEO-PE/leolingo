@@ -539,14 +539,42 @@ async function bgLoop(md) {
 }
 async function bgStart(md) {
   const a = SL.bg = new Audio(); a.loop = true; SL.bgv = amusOn(md) ? 0.45 : 0.12; a.volume = SL.bgv;
-  try { a.src = await bgLoop(md); await a.play(); } catch (e) {}
+  try { a.src = await bgLoop(md); if (SL.bg !== a) return; // left meanwhile
+    a.onpause = () => a.paused && !SL.syn && slPause(true); a.onplay = () => !a.paused && slPause(false); // a phone call or another player pauses the whole lesson, like any music app; the check skips late signals after quick taps
+    if (!SL.paused) await a.play(); } catch (e) {}
+}
+// ---- one switch for pause and play: the button, the lock screen, headphones and phone calls. Voice, music, waiting times and the clock stop together ----
+const SLT = new Set();
+function slTimer(ms, fn) { // a setTimeout that stands still while the lesson is paused
+  const x = { left: ms, t: 0, fn, go() { x.at = Date.now(); x.t = setTimeout(() => { SLT.delete(x); fn(); }, x.left); },
+    hold() { if (x.t) { clearTimeout(x.t); x.t = 0; x.left = Math.max(0, x.left - (Date.now() - x.at)); } }, end() { clearTimeout(x.t); SLT.delete(x); } };
+  SLT.add(x); if (!SL.paused) x.go(); return x;
+}
+const sleepWait = ms => SL.on ? new Promise(r => slTimer(ms, r)) : Promise.resolve(); // after leaving nothing waits any more
+const pauseGate = () => SL.paused ? sleepWait(0) : Promise.resolve();
+const slClock = () => (SL.paused ? SL.pausedAt : Date.now()) - (SL.held || 0); // time without the pauses
+function slPause(on) {
+  if (!SL.on || !!SL.paused === on) return;
+  if (on) SL.pausedAt = Date.now(); else SL.held += Date.now() - SL.pausedAt;
+  SL.paused = on; SLT.forEach(x => on ? x.hold() : x.go());
+  if (SL.talk) on ? SL.au.pause() : SL.au.play().catch(() => {}); // Google voice: goes on where it stopped
+  if (on && SL.syn) { SL.cut = true; speechSynthesis.cancel(); } // phone voice cannot be paused on Android: the line starts again
+  if (SL.bg) on ? SL.bg.pause() : SL.bg.play().catch(() => {});
+  if (MUS.c) (on ? MUS.c.suspend() : MUS.c.resume()).catch(() => {});
+  slBtn();
+}
+const slIcon = play => `<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="${play ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>${play ? 'Play' : 'Pause'}`;
+function slBtn() {
+  const b = $('#slpause'); if (b) { b.innerHTML = slIcon(SL.paused); b.closest('.sleepscr').classList.toggle('paused', SL.paused); }
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = SL.paused ? 'paused' : 'playing';
+}
+function slMedia(md) { // title and buttons on the lock screen, for headphones and speakers
   if ('mediaSession' in navigator) try {
     navigator.mediaSession.metadata = new MediaMetadata({ title: 'Leolingo ' + AMODE[md].name.replace(/^\S+ /, ''), artist: X.name + ' audio lesson' });
-    navigator.mediaSession.setActionHandler('pause', () => { SL.paused = true; a.pause(); navigator.mediaSession.playbackState = 'paused'; });
-    navigator.mediaSession.setActionHandler('play', () => { SL.paused = false; a.play().catch(() => {}); navigator.mediaSession.playbackState = 'playing'; });
+    navigator.mediaSession.setActionHandler('pause', () => slPause(true)); navigator.mediaSession.setActionHandler('play', () => slPause(false));
   } catch (e) {}
 }
-function bgStop() { if (SL.bg) { try { SL.bg.pause(); URL.revokeObjectURL(SL.bg.src); } catch (e) {} SL.bg = null; } }
+function bgStop() { if (SL.bg) { try { SL.bg.onpause = SL.bg.onplay = null; SL.bg.pause(); URL.revokeObjectURL(SL.bg.src); } catch (e) {} SL.bg = null; } }
 
 // ================= Audio lessons: learning first. Bedtime, hike or jog =================
 // Every word: said slowly, a bell, you say it out loud; said at normal speed, bell, you say it again; then the meaning.
@@ -561,7 +589,7 @@ const SL = { on: false, lock: null };
 const LVL = [null, { p: 1.6, r: 0.9, n: 0.5, i: 0.7, rec: 3 }, { p: 1.3, r: 0.95, n: 0.75, i: 0.85, rec: 2 }, { p: 1, r: 1, n: 1, i: 1, rec: 2 },
   { p: 0.75, r: 1.08, n: 1.3, i: 1.2, rec: 1 }, { p: 0.55, r: 1.15, n: 1.6, i: 1.4, rec: 0 }];
 const LV = () => LVL[Math.min(5, Math.max(1, P.alvl || 3))];
-function lvlSet(d) { P.alvl = Math.min(5, Math.max(1, (P.alvl || 3) + d)); save(); const e = $('#sllvl'); if (e) e.textContent = 'Level ' + P.alvl + '/5'; }
+function lvlSet(d) { P.alvl = Math.min(5, Math.max(1, (P.alvl || 3) + d)); save(); const e = $('#sllvl'); if (e) { e.textContent = 'Level ' + P.alvl + '/5'; $('#sleasy').disabled = P.alvl === 1; $('#slhard').disabled = P.alvl === 5; } }
 const amusOn = md => P['amus_' + md] == null ? md === 'bed' : P['amus_' + md]; // hike/jog: voice only unless music is ticked
 function sleepMode() {
   view = 'sleep'; document.body.classList.add('focus'); fb.hidden = true;
@@ -606,44 +634,45 @@ function ttsPrefetch(list) { // download the next clips in the background (2 at 
 function gtSay(t, en, o) {
   return new Promise(res => {
     const a = SL.au || (SL.au = new Audio()); let done = false;
-    const t1 = Date.now(); const fin = ok => { if (done) return; done = true; SL.dur = Date.now() - t1; clearTimeout(cap); a.onended = a.onerror = null; musDuck(false); res(ok); };
+    const t1 = slClock(); const fin = ok => { if (done) return; done = true; SL.talk = false; SL.dur = slClock() - t1; cap.end(); a.onended = a.onerror = null; musDuck(false); res(ok); };
     a.onended = () => fin(true); a.onerror = () => { if (SL.viaWorker !== false && WORKER) SL.wFail = (SL.wFail || 0) + 1; if (SL.wFail >= 2) SL.viaWorker = false; fin(false); };
     const tl = en ? 'en' : GT_TL[lang] || 'en';
     // the Cloudflare worker fetches Google's voice for us; each clip is kept on the phone so it plays again with no signal
-    const cap = setTimeout(() => fin(false), 12000);
-    (async () => { const b = 'caches' in window ? await ttsClip(tl, t) : null; if (done) return;
+    const cap = slTimer(12000, () => fin(false));
+    (async () => { const b = 'caches' in window ? await ttsClip(tl, t) : null; await pauseGate(); if (done) return;
       if (SL.blob) URL.revokeObjectURL(SL.blob); SL.blob = b; a.src = b || ttsUrl(tl, t);
       a.playbackRate = Math.max(0.5, Math.min(1.2, (o.rate || 0.8) / 0.85)); a.preservesPitch = true; a.volume = o.vol == null ? 1 : o.vol;
-      musDuck(true); a.play().catch(() => fin(false)); })();
+      musDuck(true); SL.talk = true; a.play().catch(e => { if (e.name !== 'AbortError') fin(false); }); })(); // AbortError: paused before the first sound
   });
 }
 function synthSay(t, en, o) { // phone voice; resolves false when it fails or ends at once (no voice for this language)
   return new Promise(res => {
     if (!hasSynth) return res(false);
-    const u = new SpeechSynthesisUtterance(t); SL.u = u; const t1 = Date.now(); // keep a reference: Chrome drops unreferenced utterances
+    const u = new SpeechSynthesisUtterance(t); SL.u = u; SL.syn = true; const t1 = slClock(); // keep a reference: Chrome drops unreferenced utterances
     if (en) { const v = speechSynthesis.getVoices().find(v => /^en[-_](US|GB)/i.test(v.lang)); if (v) u.voice = v; u.lang = 'en-US'; }
     else { if (voices.length) u.voice = voices[0]; u.lang = voices.length ? voices[0].lang : X.lang; }
     u.rate = o.rate || 0.7; u.pitch = o.pitch || 1; u.volume = o.vol == null ? 1 : o.vol;
     musDuck(true);
-    const fin = ok => { clearTimeout(cap); SL.dur = Date.now() - t1; musDuck(false); res(ok && Date.now() - t1 > 250); };
-    const cap = setTimeout(() => fin(true), 2500 + t.length * (en ? 120 : 450) / (o.rate || 0.7)); u.onend = () => fin(true); u.onerror = () => fin(false);
+    const fin = ok => { cap.end(); SL.syn = false; SL.dur = slClock() - t1; musDuck(false); res(ok && SL.dur > 250); };
+    const cap = slTimer(2500 + t.length * (en ? 120 : 450) / (o.rate || 0.7), () => fin(true)); u.onend = () => fin(true); u.onerror = () => fin(false);
     speechSynthesis.cancel(); speechSynthesis.speak(u); // cancel first: Android sometimes gets stuck with a queued line
   });
 }
-async function sleepSay(t, en, o = {}) { // one line, resolved when spoken
-  if (!SL.on) return;
+async function sleepSay(t, en, o = {}) { // one line, resolved when spoken; a phone-voice line cut by a pause is said again
+  do { await pauseGate(); if (!SL.on) return; SL.cut = false; await sleepLine(t, en, o); } while (SL.cut);
+}
+async function sleepLine(t, en, o) {
   const useGt = !SL.gtBad && (SL.md !== 'bed' || SL.synthBad) && !o.pitch;
-  if (useGt) { if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } SL.gtFail = (SL.gtFail || 0) + 1; if (SL.gtFail >= 3) SL.gtBad = true; }
+  if (useGt) { if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } if (!SL.on) return; SL.gtFail = (SL.gtFail || 0) + 1; if (SL.gtFail >= 3) SL.gtBad = true; }
   if (await synthSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('phone voice'); }
+  if (SL.cut || !SL.on) return;
   if (!en && !SL.gtBad && !useGt) { SL.synthBad = true; if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } }
   voiceTag('⚠ no voice played');
 }
 function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken' + (SL.cached ? ' · ' + SL.cached + ' saved on the phone' : '') + (v === 'phone voice' && SL.md !== 'bed' ? ' · ⚠ the phone voice stops when the screen is off' : v === 'Google voice' ? ' · keeps playing with the screen off' : ''); }
-const sleepWait = ms => new Promise(r => setTimeout(r, ms));
-const pauseGate = async () => { while (SL.paused && SL.on) await sleepWait(500); };
 async function sleepRun(st, minutes, md = 'bed') {
   planMark('t');
-  const M = AMODE[md]; SL.on = true; SL.md = md; SL.n = 0; SL.cached = 0; SL.wFail = 0; SL.viaWorker = undefined; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = Date.now(), end = minutes ? t0 + minutes * 60000 : Infinity;
+  const M = AMODE[md]; SL.paused = SL.talk = SL.syn = SL.cut = false; SL.held = 0; SL.on = true; SL.md = md; SL.n = 0; SL.cached = 0; SL.wFail = 0; SL.viaWorker = undefined; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = slClock(), end = minutes ? t0 + minutes * 60000 : Infinity;
   const learnEnd = md === 'bed' ? t0 + minutes * 60000 * 0.6 : end; // bedtime: learning gets the first 60%, then sleep
   try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {}
   const relock = async () => { if (SL.on && document.visibilityState === 'visible') try { SL.lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
@@ -651,15 +680,16 @@ async function sleepRun(st, minutes, md = 'bed') {
   const who = SLEEP_WHO.map(sleepWord).filter(Boolean);
   const seq = SLEEP_LADDER.map(sleepWord).filter(Boolean);
   learned().forEach(id => { const it = IT[id]; if (it && !seq.some(x => x.w === it.w)) seq.push({ k: id, w: it.w, py: it.py || '', en: it.en }); });
-  const review = (st.last || []).map(k => seq.find(x => x.k === k)).filter(Boolean);
+  const review = (st.last || []).map(k => seq.find(x => x.k === k) || sleepWord(k)).filter(Boolean);
   const pool = doneLessons().length ? doneLessons() : [0, 1];
   const sents = pool.flatMap(li => lessonSents(li)).filter(s => s.tiles.length <= 6).map(s => ({ w: s.hz, py: s.py, en: s.en, tiles: s.tiles }));
   app.innerHTML = `<div class="sleepscr"><p class="slph" id="slph"></p><div class="slw${X.han ? ' han' : ''}" id="slw"></div><p class="slen" id="slen"></p><p class="slturn" id="slturn"></p><p class="slph" id="slvoice"></p>
     ${md !== 'bed' ? `<div class="row sllv"><button class="btn quiet" id="slmiss">👎 Missed it</button><button class="btn quiet" id="slknew">👍 Knew it</button></div><p class="slph" id="slfbmsg"></p>` : ''}
     <div class="row sllv"><button class="btn quiet" id="sleasy">➖ Easier</button><b id="sllvl">Level ${P.alvl || 3}/5</b><button class="btn quiet" id="slhard">Harder ➕</button></div>
-    <button class="btn quiet slleave" id="slleave">← Leave</button><div class="slbtns"><button class="btn quiet" id="slpause">⏸ Pause</button><button class="btn quiet slstop" id="slstop">⏹ Stop</button></div></div>`;
+    <button class="btn quiet slleave" id="slleave">← Leave</button><div class="slbtns"><button class="btn quiet" id="slpause"></button></div></div>`;
   const show = (ph, x, hideEn) => { if (view !== 'sleep') return; $('#slph').textContent = ph; $('#slw').innerHTML = x ? esc(x.w) + (x.py ? `<small class="slpy">${esc(x.py)}</small>` : '') : ''; $('#slen').textContent = x && !hideEn ? x.en : ''; $('#slturn').textContent = ''; };
-  const stop = () => { SL.on = false; speechSynthesis.cancel(); musStop(); bgStop(); if (SL.au) try { SL.au.pause(); } catch (e) {} document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null; };
+  const stop = () => { SL.on = SL.paused = false; if (hasSynth) speechSynthesis.cancel(); musStop(); bgStop(); if (SL.au) try { SL.au.pause(); } catch (e) {} document.removeEventListener('visibilitychange', relock); if (SL.lock) SL.lock.release().catch(() => {}); SL.lock = null;
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none'; [...SLT].forEach(x => { x.end(); x.fn(); }); }; // end every wait now, so an old lesson can never talk over a new one
   const quit = () => { stop(); Q = null; render(); };
   if ($('#slmiss')) { $('#slmiss').onclick = () => SL.fb && SL.fb(-1); $('#slknew').onclick = () => SL.fb && SL.fb(1); }
   if ('mediaSession' in navigator && md !== 'bed') try { navigator.mediaSession.setActionHandler('seekbackward', () => SL.fb && SL.fb(-1)); navigator.mediaSession.setActionHandler('seekforward', () => SL.fb && SL.fb(1)); } catch (e) {}
@@ -667,12 +697,16 @@ async function sleepRun(st, minutes, md = 'bed') {
   $('#sleasy').onclick = () => lvlSet(-1); $('#slhard').onclick = () => lvlSet(1);
   if ('mediaSession' in navigator) try { // lock screen and speaker buttons: next = harder, previous = easier
     navigator.mediaSession.setActionHandler('nexttrack', () => lvlSet(1)); navigator.mediaSession.setActionHandler('previoustrack', () => lvlSet(-1)); } catch (e) {}
-  const sb = $('#slstop');
-  let arm; sb.onclick = () => { if (arm) { clearTimeout(arm); quit(); return; } sb.textContent = 'Tap again to stop'; arm = setTimeout(() => { arm = 0; sb.textContent = '⏹ Stop'; }, 3000); }; // two taps, so a pocket tap cannot stop it
   $('#slleave').onclick = quit; // one tap: stop and go back to the other lessons
-  const pb = $('#slpause'); pb.onclick = () => { SL.paused = !SL.paused; pb.textContent = SL.paused ? '▶ Resume' : '⏸ Pause'; if (SL.bg) SL.bg[SL.paused ? 'pause' : 'play']().catch(() => {}); if (SL.paused) speechSynthesis.cancel(); };
-  const live = () => SL.on && view === 'sleep' && Date.now() < end;
-  const learning = () => live() && Date.now() < learnEnd;
+  $('#slpause').onclick = () => slPause(!SL.paused); slMedia(md); slBtn(); lvlSet(0);
+  const met = new Set([...(S.sleep && S.sleep.met || []), ...seq.slice(0, st.pos).map(x => x.k), ...seq.filter(x => IT[x.k]).map(x => x.k)]);
+  const knownW = new Set([...seq.slice(0, st.pos).map(x => x.w), ...learned().map(id => IT[id] && IT[id].w).filter(Boolean)]);
+  const ladderK = new Set(SLEEP_LADDER.concat(SLEEP_WHO));
+  const spread = (arr, k) => { const n = arr.length, out = []; if (!n) return arr; let st_ = k; while (n % st_ === 0 || st_ % n === 0) st_++; for (let i = 0; i < n; i++) out.push(arr[(i * st_) % n]); return out; }; // mix topics instead of one category after another
+  const hardW = spread(coreRows().filter(r => r[SLEEP_COL[lang]] && !ladderK.has(r[0])).map(r => sleepWord(r[0])).filter(x => x && !met.has(x.k) && !knownW.has(x.w)), 37);
+  const hardNow = () => (P.alvl || 3) >= 4 && hardW.length > 0;
+  const live = () => SL.on && view === 'sleep' && slClock() < end;
+  const learning = () => live() && slClock() < learnEnd;
   const syl = x => X.han ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
   const turn = async x => { if (!live()) return; $('#slturn').textContent = '🗣 Your turn'; musPing(); await sleepWait(Math.max(1000, SL.dur ? 1.8 * SL.dur + 600 : 1400 + 650 * syl(x)) * M.gap * LV().p); await pauseGate(); if (view === 'sleep') $('#slturn').textContent = ''; };
   const shadow = async x => { await sleepSay(x.w, false, { rate: M.slow }); await turn(x); if (!live()) return;
@@ -693,15 +727,10 @@ async function sleepRun(st, minutes, md = 'bed') {
   // Levels 4 and 5 change what you learn, not only the pace: no basics, words you have not met yet, and many more sentences
   // (level 4: a sentence after every 2 new words, level 5: every other item), from every stop and conversation, longest first.
   async function girRun() {
-    const met = new Set([...(S.sleep && S.sleep.met || []), ...seq.slice(0, st.pos).map(x => x.k), ...seq.filter(x => IT[x.k]).map(x => x.k)]);
-    const knownW = new Set([...seq.slice(0, st.pos).map(x => x.w), ...learned().map(id => IT[id] && IT[id].w).filter(Boolean)]);
-    const ladderK = new Set(SLEEP_LADDER.concat(SLEEP_WHO));
-    const spread = (arr, k) => { const n = arr.length, out = []; if (!n) return arr; let st_ = k; while (n % st_ === 0 || st_ % n === 0) st_++; for (let i = 0; i < n; i++) out.push(arr[(i * st_) % n]); return out; }; // mix topics instead of one category after another
-    const hardW = spread(coreRows().filter(r => r[SLEEP_COL[lang]] && !ladderK.has(r[0])).map(r => sleepWord(r[0])).filter(x => x && !met.has(x.k) && !knownW.has(x.w)), 37);
     const hardS = (() => { const out = [], seen = new Set(sents.map(x => x.w)); X.lessons.forEach((L, li) => lessonSents(li).forEach(x => { if (x.tiles.length >= 3 && x.tiles.length <= 8) out.push({ w: x.hz, py: x.py, en: x.en, tiles: x.tiles, nw: !seen.has(x.hz) }); }));
       CV().forEach((c, sc) => convSents(sc).forEach(x => { if (x.tiles.length >= 2 && x.tiles.length <= 9) out.push({ w: x.hz, py: x.py, en: x.en, tiles: x.tiles, nw: true }); }));
       const u = new Map(); out.forEach(x => u.set(x.w, x)); const all = [...u.values()]; return [...spread(all.filter(x => x.nw), 11), ...spread(all.filter(x => !x.nw), 11)]; })();
-    const IV = [30, 120, 360, 900, 2100], now = () => (Date.now() - t0) / 1000, act = [], recent = []; let newN = 0, sp = st.spos || 0, sinceSent = 0;
+    const IV = [30, 120, 360, 900, 2100], now = () => (slClock() - t0) / 1000, act = [], recent = []; let newN = 0, sp = st.spos || 0, sinceSent = 0;
     SL.newN = 0; SL.recN = 0;
     const say = (x, r) => sleepSay(x.w, false, { rate: r === M.norm ? Math.min(1.02, r * LV().r) : r });
     const intro = async x => { // model twice (slow, then normal), meaning, then you repeat twice
@@ -724,7 +753,7 @@ async function sleepRun(st, minutes, md = 'bed') {
       const e = $('#slfbmsg'); if (e) { e.textContent = v < 0 ? '↻ ' + it.x.w + ' comes back soon' : '✓ ' + it.x.w + ' comes back later'; clearTimeout(SL.fbt); SL.fbt = setTimeout(() => { if ($('#slfbmsg')) $('#slfbmsg').textContent = ''; }, 4000); } };
     ttsPrefetch([...SLEEP_WHO.map(sleepWord), ...upcoming()]);
     // Who + last time's words first (they are due at once, spaced a little)
-    if ((P.alvl || 3) < 4) for (const x of SLEEP_WHO.map(sleepWord).filter(Boolean)) { if (!live()) return; await intro(x); add(x, now() + 60 + act.length * 20); }
+    if ((P.alvl || 3) < 4) for (const x of SLEEP_WHO.map(sleepWord).filter(Boolean)) { if (!live()) return; if (hardNow()) break; await intro(x); add(x, now() + 60 + act.length * 20); }
     (st.last || []).map(k => seq.find(x => x.k === k) || sleepWord(k)).filter(Boolean).forEach((x, i) => act.push({ x, step: 2, due: now() + 15 + i * 25 }));
     (S.sleep && S.sleep.miss || []).map(k => seq.find(x => x.k === k) || sleepWord(k)).filter(x => x && !act.some(a => a.x.k === x.k)).forEach((x, i) => act.push({ x, step: 0, due: now() + 10 + i * 20 }));
     while (live()) {
@@ -748,39 +777,40 @@ async function sleepRun(st, minutes, md = 'bed') {
     }
   }
   // 1. who
-  for (const x of who) { if (!learning()) break; show('Who', x); await shadow(x); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(1200); }
+  for (const x of who) { if (!learning() || hardNow()) break; show('Who', x); await shadow(x); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(1200); }
   // 2. last time's words
   for (const x of shuffle(review.slice())) await recall('Last time', x);
   // 3. blocks of 8 words until the time is up
   const seen = [];
   for (let blk = 1; learning(); blk++) {
-    const fresh = Array.from({ length: 8 }, (_, i) => seq[(st.pos + i) % seq.length]);
-    for (let i = 0; i < fresh.length; i++) { await present(`Block ${blk} · new word ${i + 1}/8`, fresh[i], i); if (i >= 2) await recall('Do you remember?', fresh[i - 2]); }
+    const hard = hardNow(), from = hard ? hardW : seq, at = hard ? st.hwpos || 0 : st.pos, fresh = Array.from({ length: 8 }, (_, i) => from[(at + i) % from.length]);
+    for (let i = 0; i < fresh.length && hardNow() === hard; i++) { await present(`Block ${blk} · new word ${i + 1}/8`, fresh[i], i); if (i >= 2) await recall('Do you remember?', fresh[i - 2]); }
+    if (hardNow() !== hard) continue; // the level changed: start a block that fits it
     for (const x of shuffle(fresh.slice())) await recall(`Block ${blk} · all 8 again`, x);
     for (let k = 0; k < 2 && sents.length && learning(); k++) { const x = sents[(st.spos + k) % sents.length]; show(`Block ${blk} · sentence`, x);
       await shadow(x); if (!live()) break; await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(1200);
       await sleepSay(x.w, false, { rate: M.norm }); await turn(x); }
-    if (!learning() && Date.now() < learnEnd) break; // stopped in the middle: do not count this block
+    if (!learning() && slClock() < learnEnd) break; // stopped in the middle: do not count this block
     seen.push(...fresh); fresh.forEach(x => audioWord(x));
-    st = { ...st, pos: (st.pos + 8) % seq.length, last: fresh.map(x => x.k), spos: st.spos + 2 };
+    st = { ...st, ...(hard ? { hwpos: at + 8, met: [...(st.met || []), ...fresh.map(x => x.k)].slice(-400) } : { pos: (st.pos + 8) % seq.length }), last: fresh.map(x => x.k), spos: st.spos + 2 };
     S.sleep = { ...st, nights: (S.sleep && S.sleep.nights) || 0 }; save();
     if (blk % 3 === 0) for (const x of shuffle(seen.slice()).slice(0, 10)) await recall('Mix of everything so far', x);
   }
   if (md !== 'bed') { stop(); if (view === 'sleep') { app.innerHTML = `<div class="stack"><h1>Done</h1><p>${seen.length} words practised. Next time starts at word ${st.pos + 1}.</p><button class="btn primary" data-act="home">Back</button></div>`; } return; }
   if (SL.on && view === 'sleep') { S.sleep = { ...S.sleep, nights: st.nights + 1 }; save(); }
   // bedtime only. Music alone, slowing and fading; then silence so you can fall asleep
-  const fade = Math.min(300, Math.max(60, (end - Date.now()) / 6000));
+  const fade = Math.min(300, Math.max(60, (end - slClock()) / 6000));
   if (live()) { show('Music only. Close your eyes.', null); document.querySelector('.sleepscr').classList.add('night'); musFade(fade); }
-  const quietUntil = Date.now() + fade * 1000 + Math.min(900000, Math.max(60000, (end - Date.now()) / 2.5));
-  while (live() && Date.now() < quietUntil) await sleepWait(1000);
+  const quietUntil = slClock() + fade * 1000 + Math.min(900000, Math.max(60000, (end - slClock()) / 2.5));
+  while (live() && slClock() < quietUntil) await sleepWait(1000);
   musStop();
   // very soft cues: tonight's words only, the word alone, nothing right after it, 9 s or more apart
   if (P.cues === false) { while (live()) await sleepWait(5000); }
   else if (live()) { S.sleep.cued = 1; save(); }
   const cues = seen.length ? seen.slice(-16) : review, cv = P.cueVol || 0.35;
-  const c0 = Date.now();
+  const c0 = slClock();
   for (let i = 0; live() && cues.length; i++) {
-    const f = Math.min(1, (Date.now() - c0) / Math.max(1, end - c0)), x = cues[i % cues.length];
+    const f = Math.min(1, (slClock() - c0) / Math.max(1, end - c0)), x = cues[i % cues.length];
     show('', x, true);
     await sleepSay(x.w, false, { rate: 0.65, vol: cv * (1 - 0.55 * f) });
     await sleepWait(9000 + 4000 * f);
