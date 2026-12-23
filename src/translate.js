@@ -289,7 +289,23 @@ function dtFill(scroll) {
   $('#dtclr').hidden = !h.length;
   if (scroll) dtEnd();
 }
-const dtEnd = () => { const l = $('#dth') && $('#dth').lastElementChild; if (l) l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+const dtEnd = () => { const b = $('#dth'), l = b && b.lastElementChild; if (!l) return;
+  if (l.offsetHeight > b.clientHeight) b.scrollTop = l.offsetTop - b.offsetTop; else l.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }; // a long answer starts at its first line
+// full screen: the conversation covers the app and, where the browser allows it, the browser's own bars. Close, the back button or Esc end it.
+function dtFull(on) {
+  const card = $('#dtcard'); if (!card || card.classList.contains('full') === on) return;
+  card.classList.toggle('full', on); $('#dtfull').textContent = on ? 'Close' : 'Full screen'; document.body.style.overflow = on ? 'hidden' : '';
+  if (on) { history.pushState({ full: 1 }, ''); const f = document.documentElement.requestFullscreen; if (f) f.call(document.documentElement, { navigationUI: 'hide' }).catch(() => {}); }
+  else { if (document.fullscreenElement) document.exitFullscreen(); if (history.state && history.state.full) history.back(); }
+  dtEnd();
+}
+addEventListener('popstate', () => dtFull(false));
+document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) return dtEnd(); if (DT.typing) DT.typing = false; else dtFull(false); });
+const DTS = [0.85, 1, 1.25, 1.5, 2, 2.5]; // text size of the conversation, kept in P.dts
+function dtSize(d) {
+  const i = Math.max(0, Math.min(DTS.length - 1, (P.dts ?? 1) + d)); if (d) { P.dts = i; save(); }
+  $('#dth').style.setProperty('--dts', DTS[i]); $('#dtsm').disabled = !i; $('#dtbg').disabled = i === DTS.length - 1; dtEnd();
+}
 function dtLive(t, wait) { // what is being heard (or translated) right now, as a dashed bubble
   let el = $('#dtlive'); if (!$('#dth')) return;
   if (t == null) { if (el) el.remove(); return; }
@@ -352,18 +368,20 @@ async function dtSend(src, from) {
 }
 function dtGo() { const q = $('#dtq'), src = q.value.trim(); if (!src) return; q.value = ''; dtSend(src, dtFrom(src)); }
 function dtWire() {
-  const q = $('#dtq'), dir = $('#dtdir'), card = $('#dtcard');
+  const q = $('#dtq'), dir = $('#dtdir');
   if (DT.dir !== 'auto' && DT.dir !== 'en') DT.dir = lang; // after a language switch
   dir.textContent = dtLabel(); dir.hidden = !!X.han; // Chinese and English are told apart by their letters
   dir.onclick = () => { DT.dir = DT.dir === 'auto' ? 'en' : DT.dir === 'en' ? lang : 'auto'; dir.textContent = dtLabel(); };
   $('#dtgo').onclick = dtGo;
   q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); dtGo(); } };
   document.querySelectorAll('[data-dtmic]').forEach(b => b.onclick = () => dtListen(b.dataset.dtmic === 'en' ? 'en' : lang));
-  $('#dtfull').onclick = () => { const f = card.classList.toggle('full'); $('#dtfull').textContent = f ? 'Close' : 'Full screen'; document.body.style.overflow = f ? 'hidden' : ''; dtEnd(); };
+  $('#dtfull').onclick = () => dtFull(!$('#dtcard').classList.contains('full'));
+  $('#dtsm').onclick = () => dtSize(-1); $('#dtbg').onclick = () => dtSize(1);
+  q.onfocus = () => { if (document.fullscreenElement) { DT.typing = true; document.exitFullscreen(); } }; // on Android the keyboard can cover the box while the browser bars are hidden
   $('#dtclr').onclick = e => { const b = e.currentTarget; // confirm() is blocked in the Claude artifact, so ask with a second tap
     if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Clear'; dtSave([]); dtFill(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to clear'; } };
   $('#dth').onclick = e => { const p = e.target.closest('[data-dtp]'); if (!p) return; const h = dtHist()[+p.dataset.dtp]; if (h) h.from === 'en' ? say(h.out) : sayEn(h.out); };
-  dtFill(); dtBtns();
+  dtFill(); dtBtns(); dtSize(0);
 }
 function translate() { // two halves: talk with someone, or look a word up
   view = 'translate'; clearInterval(timer); fb.hidden = true; chrome();
@@ -376,7 +394,7 @@ function translate() { // two halves: talk with someone, or look a word up
     <details class="card"><summary><b>Numbers and prices</b></summary>
       <input class="pin" id="n" inputmode="numeric" maxlength="9" placeholder="1 to 999,999" aria-label="Number" autocomplete="off"><div id="nout"></div></details>${zhCard()}`
     : `<div class="card dtcard" id="dtcard">
-      <div class="dthead"><b>English and ${esc(X.short)}</b><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><button class="btn quiet play" id="dtfull" type="button">Full screen</button></div>
+      <div class="dthead"><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><span></span><button class="btn quiet play" id="dtsm" type="button" aria-label="Smaller text">A−</button><button class="btn quiet play" id="dtbg" type="button" aria-label="Larger text">A+</button><button class="btn primary play" id="dtfull" type="button">Full screen</button></div>
       <div id="dth"></div>
       <div class="dtbar">
         <div class="dtmics"><button class="mic them" data-dtmic="${esc(lang)}" type="button" hidden${X.han ? ' lang="zh"' : ''}><span>&#127908;</span><span></span></button><span class="mlab"><b>${esc(X.short)}</b> left, <b>English</b> right</span><button class="mic me" data-dtmic="en" type="button" hidden><span>&#127908;</span><span></span></button></div>
