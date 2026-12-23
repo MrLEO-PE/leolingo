@@ -166,6 +166,7 @@ async function tripCheck() {
 
 // ---- backup ----
 let PENDING = null;
+const backupData = () => JSON.stringify({ ...P, log: getLog() });
 const backupName = () => 'leolingo-backup-' + new Date().toISOString().slice(0, 10) + '.json';
 const backupHtml = () => `<h2>Your progress</h2>
   <p class="say">${window.claude && claude.use ? 'Progress follows your Claude account when you are signed in.' : 'Progress lives on this phone only.'} Save a copy now and then, or use one to move your progress between the website and the Claude copy.</p>
@@ -180,16 +181,16 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const act = (e.target.closest('[data-act]') || {}).dataset;
   if (act && act.act === 'export' && window.claude && claude.use) { // the Claude copy blocks plain downloads: use its own save
-    claude.use('downloads').then(d => { if (!d) throw 0; return d.save({ filename: backupName(), data: JSON.stringify(P) }); })
+    claude.use('downloads').then(d => { if (!d) throw 0; return d.save({ filename: backupName(), data: backupData() }); })
       .then(() => { $('#bmsg').textContent = 'Backup saved.'; }).catch(e => { $('#bmsg').textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not possible in this view. Open Leolingo in the browser and try again.'; });
     return;
   }
   if (act && act.act === 'export') {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backupData()], { type: 'application/json' }));
     a.download = backupName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('#bmsg').textContent = 'Backup saved to your downloads.'; return;
   }
-  if (act && act.act === 'doimport' && PENDING) { P = merge(PENDING); PENDING = null; setLang(P.lang); save(); return render(); }
+  if (act && act.act === 'doimport' && PENDING) { const { log, ...old } = PENDING; if (log) try { localStorage.setItem(LOGKEY, log); } catch (e) {} P = merge(old); PENDING = null; setLang(P.lang); save(); return render(); }
   const st = e.target.closest('[data-star]');
   if (st) { toggleCard(JSON.parse(st.dataset.star)); st.textContent = isSaved(JSON.parse(st.dataset.star).w) ? '★' : '☆'; if (TQ.cat === 'mine' && !TQ.q) fillTr(); return; }
   if (e.target.closest('#cadd')) return addCard();

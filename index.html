@@ -2938,6 +2938,7 @@ async function tripCheck() {
 
 // ---- backup ----
 let PENDING = null;
+const backupData = () => JSON.stringify({ ...P, log: getLog() });
 const backupName = () => 'leolingo-backup-' + new Date().toISOString().slice(0, 10) + '.json';
 const backupHtml = () => `<h2>Your progress</h2>
   <p class="say">${window.claude && claude.use ? 'Progress follows your Claude account when you are signed in.' : 'Progress lives on this phone only.'} Save a copy now and then, or use one to move your progress between the website and the Claude copy.</p>
@@ -2952,16 +2953,16 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const act = (e.target.closest('[data-act]') || {}).dataset;
   if (act && act.act === 'export' && window.claude && claude.use) { // the Claude copy blocks plain downloads: use its own save
-    claude.use('downloads').then(d => { if (!d) throw 0; return d.save({ filename: backupName(), data: JSON.stringify(P) }); })
+    claude.use('downloads').then(d => { if (!d) throw 0; return d.save({ filename: backupName(), data: backupData() }); })
       .then(() => { $('#bmsg').textContent = 'Backup saved.'; }).catch(e => { $('#bmsg').textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not possible in this view. Open Leolingo in the browser and try again.'; });
     return;
   }
   if (act && act.act === 'export') {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(P)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backupData()], { type: 'application/json' }));
     a.download = backupName(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     $('#bmsg').textContent = 'Backup saved to your downloads.'; return;
   }
-  if (act && act.act === 'doimport' && PENDING) { P = merge(PENDING); PENDING = null; setLang(P.lang); save(); return render(); }
+  if (act && act.act === 'doimport' && PENDING) { const { log, ...old } = PENDING; if (log) try { localStorage.setItem(LOGKEY, log); } catch (e) {} P = merge(old); PENDING = null; setLang(P.lang); save(); return render(); }
   const st = e.target.closest('[data-star]');
   if (st) { toggleCard(JSON.parse(st.dataset.star)); st.textContent = isSaved(JSON.parse(st.dataset.star).w) ? '★' : '☆'; if (TQ.cat === 'mine' && !TQ.q) fillTr(); return; }
   if (e.target.closest('#cadd')) return addCard();
@@ -3408,6 +3409,97 @@ const CEB_STORIES = [
    ['Gutom na siya!','','She is hungry now!']],
    qs:[['What is her job?',['Teacher','Doctor','Driver']],['Where has she not been yet?',['Siargao','Bohol','Cebu']]] },
 ];
+
+// ================= look-alikes: choose between two words that English hides behind one, or that sound alike =================
+// each: [stop after which both are known, options, rule, sentences [English, the line with the answer in brackets; Mandarin cut into words]]
+const CMP = {
+ zh: [
+  [9, '几 / 多少', '几: a small number, with a counter, and for clock time and weekdays. 多少: any number, and prices.', [['What time is it now?','现在 [几] 点'],['What day of the week is it today?','今天 星期 [几]'],['How much is the water?','水 [多少] 钱'],['How much is this one?','这个 [多少] 钱']]],
+  [10, '是 / 在', '是: A is B. 在: where someone or something is.', [['She is my mum','她 [是] 我 妈妈'],['We are three people','我们 [是] 三 个 人'],['I am at the hotel','我 [在] 酒店'],['Where is the toilet?','厕所 [在] 哪里']]],
+  [10, '哪里 / 那里', '哪里 nǎ lǐ (tone 3): where? 那里 nà lǐ (tone 4): there. The question has a mouth 口 on the left.', [['Where is the toilet?','厕所 在 [哪里]'],['The toilet is there','厕所 在 [那里]'],['Where are you?','你 在 [哪里]'],['She is there','她 在 [那里]']]],
+  [11, '二 / 两', '两: two of something, before a counter (两个, 两瓶). 二: counting, and inside bigger numbers (十二).', [['Two bottles of water','[两] 瓶 水'],['I want two of them','我 要 [两] 个'],['Twelve people','十 [二] 个 人'],['One, two, three','一 [二] 三']]],
+  [11, '买 / 卖', '买 mǎi (tone 3): to buy. 卖 mài (tone 4): to sell. 卖 is 买 with 十 on top.', [['I want to buy tea','我 要 [买] 茶'],['She sells tea','她 [卖] 茶'],['Do you sell water?','你 [卖] 水 吗'],['I want to buy two cups','我 要 [买] 两 杯']]],
+  [13, '怎么 / 什么', '怎么: how. 什么: what.', [['How do I go?','我 [怎么] 去'],['What do you want to drink?','你 要 喝 [什么]'],['How do I go to the hotel?','我 [怎么] 去 酒店'],['What is your name?','你 叫 [什么] 名字']]],
+  [14, '了 / 过', '了: it happened, at that time. 过: at least once in your life, no matter when.', [['Yesterday I went to Beijing','昨天 我 去 [了] 北京'],['I have been to Beijing, once in my life','我 去 [过] 北京'],['Yesterday I bought tea','昨天 我 买 [了] 茶'],['I have never been to China','我 没 去 [过] 中国'],['Have you ever drunk Chinese tea?','你 喝 [过] 中国 茶 吗']]],
+  [14, '不 / 没', '不: no or not, in general or in the future. 没: it did not happen, and always with 有 (没有).', [['She does not eat rice','她 [不] 吃 饭'],['I did not go yesterday','昨天 我 [没] 去'],['This one is not expensive','这个 [不] 贵'],['I have no money','我 [没] 有 钱'],['I am not Chinese','我 [不] 是 中国 人'],['I have never been to China','我 [没] 去 过 中国']]],
+  [15, '会 / 可以', '会: you learned how to do it. 可以: you are allowed, or it is possible.', [['I can speak Chinese (I learned it)','我 [会] 说 中文'],['May I sit here?','我 [可以] 坐 这里 吗'],['She can speak a little Chinese','她 [会] 说 一点 中文'],['May I have a look?','我 [可以] 看 吗']]],
+  [16, '有点 / 一点', '有点 + adjective: a bit, and you do not like it. 一点 after a verb: a little of something.', [['I am a bit tired','我 [有点] 累'],['I can speak a little Chinese','我 会 说 [一点] 中文'],['It is a bit cold today','今天 [有点] 冷'],['I would like to drink a little water','我 想 喝 [一点] 水']]],
+  [16, '很 / 太', '很 + adjective: very, or just "is". 太 + adjective + 了: too much.', [['Too expensive!','[太] 贵 了'],['The tea is very good','茶 [很] 好'],['It is too hot today!','今天 [太] 热 了'],['She is very tired','她 [很] 累']]],
+  [25, '比 / 最', 'A 比 B + adjective: more than. 最 + adjective: the most.', [['This one is more expensive than that one','这个 [比] 那个 贵'],['This one is the most expensive','这个 [最] 贵'],['She is taller than me','她 [比] 我 高'],['This room is the biggest','这个 房间 [最] 大']]],
+  [28, '觉得 / 想', 'English "think" is 觉得 for an opinion. 想 is would like to, or to miss someone.', [['In my opinion this is easy','我 [觉得] 这个 很 容易'],['I would like to go to the hotel','我 [想] 去 酒店'],['I miss you','我 [想] 你'],['In my opinion it is too expensive','我 [觉得] 太 贵 了']]],
+  [29, '以后 / 的时候', '以后: after. 的时候: when, while. Both come after the action.', [['After eating, we go to the hotel','吃饭 [以后] 我们 去 酒店'],['When I am busy, I do not eat','我 忙 [的时候] 不 吃饭'],['After showering, I sleep','洗澡 [以后] 我 睡觉'],['When I was here, I was very happy','我 在 这里 [的时候] 很 高兴']]],
+  [31, '多久 / 很久', '多久: how long? 很久: a long time.', [['How long do we wait?','我们 要 等 [多久]'],['I have been here for a long time','我 来 这里 [很久] 了'],['How long have you been here?','你 来 这里 [多久] 了']]],
+  [31, '上个星期 / 下个星期', '上 (up): last. 下 (down): next. A calendar also runs from top to bottom.', [['I came last week','我 [上个星期] 来 的'],['I am going to Beijing next week','我 [下个星期] 去 北京'],['Last week I was very busy','[上个星期] 我 很 忙'],['Next week I am going to see a doctor','[下个星期] 我 去 看 医生']]],
+  [32, '找 / 找到', '找: to look for. 找到: to find. 到 says the search worked.', [['I am looking for my key','我 在 [找] 我 的 钥匙'],['I found your phone','我 [找到] 你 的 手机 了'],['Did you find your bag?','你 [找到] 你 的 包 了 吗'],['I am looking for the hotel','我 在 [找] 酒店']]],
+ ],
+ id: [
+  [6, 'nggak / belum', 'nggak: no, not. belum: not yet. If it can still happen, say belum.', [['I have not eaten yet','Aku [belum] makan'],['I do not like coffee','Aku [nggak] suka kopi'],['I do not want it','Aku [nggak] mau']]],
+  [10, 'ke / di', 'ke: going to a place. di: being at a place.', [['I want to go to Bali','Aku mau [ke] Bali'],['I am at home','Aku [di] rumah'],['I eat at home','Aku makan [di] rumah'],['I am going to the house','Aku pergi [ke] rumah']]],
+  [12, 'kakak / adik', 'kakak: older. adik: younger. Both can be a brother or a sister.', [['This is my older sister','Ini [kakak] aku'],['This is my younger brother','Ini [adik] aku'],['This is my younger sister','Ini [adik] aku'],['This is my older brother','Ini [kakak] aku']]],
+  [14, 'udah / pernah / baru', 'udah: already, done. pernah: at least once in your life. baru: just a moment ago.', [['I have already eaten','Aku [udah] makan'],['I have been to Bali, once in my life','Aku [pernah] ke Bali'],['I have just eaten','Aku [baru] makan'],['Have you ever been to Jakarta?','Kamu [pernah] ke Jakarta'],['I have already finished','Aku [udah] selesai']]],
+  [14, 'tadi / nanti', 'tadi: earlier today. nanti: later today. The verb stays the same, only this word tells the time.', [['I ate earlier','Aku [tadi] makan'],['I will eat later','Aku [nanti] makan'],['I will go home later','Aku [nanti] pulang'],['I went earlier','Aku [tadi] pergi']]],
+  [15, 'bisa / boleh', 'bisa: you are able to. boleh: you are allowed to.', [['I can speak a little Indonesian','Aku [bisa] bahasa Indonesia sedikit'],['May I eat here? (Is it allowed?)','Aku [boleh] makan di sini'],['I am free, I can go tomorrow','Aku [bisa] pergi besok'],['May I try it? (Is it allowed?)','Aku [boleh] coba ini']]],
+  [16, 'agak / banget', 'agak + word: a bit. word + banget: very.', [['I am a bit tired','Aku [agak] capek'],['I am very tired','Aku capek [banget]'],['It is a bit cold here','Di sini [agak] dingin'],['This is very expensive','Ini mahal [banget]']]],
+  [25, 'lebih / paling', 'lebih … dari: more than. paling: the most.', [['This is more expensive than that','Ini [lebih] mahal dari itu'],['This one is the most expensive','Ini [paling] mahal'],['She is taller than me','Dia [lebih] tinggi dari aku'],['This room is the biggest','Kamar ini [paling] besar']]],
+  [29, 'kalau / waktu / setelah', 'kalau: if. waktu: when, in the past. setelah: after.', [['I can wait if you are busy','Aku bisa tunggu [kalau] kamu sibuk'],['My head hurt when I woke up','Kepala aku sakit [waktu] bangun'],['We go home after eating','Kita pulang [setelah] makan'],['I go if you go','Aku pergi [kalau] kamu pergi']]],
+  [31, 'minggu depan / minggu lalu', 'depan (front): next. lalu (passed): last.', [['I came last week','Aku datang [minggu lalu]'],['I am going home next week','Aku pulang [minggu depan]'],['I was busy last week','Aku sibuk [minggu lalu]']]],
+  [32, 'cari / nemu', 'cari: to look for. nemu: to find.', [['I am looking for my key','Aku lagi [cari] kunci aku'],['I found your phone','Aku [nemu] HP kamu'],['I cannot find my bag','Aku nggak bisa [nemu] tas aku'],['I am looking for the hotel','Aku lagi [cari] hotel']]],
+  [32, 'nggak / jangan', 'jangan: do not! It is an order. nggak: not.', [['Do not worry!','[jangan] khawatir'],['I am not worried','Aku [nggak] khawatir'],['Do not forget your key!','[jangan] lupa kunci kamu'],['I do not understand','Aku [nggak] ngerti']]],
+ ],
+ vi: [
+  [3, 'anh / chị / em', 'anh: a man a bit older. chị: a woman a bit older. em: someone younger.', [['What is your name? (to a man a bit older)','[anh] tên là gì'],['What is your name? (to a younger person)','[em] tên là gì'],['Are you well? (to a woman a bit older)','[chị] khỏe không'],['Are you well? (to a younger person)','[em] khỏe không']]],
+  [10, 'đây / đó', 'đây: here, near me. đó: there.', [['The toilet is here','Nhà vệ sinh ở [đây]'],['The toilet is there','Nhà vệ sinh ở [đó]']]],
+  [11, 'mua / bán', 'mua: to buy. bán: to sell.', [['I want to buy water','Tôi muốn [mua] nước'],['Do you sell water? (to an older woman)','Chị có [bán] nước không'],['I want to buy this one','Tôi muốn [mua] cái này'],['They sell coffee here','Ở đây [bán] cà phê']]],
+  [13, 'mấy / bao nhiêu', 'mấy: a small number, and clock time. bao nhiêu: any number, and prices.', [['What time is it now?','Bây giờ là [mấy] giờ'],['How much is this one?','Cái này [bao nhiêu] tiền'],['How much is the water?','Nước [bao nhiêu] tiền'],['What time do you go?','[mấy] giờ bạn đi']]],
+  [14, 'rồi / chưa / từng', 'rồi, at the end: already, done. chưa: not yet, or "yet?" at the end of a question. từng: at least once in your life.', [['I have already eaten','Tôi ăn [rồi]'],['I have not eaten yet','Tôi [chưa] ăn'],['Have you eaten yet?','Bạn ăn [chưa]'],['I have been to Huế, once in my life','Tôi [từng] đi Huế']]],
+  [14, 'không / chưa', 'không: not, in general. chưa: not yet.', [['I do not drink coffee','Tôi [không] uống cà phê'],['I have not bought it yet','Tôi [chưa] mua'],['I am not well','Tôi [không] khỏe'],['I am not done yet','Tôi [chưa] xong']]],
+  [15, 'biết / được', 'biết + verb: you know how. được, after the verb: it is possible or allowed.', [['I can speak a little Vietnamese','Tôi [biết] nói tiếng Việt một chút'],['May I eat here?','Tôi ăn ở đây [được] không'],['Can you speak Vietnamese?','Bạn [biết] nói tiếng Việt không']]],
+  [16, 'hơi / lắm', 'hơi + word: a bit. word + lắm: very.', [['I am a bit tired','Tôi [hơi] mệt'],['I am very tired','Tôi mệt [lắm]'],['It is a bit cold today','Hôm nay [hơi] lạnh'],['This one is very cheap','Cái này rẻ [lắm]']]],
+  [25, 'hơn / nhất', 'hơn: more than. nhất: the most. Both come after the adjective.', [['This is more expensive than that','Cái này đắt [hơn] cái đó'],['This one is the most expensive','Cái này đắt [nhất]'],['She is taller than me','Cô ấy cao [hơn] tôi'],['This one is the biggest','Cái này to [nhất]']]],
+  [29, 'nếu / khi / sau khi', 'nếu: if. khi: when. sau khi: after.', [['I can wait if you are busy','Tôi có thể chờ [nếu] bạn bận'],['My head hurt when I woke up','Tôi bị đau đầu [khi] dậy'],['We go home after eating','Chúng ta về nhà [sau khi] ăn'],['I was very happy when I was here','Tôi rất vui [khi] ở đây']]],
+  [31, 'tuần sau / tuần trước', 'sau (after): next. trước (before): last.', [['I came last week','Tôi đến [tuần trước]'],['I am going home next week','Tôi về nhà [tuần sau]'],['I was busy last week','[tuần trước] tôi bận']]],
+  [31, 'lâu / bao lâu', 'bao lâu: how long? lâu: a long time.', [['How long do we wait?','Chúng ta chờ [bao lâu]'],['I have been here for a long time','Tôi ở đây [lâu] rồi']]],
+  [32, 'tìm / tìm thấy', 'tìm: to look for. tìm thấy: to find. thấy (to see) says the search worked.', [['I am looking for my key','Tôi đang [tìm] chìa khóa'],['I found your phone','Tôi [tìm thấy] điện thoại của bạn'],['I cannot find my bag','Tôi không [tìm thấy] túi'],['I am looking for the hotel','Tôi đang [tìm] khách sạn']]],
+  [32, 'không / đừng', 'đừng: do not! It is an order. không: not.', [['Do not worry!','[đừng] lo'],['I am not worried','Tôi [không] lo'],['Do not be afraid!','[đừng] sợ'],['I do not understand','Tôi [không] hiểu']]],
+ ],
+ tl: [
+  [10, 'saan / nasaan', 'nasaan: where a thing or a person is. saan: where something happens, or where to.', [['Where is the toilet?','[nasaan] ang CR'],['Where are you?','[nasaan] ka'],['Where did you eat?','[saan] ka kumain'],['Where did you go?','[saan] ka pumunta']]],
+  [10, 'dito / doon', 'dito: here. doon: over there.', [['Is there coffee here?','May kape ba [dito]'],['Is there coffee over there?','May kape ba [doon]']]],
+  [14, 'kanina / mamaya', 'kanina: earlier today. mamaya: later today.', [['I ate earlier','Kumain ako [kanina]'],['I will go home later','Uuwi ako [mamaya]'],['I went home earlier','Umuwi ako [kanina]']]],
+  [15, 'marunong / pwede', 'marunong: you learned how. pwede: you are allowed, or it is possible.', [['I can speak Tagalog (I learned it)','[marunong] akong mag-Tagalog'],['May I eat here?','[pwede] ba akong kumain dito'],['Do you know how to speak Tagalog?','[marunong] ka bang mag-Tagalog'],['May I go home?','[pwede] ba akong umuwi']]],
+  [16, 'na / pa', 'na: already, now. pa: still; with hindi: not yet.', [['I have already eaten','Kumain [na] ako'],['I am still hungry','Gutom [pa] ako'],['Not yet','Hindi [pa]'],['I am done','Tapos [na] ako']]],
+  [16, 'ako / ko', 'ako: I, with most verbs and adjectives. ko: I with gusto, and also "my".', [['I am tired','Pagod [ako]'],['I want coffee','Gusto [ko] ng kape'],['I have already eaten','Kumain na [ako]'],['She is my mother','Nanay [ko] siya']]],
+  [16, 'ko / mo', 'ko: I, my. mo: you, your.', [['I want coffee','Gusto [ko] ng kape'],['Do you want rice?','Gusto [mo] ng kanin'],['Where is your house?','Nasaan ang bahay [mo]'],['He is my father','Tatay [ko] siya']]],
+  [17, 'hindi / wala', 'hindi: not. wala: there is none, I have none.', [['I do not want it','[hindi] ko gusto'],['I have no work','[wala] akong trabaho'],['It is not expensive','[hindi] mahal'],['I have no coffee','[wala] akong kape']]],
+  [25, 'mas malaki / pinakamalaki', 'mas … kaysa: more than. pinaka-, glued to the front: the most.', [['This is bigger than that','[mas malaki] ito kaysa doon'],['This one is the biggest','Ito ang [pinakamalaki]']]],
+  [29, 'kung / noong / pagkatapos', 'kung: if. noong: when, in the past. pagkatapos: after.', [['I can wait if you are busy','Pwede akong maghintay [kung] abala ka'],['My head hurt when I woke up','Masakit ang ulo ko [noong] gumising ako'],['We go home after eating','Uuwi tayo [pagkatapos] kumain']]],
+  [31, 'sa susunod na linggo / noong nakaraang linggo', 'susunod: the one that follows. nakaraan: the one that passed.', [['I came last week','Dumating ako [noong nakaraang linggo]'],['I am going home next week','Uuwi ako [sa susunod na linggo]']]],
+  [32, 'hindi / huwag', 'huwag: do not! It is an order. hindi: not.', [['Do not worry!','[huwag] kang mag-alala'],['I do not understand','[hindi] ko naiintindihan'],['Do not forget your key!','[huwag] mong kalimutan ang susi mo'],['I cannot find my key','[hindi] ko mahanap ang susi ko']]],
+ ],
+ ceb: [
+  [10, 'diri / didto', 'diri: here. didto: over there.', [['Is there coffee here?','Naa bay kape [diri]'],['Is there coffee over there?','Naa bay kape [didto]']]],
+  [14, 'ganina / unya', 'ganina: earlier today. unya: later today.', [['I ate earlier','Nikaon ko [ganina]'],['I will go home later','Mouli ko [unya]'],['I went home earlier','Niuli ko [ganina]']]],
+  [15, 'kahibalo / pwede', 'kahibalo: you know how. pwede: you are allowed, or it is possible.', [['I can speak Bisaya (I learned it)','[kahibalo] ko mag-Bisaya'],['May I eat here?','[pwede] ko mokaon diri'],['Do you know how to speak Bisaya?','[kahibalo] ka mag-Bisaya'],['May I go home?','[pwede] ko mouli']]],
+  [16, 'na / pa', 'na: already, now. pa: still; with wala: not yet.', [['I have already eaten','Nikaon [na] ko'],['I am still hungry','Gutom [pa] ko'],['Not yet','Wala [pa]'],['I am done','Human [na] ko']]],
+  [16, 'ko / ka', 'ko: I. ka: you.', [['I am hungry','Gutom [ko]'],['Are you hungry?','Gutom [ka]'],['I have already eaten','Nikaon na [ko]'],['Have you eaten?','Nikaon na [ka]']]],
+  [16, 'medyo / kaayo', 'medyo + word: a bit. word + kaayo: very.', [['I am a bit tired','[medyo] kapoy ko'],['I am very tired','Kapoy [kaayo] ko'],['I am very hungry','Gutom [kaayo] ko'],['It is a bit cold','[medyo] bugnaw']]],
+  [26, 'dili / wala', 'dili: not. wala: there is none, I have none.', [['I do not want it','[dili] ko gusto'],['I have no work','[wala] koy trabaho'],['It is not expensive','[dili] mahal'],['I have no coffee','[wala] koy kape']]],
+  [25, 'mas dako / pinakadako', 'mas … kaysa: more than. pinaka-, glued to the front: the most.', [['This is bigger than that','[mas dako] kini kaysa kana'],['This one is the biggest','Kini ang [pinakadako]']]],
+  [29, 'kung / kadtong', 'kung: if. kadtong: when, in the past.', [['I can wait if you are busy','Pwede ko mohulat [kung] puliki ka'],['My head hurt when I woke up','Sakit akong ulo [kadtong] nimata ko']]],
+  [31, 'sa sunod semana / niaging semana', 'sunod: the one that follows. niagi: the one that passed.', [['I came last week','Miabot ko [niaging semana]'],['I am going home next week','Mouli ko [sa sunod semana]']]],
+  [32, 'dili / ayaw', 'ayaw: do not! It is an order. dili: not.', [['Do not worry!','[ayaw] kabalaka'],['I do not understand','[dili] ko kasabot'],['I do not want it','[dili] ko gusto']]],
+ ],
+};
+// one free sentence about you: [which word meanings, a question to get you started]
+const FREE = [
+ [/^to like|^to want, to like/, 'What do you like? What do you not like?'], [/^to eat/, 'What do you often eat?'], [/^to drink/, 'What do you drink in the morning?'],
+ [/^to live \(|^lives/, 'Where do you live?'], [/^today|^now, today/, 'What are you doing today?'], [/^tomorrow/, 'What are you doing tomorrow?'], [/^yesterday/, 'What did you do yesterday?'],
+ [/^tired/, 'Are you tired now?'], [/^hungry/, 'Are you hungry? What do you want to eat?'], [/^(hot|cold)$/, 'Are you hot or cold now?'], [/^(dad|mum|mother|father|older (brother|sister)|younger (brother|sister))/, 'Say something about someone in your family.'],
+ [/^to go$|^to go \(/, 'Where do you want to go?'], [/^(teacher|to work|work,)/, 'What is your job?'], [/^(sport|PE|basketball)/, 'Which sport do you do or like?'], [/^to speak|\(language\)$/, 'Which languages do you speak?'], [/^to know( how| \(how)|^can, to be able|^can \(a learned/, 'What do you know how to do?'],
+ [/^have done it before|^ever,|^have ever|^have been \(to\)/, 'Where have you been in your life?'], [/^would like|^to wish/, 'What would you like to do now?'], [/^(spicy|delicious)/, 'Which food do you like?'], [/^to travel/, 'Where do you want to travel?'],
+ [/^because/, 'Say how you feel, and why.'], [/^busy/, 'Are you busy now?'], [/^to study/, 'What are you studying?'], [/^to think, in my/, 'What do you think of this place?'], [/^(easy|difficult)/, 'What is easy for you? What is difficult?'],
+ [/^(happy|sad)$/, 'What makes you happy or sad?'], [/^afraid/, 'What are you afraid of?'], [/^every day/, 'What do you do every day?'], [/^last week/, 'What did you do last week?'], [/^(mountain|to climb)/, 'Say something about a mountain you know.'],
+];
 // ================= quick briefs: little words with no exact English match, explained side by side; keyed by city =================
 // each: [title, rows [word, pronunciation or '', what it does, example], tip]
 const BR_ID = ['Sudah, belum, pernah, baru', [
@@ -3599,6 +3691,17 @@ function patSteps(li) {
 function patSentence(p, f) {
   return { hz: p.f.join(X.han ? '' : ' ').replace('{}', f[0]), py: p.f.map(t => t === '{}' ? f[1] : pyOf(t)).join(' ') };
 }
+// look-alikes: the pair you have got right least often in a row; only pairs from finished stops, because one form at a time comes first
+function cmpStep(n) {
+  const got = g => (S.cmp || {})[g[1]] || 0, G = (CMP[lang] || []).filter(g => g[0] <= n), low = Math.min(...G.map(got)), g = pick(G.filter(x => got(x) === low));
+  return g ? [{ k: 'cmp', o: g[1], r: g[2], s: pick(g[3]) }] : [];
+}
+// one free sentence about you, with an old word you can already recall and a line from the app as an example
+function freeStep(n) {
+  const old = S.free || [], sents = X.lessons.slice(0, n).flatMap((L, i) => lessonSents(i)).filter(x => /^(I|My|We|Today|This|It|She|He)\b(?! am not mum)/.test(x.en));
+  const c = shuffle(learned().filter(id => IT[id].li < n && S.items[id].b > 1)).sort((a, b) => old.indexOf(a) - old.indexOf(b)).map(id => ({ k: 'free', id, q: (FREE.find(f => f[0].test(IT[id].en)) || [])[1], sn: carrier(id, sents) })).find(x => x.q && x.sn);
+  return c ? [c] : [];
+}
 function earSteps(n) { return shuffle(doneLessons()).slice(0, n || 5).map(li => ({ k: 'ear', li })); }
 function mixSteps() {
   const ids = learned(), weak = ids.slice().sort((a, b) => (S.items[a].b || 0) - (S.items[b].b || 0)).slice(0, 8);
@@ -3607,6 +3710,7 @@ function mixSteps() {
   shuffle(pats()).slice(0, 2).forEach(li => st.push(...patSteps(li)));
   st.push(...sentSteps(Object.keys(sentAll())).slice(0, 3));
   if (hasAudio()) st.push(...earSteps(1));
+  st.push(...cmpStep(S.done.length), ...freeStep(S.done.length));
   return shuffle(st);
 }
 const convOpen = () => CV().map((c, i) => i).filter(i => allDone(CV()[i].after));
@@ -3979,7 +4083,7 @@ const HARD = li => li < 8 ? 0 : li < 17 ? 2 : 3; // extra wrong tiles in sentenc
 // a question that makes you produce the word. Mostly typed when the phone cannot hear you: marking your own speech is close to guessing.
 // sn: a sentence to carry the word (say the whole sentence, or type the missing word)
 const recallStep = (id, sn) => (X.han ? sn : IT[id]) && Math.random() < (canListen() ? 0.5 : 0.7) ? { k: 'type', id, sn } : { k: 'say', id, sn };
-const carrier = (id, list) => pick(list.filter(x => x.tiles.length > 2 && x.tiles.some(t => t.toLowerCase() === id.toLowerCase())));
+const carrier = (id, list) => pick(list.filter(x => x.tiles.length > 2 && x.tiles.some((t, i) => t === id || (!i && t.toLowerCase() === id.toLowerCase())))); // a capital only counts at the start: leo (to climb) is not Leo
 // each new word: met, picked by ear, practised once more, then recalled without help at the very end, when it has had time to fade a little
 function lessonSteps(L) {
   const ids = L.items.map(x => x.w), li = X.lessons.indexOf(L), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
@@ -4003,6 +4107,7 @@ function lessonSteps(L) {
   (li < 8 ? bs.slice(0, 2) : shuffle(bs).slice(0, 2)).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && i === 1 && hasAudio() }));
   const mx = shuffle(L.mix || []); // new words together with words from earlier stops: one to build, one to say
   if (mx[0]) st.push({ k: 'build', en: mx[0][0], tiles: mx[0][1], x: HARD(li) });
+  st.push(...cmpStep(li), ...(li % 2 ? [] : freeStep(li))); // look-alikes in every lesson, a free sentence in every second one
   if (li >= 17) { const s = mkSent(...(mx[1] || L.builds[2])); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
   st.push(...shuffle(ids).map(id => ({ ...recallStep(id), fin: true })));
   return st;
@@ -4048,8 +4153,17 @@ function step() {
     <div class="stack" id="st"></div>`;
   STEP[st.k](st, $('#st'));
 }
+// hidden log, one line per answer: minute, language, session, question, word, first try, right, box before, days late. It goes into the backup file, to tune the gaps to your own memory.
+// shortcut: on this phone only, the last 400,000 characters (about 10,000 answers), move it to the cloud copy if you ever need it across devices
+const LOGKEY = 'leolingo-log', getLog = () => { try { return localStorage.getItem(LOGKEY) || ''; } catch (e) { return ''; } };
+function logAnswer(ok, st, note) {
+  const w = st.id || st.o, c = S.items[w] || savedOf(w) || (S.xw || {})[w] || {};
+  const log = getLog() + [Math.round(Date.now() / 6e4), lang, Q.kind, st.k + (st.mode ? '-' + st.mode : '') + (st.sn ? '-sentence' : '') + (st.k === 'say' && note ? '-mic' : ''), w, w in Q.first ? 0 : 1, ok ? 1 : 0, c.b ?? '', c.d ? today() - c.d : ''].join('\t') + '\n';
+  try { localStorage.setItem(LOGKEY, log.length > 4e5 ? log.slice(log.indexOf('\n', 4e4) + 1) : log); } catch (e) {}
+}
 // record the answer; a miss comes back three steps later, then at the end, until it is right once (4 tries at most)
 function answer(ok, st, note) {
+  if (st.id || st.k === 'cmp') logAnswer(ok, st, note);
   if (!st.id && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
   if (st.id) {
     if (st.fin && !st.retry) (Q.fin = Q.fin || {})[st.id] = ok;
@@ -4216,6 +4330,32 @@ const STEP = {
     el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
       <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
     choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
+  },
+  cmp(st, el) {
+    const o = st.o.split(' / '), opts = shuffle(o.slice()), [en, line] = st.s, [a, w, z] = line.split(/\[(.+?)\]/), cut = s => X.han ? s.trim().split(' ').filter(Boolean) : [s.trim()].filter(Boolean);
+    const show = s => cut(s).map(t => txt(t, X.han ? pyOf(t) : '')).join(' '), full = [...cut(a), w, ...cut(z)], hz = full.join(X.han ? '' : ' ');
+    el.innerHTML = `<p class="prompt">Which word fits? <b>${esc(en)}</b></p><div class="card pat">${show(a)} <span class="blank">?</span> ${show(z)}</div>`;
+    choices(el, opts.map(t => X.han ? `<span class="hz">${t}<small class="hzpy">${pyOf(t)}</small></span>` : `<span class="wd">${t}</span>`), k => opts[k] === w, ok => {
+      S.cmp = { ...S.cmp, [st.o]: ok ? ((S.cmp || {})[st.o] || 0) + 1 : 0 }; save();
+      answer(ok, st, `${X.han ? txt(hz, full.map(pyOf).join(' ')) : esc(hz[0].toUpperCase() + hz.slice(1))}</span><span>${esc(st.r)}`); say(hz); });
+  },
+  free(st, el) { // no right or wrong here: you say something true, then hear one example
+    const it = IT[st.id], here = () => Q && Q.steps[Q.i] === st && el.isConnected;
+    el.innerHTML = `<p class="prompt">Say one true thing about you, aloud, with this word</p>
+      <div class="card">${bigText(it)}${X.han ? `<p class="muted">${it.py}</p>` : ''}<p>${esc(it.en)}</p></div>
+      <p class="say">${esc(st.q)} Take 20 seconds. Small mistakes are fine.</p>
+      <div class="row" id="srow">${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">I said it</button></div><div class="stack" id="ansr" aria-live="polite"></div>`;
+    const end = heard => { S.free = [...(S.free || []), st.id].slice(-12); save(); $('#srow').remove(); say(st.sn.hz);
+      $('#ansr').innerHTML = `${heard ? `<p class="say">The phone heard: <b${X.han ? ' class="han"' : ''}>${esc(heard)}</b></p>` : ''}<div class="card"><h3>For example</h3><div class="pat">${txt(st.sn.hz, st.sn.py)}</div><p>${esc(st.sn.en)}</p></div>
+        <div class="row">${listenBtn(st.sn.hz, 'Listen')}<button class="btn primary" data-act="next">Continue</button></div>`; $('#ansr [data-act=next]').focus(); };
+    $('#rev').onclick = () => end();
+    if ($('#mic')) $('#mic').onclick = async () => {
+      if (SPK.stop) return SPK.stop();
+      $('#mic').textContent = '⏺ Listening, tap when done'; const r = await listenOnce(); if (!here() || !$('#mic')) return;
+      if (r.alts && r.alts.length) return end(r.alts[0]);
+      if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; $('#mic').remove(); $('#rev').className = 'btn primary'; } else $('#mic').textContent = '🎤 Try again';
+      $('#ansr').innerHTML = '<p class="say">The phone heard nothing. Say it anyway, then tap I said it.</p>';
+    };
   },
   ear(st, el) {
     const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);

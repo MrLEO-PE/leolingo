@@ -1871,7 +1871,7 @@ const HARD = li => li < 8 ? 0 : li < 17 ? 2 : 3; // extra wrong tiles in sentenc
 // a question that makes you produce the word. Mostly typed when the phone cannot hear you: marking your own speech is close to guessing.
 // sn: a sentence to carry the word (say the whole sentence, or type the missing word)
 const recallStep = (id, sn) => (X.han ? sn : IT[id]) && Math.random() < (canListen() ? 0.5 : 0.7) ? { k: 'type', id, sn } : { k: 'say', id, sn };
-const carrier = (id, list) => pick(list.filter(x => x.tiles.length > 2 && x.tiles.some(t => t.toLowerCase() === id.toLowerCase())));
+const carrier = (id, list) => pick(list.filter(x => x.tiles.length > 2 && x.tiles.some((t, i) => t === id || (!i && t.toLowerCase() === id.toLowerCase())))); // a capital only counts at the start: leo (to climb) is not Leo
 // each new word: met, picked by ear, practised once more, then recalled without help at the very end, when it has had time to fade a little
 function lessonSteps(L) {
   const ids = L.items.map(x => x.w), li = X.lessons.indexOf(L), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
@@ -1895,6 +1895,7 @@ function lessonSteps(L) {
   (li < 8 ? bs.slice(0, 2) : shuffle(bs).slice(0, 2)).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && i === 1 && hasAudio() }));
   const mx = shuffle(L.mix || []); // new words together with words from earlier stops: one to build, one to say
   if (mx[0]) st.push({ k: 'build', en: mx[0][0], tiles: mx[0][1], x: HARD(li) });
+  st.push(...cmpStep(li), ...(li % 2 ? [] : freeStep(li))); // look-alikes in every lesson, a free sentence in every second one
   if (li >= 17) { const s = mkSent(...(mx[1] || L.builds[2])); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
   st.push(...shuffle(ids).map(id => ({ ...recallStep(id), fin: true })));
   return st;
@@ -1940,8 +1941,17 @@ function step() {
     <div class="stack" id="st"></div>`;
   STEP[st.k](st, $('#st'));
 }
+// hidden log, one line per answer: minute, language, session, question, word, first try, right, box before, days late. It goes into the backup file, to tune the gaps to your own memory.
+// shortcut: on this phone only, the last 400,000 characters (about 10,000 answers), move it to the cloud copy if you ever need it across devices
+const LOGKEY = 'leolingo-log', getLog = () => { try { return localStorage.getItem(LOGKEY) || ''; } catch (e) { return ''; } };
+function logAnswer(ok, st, note) {
+  const w = st.id || st.o, c = S.items[w] || savedOf(w) || (S.xw || {})[w] || {};
+  const log = getLog() + [Math.round(Date.now() / 6e4), lang, Q.kind, st.k + (st.mode ? '-' + st.mode : '') + (st.sn ? '-sentence' : '') + (st.k === 'say' && note ? '-mic' : ''), w, w in Q.first ? 0 : 1, ok ? 1 : 0, c.b ?? '', c.d ? today() - c.d : ''].join('\t') + '\n';
+  try { localStorage.setItem(LOGKEY, log.length > 4e5 ? log.slice(log.indexOf('\n', 4e4) + 1) : log); } catch (e) {}
+}
 // record the answer; a miss comes back three steps later, then at the end, until it is right once (4 tries at most)
 function answer(ok, st, note) {
+  if (st.id || st.k === 'cmp') logAnswer(ok, st, note);
   if (!st.id && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
   if (st.id) {
     if (st.fin && !st.retry) (Q.fin = Q.fin || {})[st.id] = ok;
@@ -2108,6 +2118,32 @@ const STEP = {
     el.innerHTML = `<p class="prompt">Swap one word to say: <b>${esc(f[2])}</b></p>
       <div class="card pat">${p.f.map(t => t === '{}' ? '<span class="blank">?</span>' : txt(t, pyOf(t))).join(' ')}</div>`;
     choices(el, opts.map(o => txt(o[0], o[1])), k => opts[k] === f, ok => { answer(ok, st, `${txt(sn.hz, sn.py)} ${esc(f[2])}`); say(sn.hz); });
+  },
+  cmp(st, el) {
+    const o = st.o.split(' / '), opts = shuffle(o.slice()), [en, line] = st.s, [a, w, z] = line.split(/\[(.+?)\]/), cut = s => X.han ? s.trim().split(' ').filter(Boolean) : [s.trim()].filter(Boolean);
+    const show = s => cut(s).map(t => txt(t, X.han ? pyOf(t) : '')).join(' '), full = [...cut(a), w, ...cut(z)], hz = full.join(X.han ? '' : ' ');
+    el.innerHTML = `<p class="prompt">Which word fits? <b>${esc(en)}</b></p><div class="card pat">${show(a)} <span class="blank">?</span> ${show(z)}</div>`;
+    choices(el, opts.map(t => X.han ? `<span class="hz">${t}<small class="hzpy">${pyOf(t)}</small></span>` : `<span class="wd">${t}</span>`), k => opts[k] === w, ok => {
+      S.cmp = { ...S.cmp, [st.o]: ok ? ((S.cmp || {})[st.o] || 0) + 1 : 0 }; save();
+      answer(ok, st, `${X.han ? txt(hz, full.map(pyOf).join(' ')) : esc(hz[0].toUpperCase() + hz.slice(1))}</span><span>${esc(st.r)}`); say(hz); });
+  },
+  free(st, el) { // no right or wrong here: you say something true, then hear one example
+    const it = IT[st.id], here = () => Q && Q.steps[Q.i] === st && el.isConnected;
+    el.innerHTML = `<p class="prompt">Say one true thing about you, aloud, with this word</p>
+      <div class="card">${bigText(it)}${X.han ? `<p class="muted">${it.py}</p>` : ''}<p>${esc(it.en)}</p></div>
+      <p class="say">${esc(st.q)} Take 20 seconds. Small mistakes are fine.</p>
+      <div class="row" id="srow">${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">I said it</button></div><div class="stack" id="ansr" aria-live="polite"></div>`;
+    const end = heard => { S.free = [...(S.free || []), st.id].slice(-12); save(); $('#srow').remove(); say(st.sn.hz);
+      $('#ansr').innerHTML = `${heard ? `<p class="say">The phone heard: <b${X.han ? ' class="han"' : ''}>${esc(heard)}</b></p>` : ''}<div class="card"><h3>For example</h3><div class="pat">${txt(st.sn.hz, st.sn.py)}</div><p>${esc(st.sn.en)}</p></div>
+        <div class="row">${listenBtn(st.sn.hz, 'Listen')}<button class="btn primary" data-act="next">Continue</button></div>`; $('#ansr [data-act=next]').focus(); };
+    $('#rev').onclick = () => end();
+    if ($('#mic')) $('#mic').onclick = async () => {
+      if (SPK.stop) return SPK.stop();
+      $('#mic').textContent = '⏺ Listening, tap when done'; const r = await listenOnce(); if (!here() || !$('#mic')) return;
+      if (r.alts && r.alts.length) return end(r.alts[0]);
+      if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; $('#mic').remove(); $('#rev').className = 'btn primary'; } else $('#mic').textContent = '🎤 Try again';
+      $('#ansr').innerHTML = '<p class="say">The phone heard nothing. Say it anyway, then tap I said it.</p>';
+    };
   },
   ear(st, el) {
     const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);

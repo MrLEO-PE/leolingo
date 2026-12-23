@@ -189,6 +189,17 @@ function patSteps(li) {
 function patSentence(p, f) {
   return { hz: p.f.join(X.han ? '' : ' ').replace('{}', f[0]), py: p.f.map(t => t === '{}' ? f[1] : pyOf(t)).join(' ') };
 }
+// look-alikes: the pair you have got right least often in a row; only pairs from finished stops, because one form at a time comes first
+function cmpStep(n) {
+  const got = g => (S.cmp || {})[g[1]] || 0, G = (CMP[lang] || []).filter(g => g[0] <= n), low = Math.min(...G.map(got)), g = pick(G.filter(x => got(x) === low));
+  return g ? [{ k: 'cmp', o: g[1], r: g[2], s: pick(g[3]) }] : [];
+}
+// one free sentence about you, with an old word you can already recall and a line from the app as an example
+function freeStep(n) {
+  const old = S.free || [], sents = X.lessons.slice(0, n).flatMap((L, i) => lessonSents(i)).filter(x => /^(I|My|We|Today|This|It|She|He)\b(?! am not mum)/.test(x.en));
+  const c = shuffle(learned().filter(id => IT[id].li < n && S.items[id].b > 1)).sort((a, b) => old.indexOf(a) - old.indexOf(b)).map(id => ({ k: 'free', id, q: (FREE.find(f => f[0].test(IT[id].en)) || [])[1], sn: carrier(id, sents) })).find(x => x.q && x.sn);
+  return c ? [c] : [];
+}
 function earSteps(n) { return shuffle(doneLessons()).slice(0, n || 5).map(li => ({ k: 'ear', li })); }
 function mixSteps() {
   const ids = learned(), weak = ids.slice().sort((a, b) => (S.items[a].b || 0) - (S.items[b].b || 0)).slice(0, 8);
@@ -197,6 +208,7 @@ function mixSteps() {
   shuffle(pats()).slice(0, 2).forEach(li => st.push(...patSteps(li)));
   st.push(...sentSteps(Object.keys(sentAll())).slice(0, 3));
   if (hasAudio()) st.push(...earSteps(1));
+  st.push(...cmpStep(S.done.length), ...freeStep(S.done.length));
   return shuffle(st);
 }
 const convOpen = () => CV().map((c, i) => i).filter(i => allDone(CV()[i].after));
