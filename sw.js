@@ -1,6 +1,6 @@
 // Pages: network first (3 s), cache as the offline fallback. Other files: serve from cache, refresh in the background.
 // shortcut: 'reload'/'no-cache' skip the browser's 10-minute HTTP cache, which used to put an old index.html into a new cache.
-const CACHE = 'leolingo-v69', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'leolingo-v70', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 // The Chinese character file (1.8 MB to download) has its own cache, named after its content by tools/build.py: an update downloads it only if it changed.
 const ZH = 'leolingo-zh-0d4a7028ea53e832';
 const hash = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
@@ -16,6 +16,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   // only the app's own files: translation services must never be cached (ignoreSearch made every translation the first one)
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (u.pathname.endsWith('.mp4')) return; // the presentation video: the browser downloads it itself, so it can resume, and no copy is kept
   if (u.pathname.endsWith('/zhdata.js')) {
     e.respondWith(caches.open(ZH).then(async c => await c.match('zhdata.js') || fetch(e.request).then(r => { if (r.ok) c.put('zhdata.js', r.clone()); return r; }).catch(() => caches.match('zhdata.js'))));
     return;
