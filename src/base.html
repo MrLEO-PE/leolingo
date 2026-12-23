@@ -1771,7 +1771,8 @@ function plan() {
   if (p.n && i >= 0 && !holdNew()) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
   if (S.done.length) {
     const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(X.gym && hasAudio() ? [['tones', 'Tones', 'Hear the difference']] : [])];
-    const x = T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
+    // tones carry the meaning and take time: every second day until about 200 answers, then in turn with the rest
+    const x = X.gym && hasAudio() && S.tone.n < 200 && today() % 2 ? T[T.length - 1] : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
     out.push({ k: 't', ok: p.t, t: x[1], s: x[2] + ', about 5 minutes', a: `data-act="${x[0]}"` });
   }
   return out;
@@ -1912,7 +1913,7 @@ function reviewSteps(ids) { // mostly recall; one in four by ear. From the third
     if (!multi(id) || IT[id]) {
       if (r < 0.25) return { k: 'mc', id, mode: hasAudio() && !(X.han && r < 0.12) ? 'listen' : 'read', near: true }; // Mandarin: half of them by reading the characters alone
       if (r < 0.3 && IT[id] && toneable(id)) return { k: 'tone', id };
-      if (r < 0.45 && IT[id] && writeChars(id).length) return { k: 'write', id, outline: false };
+      if (r < 0.36 && IT[id] && writeChars(id).length) return { k: 'write', id, outline: false };
     }
     return recallStep(id, c.b > 2 ? carrier(id, all) : undefined);
   });
@@ -2097,7 +2098,7 @@ const STEP = {
       if (r.err && !['no-speech', 'aborted'].includes(r.err)) { SPK.off = true; if (o) return o.tiles(); $('#ansr').innerHTML = ''; first(); $('#smsg').textContent = r.err === 'not-allowed' ? 'Microphone blocked, so mark yourself. You can allow it in the browser settings.' : 'This browser cannot check your speech, so mark yourself. Chrome can.'; return; }
       if (!r.alts || !r.alts.length) { b.textContent = '🎤 Try again'; $('#smsg').textContent = 'I heard nothing. Speak a little closer to the phone.'; return; }
       const g = gradeSpeech(r.alts, hz, py);
-      if (g.ok) { $('#ansr').innerHTML = `<div class="card"><div class="bigw">${g.html}</div></div>`; b.textContent = '🎤 Say it'; return done(true, 'I understood you.' + (g.off ? ` Watch the tone of ${esc(g.off)}.` : '')); }
+      if (g.ok) { $('#ansr').innerHTML = `<div class="card"><div class="bigw">${g.html}</div></div>`; b.textContent = '🎤 Say it'; return done(true, 'The phone understood you.' + (g.off ? ` It heard another tone on ${esc(g.off)}.` : '')); }
       mark(g.html); say(hz); $('#smsg').innerHTML = `I heard: <b${X.han ? ' class="han"' : ''}>${esc(g.heard)}</b>. ${g.tone ? 'Wavy line: right sound, wrong tone. ' : ''}Dashed line: not understood.`;
     }
     first();
