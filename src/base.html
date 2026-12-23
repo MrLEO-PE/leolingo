@@ -1772,7 +1772,7 @@ function plan() {
   if (S.done.length) {
     const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(X.gym && hasAudio() ? [['tones', 'Tones', 'Hear the difference']] : [])];
     // tones carry the meaning and take time: every second day until about 200 answers, then in turn with the rest
-    const x = X.gym && hasAudio() && S.tone.n < 200 && today() % 2 ? T[T.length - 1] : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
+    const x = X.gym && hasAudio() && S.tone.n + (S.pairs?.n || 0) < 200 && today() % 2 ? T[T.length - 1] : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
     out.push({ k: 't', ok: p.t, t: x[1], s: x[2] + ', about 5 minutes', a: `data-act="${x[0]}"` });
   }
   return out;
@@ -2086,7 +2086,7 @@ const STEP = {
     const done = (ok, note) => { el.querySelectorAll('button').forEach(b => b.disabled = true); answer(ok, st, note); };
     const mark = card => { // the answer is visible: try again or mark yourself
       $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${card || (X.han && py ? ruby(hz, py, true) : esc(hz))}</div></div>`;
-      row(`${canListen() && card ? '<button class="btn primary" id="mic">🎤 Try again</button>' : ''}<button class="btn ${card ? '' : 'primary'}" id="yes">✓ I said it right</button><button class="btn" id="no">✗ Not yet</button>`);
+      row(`${canListen() && card ? '<button class="btn primary" id="mic">🎤 Try again</button>' : ''}<button class="btn ${card ? '' : 'primary'}" id="yes">✓ I remembered it</button><button class="btn" id="no">✗ Not yet</button>`);
       $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false); if ($('#mic')) $('#mic').onclick = hear;
     };
     const first = () => { row(`${canListen() ? '<button class="btn primary" id="mic">🎤 Say it</button>' : ''}<button class="btn ${canListen() ? 'quiet' : 'primary'}" id="rev">${o ? 'Use tiles' : 'Show answer'}</button>`);
