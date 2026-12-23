@@ -195,7 +195,7 @@ function mixSteps() {
   const rest = shuffle(ids.filter(id => !weak.includes(id))).slice(0, 6);
   const st = reviewSteps([...weak, ...rest]);
   shuffle(pats()).slice(0, 2).forEach(li => st.push(...patSteps(li)));
-  st.push(...sentSteps(Object.keys(sentAll())).slice(0, 3).map(x => Object.assign(x, { sid: undefined })));
+  st.push(...sentSteps(Object.keys(sentAll())).slice(0, 3));
   if (hasAudio()) st.push(...earSteps(1));
   return shuffle(st);
 }
@@ -274,37 +274,32 @@ function sentAll() {
   convOpen().forEach(sc => convSents(sc).forEach(x => m[x.sid] = x));
   return m;
 }
-function addSents(list) { S.sent = S.sent || {}; list.forEach(x => { if (!S.sent[x.sid]) S.sent[x.sid] = grade(null, true, today()); }); }
-function syncSents() { // stops finished before sentence reviews existed: add their sentences, due today
-  S.sent = S.sent || {};
-  let n = 0; // spread the backlog over a week instead of dropping it all on today
-  doneLessons().forEach(li => lessonSents(li).forEach(x => { if (!S.sent[x.sid]) S.sent[x.sid] = { b: 0, d: today() + (n++ % 7) }; }));
-}
-function dueS() { const all = sentAll(); return Object.keys(S.sent || {}).filter(k => all[k] && isDue(S.sent[k], today())); }
-// ---- one review for everything: lesson words, sentences, saved lines (the star) and words met in audio lessons ----
+// ---- one review for everything: lesson words, saved lines (the star) and words met in audio lessons ----
+// Sentences are not cards of their own (that added 9 cards per stop, more than anyone can review): they carry the words, see reviewSteps
 // S.xw = { word: { en, py, b, d, a } }: audio words that no finished stop has taught yet
 const savedOf = w => cardsOf().find(c => c.w === w);
 function itOf(id) { // a lesson word, or a saved or audio word in the same shape
   if (IT[id]) return IT[id]; const x = savedOf(id) || (S.xw || {})[id];
   return x ? { w: id, py: x.py || '', en: x.en, pic: '', hook: '', li: 0, x: 1 } : undefined;
 }
-function gradeAny(w, ok) { // the same word can sit in several lists: keep them in step
-  if (S.items[w]) S.items[w] = grade(S.items[w], ok, today());
-  for (const c of [savedOf(w), (S.xw || {})[w]]) if (c) Object.assign(c, grade(c, ok, today()));
+function gradeAny(w, ok, soft) { // the same word can sit in several lists: keep them in step
+  if (S.items[w]) S.items[w] = grade(S.items[w], ok, today(), soft);
+  for (const c of [savedOf(w), (S.xw || {})[w]]) if (c) Object.assign(c, grade(c, ok, today(), soft));
 }
-function audioWord(x, missed) { // a new word from an audio lesson comes back tomorrow; 15 a day at most, missed ones always
+function audioWord(x, missed) { // a new word from an audio lesson comes back tomorrow; 4 a day at most, because a round of 30 carries no more; missed ones always
   if (!x || !x.w || x.sent) return; const xw = S.xw = S.xw || {}, t = today();
   if (missed && (S.items[x.w] || savedOf(x.w))) gradeAny(x.w, false);
   if (S.items[x.w] || savedOf(x.w)) return;
   if (xw[x.w]) { if (missed) Object.assign(xw[x.w], grade(null, false, t)); return; }
-  if (missed || Object.values(xw).filter(c => c.a === t).length < 15) xw[x.w] = { en: x.en, py: x.py || '', b: 0, d: t + 1, a: t };
+  if (missed || Object.values(xw).filter(c => c.a === t).length < 4) xw[x.w] = { en: x.en, py: x.py || '', b: 0, d: t + 1, a: t };
 }
 const dueAll = () => { const t = today(), saved = cardsOf().filter(c => (c.d || 0) <= t && !S.items[c.w]).map(c => c.w);
-  return [due(), saved, Object.keys(S.xw || {}).filter(w => isDue(S.xw[w], t) && !S.items[w] && !saved.includes(w)), dueS()]; };
-function reviewQueue() { // 30 cards at most, with room for each list; the rest waits for the next round
-  const L = dueAll().map(shuffle), out = [13, 6, 5, 6].map((q, i) => L[i].splice(0, q)); let left = 30 - out.flat().length;
+  return [due(), saved, Object.keys(S.xw || {}).filter(w => isDue(S.xw[w], t) && !S.items[w] && !saved.includes(w))]; };
+function reviewQueue() { // 30 cards at most, the most overdue first, with room for each list; the rest waits for the next round
+  const late = w => { const c = S.items[w] || savedOf(w) || S.xw[w]; return (today() - (c.d || 0) + 1) / (GAPS[c.b] || 1); };
+  const L = dueAll().map(a => shuffle(a).sort((x, y) => late(y) - late(x))), out = [18, 7, 5].map((q, i) => L[i].splice(0, q)); let left = 30 - out.flat().length;
   L.forEach((a, i) => { const m = a.splice(0, left); out[i].push(...m); left -= m.length; });
-  return shuffle([...reviewSteps(out.slice(0, 3).flat()), ...sentSteps(out[3])]);
+  return reviewSteps(out.flat());
 }
 
 // ---- speaking check: the phone listens and shows which words it understood ----
@@ -346,7 +341,7 @@ function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 unde
 
 function sentSteps(sids) {
   const all = sentAll();
-  return shuffle(sids).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, sid: k, x: 2 } : { k: 'say', hz: x.hz, py: x.py, en: x.en, sid: k }; });
+  return shuffle(sids).map((k, i) => { const x = all[k]; return i % 2 ? { k: 'build', en: x.en, tiles: x.tiles, x: 2 } : { k: 'say', hz: x.hz, py: x.py, en: x.en }; });
 }
 
 // ---- stories: short reads that use only words from the stops ----

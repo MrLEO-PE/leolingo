@@ -92,6 +92,8 @@ body.focus .bar,body.focus .nav{display:none}
 .v1{color:var(--t0)}.v2{color:var(--t1)}.v3{color:var(--t2)}.v4{color:var(--t3)}.v5{color:var(--t4)}.v6{color:var(--t6)}
 .contour{width:44px;height:26px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
+/* choices wait a moment */
+.opts.wait{opacity:0;pointer-events:none}
 /* home: today's plan, then the units */
 .plan{background:var(--sheet);border:2px solid var(--ink);border-radius:16px;padding:18px;display:grid;gap:14px;margin-bottom:30px}
 .plan h1{font-size:1.7rem}
@@ -313,13 +315,18 @@ function cebNum(n) { // 1..99
   if (t === 1) return o ? "napulo'g " + D[o] : 'napulo';
   return TEN[t] + (o ? ' ug ' + D[o] : '');
 }
-const GAPS = [0, 1, 3, 7, 16, 35]; // days until the next review, by box
-function grade(card, ok, today) {
-  const b = ok ? Math.min(((card && card.b) || 0) + 1, 5) : 1;
-  return { b, d: today + GAPS[b] };
+const GAPS = [0, 1, 3, 7, 16, 35, 80, 180, 365]; // days until the next review, by box
+// soft = right among choices: that is recognising, not recalling, so the word stays in its box. A miss comes back tomorrow and drops
+// about two boxes instead of to the start: most of an old word is still there.
+function grade(card, ok, today, soft) {
+  const b = (card && card.b) || 0;
+  if (!ok) return { b: Math.max(1, b - 3), d: today + 1 };
+  const n = soft && b ? b : Math.min(b + 1, GAPS.length - 1);
+  return { b: n, d: today + GAPS[n] };
 }
 function isDue(card, today) { return !!card && card.d <= today; }
-function bumpStreak(S, today) {
+function bumpStreak(S, today) { // S.dl: the days of the last week with practice; a missed day costs one day, not everything
+  S.dl = [...new Set([...(S.dl || Array.from({ length: Math.min(7, S.streak || 0) }, (_, i) => S.last - i)), today])].filter(d => d > today - 7);
   if (S.last === today) return;
   S.streak = S.last === today - 1 ? (S.streak || 0) + 1 : 1;
   S.last = today;
@@ -1579,8 +1586,8 @@ for (const k of ORDER) {
 }
 
 const METHOD = [
- ['Recall instead of rereading','Every screen asks you to pull something from memory. Being tested on material keeps it longer than studying it again.','Roediger & Karpicke 2006; Dunlosky et al. 2013','https://doi.org/10.1177/1529100612453266'],
- ['Reviews spread over time','A word comes back after 1, 3, 7, 16 and 35 days. A miss sends it back to day 1.','Cepeda et al. 2006','https://doi.org/10.1037/0033-2909.132.3.354'],
+ ['Recall instead of rereading','Every screen asks you to pull something from memory. A word moves up only when you say or type it, not when you spot it among four, and a miss returns until you get it right.','Roediger & Karpicke 2006; Dunlosky et al. 2013','https://doi.org/10.1177/1529100612453266'],
+ ['Reviews spread over time','A word comes back after 1, 3, 7, 16, 35, 80 and 180 days, each time in a different sentence. A miss comes back the next day and drops a few steps. New stops wait when too many words are due.','Cepeda et al. 2006','https://doi.org/10.1037/0033-2909.132.3.354'],
  ['Mixed, effortful practice','Reviews shuffle listening, reading and typing so you cannot coast on one skill.','Bjork 1994, desirable difficulties',''],
  ['Tones trained with variety','The tone gym changes syllable, voice, pitch and speed on every trial, and serves the tones learners confuse most more often.','Wang, Spence, Jongman & Sereno 1999','https://doi.org/10.1121/1.428217','tones'],
  ['See the pitch','Each tone has a colour and a drawn contour.','Liu et al. 2011','https://doi.org/10.1111/j.1467-9922.2011.00673.x','tones'],
@@ -1753,15 +1760,17 @@ function render() { BACK = null; chrome(); (({ survival, translate, practice })[
 const nextStop = () => X.lessons.findIndex((L, i) => !S.done.includes(i));
 const dueN = () => dueAll().reduce((n, a) => n + a.length, 0);
 const planOf = () => S.plan && S.plan.d === today() ? S.plan : (S.plan = { d: today() });
-function planMark(k) { planOf()[k] = 1; save(); }
+function planMark(k) { const p = planOf(); p[k] = (p[k] || 0) + 1; save(); }
+// reviews come first: when more than 10 cards would still wait after two rounds, today has no new stop (the route still lets you start one)
+const holdNew = () => !planOf().n && dueN() - 30 * Math.max(0, 2 - (planOf().r || 0)) > 10;
 // three steps a day: review, a new stop, then a few minutes of listening or speaking (a different one each day)
 function plan() {
-  const p = planOf(), n = dueN(), i = nextStop(), out = [];
-  if (n || p.r) out.push({ k: 'r', ok: p.r || !n, t: 'Review', s: `${Math.min(n, 30)} card${n === 1 ? '' : 's'} you are about to forget`, a: 'data-act="review"' });
-  if (i >= 0) out.push({ k: 'n', ok: p.n, t: `Stop ${i + 1}: ${X.lessons[i].topic}`, s: `${X.lessons[i].city}, about 10 minutes`, a: `data-act="lesson" data-i="${i}"` });
-  if (p.n && i >= 0) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
+  const p = planOf(), n = dueN(), i = nextStop(), out = [], more = p.r === 1 && n > 10;
+  if (n || p.r) out.push({ k: 'r', ok: !n || (p.r && !more), t: more ? 'Review, second round' : 'Review', s: `${Math.min(n, 30)} card${n === 1 ? '' : 's'} you are about to forget`, a: 'data-act="review"' });
+  if (i >= 0 && !holdNew()) out.push({ k: 'n', ok: p.n, t: `Stop ${i + 1}: ${X.lessons[i].topic}`, s: midOf(i) ? 'Continue where you left' : `${X.lessons[i].city}, about 10 minutes`, a: `data-act="lesson" data-i="${i}"` });
+  if (p.n && i >= 0 && !holdNew()) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
   if (S.done.length) {
-    const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : [])];
+    const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(X.gym && hasAudio() ? [['tones', 'Tones', 'Hear the difference']] : [])];
     const x = T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
     out.push({ k: 't', ok: p.t, t: x[1], s: x[2] + ', about 5 minutes', a: `data-act="${x[0]}"` });
   }
@@ -1775,23 +1784,23 @@ function unitHtml(u, open) {
     const i = a + j, done = S.done.includes(i), on = done || i === next, bf = briefOf(L);
     return `<li class="stop ${done ? 'done' : on ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.topic}</div><div class="muted">${L.city}${L.native !== L.city ? ` <span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div></div>
-      ${on ? `<button class="btn ${done ? 'quiet' : 'primary'}" data-act="lesson" data-i="${i}">${done ? 'Again' : 'Start'}</button>` : ''}</div>
+      ${on ? `<button class="btn ${done ? 'quiet' : 'primary'}" data-act="lesson" data-i="${i}">${midOf(i) ? 'Continue' : done ? 'Again' : 'Start'}</button>` : ''}</div>
       ${on ? `<details class="known"><summary>About this stop</summary>${bf ? briefHtml(bf) : ''}${done ? `<p class="postcard">${L.card}</p>` : ''}<ul>${((KNOWN[lang] || [])[i] || []).map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}
     <li class="stop ${best >= 80 ? 'done' : ''}"><span class="dot">${best >= 80 ? 'ok' : '★'}</span><div class="head"><div><div class="city">Unit ${u + 1} test</div>
       <div class="muted">${best ? `Best: ${best}%. ` : ''}${best >= 80 ? 'Passed' : n === b - a ? '16 questions, 80% to pass' : 'Know this already? Pass it to skip ahead'}</div></div>
       <button class="btn quiet" data-act="test" data-u="${u}">${best ? 'Again' : 'Take it'}</button></div></li></ol></details>`;
 }
 function home() {
-  view = 'home'; clearInterval(timer); fb.hidden = true; chrome(); syncSents();
-  const steps = plan(), cur = steps.find(x => !x.ok), next = nextStop(), n = learned().length, w = n + Object.keys(S.xw || {}).filter(k => !S.items[k]).length, uo = next < 0 ? UNITS.length - 1 : UNITS.findIndex(U => next < U[3]);
+  view = 'home'; clearInterval(timer); fb.hidden = true; chrome();
+  const steps = plan(), cur = steps.find(x => !x.ok), next = nextStop(), n = learned().length, rec = learned().filter(id => S.items[id].b > 1).length, days = (S.dl || []).filter(d => d > today() - 7).length, uo = next < 0 ? UNITS.length - 1 : UNITS.findIndex(U => next < U[3]);
   app.innerHTML = `
   ${hasAudio() ? '' : `<p class="notice">This phone has no ${X.name} voice yet, so listening steps are skipped. Add one in your phone's text-to-speech settings.</p>`}
   <section class="plan">
     <div><h1>${!n ? `${X.hello}! Start here` : cur ? 'Today' : 'Done for today ✓'}</h1>
-      <p class="muted">${n ? `${S.streak > 1 ? `Day ${S.streak} in a row. ` : ''}You know ${w} words.` : `${X.lessons.length} short stops, from your first hello to real conversations. One button a day.${X.note ? ' ' + X.note : ''}`}</p></div>
-    ${n ? `<ol>${steps.map((x, i) => `<li class="${x.ok ? 'ok' : x === cur ? 'cur' : ''}"><span class="tick">${x.ok ? '✓' : i + 1}</span><span><b>${x.t}</b><small>${x.ok ? 'Done' : x.s}</small></span></li>`).join('')}</ol>` : ''}
-    ${cur ? `<button class="btn primary big1" ${cur.a}>${n ? (steps[0].ok ? 'Continue' : 'Start') : 'Start my first lesson'}</button>`
-      : next >= 0 ? `<button class="btn big1" data-act="lesson" data-i="${next}">One more stop</button>` : `<button class="btn big1" data-act="mix">Mixed practice</button>`}
+      <p class="muted">${n ? `${rec ? `You can recall ${rec} of ${n} words.` : `${n} words started.`}${days > 1 ? ` Practised ${days} of the last 7 days.` : ''}` : `${X.lessons.length} short stops, from your first hello to real conversations. One button a day.${X.note ? ' ' + X.note : ''}`}</p></div>
+    ${n ? `<ol>${steps.map((x, i) => `<li class="${x.ok ? 'ok' : x === cur ? 'cur' : ''}"><span class="tick">${x.ok ? '✓' : i + 1}</span><span><b>${x.t}</b><small>${x.ok ? 'Done' : x.s}</small></span></li>`).join('')}</ol>` : ''}${n && holdNew() ? '<p class="muted">No new stop today: the words you have need to settle first.</p>' : ''}
+    ${cur ? `<button class="btn primary big1" ${cur.a}>${n ? (steps[0].ok ? 'Continue' : 'Start') : midOf(next) ? 'Continue my lesson' : 'Start my first lesson'}</button>`
+      : next >= 0 && !holdNew() ? `<button class="btn big1" data-act="lesson" data-i="${next}">One more stop</button>` : `<button class="btn big1" data-act="mix">Mixed practice</button>`}
   </section>
   <h2>Your route</h2>
   ${UNITS.map((U, u) => unitHtml(u, u === uo)).join('')}`;
@@ -1858,49 +1867,63 @@ function writeChars(id) { // skip characters that are taught as words of their o
 }
 const toneable = id => hasAudio() && toneOf(IT[id]) > 0;
 const HARD = li => li < 8 ? 0 : li < 17 ? 2 : 3; // extra wrong tiles in sentence building: none in unit 1, more each unit
+// a question that makes you produce the word. Mostly typed when the phone cannot hear you: marking your own speech is close to guessing.
+// sn: a sentence to carry the word (say the whole sentence, or type the missing word)
+const recallStep = (id, sn) => (X.han ? sn : IT[id]) && Math.random() < (canListen() ? 0.5 : 0.7) ? { k: 'type', id, sn } : { k: 'say', id, sn };
+const carrier = (id, list) => pick(list.filter(x => x.tiles.length > 2 && x.tiles.some(t => t.toLowerCase() === id.toLowerCase())));
+// each new word: met, picked by ear, practised once more, then recalled without help at the very end, when it has had time to fade a little
 function lessonSteps(L) {
   const ids = L.items.map(x => x.w), li = X.lessons.indexOf(L), st = briefOf(L) ? [{ k: 'brief' }] : [], later = [];
   ids.forEach((id, i) => { st.push({ k: 'intro', id }); if (i) st.push(firstStep(ids[i - 1])); });
   st.push(firstStep(ids[ids.length - 1]));
   ids.forEach(id => {
-    if (writeChars(id).length) later.push({ k: 'write', id, outline: true });
-    const r = Math.random();
-    later.push(toneable(id) && r < 0.35 ? { k: 'tone', id } : r < 0.6 ? { k: 'say', id } : r < 0.8 ? { k: 'mc', id, mode: 'pick' } : { k: 'type', id });
+    const wr = writeChars(id).length, r = Math.random();
+    if (wr) later.push({ k: 'write', id, outline: true });
+    if (toneable(id) && r < 0.35) later.push({ k: 'tone', id });
+    else if (!wr && r < 0.8) later.push(r < 0.6 ? { k: 'type', id } : { k: 'mc', id, mode: 'pick' });
   });
-  // three of your weakest older words come back in every lesson
-  learned().filter(id => IT[id].li < li).sort((a, b) => S.items[a].b - S.items[b].b || Math.random() - 0.5).slice(0, 3)
-    .forEach((id, i) => later.push({ k: i ? 'say' : 'type', id, old: true }));
+  // two of your weakest older words come back in every lesson
+  learned().filter(id => IT[id].li < li).sort((a, b) => S.items[a].b - S.items[b].b || Math.random() - 0.5).slice(0, 2).forEach(id => later.push({ ...recallStep(id), old: true }));
   st.push(...shuffle(later));
   for (let i = 0; i < (L.nums || 0); i++) st.push({ k: 'num' });
   st.push(...patSteps(li));
   st.push({ k: 'dialog', li });
-  // always three sentences to build: the short early stops borrow from their pattern
+  // always two sentences to build: the short early stops borrow from their pattern
   const bs = L.builds.map(b => ({ en: b[0], tiles: b[1] })), id3 = bs.map(b => b.tiles.join('|'));
-  shuffle(lessonSents(li)).forEach(x => { if (bs.length < 3 && !id3.includes(x.sid) && x.tiles.length > 1) bs.push(x); });
-  bs.slice(0, 3).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && (i === 1 || (li >= 30 && i === 2)) && hasAudio() }));
+  shuffle(lessonSents(li)).forEach(x => { if (bs.length < 2 && !id3.includes(x.sid) && x.tiles.length > 1) bs.push(x); });
+  (li < 8 ? bs.slice(0, 2) : shuffle(bs).slice(0, 2)).forEach((b, i) => st.push({ k: 'build', en: b.en, tiles: b.tiles, x: HARD(li), ear: li >= 8 && i === 1 && hasAudio() }));
   const mx = shuffle(L.mix || []); // new words together with words from earlier stops: one to build, one to say
   if (mx[0]) st.push({ k: 'build', en: mx[0][0], tiles: mx[0][1], x: HARD(li) });
   if (li >= 17) { const s = mkSent(...(mx[1] || L.builds[2])); st.push({ k: 'say', hz: s.hz, py: s.py, en: s.en }); }
+  st.push(...shuffle(ids).map(id => ({ ...recallStep(id), fin: true })));
   return st;
 }
 // unit test: no help, no second try, 80% to pass. Passing also opens the unit, so nobody has to redo what they know.
 function testSteps(u) {
   const [, , a, b] = UNITS[u], ls = shuffle(Array.from({ length: b - a }, (_, i) => a + i)), ws = shuffle(ls.flatMap(li => X.lessons[li].items.map(x => x.w)));
-  return shuffle([...ws.slice(0, 4).map(firstStep), ...ws.slice(4, 8).map(id => ({ k: 'type', id })),
+  return shuffle([...ws.slice(0, 2).map(firstStep), ...ws.slice(2, 8).map(id => ({ k: 'type', id, sn: X.han ? carrier(id, lessonSents(IT[id].li)) : undefined })),
     ...ls.slice(0, 5).map((li, i) => { const x = pick(X.lessons[li].builds.concat(X.lessons[li].mix || [])); return { k: 'build', en: x[0], tiles: x[1], x: 3, ear: i < 2 && hasAudio() }; }),
     ...ls.slice(-2).map(li => ({ k: hasAudio() ? 'ear' : 'dialog', li })), { k: 'pattern', li: ls[0], fi: 0 }]);
 }
-function reviewSteps(ids) {
+function reviewSteps(ids) { // mostly recall; one in four by ear. From the third box on, the word comes inside a different sentence each time
+  const all = Object.values(sentAll());
   return shuffle(ids).map(id => {
-    if (!S.items[id]) { const k = multi(id) ? 'say' : pick(['say', 'say', 'pick', hasAudio() ? 'listen' : 'read']); return k === 'say' ? { k, id } : { k: 'mc', id, mode: k }; } // saved lines and audio words
-    const kinds = ['read', 'pick', 'type'];
-    if (hasAudio()) kinds.push('listen');
-    if (writeChars(id).length) kinds.push('write', 'write');
-    if (toneable(id)) kinds.push('tone');
-    kinds.push('say'); if ((S.items[id] || {}).b >= 2) kinds.push('say', 'say'); // recall gets more weight once a word is familiar
-    const k = pick(kinds);
-    return k === 'write' ? { k, id, outline: false } : k === 'type' || k === 'tone' || k === 'say' ? { k, id } : { k: 'mc', id, mode: k };
+    const c = S.items[id] || savedOf(id) || (S.xw || {})[id] || {}, r = Math.random();
+    if (!multi(id) || IT[id]) {
+      if (r < 0.25) return { k: 'mc', id, mode: hasAudio() && !(X.han && r < 0.12) ? 'listen' : 'read', near: true }; // Mandarin: half of them by reading the characters alone
+      if (r < 0.3 && IT[id] && toneable(id)) return { k: 'tone', id };
+      if (r < 0.45 && IT[id] && writeChars(id).length) return { k: 'write', id, outline: false };
+    }
+    return recallStep(id, c.b > 2 ? carrier(id, all) : undefined);
   });
+}
+// a lesson you leave, or that the phone closes, waits for you (3 days)
+const midOf = li => S.mid && S.mid.li === li && S.mid.d > today() - 3 ? S.mid : null;
+function keepMid() { if (view === 'session' && Q && Q.kind === 'lesson' && Q.i > 2) { S.mid = { ...Q, i: fb.hidden ? Q.i : Q.i + 1, d: today() }; save(); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden) keepMid(); });
+function lesson(li) {
+  const m = midOf(li); if (!m) return start('lesson', lessonSteps(X.lessons[li]), li);
+  Q = { ...m }; view = 'session'; document.body.classList.add('focus'); step();
 }
 function start(kind, steps, li) {
   if (!steps.length) return home();
@@ -1916,22 +1939,19 @@ function step() {
     <div class="stack" id="st"></div>`;
   STEP[st.k](st, $('#st'));
 }
-// record the answer; a miss comes back three steps later (and resets the word in reviews)
+// record the answer; a miss comes back three steps later, then at the end, until it is right once (4 tries at most)
 function answer(ok, st, note) {
-  if (st.sid && !(('s' + st.sid) in Q.first)) {
-    Q.first['s' + st.sid] = ok;
-    if (Q.kind === 'review' || Q.kind === 'mix') { S.sent = S.sent || {}; S.sent[st.sid] = grade(S.sent[st.sid], ok, today()); save(); }
-  }
-  if (!st.id && !st.sid && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
+  if (!st.id && !(('#' + Q.i) in Q.first)) Q.first['#' + Q.i] = ok;
   if (st.id) {
+    if (st.fin && !st.retry) (Q.fin = Q.fin || {})[st.id] = ok;
     if (!(st.id in Q.first)) {
       Q.first[st.id] = ok;
-      if (Q.kind === 'review' || (st.old && !ok)) { gradeAny(st.id, ok); save(); }
+      if (Q.kind === 'review' || (st.old && !ok)) { gradeAny(st.id, ok, st.k === 'mc' || st.k === 'tone'); save(); }
     }
     const ahead = Q.steps.slice(Q.i + 1), copy = s => s.retry && s.id === st.id;
     if (ok) Q.steps = Q.steps.slice(0, Q.i + 1).concat(ahead.filter(s => !copy(s)));
-    else if (Q.kind !== 'test' && !ahead.some(copy) && (Q.retry[st.id] = (Q.retry[st.id] || 0) + 1) <= 2)
-      Q.steps.splice(Math.min(Q.i + 3, Q.steps.length), 0, Object.assign({}, st, { outline: true, retry: true }));
+    else if (Q.kind !== 'test' && !ahead.some(copy) && (Q.retry[st.id] = (Q.retry[st.id] || 0) + 1) <= 4)
+      Q.steps.splice(Q.retry[st.id] === 1 ? Math.min(Q.i + 4, Q.steps.length) : Q.steps.length, 0, { ...(Q.kind !== 'lesson' && (st.k === 'mc' || st.k === 'tone') ? recallStep(st.id) : st), fin: st.fin, outline: true, retry: true });
   }
   const it = st.id && itOf(st.id);
   fb.className = 'fb' + (ok ? '' : ' no');
@@ -1942,9 +1962,10 @@ function answer(ok, st, note) {
   if (it) say(it.w);
   $('#go').focus();
 }
-function options(id, mode) { // three distractors from words met so far; never one that sounds the same when listening
+function options(id, mode, near) { // three distractors from words met so far, in reviews two of them from the same stop (stomach or head?); never one that sounds the same when listening
   const it = itOf(id), pool = Object.values(IT).filter(o => (o.li <= it.li || S.items[o.w]) && o.w !== id && o.en !== it.en && !(mode === 'listen' && X.han && o.py === it.py));
-  return shuffle([it, ...shuffle(pool).slice(0, 3)]);
+  const p = shuffle(pool), close = near ? p.filter(o => o.li === it.li).slice(0, 2) : [];
+  return shuffle([it, ...[...close, ...p.filter(o => !close.includes(o))].slice(0, 3)]);
 }
 function choices(el, opts, isRight, onDone, cls) {
   const box = document.createElement('div');
@@ -1981,12 +2002,16 @@ const STEP = {
     if (X.han) animate(el.querySelectorAll('.cell'), it.w);
   },
   mc(st, el) {
-    const it = itOf(st.id), opts = options(st.id, st.mode), pic = o => it.x ? '' : `<span class="pic">${o.pic}</span>`; // a saved word has no picture: hide them all, or it gives itself away
+    const it = itOf(st.id), opts = options(st.id, st.mode, st.near), pic = o => it.x ? '' : `<span class="pic">${o.pic}</span>`; // a saved word has no picture: hide them all, or it gives itself away
     if (st.mode === 'listen') { el.innerHTML = `<p class="prompt">What does this mean?</p><div class="row">${listenBtn(it.w)}</div>`; say(it.w); }
     else if (st.mode === 'read') el.innerHTML = `<p class="prompt">What does this mean?</p>${bigText(it)}`;
     else el.innerHTML = `<p class="prompt">Which one means: ${it.en}?</p>${it.x ? '' : `<div class="big">${it.pic}</div>`}`;
     choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `${pic(o)}<span>${esc(o.en)}</span>`),
-      k => opts[k] === it, ok => answer(ok, st));
+      k => opts[k] === it, (ok, k) => { show(); answer(ok, st, ok ? '' : `You chose ${txt(opts[k].w, opts[k].py)} ${esc(opts[k].en)}`); });
+    // the choices wait 3 seconds: trying to remember first is what makes the word stay. A tap shows them at once.
+    const box = el.querySelector('.opts'), tip = document.createElement('p'); tip.className = 'say'; tip.textContent = 'Think of it first…'; box.before(tip); box.classList.add('wait');
+    const show = () => { box.classList.remove('wait'); tip.remove(); }; setTimeout(show, 3000);
+    el.addEventListener('click', e => { if (!e.target.closest('button')) show(); });
   },
   tone(st, el) {
     const it = IT[st.id], t = toneOf(it);
@@ -1995,12 +2020,14 @@ const STEP = {
     choices(el, toneOpts(), k => k + 1 === t, ok => answer(ok, st), toneCls());
   },
   type(st, el) {
-    const it = IT[st.id];
-    el.innerHTML = X.han
+    const it = itOf(st.id), sn = st.sn;
+    el.innerHTML = sn ? `<p class="prompt">Type the missing word${X.han ? ' in pinyin, with tone numbers' : ''}</p>
+        <div class="card pat">${sn.tiles.map(t => t.toLowerCase() === it.w.toLowerCase() ? '<span class="blank">?</span>' : txt(t, X.han ? pyOf(t) : '')).join(' ')}</div><p class="say">${esc(sn.en)}${X.han ? '' : `<br>Missing: ${esc(it.en)}`}</p>`
+      : X.han
       ? `<p class="prompt">Type the pinyin, with tone numbers</p><div class="big han">${it.w}</div>`
       : `<p class="prompt">Type it in ${X.short}: ${it.en}</p><div class="big">${it.pic}</div>`;
     el.innerHTML += `<form class="row" id="f"><input class="pin" id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${X.han ? 'en' : lang}" placeholder="${X.han ? 'like gou3 or tian1qi4' : 'your answer'}" aria-label="Your answer">
-      <button class="btn primary">Check</button></form>${X.han ? `<p class="say">${it.en}</p>
+      <button class="btn primary">Check</button></form>${X.han ? `<p class="say">${sn ? 'Missing: ' : ''}${esc(it.en)}</p>
       <div class="row say">${[1, 2, 3, 4].map(t => `<span class="row t${t}">${contour(t)}${markSyl('a', t)} = ${t}</span>`).join('')}<span>light tone: no number</span></div>`
       : lang === 'vi' ? `<p class="say">Use your phone's Vietnamese keyboard for the marks.</p>` : ''}`;
     $('#pin').focus();
@@ -2011,7 +2038,7 @@ const STEP = {
       const r = X.han ? checkPinyin(v, it.py) : checkWord(v, it.w);
       $('#pin').disabled = true;
       const close = r === 'tones' ? 'Right letters, check the tones. ' : r === 'marks' ? 'Right letters, check the marks. ' : '';
-      answer(r === 'ok', st, r === 'ok' ? '' : X.han ? `${close}Type it as <b>${pyKey(it.py)}</b>` : close);
+      answer(r === 'ok', st, r === 'ok' ? '' : X.han ? `${close}Type it as <b>${pyKey(it.py)}</b>` : close); if (sn) say(sn.hz);
     });
   },
   write(st, el) {
@@ -2051,7 +2078,7 @@ const STEP = {
     choices(el, opts.map(x => `<span>${esc(x)}</span>`), k => opts[k] === o[0], ok => answer(ok, st));
   },
   say(st, el, o) { // the phone listens when it can; you can always mark yourself. o: a conversation reply, with tiles as the way out
-    const it = st.id ? itOf(st.id) : null, { hz, py, en } = o || (it ? { hz: it.w, py: it.py, en: it.en } : st);
+    const it = st.id ? itOf(st.id) : null, { hz, py, en } = o || st.sn || (it ? { hz: it.w, py: it.py, en: it.en } : st);
     el.innerHTML = `<p class="prompt">${o ? 'Answer out loud' : `Say it aloud in ${X.short}`}</p><div class="bigw">${esc(en)}</div>
       <div class="row" id="srow"></div><p class="say" id="smsg" aria-live="polite"></p><div id="ansr"></div>`;
     const here = () => Q && Q.steps[Q.i] === st && el.isConnected, row = h => { $('#srow').innerHTML = h; };
@@ -2138,15 +2165,15 @@ const PLANKEY = { lesson: 'n', test: 'n', review: 'r', chat: 't', ear: 't', stor
 function finish() {
   bumpStreak(S, today());
   const ids = Object.keys(Q.first), right = ids.filter(id => Q.first[id]).length, kind = Q.kind;
-  if (PLANKEY[kind]) planOf()[PLANKEY[kind]] = 1;
+  if (PLANKEY[kind]) planMark(PLANKEY[kind]);
   if (kind === 'lesson') {
     const L = X.lessons[Q.li], u = UNITS.findIndex(U => Q.li < U[3]), last = Q.li === UNITS[u][3] - 1;
     if (!S.done.includes(Q.li)) S.done.push(Q.li);
-    L.items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = grade(null, true, today()); });
-    addSents(lessonSents(Q.li));
+    const got = Q.fin || {}, sure = L.items.filter(it => got[it.w]).length; S.mid = null;
+    L.items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = { b: got[it.w] ? 1 : 0, d: today() + 1 }; }); // not recalled at the end: one more early review
     save();
     app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done</h1>
-      <p>${L.items.length} new words. They come back tomorrow, then after longer and longer gaps.</p>
+      <p>You recalled ${sure} of ${L.items.length} new words without help. ${sure === L.items.length ? 'All of them come' : 'They all come'} back tomorrow, then after longer and longer gaps.</p>
       <div class="card"><h3>Remember</h3><p>${L.card}</p></div>
       ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
       ${last ? `<button class="btn primary big1" data-act="test" data-u="${u}">Take the Unit ${u + 1} test</button><button class="btn quiet" data-act="home">Later</button>` : nextHtml()}</div>`;
@@ -2160,12 +2187,11 @@ function finish() {
       <p>${ok ? `${name}: you own it.${fresh.length ? ` ${fresh.length} stop${fresh.length > 1 ? 's' : ''} skipped, their words come back in your reviews.` : ''}` : 'You need 80%. Do a few stops of this unit again, or review, then come back.'}</p>
       ${ok ? nextHtml() : `<button class="btn primary big1" data-act="test" data-u="${u}">Try again</button><button class="btn quiet" data-act="home">Later</button>`}</div>`;
   } else {
-    if (kind === 'chat' && Q.steps[0]) addSents(convSents(Q.steps[0].sc));
     if (kind === 'story') { S.stories = S.stories || {}; S.stories[Q.story] = (S.stories[Q.story] || 0) + 1; }
     save();
     const T = { story: 'Story done', review: 'Review done', mix: 'Practice done', pat: 'Patterns done', ear: 'Listening done', chat: 'Conversation done' }, more = kind === 'review' ? dueN() : 1;
     app.innerHTML = `<div class="stack"><h1>${T[kind] || 'Done'}</h1><p class="score">${right} / ${ids.length}</p>
-      <p>right on the first try.${kind === 'review' ? ' Words you knew come back later; the others come back tomorrow.' : kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
+      <p>right on the first try.${kind === 'review' ? ' What you recalled comes back later; the rest tomorrow.' : kind === 'chat' ? ' Do it again until you can reply without the English.' : ''}</p>
       ${nextHtml(more && kind !== 'mix' ? `<button class="btn" data-act="${kind}">${kind === 'review' ? `${more} more to review` : 'Another one'}</button>` : '')}</div>`;
   }
   Q = null; view = 'end'; window.scrollTo(0, 0);
@@ -2192,11 +2218,11 @@ function pairs() {
   const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1]}</small>`;
   const trial = () => {
     if (n === 15) {
-      bumpStreak(S, today()); S.pairs.n += 15; S.pairs.ok += ok; save();
+      bumpStreak(S, today()); S.pairs.n += 15; S.pairs.ok += ok; planMark('t');
       app.innerHTML = `<div class="stack"><h1>Tone pairs done</h1><p class="score">${ok} / 15</p>
         ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}" data-vary="1">${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
         <p>Tap each one, say it three times tracing both tones with your hand. They will come back more often until you get them.</p>` : '<p>A clean round.</p>'}
-        <div class="row"><button class="btn primary" data-act="pairs">Another 15</button><button class="btn" data-act="home">Done</button></div></div>`;
+        ${nextHtml('<button class="btn" data-act="pairs">Another 15</button>')}</div>`;
       return;
     }
     const it = pairPick(pool), key = it.t.join('');
@@ -2227,13 +2253,13 @@ function gym() {
   const miss = {};
   const trial = () => {
     if (n === 20) {
-      bumpStreak(S, today()); S.tone.n += 20; S.tone.ok += ok;
+      bumpStreak(S, today()); S.tone.n += 20; S.tone.ok += ok; S.tone.last = ok;
       for (const k in miss) S.tone.miss[k] = (S.tone.miss[k] || 0) + miss[k];
-      save();
+      planMark('t');
       const worst = Object.keys(miss).sort((a, b) => miss[b] - miss[a])[0];
       app.innerHTML = `<div class="stack"><h1>Tone gym done</h1><p class="score">${ok} / 20</p>
         <p>${worst ? `Most mixed up today: tone ${worst[0]} heard as tone ${worst[1]}. ${contour(+worst[0])} ${contour(+worst[1])}` : 'A clean round.'}</p>
-        <div class="row"><button class="btn primary" data-act="gym">Another 20</button><button class="btn" data-act="home">Done</button></div></div>`;
+        ${nextHtml('<button class="btn" data-act="gym">Another 20</button>')}</div>`;
       return;
     }
     const row = pick(X.gym), t = pick(X.tones.weights), [say1, label] = row[t - 1]; n++;
@@ -2292,14 +2318,14 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t) return tab(+t.dataset.tab);
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const act = a.dataset.act;
-  if (act === 'home') { Q = null; clearInterval(timer); render(); }
-  else if (act === 'lesson') start('lesson', lessonSteps(X.lessons[+a.dataset.i]), +a.dataset.i);
+  if (act === 'home') { keepMid(); Q = null; clearInterval(timer); render(); }
+  else if (act === 'lesson') lesson(+a.dataset.i);
   else if (act === 'review') start('review', reviewQueue());
   else if (act === 'pyfade') { P.pyfade = P.pyfade === false; if (BACK) BACK.stale = true; save(); settings(); }
   else if (act === 'nowrite') { P.nowrite = !P.nowrite; if (BACK) BACK.stale = true; save(); settings(); }
   else if (act === 'langs') toggle('langs', langPage);
   else if (act === 'settings') toggle('settings', settings);
-  else if (act === 'tones') { S.tn = X.han && !S.tn; save(); S.tn || !X.han ? gym() : pairs(); }
+  else if (act === 'tones') X.han && S.tone.last >= 16 ? pairs() : gym(); // single syllables first; two-syllable words, the real difficulty, once 16 of 20 are right
   else if (act === 'match') cards();
   else if (act === 'test') start('test', testSteps(+a.dataset.u), +a.dataset.u);
   else if (act === 'gym') gym();
