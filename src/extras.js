@@ -164,6 +164,17 @@ async function tripCheck() {
   $('#chkout').innerHTML = `<ul class="chk">${out.join('')}</ul>`;
 }
 
+// ---- opened inside Instagram, Facebook, TikTok, WeChat or LINE: their small browser has its own storage, cannot install the app and may block voice and mic ----
+const INAPP = /Instagram|FBA[NV]|FB_IAB|MicroMessenger|musical_ly|Bytedance|TikTok|\bLine\//i;
+function inApp(ua = navigator.userAgent) {
+  if (!INAPP.test(ua) || $('#inapp')) return;
+  const el = document.createElement('div'); el.id = 'inapp'; el.className = 'notice';
+  // Android opens the normal browser from an intent link (not from WeChat); iPhones have no reliable link, so they get the menu
+  const can = /Android/i.test(ua) && !/MicroMessenger/i.test(ua);
+  el.innerHTML = `<p><b>You are inside another app.</b> <span>Open Leolingo in your own browser to keep your progress and hear every voice.</span>${can ? '' : ' <span>Tap ⋯ at the top, then "Open in external browser".</span>'}</p>
+    <div class="row">${can ? `<a class="btn primary" href="intent:${esc(location.origin + location.pathname)}#Intent;end">Open in my browser</a>` : ''}<button class="btn quiet" aria-label="Close">✕</button></div>`;
+  el.querySelector('button').onclick = () => el.remove(); $('#app').before(el);
+}
 // ---- backup ----
 let PENDING = null;
 const backupData = () => JSON.stringify({ ...P, log: getLog() });

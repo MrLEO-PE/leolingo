@@ -405,3 +405,17 @@ Answer | Jawaban | Trả lời | 回答 | Sagot | Tubag
 Directions | Arah | Chỉ đường | 方向 | Direksyon | Direksyon
 Back | Kembali | Quay lại | 返回 | Bumalik | Balik
 They said | Mereka bilang | Họ nói | 对方说 | Sabi nila | Matod nila
+English sounds | Bunyi bahasa Inggris | Âm tiếng Anh | 英语发音 | Mga tunog ng Ingles | Mga tingog sa Iningles
+Ship or sheep? | Ship atau sheep? | Ship hay sheep? | ship 还是 sheep？ | Ship o sheep? | Ship o sheep?
+Ship or sheep? 2 minutes | Ship atau sheep? 2 menit | Ship hay sheep? 2 phút | ship 还是 sheep？2 分钟 | Ship o sheep? 2 minuto | Ship o sheep? 2 ka minuto
+{}% right so far | {}% benar sejauh ini | Đúng {}% cho đến nay | 目前正确率 {}% | {}% tama sa ngayon | {}% sakto hangtod karon
+Which word do you hear? | Kata mana yang kamu dengar? | Bạn nghe thấy từ nào? | 你听到哪个词？ | Aling salita ang naririnig mo? | Asa nga pulong imong nadungog?
+Next | Berikutnya | Tiếp | 下一个 | Susunod | Sunod
+English sounds done | Latihan bunyi selesai | Luyện âm xong | 发音练习完成 | Tapos na ang mga tunog | Human na ang mga tingog
+Most mixed up today: | Paling sering tertukar hari ini: | Hôm nay hay nhầm nhất: | 今天最容易混的： | Pinakamadalas mapagpalit ngayon: | Pinakasagad masayop karon:
+A clean round. | Tanpa salah. | Không sai câu nào. | 全对。 | Walang mali. | Walay sayop.
+Another 20 | 20 lagi | Thêm 20 | 再来 20 个 | 20 pa | 20 pa
+You are inside another app. | Kamu sedang di dalam aplikasi lain. | Bạn đang ở bên trong một ứng dụng khác. | 你正在别的应用里打开。 | Nasa loob ka ng ibang app. | Naa ka sulod sa laing app.
+Open Leolingo in your own browser to keep your progress and hear every voice. | Buka Leolingo di browsermu supaya kemajuanmu tersimpan dan semua suara terdengar. | Hãy mở Leolingo bằng trình duyệt của bạn để giữ tiến độ và nghe đủ giọng đọc. | 请用手机浏览器打开 Leolingo，这样进度会保留，声音也正常。 | Buksan ang Leolingo sa sarili mong browser para hindi mawala ang progreso at marinig ang lahat ng boses. | Ablihi ang Leolingo sa imong kaugalingong browser aron dili mawala ang progreso ug madungog ang tanang tingog.
+Tap ⋯ at the top, then "Open in external browser". | Ketuk ⋯ di atas, lalu "Buka di browser eksternal". | Chạm ⋯ ở trên cùng, rồi chọn "Mở bằng trình duyệt bên ngoài". | 点右上角的 ⋯，然后选"在浏览器中打开"。 | Pindutin ang ⋯ sa itaas, tapos "Open in external browser". | Pinduta ang ⋯ sa ibabaw, dayon "Open in external browser".
+Open in my browser | Buka di browserku | Mở bằng trình duyệt của tôi | 用我的浏览器打开 | Buksan sa browser ko | Ablihi sa akong browser

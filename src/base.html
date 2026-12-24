@@ -1617,6 +1617,7 @@ const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e
 const pick = a => a[Math.floor(Math.random() * a.length)];
 let P = blankAll();
 try { P = merge(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+if (!P.t && OWN) P.lang = 'en-' + OWN;
 let lang = P.lang, X = LANGS[lang], S = P.p[lang], IT = ITEMS[lang];
 function setLang(k) { lang = P.lang = k; X = LANGS[k]; S = P.p[k]; IT = ITEMS[k]; loadVoices(); }
 
@@ -1656,6 +1657,7 @@ function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => X.voice.test(v.lang) && !(lang === 'zh' && /hk|yue|canton/i.test(v.lang + v.name)))
       .sort((a, b) => /tw/i.test(a.lang) - /tw/i.test(b.lang) || /en.(gb|us)/i.test(b.lang) - /en.(gb|us)/i.test(a.lang));
+    const main = X.nat ? voices.filter(v => /en.(gb|us|au|ca|nz|ie)/i.test(v.lang)) : []; if (main.length) voices = main; // the accents a learner meets first
   } catch (e) { voices = []; }
 }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { loadVoices(); if (view === 'home') home(); }); }
@@ -1771,9 +1773,10 @@ function plan() {
   if (i >= 0 && !holdNew()) out.push({ k: 'n', ok: p.n, t: `Stop ${i + 1}: ${X.lessons[i].topic}`, s: midOf(i) ? 'Continue where you left' : `${X.lessons[i].city}, about 10 minutes`, a: `data-act="lesson" data-i="${i}"` });
   if (p.n && i >= 0 && !holdNew()) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
   if (S.done.length) {
-    const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(X.gym && hasAudio() ? [['tones', 'Tones', 'Hear the difference']] : [])];
+    const ear = !hasAudio() ? null : X.sounds ? ['sounds', 'English sounds', 'Ship or sheep?', S.snd?.n || 0] : X.gym ? ['tones', 'Tones', 'Hear the difference', S.tone.n + (S.pairs?.n || 0)] : null;
+    const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(ear ? [ear] : [])];
     // tones carry the meaning and take time: every second day until about 200 answers, then in turn with the rest
-    const x = X.gym && hasAudio() && S.tone.n + (S.pairs?.n || 0) < 200 && today() % 2 ? T[T.length - 1] : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
+    const x = ear && ear[3] < 200 && today() % 2 ? ear : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
     out.push({ k: 't', ok: p.t, t: x[1], s: x[2] + ', about 5 minutes', a: `data-act="${x[0]}"` });
   }
   return out;
@@ -1816,7 +1819,7 @@ function practice() {
   const grp = (h, rows) => rows.join('') ? `<h2>${h}</h2><div class="list">${rows.join('')}</div>` : '';
   const html = [
     grp('Listen', [it(hasAudio(), 'sleep', '🎧', 'Audio lessons', 'Hands free: walking, jogging or in bed', 'needs a voice'), it(au, 'ear', '👂', 'Ear training', 'Conversations at real speed', 'after stop 1'),
-      X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '']),
+      X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '', X.sounds ? it(hasAudio(), 'sounds', '🐑', 'English sounds', S.snd?.n ? Math.round(100 * S.snd.ok / S.snd.n) + '% right so far' : 'Ship or sheep? 2 minutes', 'needs a voice') : '']),
     grp('Speak', [it(convOpen().length, 'chat', '🗣️', 'Conversations', `${convOpen().length} of ${CV().length} open`, 'after stop 8'), it(au, 'shadow', '🎙️', 'Shadowing', 'Copy the voice, record, compare', 'after stop 1')]),
     grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, both ways, out loud', 'after stop 1')])].join('');
   app.innerHTML = `<h1>Practice</h1><p class="say" style="margin:6px 0 16px">Not sure? Take the first one.</p>
@@ -1829,12 +1832,11 @@ function langPage() {
   view = 'langs'; Q = null; clearInterval(timer); fb.hidden = true; chrome(); window.scrollTo(0, 0);
   if (!P.t) document.body.classList.add('focus');
   const row = (k, flag, name, sub) => { const n = P.p[k].done.length; return `<button class="it ${k === lang && P.t ? 'on' : ''}" data-lang="${k}"><i aria-hidden="true">${flag}</i><span><b>${name}</b><small>${n ? `${n} / ${LANGS[k].lessons.length}` : sub}</small></span></button>`; };
-  // a phone set to one of the five languages sees its own English course first
-  const code = (navigator.language || '').toLowerCase(), myEn = ORDER.find(k => LANGS[k].voice.test(code) && k !== 'ceb'), own = X.nat || myEn, en = [...ORDER].sort((a, b) => (b === own) - (a === own));
+  const own = X.nat || OWN, en = [...ORDER].sort((a, b) => (b === own) - (a === own));
   const groups = [`<h2>I speak English</h2><div class="list">${ORDER.map(k => row(k, LANGS[k].flag, LANGS[k].name, k === 'ceb' ? 'Cebu, Bohol, Mindanao' : 'New')).join('')}</div>`,
     `<h2>Learn English</h2><div class="list">${en.map(k => row('en-' + k, LANGS[k].flag, ...LEARN_EN[k])).join('')}</div>`];
   app.innerHTML = `<h1>${P.t ? 'Languages' : 'What do you want to learn?'}</h1><p class="say" style="margin:6px 0 10px">Every language works the same way: ${UNITS.length} units, ${X.lessons.length} stops. Switch any time, your progress stays.</p>
-    ${X.nat || (!P.t && myEn) ? groups.reverse().join('') : groups.join('')}`;
+    ${X.nat ? groups.reverse().join('') : groups.join('')}`;
 }
 function settings() {
   view = 'settings'; Q = null; clearInterval(timer); fb.hidden = true; chrome();
@@ -2383,6 +2385,7 @@ document.addEventListener('click', e => {
   else if (act === 'langs') toggle('langs', langPage);
   else if (act === 'settings') toggle('settings', settings);
   else if (act === 'tones') X.han && S.tone.last >= 16 ? pairs() : gym(); // single syllables first; two-syllable words, the real difficulty, once 16 of 20 are right
+  else if (act === 'sounds') sounds();
   else if (act === 'match') cards();
   else if (act === 'test') start('test', testSteps(+a.dataset.u), +a.dataset.u);
   else if (act === 'gym') gym();

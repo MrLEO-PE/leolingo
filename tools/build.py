@@ -59,6 +59,7 @@ input.pin.wide{max-width:none}
 .rnum{font:700 clamp(2.4rem,12vw,4rem)/1.1 var(--display);min-height:1.2em;font-variant-numeric:tabular-nums}
 ul.chk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.chk .ok{color:var(--ink)}.chk .bad{color:var(--seal);font-weight:700}
 details.card summary{cursor:pointer;min-height:32px}
+#inapp{margin-top:8px}#inapp p{margin:0 0 8px}#inapp .row{gap:8px;flex-wrap:nowrap}#inapp ~ #app .notice{display:none}#inapp a.btn{text-decoration:none}body.focus:has(.top) #inapp{display:none}
 #cv{width:100%;max-width:300px;aspect-ratio:1;background:var(--sheet);border:2px solid var(--grid);touch-action:none;border-radius:6px}
 .zline{display:flex;flex-wrap:wrap;gap:6px 4px}
 .zc{display:inline-flex;flex-direction:column;align-items:center;border:0;background:none;padding:2px 3px;min-width:1.2em}
@@ -83,9 +84,13 @@ o = sub(o, '<link rel="preconnect" href="https://fonts.googleapis.com">\n', '')
 o = re.sub(r'<link href="https://fonts.googleapis.com/[^>]*>\n', '', o)
 o = sub(o, '<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>', '<script>' + hwp.read_text() + '</script>')
 o = sub(o, '<meta name="theme-color" content="#eef4ec">', '<meta name="theme-color" content="#eef4ec">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">')
-reg = "\nP.t ? render() : langPage();\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
+reg = "\nP.t ? render() : langPage();\ninApp();\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
 o = sub(o, '\nP.t ? render() : langPage();\n</script>', reg)
 (R / 'dist/Leolingo-offline-single.html').write_text(inject(o, True))
+# the website only: the picture and text people see when someone sends them the link
+SITE, TXT = 'https://mrleo-pe.github.io/leolingo/', 'Free app, no sign-up. Learn Mandarin, Indonesian, Vietnamese, Tagalog, Bisaya or English.'
+og = f'<meta name="description" content="{TXT}">\n' + ''.join(f'<meta property="og:{k}" content="{v}">\n' for k, v in [('type', 'website'), ('site_name', 'Leolingo'), ('title', 'Leolingo: talk to people, not to horses'), ('description', TXT), ('url', SITE), ('image', SITE + 'share.jpg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Leo and his horse')]) + '<meta name="twitter:card" content="summary_large_image">\n'
+o = sub(o, '<link rel="manifest" href="manifest.webmanifest">', og + '<link rel="manifest" href="manifest.webmanifest">')
 (R / 'index.html').write_text(inject(o, False))
 (R / 'zhdata.js').write_text('self.ZHDATA="' + b64 + '";\n')
 import hashlib  # the service worker keeps zhdata.js between updates while its content stays the same

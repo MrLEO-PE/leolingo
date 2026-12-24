@@ -1,6 +1,6 @@
 // Pages: network first (3 s), cache as the offline fallback. Other files: serve from cache, refresh in the background.
 // shortcut: 'reload'/'no-cache' skip the browser's 10-minute HTTP cache, which used to put an old index.html into a new cache.
-const CACHE = 'leolingo-v71', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'leolingo-v72', FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 // The Chinese character file (1.8 MB to download) has its own cache, named after its content by tools/build.py: an update downloads it only if it changed.
 const ZH = 'leolingo-zh-0d4a7028ea53e832';
 const hash = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);

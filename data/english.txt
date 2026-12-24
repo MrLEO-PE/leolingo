@@ -449,3 +449,62 @@ think | Apa pendapatmu tentang tempat ini? | Bạn nghĩ gì về nơi này? | �
 happy | Apa yang bikin kamu senang? | Điều gì làm bạn vui? | 什么让你开心？ | Ano ang nagpapasaya sa iyo? | Unsa ang makapalipay nimo?
 afraid | Kamu takut apa? | Bạn sợ gì? | 你怕什么？ | Ano ang kinatatakutan mo? | Unsa imong gikahadlokan?
 every day | Setiap hari kamu ngapain? | Mỗi ngày bạn làm gì? | 你每天做什么？ | Ano ang ginagawa mo araw-araw? | Unsa imong buhaton kada adlaw?
+= sound 0 i / ee | sheep: panjang, bibir seperti tersenyum. ship: pendek, mulut santai. | sheep: dài, môi như đang cười. ship: ngắn, miệng thả lỏng. | sheep：长音，嘴角拉开像微笑。ship：短音，嘴巴放松。 | sheep: mahaba, parang nakangiti. ship: maikli, relaks ang bibig. | sheep: taas, murag nagpahiyom. ship: mubo, relaks ang baba.
+ship~🚢/sheep~🐑 | kapal/domba | tàu thuỷ/con cừu | 船/羊 | barko/tupa | barko/karnero
+fit~👕/feet~🦶 | pas (ukuran)/kaki | vừa (quần áo)/bàn chân | 合身/脚 | kasya/mga paa | igo (sinina)/mga tiil
+chip~🍟/cheap~🏷️ | kentang goreng/murah | khoai tây chiên/rẻ | 薯条/便宜 | piritong patatas/mura | pritong patatas/barato
+= sound 0 a / e | bad: buka mulut lebar. bed: mulut setengah terbuka. | bad: há miệng to. bed: miệng mở vừa. | bad：嘴巴张大。bed：嘴巴半开。 | bad: ibuka nang malaki ang bibig. bed: kalahating bukas lang. | bad: bukha og dako ang baba. bed: katunga ra ang abli.
+bad~👎/bed~🛏️ | buruk/tempat tidur | tệ/giường | 坏/床 | masama/kama | dili maayo/katre
+man~👨/men~👬 | satu pria/banyak pria | một người đàn ông/nhiều người đàn ông | 一个男人/几个男人 | isang lalaki/mga lalaki | usa ka lalaki/mga lalaki
+= sound 0 a / u | cap: mulut lebar, lidah di depan. cup: pendek, mulut santai. | cap: miệng rộng, lưỡi ở phía trước. cup: ngắn, miệng thả lỏng. | cap：嘴巴张大，舌头靠前。cup：短音，嘴巴放松。 | cap: malaki ang bukas, nasa harap ang dila. cup: maikli, relaks ang bibig. | cap: dako ang abli, naa sa una ang dila. cup: mubo, relaks ang baba.
+cap~🧢/cup~🥤 | topi/cangkir | mũ/cốc | 帽子/杯子 | sombrero/tasa | kalo/tasa
+bag~👜/bug~🐞 | tas/serangga | túi/con bọ | 包/虫子 | bag/insekto | bag/insekto
+cat~🐈/cut~✂️ | kucing/memotong | con mèo/cắt | 猫/剪 | pusa/gupitin | iring/putlon
+= sound 0 th / t | three: ujung lidah di antara gigi, lalu tiup. tree: lidah di belakang gigi atas. | three: đầu lưỡi giữa hai hàm răng, rồi thổi hơi. tree: lưỡi ở sau răng trên. | - | three: dulo ng dila sa pagitan ng ngipin, tapos hipan. tree: nasa likod ng ngipin ang dila. | three: tumoy sa dila taliwala sa ngipon, dayon huyop. tree: naa sa likod sa ngipon ang dila.
+three~3️⃣/tree~🌳 | tiga/pohon | ba/cây | - | tatlo/puno | tulo/kahoy
+thin~➖/tin~🥫 | tipis/kaleng | mỏng/lon | - | manipis/lata | nipis/lata
+thank~🙏/tank~🛢️ | berterima kasih/tangki | cảm ơn/bình chứa | - | magpasalamat/tangke | magpasalamat/tangke
+= sound 0 th / s | - | - | think：舌尖放在上下牙之间，吹气。sink：舌尖在牙齿后面。 | - | -
+think~🤔/sink~🚰 | - | - | 想/水槽 | - | -
+thick~📚/sick~🤒 | - | - | 厚/生病 | - | -
+mouth~👄/mouse~🐭 | - | - | 嘴/老鼠 | - | -
+= sound 0 l / r | - | - | light：舌尖顶住上牙后面。right：舌头往后收，不碰任何地方，嘴唇稍圆。 | - | -
+light~💡/right~➡️ | - | - | 灯/右边 | - | -
+lock~🔒/rock~🪨 | - | - | 锁/石头 | - | -
+long~📏/wrong~❌ | - | - | 长/错 | - | -
+= sound 0 p / f | pan: dua bibir bertemu. fan: gigi atas menyentuh bibir bawah, lalu tiup. | - | - | pan: magkadikit ang dalawang labi. fan: ngipin sa ibabang labi, tapos hipan. | pan: magtapot ang duha ka wait. fan: ngipon sa ubos nga wait, dayon huyop.
+pan~🍳/fan~🌬️ | wajan/kipas | - | - | kawali/pamaypay | kalaha/paypay
+copy~📄/coffee~☕ | menyalin/kopi | - | - | kopyahin/kape | kopyahon/kape
+past~⏮️/fast~🐆 | masa lalu/cepat | - | - | nakaraan/mabilis | nangagi/paspas
+= sound 0 b / v | - | - | - | boat: magkadikit ang dalawang labi. vote: ngipin sa ibabang labi, may ugong. | boat: magtapot ang duha ka wait. vote: ngipon sa ubos nga wait, naay dahunog.
+boat~⛵/vote~🗳️ | - | - | - | bangka/bumoto | sakayan/mobotar
+ban~🚫/van~🚐 | - | - | - | ipagbawal/van | idili/van
+berry~🫐/very~‼️ | - | - | - | berry (prutas)/napaka- | berry (prutas)/kaayo
+= sound 0 f / v | fan: hanya angin. van: gigi di bibir bawah dan tenggorokan bergetar. | - | fan：只吹气，声带不振动。van：上牙碰下唇，声带振动。 | - | -
+fan~🌬️/van~🚐 | kipas/mobil van | - | 风扇/面包车 | - | -
+leaf~🍃/leave~🚪 | daun/pergi, meninggalkan | - | 叶子/离开 | - | -
+few~🤏/view~🏞️ | sedikit/pemandangan | - | 很少/风景 | - | -
+= sound 0 v / w | - | - | vest：上牙碰下唇。west：嘴唇圆起来，牙齿不碰嘴唇。 | - | -
+vest~🦺/west~🧭 | - | - | 背心/西边 | - | -
+vet~🩺/wet~💦 | - | - | 兽医/湿 | - | -
+vine~🌿/wine~🍷 | - | - | 藤/葡萄酒 | - | -
+= sound 0 n / ng | - | - | win：舌尖顶住上牙后面。wing：舌头后面抬起，声音从鼻子出来。 | - | -
+win~🏆/wing~🕊️ | - | - | 赢/翅膀 | - | -
+thin~➖/thing~📦 | - | - | 薄/东西 | - | -
+sun~☀️/sung~🎤 | - | - | 太阳/唱过 | - | -
+= sound 0 s / sh | see: bibir tersenyum. she: bibir maju ke depan, seperti menyuruh diam "ssst". | see: môi như đang cười. she: môi tròn và đưa ra trước, như bảo ai im lặng "suỵt". | - | see: parang nakangiti. she: nakausli ang labi, parang nagpapatahimik ng "shh". | see: murag nagpahiyom. she: nagtuybo ang wait, murag nagpahilom og "shh".
+see~👀/she~👩 | melihat/dia (perempuan) | nhìn thấy/cô ấy | - | makita/siya (babae) | makakita/siya (babaye)
+sip~🧃/ship~🚢 | menyeruput/kapal | nhấp một ngụm/tàu thuỷ | - | humigop/barko | mohigop/barko
+sort~🗂️/short~📏 | memilah/pendek | phân loại/ngắn | - | pagbukud-bukurin/maikli | lainon/mubo
+= sound 0 back / bag | bag, bed, eyes: vokal lebih panjang, akhirnya bergetar. back, bet, ice: pendek. | bag, bed, eyes: nguyên âm dài hơn, âm cuối rung. back, bet, ice: ngắn. | bag、bed、eyes：元音更长，结尾声带振动。back、bet、ice：短。 | bag, bed, eyes: mas mahaba ang patinig, may ugong ang dulo. back, bet, ice: maikli. | bag, bed, eyes: mas taas ang vowel, naay dahunog ang tumoy. back, bet, ice: mubo.
+back~🔙/bag~👜 | belakang/tas | phía sau/túi | 后面/包 | likod/bag | likod/bag
+ice~🧊/eyes~👀 | es/mata | đá lạnh/mắt | 冰/眼睛 | yelo/mga mata | yelo/mga mata
+bet~🎲/bed~🛏️ | bertaruh/tempat tidur | cá cược/giường | 打赌/床 | pusta/kama | pusta/katre
+= sound 0 light / like | - | Đừng nuốt âm cuối: light có t, like có k, five có v, fine có n, white có t, wife có f. | - | - | -
+light~💡/like~👍 | - | đèn/thích | - | - | -
+five~5️⃣/fine~🙂 | - | năm (số)/ổn | - | - | -
+white~⬜/wife~👰 | - | trắng/vợ | - | - | -
+= sound 0 p / b | - | pig: bật hơi mạnh. big: không bật hơi, dây thanh rung. | - | - | -
+pig~🐷/big~🐘 | - | con lợn/to | - | - | -
+pear~🍐/bear~🐻 | - | quả lê/con gấu | - | - | -
+pay~💳/bay~🏖️ | - | trả tiền/vịnh | - | - | -

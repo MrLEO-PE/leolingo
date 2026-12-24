@@ -438,3 +438,31 @@ async function drawPitch(hz, py) {
     msg.textContent = 'Dark line: your pitch. Light bands: the tone shapes, one per syllable. Aim for the same ups and downs; your own pitch level does not matter.';
   } catch (e) { msg.textContent = 'This browser cannot read the recording to show your pitch.'; }
 }
+// ---- English sounds: hear one word, choose between two that sound close (ship, sheep). Many words, changing voices and speeds, the answer at once:
+// high variability training, helpful in a meta-analysis of 79 studies (Uchihara, Karas & Thomson, high variability phonetic training). Pairs: "= sound" in data/english.txt, only those that are hard for this language.
+function sounds() {
+  view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
+  const G = X.sounds, st = S.snd = S.snd || { n: 0, ok: 0, miss: {} }, miss = {}; let n = 0, ok = 0;
+  const trial = () => {
+    if (n === 20) {
+      bumpStreak(S, today()); st.n += 20; st.ok += ok; planMark('t');
+      const worst = G.find(g => g.id === Object.keys(miss).sort((a, b) => miss[b] - miss[a])[0]);
+      app.innerHTML = `<div class="stack"><h1>English sounds done</h1><p class="score">${ok} / 20</p>
+        ${worst ? `<div class="card"><h3>Most mixed up today:</h3><p class="bigw">${worst.pairs[0].map(o => o.w).join(' / ')}</p><p class="hook">${worst.tip}</p></div>` : '<p>A clean round.</p>'}
+        ${nextHtml('<button class="btn" data-act="sounds">Another 20</button>')}</div>`;
+      return;
+    }
+    const g = pick(G.flatMap(x => Array(1 + Math.min(4, st.miss[x.id] || 0)).fill(x))), pair = shuffle(pick(g.pairs)), it = pick(pair); n++; // sounds you miss come back more often
+    app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="progress"><i style="width:${5 * (n - 1)}%"></i></div></div>
+      <div class="stack" id="st"><p class="prompt">Which word do you hear?</p><div class="row"><button class="btn" data-say="${esc(it.w)}" data-vary="1">Listen again</button></div></div>`;
+    say(it.w, true);
+    choices($('#st'), pair.map(o => `<span class="pic">${o.pic}</span><span class="wd">${o.w}</span><span class="muted">${esc(o.en)}</span>`), k => pair[k] === it, good => {
+      if (good) { ok++; if (st.miss[g.id]) st.miss[g.id]--; } else { miss[g.id] = (miss[g.id] || 0) + 1; st.miss[g.id] = (st.miss[g.id] || 0) + 1; }
+      save();
+      $('#st').insertAdjacentHTML('beforeend', `${good ? '' : `<p class="hook">${g.tip}</p>`}<div class="row">${pair.map(o => `<button class="btn quiet" data-say="${esc(o.w)}">🔊 <span class="word">${o.w}</span></button>`).join('')}<button class="btn primary" id="go">Next</button></div>`);
+      if (!good) say(pair.map(o => o.w), { r: 0.7 }); // hear the two side by side
+      $('#go').onclick = trial; $('#go').focus();
+    });
+  };
+  trial();
+}
