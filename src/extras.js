@@ -60,7 +60,7 @@ function cebBig(n) {
   if (t) p.push(cebNum(t));
   return p.length > 1 ? p.slice(0, -1).join(' ') + ' ug ' + p[p.length - 1] : p[0];
 }
-const BIG = { id: idBig, vi: viBig, zh: zhBig, tl: tlBig, ceb: cebBig };
+const BIG = { id: idBig, vi: viBig, zh: zhBig, tl: tlBig, ceb: cebBig }; ENK.forEach(k => { BIG[k] = enNum; });
 
 // ---- saved lines: starred phrases and your own; they come back in the daily review ----
 const cardsOf = () => ((P.cards = P.cards || {})[lang] = P.cards[lang] || []);
@@ -119,13 +119,13 @@ function board() {
     const t = rtext('Please type the number'), shown = RN ? Number(RN).toLocaleString('en') : '';
     body = `<p class="say han">${esc(t.w)}</p><div class="rnum">${shown || '&nbsp;'}</div><div class="rgrid k3">${'123456789'.split('').map(d => `<button class="rkey" data-k="${d}">${d}</button>`).join('')}
       <button class="rkey" data-k="C">C</button><button class="rkey" data-k="0">0</button><button class="rkey" data-k="B">&#9003;</button></div>`;
-  } else body = `<div class="rgrid">${RTABS[RTAB][1].map(en => { const t = rtext(en); return `<button class="rkey" data-r="${esc(en)}"><b class="${X.han ? 'han' : ''}">${esc(t.w)}</b><small>${esc(en)}</small></button>`; }).join('')}</div>`;
+  } else body = `<div class="rgrid">${RTABS[RTAB][1].map(en => { const t = rtext(en); return `<button class="rkey" data-r="${esc(en)}"><b class="${X.han ? 'han' : ''}">${esc(t.w)}</b><small>${esc(tMean(rep(en)))}</small></button>`; }).join('')}</div>`;
   o.innerHTML = `<div class="in"><nav class="tabs">${tabs}</nav>${body}<div class="row"><button class="btn quiet" data-rback>Back</button></div></div>`;
   o.hidden = false;
 }
 function replyResult(en) {
   const t = rtext(en);
-  $('#show').innerHTML = `<div class="in"><p class="en">They said</p><div class="tx" style="color:var(--seal)">${esc(en)}</div><p class="muted${X.han ? ' han' : ''}">${esc(t.w)}</p><div class="row"><button class="btn primary" data-rtab="${RTAB}">OK</button></div></div>`;
+  $('#show').innerHTML = `<div class="in"><p class="en">They said</p><div class="tx" style="color:var(--seal)">${esc(tMean(rep(en)))}</div><p class="muted${X.han ? ' han' : ''}">${esc(t.w)}</p><div class="row"><button class="btn primary" data-rtab="${RTAB}">OK</button></div></div>`;
 }
 const REC = { rec: null, chunks: [], url: '' };
 async function recToggle(btn) {
@@ -153,11 +153,11 @@ async function tripCheck() {
   const http = /^https?:/.test(location.protocol), ctl = http && 'serviceWorker' in navigator && navigator.serviceWorker.controller;
   ok(!http || !!ctl, ctl ? 'The app is saved on this phone and opens without signal.' : http ? 'Not saved yet. Stay online with this page open for a minute, then check again.' : 'Opened as a file: it works without signal. Keep the file somewhere safe on the phone.');
   try { if (navigator.storage && navigator.storage.persist) { const p = await navigator.storage.persist(); ok(p, p ? 'The browser will keep your progress.' : 'The browser may clear progress when space runs low. Save a backup (Settings).'); } } catch (e) {}
-  if (!ZH_INLINE && self.caches) ok(!!(await caches.match('zhdata.js')), 'Chinese data file is saved for offline use.');
+  if (!X.nat) { if (!ZH_INLINE && self.caches) ok(!!(await caches.match('zhdata.js')), 'Chinese data file is saved for offline use.');
   ok(typeof DecompressionStream === 'function', 'This browser can unpack the Chinese data (needs Chrome, or Safari 16.4 and newer).');
-  try { await loadZH(); ok(true, 'Chinese handwriting and lookup loaded.'); } catch (e) { ok(false, 'Chinese data did not load.'); }
+  try { await loadZH(); ok(true, 'Chinese handwriting and lookup loaded.'); } catch (e) { ok(false, 'Chinese data did not load.'); } }
   let vs = []; try { vs = speechSynthesis.getVoices(); } catch (e) {}
-  for (const k of ORDER) {
+  for (const k of X.nat ? [lang] : ORDER) {
     const m = vs.filter(v => LANGS[k].voice.test(v.lang)), off = m.some(v => v.localService);
     ok(off, `${LANGS[k].short}: ${off ? 'voice works without signal' : m.length ? 'voice needs internet, download it in your phone settings' : 'no voice installed, download one in your phone settings'}`);
   }

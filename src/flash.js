@@ -5,7 +5,7 @@ const FCX = { '过': 'I have been to China', '了': 'I ate (already)', '吗': 'D
 function fcPool() { // lesson words plus one-word phrasebook entries
   const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w) && !seen.has('e' + en)) { seen.add(w); seen.add('e' + en); out.push({ w, en, py: py || '', x: X.han ? FCX[w] || '' : '' }); } };
   Object.values(IT).forEach(o => add(o.w, o.en, o.py));
-  TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, r[0], X.han ? r[4] : ''); }));
+  TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, tMean(r), X.han ? r[4] : ''); }));
   return out;
 }
 function fcDeal() { // five words: due or new first

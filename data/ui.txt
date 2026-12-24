@@ -1,0 +1,407 @@
+Leolingo, home | Leolingo, beranda | Leolingo, trang chủ | Leolingo，首页 | Leolingo, home | Leolingo, home
+Main | Menu utama | Menu chính | 主菜单 | Pangunahing menu | Pangunang menu
+Settings | Pengaturan | Cài đặt | 设置 | Mga setting | Mga setting
+Learn | Belajar | Học | 学习 | Matuto | Pagkat-on
+Practice | Latihan | Luyện tập | 练习 | Pagsasanay | Praktis
+Phrases | Frasa | Mẫu câu | 常用句 | Mga parirala | Mga prase
+Translate | Terjemah | Dịch | 翻译 | Isalin | Hubad
+This phone has no English voice yet, so listening steps are skipped. | Ponsel ini belum punya suara bahasa Inggris, jadi latihan mendengar dilewati. | Điện thoại này chưa có giọng đọc tiếng Anh nên phần nghe được bỏ qua. | 这部手机还没有英语语音，所以跳过听力练习。 | Wala pang boses na Ingles ang teleponong ito, kaya nilaktawan ang pakikinig. | Wala pay tingog nga Iningles kini nga telepono, mao nga gilaktawan ang pagpaminaw.
+Add one in your phone's text-to-speech settings. | Tambahkan di pengaturan text-to-speech ponselmu. | Hãy thêm trong cài đặt chuyển văn bản thành giọng nói của máy. | 请在手机的"文字转语音"设置里添加。 | Magdagdag sa text-to-speech settings ng telepono mo. | Pagdugang sa text-to-speech settings sa imong telepono.
+Hello! Start here | Halo! Mulai di sini | Xin chào! Bắt đầu ở đây | 你好！从这里开始 | Kumusta! Magsimula rito | Kumusta! Sugdi diri
+{} short stops, from your first hello to real conversations. | {} pelajaran pendek, dari halo pertama sampai obrolan nyata. | {} bài ngắn, từ câu chào đầu tiên đến trò chuyện thật. | {} 个短课，从第一句问候到真正的对话。 | {} maikling aralin, mula unang bati hanggang totoong usapan. | {} ka mubo nga leksyon, gikan sa unang pangumusta hangtod sa tinuod nga istorya.
+One button a day. | Satu tombol sehari. | Mỗi ngày một nút bấm. | 每天点一个按钮。 | Isang pindot bawat araw. | Usa ka pindot kada adlaw.
+Start my first lesson | Mulai pelajaran pertama | Bắt đầu bài học đầu tiên | 开始第一课 | Simulan ang unang aralin | Sugdi ang unang leksyon
+Continue my lesson | Lanjutkan pelajaran | Học tiếp bài đang dở | 继续上次的课 | Ituloy ang aralin | Padayona ang leksyon
+Your route | Rutemu | Lộ trình của bạn | 你的路线 | Ang ruta mo | Imong ruta
+Unit {}. {} | Unit {}. {} | Chặng {}. {} | 第 {} 单元：{} | Yunit {}. {} | Yunit {}. {}
+Unit {} test | Tes unit {} | Kiểm tra chặng {} | 第 {} 单元测试 | Pagsusulit sa yunit {} | Test sa yunit {}
+Take the Unit {} test | Ikuti tes unit {} | Làm bài kiểm tra chặng {} | 做第 {} 单元测试 | Kunin ang pagsusulit sa yunit {} | Kuhaa ang test sa yunit {}
+Unit {} passed | Unit {} lulus | Đã qua chặng {} | 第 {} 单元通过 | Pasado sa yunit {} | Pasado sa yunit {}
+First words | Kata pertama | Những từ đầu tiên | 第一批词 | Mga unang salita | Unang mga pulong
+Say hello, count, order, buy | Menyapa, berhitung, memesan, membeli | Chào hỏi, đếm, gọi món, mua | 问好、数数、点餐、买东西 | Bumati, magbilang, umorder, bumili | Pangumusta, pag-ihap, pag-order, pagpalit
+Everyday talk | Obrolan sehari-hari | Nói chuyện hằng ngày | 日常对话 | Araw-araw na usapan | Inadlaw nga istorya
+Time, places, family, feelings | Waktu, tempat, keluarga, perasaan | Giờ giấc, nơi chốn, gia đình, cảm xúc | 时间、地点、家人、感觉 | Oras, lugar, pamilya, damdamin | Oras, lugar, pamilya, pagbati
+On the road | Di perjalanan | Trên đường | 在路上 | Sa biyahe | Sa biyahe
+Restaurant, hotel, doctor, plans | Restoran, hotel, dokter, rencana | Nhà hàng, khách sạn, bác sĩ, kế hoạch | 餐厅、酒店、医生、计划 | Restawran, hotel, doktor, plano | Restawran, hotel, doktor, plano
+Real talk | Obrolan serius | Nói chuyện thật | 深入聊天 | Totoong usapan | Tinuod nga istorya
+Compare, give opinions, tell stories | Membandingkan, berpendapat, bercerita | So sánh, nêu ý kiến, kể chuyện | 比较、说看法、讲故事 | Maghambing, magbigay ng opinyon, magkuwento | Pagtandi, paghatag og opinyon, pagsugilon
+Like a local | Seperti orang lokal | Như người bản xứ | 像本地人一样 | Parang taga-roon | Murag taga-didto
+Trails, homes, dreams, long talks | Mendaki, bertamu, mimpi, obrolan panjang | Leo núi, thăm nhà, ước mơ, nói chuyện lâu | 徒步、做客、梦想、长谈 | Pag-akyat, bahay, pangarap, mahabang usapan | Pagsaka, balay, damgo, taas nga istorya
+About this stop | Tentang pelajaran ini | Về bài này | 关于这一课 | Tungkol sa araling ito | Mahitungod ani nga leksyon
+Know this already? | Sudah bisa? | Bạn biết phần này rồi? | 已经会了？ | Alam mo na ito? | Kahibalo na ka ani?
+Pass it to skip ahead | Lulus tes ini untuk melompat | Vượt qua để học phần tiếp theo | 通过就可以跳过 | Ipasa ito para makalaktaw | Ipasa ni aron makalaktaw
+{} questions, 80% to pass | {} soal, lulus dengan 80% | {} câu hỏi, đạt 80% là qua | {} 道题，80% 通过 | {} tanong, 80% para pumasa | {} ka pangutana, 80% aron mopasar
+Best: {}%. | Terbaik: {}%. | Cao nhất: {}%. | 最好成绩：{}%。 | Pinakamataas: {}%. | Pinakataas: {}%.
+Passed | Lulus | Đã qua | 已通过 | Pasado | Pasado
+Take it | Ikuti | Làm bài | 开始测试 | Kunin | Kuhaa
+Start | Mulai | Bắt đầu | 开始 | Simulan | Sugdi
+Again | Ulangi | Làm lại | 再来一次 | Ulitin | Usba
+Continue | Lanjut | Tiếp tục | 继续 | Ituloy | Padayon
+ok | oke | ok | 好 | ok | ok
+Today | Hari ini | Hôm nay | 今天 | Ngayong araw | Karong adlawa
+Done for today ✓ | Selesai untuk hari ini ✓ | Hôm nay xong rồi ✓ | 今天完成了 ✓ | Tapos na ngayong araw ✓ | Human na karong adlawa ✓
+You can recall {} of {} words. | Kamu ingat {} dari {} kata. | Bạn nhớ {} trên {} từ. | 你记住了 {2} 个词中的 {1} 个。 | Naaalala mo ang {} sa {} salita. | Nahinumdoman nimo ang {} sa {} ka pulong.
+{} words started. | {} kata dimulai. | Đã bắt đầu {} từ. | 已开始学 {} 个词。 | {} salitang nasimulan. | {} ka pulong nasugdan.
+Practised {} of the last 7 days. | Berlatih {} dari 7 hari terakhir. | Đã luyện {} trong 7 ngày qua. | 最近 7 天练了 {} 天。 | Nagsanay ng {} sa huling 7 araw. | Nagpraktis og {} sa miaging 7 ka adlaw.
+No new stop today: the words you have need to settle first. | Hari ini tanpa pelajaran baru: kata-katamu perlu melekat dulu. | Hôm nay không có bài mới: những từ đã học cần thời gian để nhớ. | 今天不学新课：先把学过的词记牢。 | Walang bagong aralin ngayon: kailangan munang tumatak ang mga salita mo. | Walay bag-ong leksyon karon: kinahanglan una motapot ang imong mga pulong.
+One more stop | Satu pelajaran lagi | Học thêm một bài | 再学一课 | Isa pang aralin | Usa pa ka leksyon
+Mixed practice | Latihan campuran | Luyện tập tổng hợp | 综合练习 | Halo-halong pagsasanay | Sagol nga praktis
+Mixed practice: your weak words | Latihan campuran: kata yang masih lemah | Luyện tập tổng hợp: những từ còn yếu | 综合练习：你的薄弱词 | Halo-halong pagsasanay: mga salitang mahina ka pa | Sagol nga praktis: mga pulong nga huyang pa ka
+Your weak words | Kata yang masih lemah | Những từ còn yếu | 你的薄弱词 | Mga salitang mahina ka pa | Mga pulong nga huyang pa ka
+Review | Ulangan kata | Ôn tập | 复习 | Balik-aral | Balik-tuon
+Review, second round | Ulangan kata, putaran kedua | Ôn tập, lượt hai | 复习，第二轮 | Balik-aral, ikalawang ikot | Balik-tuon, ikaduhang round
+Review {} card | Ulang {} kartu | Ôn {} thẻ | 复习 {} 张卡片 | Balik-aralan ang {} kard | Balik-tuoni ang {} ka kard
+Review {} cards | Ulang {} kartu | Ôn {} thẻ | 复习 {} 张卡片 | Balik-aralan ang {} kard | Balik-tuoni ang {} ka kard
+{} card you are about to forget | {} kartu yang hampir kamu lupa | {} thẻ bạn sắp quên | {} 张快要忘记的卡片 | {} kard na malapit mo nang makalimutan | {} ka kard nga hapit na nimo malimtan
+{} cards you are about to forget | {} kartu yang hampir kamu lupa | {} thẻ bạn sắp quên | {} 张快要忘记的卡片 | {} kard na malapit mo nang makalimutan | {} ka kard nga hapit na nimo malimtan
+New stop | Pelajaran baru | Bài mới | 新课 | Bagong aralin | Bag-ong leksyon
+Stop {}: {} | Pelajaran {}: {} | Bài {}: {} | 第 {} 课：{} | Aralin {}: {} | Leksyon {}: {}
+Stop {} done | Pelajaran {} selesai | Xong bài {} | 第 {} 课完成 | Tapos na ang aralin {} | Human na ang leksyon {}
+Continue where you left | Lanjutkan yang tadi | Học tiếp chỗ đang dở | 从上次的地方继续 | Ituloy kung saan ka huminto | Padayon kung asa ka mihunong
+{}, about 10 minutes | {}, sekitar 10 menit | {}, khoảng 10 phút | {}，约 10 分钟 | {}, mga 10 minuto | {}, mga 10 ka minuto
+{}, about 5 minutes | {}, sekitar 5 menit | {}, khoảng 5 phút | {}，约 5 分钟 | {}, mga 5 minuto | {}, mga 5 ka minuto
+Conversation | Percakapan | Hội thoại | 对话 | Usapan | Istorya
+Reply to a local | Menjawab orang lokal | Trả lời người bản xứ | 回答当地人 | Sumagot sa lokal | Tubaga ang lokal
+Listening | Mendengar | Nghe | 听力 | Pakikinig | Pagpaminaw
+Real speed, no text | Kecepatan asli, tanpa teks | Tốc độ thật, không có chữ | 正常语速，没有文字 | Totoong bilis, walang teksto | Tinuod nga kapaspas, walay teksto
+Speaking | Berbicara | Nói | 口语 | Pagsasalita | Pagsulti
+Say it with the voice | Ucapkan bersama suara | Nói theo giọng đọc | 跟着声音一起说 | Sabayan ang boses | Dungani ang tingog
+Story | Cerita | Truyện | 故事 | Kuwento | Sugilanon
+A short read | Bacaan pendek | Bài đọc ngắn | 短文阅读 | Maikling babasahin | Mubo nga basahon
+Languages | Bahasa | Ngôn ngữ | 语言 | Mga wika | Mga pinulongan
+What do you want to learn? | Kamu mau belajar apa? | Bạn muốn học gì? | 你想学什么？ | Ano ang gusto mong matutunan? | Unsa imong gusto tun-an?
+Every language works the same way: {} units, {} stops. | Semua bahasa sama caranya: {} unit, {} pelajaran. | Ngôn ngữ nào cũng học như nhau: {} chặng, {} bài. | 每种语言都一样：{} 个单元，{} 节课。 | Pareho ang paraan sa bawat wika: {} yunit, {} aralin. | Pareho ang paagi sa matag pinulongan: {} ka yunit, {} ka leksyon.
+Switch any time, your progress stays. | Boleh ganti kapan saja, kemajuanmu tetap tersimpan. | Đổi lúc nào cũng được, tiến độ vẫn giữ nguyên. | 随时可以切换，进度会保留。 | Lumipat kahit kailan, hindi mawawala ang progreso mo. | Pagbalhin bisan kanus-a, dili mawala imong progreso.
+Learn English | Belajar bahasa Inggris | Học tiếng Anh | 学英语 | Mag-aral ng Ingles | Pagkat-on og Iningles
+I speak English | I speak English (Saya berbahasa Inggris) | I speak English (Tôi nói tiếng Anh) | I speak English（我说英语） | I speak English (Nagsasalita ako ng Ingles) | I speak English (Mosulti ko og Iningles)
+Not sure? | Bingung? | Chưa biết chọn gì? | 不知道选什么？ | Hindi sigurado? | Dili sigurado?
+Take the first one. | Pilih yang pertama. | Chọn cái đầu tiên. | 选第一个。 | Piliin ang una. | Pilia ang una.
+Do your next stop | Kerjakan pelajaran berikutnya | Học bài tiếp theo | 学下一课 | Gawin ang susunod na aralin | Buhata ang sunod nga leksyon
+Listen | Dengarkan | Nghe | 听 | Makinig | Paminaw
+Speak | Bicara | Nói | 说 | Magsalita | Sulti
+Read and play | Baca dan main | Đọc và chơi | 读一读，玩一玩 | Magbasa at maglaro | Basa ug dula
+Audio lessons | Pelajaran audio | Bài học âm thanh | 音频课 | Audio na aralin | Audio nga leksyon
+🎧 Audio lessons | 🎧 Pelajaran audio | 🎧 Bài học âm thanh | 🎧 音频课 | 🎧 Audio na aralin | 🎧 Audio nga leksyon
+Hands free: walking, jogging or in bed | Tanpa tangan: jalan, joging atau di tempat tidur | Không cần cầm máy: đi bộ, chạy bộ hoặc trên giường | 不用动手：走路、跑步或睡前 | Walang hawak: naglalakad, nagjo-jogging o nakahiga | Walay gunit: naglakaw, nag-jogging o naghigda
+Ear training | Latihan telinga | Luyện tai | 听力训练 | Pagsasanay ng tainga | Praktis sa dalunggan
+Conversations at real speed | Percakapan dengan kecepatan asli | Hội thoại tốc độ thật | 正常语速的对话 | Mga usapang nasa totoong bilis | Mga istorya sa tinuod nga kapaspas
+Conversations | Percakapan | Hội thoại | 对话 | Mga usapan | Mga istorya
+Shadowing | Menirukan | Nói nhại theo | 跟读 | Paggaya sa boses | Pagsundog sa tingog
+Copy the voice, record, compare | Tiru suaranya, rekam, bandingkan | Bắt chước giọng, ghi âm, so sánh | 模仿、录音、对比 | Gayahin ang boses, i-record, ihambing | Sundoga ang tingog, i-record, itandi
+Stories | Cerita | Truyện | 故事 | Mga kuwento | Mga sugilanon
+Match words | Cocokkan kata | Ghép từ | 单词配对 | Pagtugmain ang mga salita | Paresa ang mga pulong
+Pairs of five, no pressure | Lima pasang, santai saja | Năm cặp một lần, thoải mái | 每次五对，轻松玩 | Limang pares, walang pressure | Lima ka pares, walay pressure
+Speed round | Putaran cepat | Vòng tốc độ | 快问快答 | Mabilisang laro | Paspas nga dula
+60 seconds, both ways, out loud | 60 detik, dua arah, dengan suara | 60 giây, hai chiều, nói to | 60 秒，双向，大声说 | 60 segundo, dalawang direksyon, malakas | 60 segundo, duha ka direksyon, kusog
+Your best: {} in 60 seconds | Rekormu: {} dalam 60 detik | Kỷ lục của bạn: {} trong 60 giây | 你的最好成绩：60 秒 {} 个 | Pinakamataas mo: {} sa 60 segundo | Imong pinakataas: {} sa 60 segundo
+{} of {} open | {} dari {} terbuka | Đã mở {} trên {} | 已开放 {} / {} | {} sa {} ang bukas | {} sa {} ang abli
+Opens later: | Terbuka nanti: | Sẽ mở sau: | 以后开放： | Magbubukas mamaya: | Moabli unya:
+{} (needs a voice) | {} (perlu suara) | {} (cần giọng đọc) | {}（需要语音） | {} (kailangan ng boses) | {} (kinahanglan og tingog)
+{} (after stop {}) | {} (setelah pelajaran {}) | {} (sau bài {}) | {}（第 {} 课后） | {} (pagkatapos ng aralin {}) | {} (human sa leksyon {})
+Leave | Keluar | Thoát | 退出 | Umalis | Gawas
+← Leave | ← Keluar | ← Thoát | ← 退出 | ← Umalis | ← Gawas
+Progress | Kemajuan | Tiến độ | 进度 | Progreso | Progreso
+New: {} | Baru: {} | Từ mới: {} | 新词：{} | Bago: {} | Bag-o: {}
+Say it aloud twice. | Ucapkan keras-keras dua kali. | Nói to hai lần. | 大声说两遍。 | Sabihin nang malakas nang dalawang beses. | Isulti og kusog kaduha.
+I said it | Sudah kuucapkan | Tôi đã nói | 我说了 | Nasabi ko na | Nasulti na nako
+What does this mean? | Apa artinya ini? | Câu này nghĩa là gì? | 这是什么意思？ | Ano ang ibig sabihin nito? | Unsay buot ipasabot ani?
+Think of it first… | Coba ingat dulu… | Hãy tự nhớ trước… | 先自己想一想… | Isipin muna… | Hunahunaa una…
+Which one means: {}? | Yang mana artinya: {}? | Từ nào nghĩa là: {}? | 哪个的意思是：{}？ | Alin ang ibig sabihin ay: {}? | Asa ang buot ipasabot: {}?
+Type it in English: {} | Ketik dalam bahasa Inggris: {} | Gõ bằng tiếng Anh: {} | 用英语打出来：{} | I-type sa Ingles: {} | I-type sa Iningles: {}
+Say it in English: {} | Katakan dalam bahasa Inggris: {} | Nói bằng tiếng Anh: {} | 用英语说：{} | Sabihin sa Ingles: {} | Isulti sa Iningles: {}
+Say it in English | Katakan dalam bahasa Inggris | Nói bằng tiếng Anh | 用英语说 | Sabihin sa Ingles | Isulti sa Iningles
+Say it aloud in English | Ucapkan dalam bahasa Inggris | Nói to bằng tiếng Anh | 用英语大声说 | Sabihin nang malakas sa Ingles | Isulti og kusog sa Iningles
+Say it in English, then tap it | Katakan dalam bahasa Inggris, lalu ketuk | Nói bằng tiếng Anh, rồi chạm vào | 先用英语说，再点它 | Sabihin sa Ingles, tapos pindutin | Isulti sa Iningles, dayon pinduta
+What does it mean? | Apa artinya? | Nghĩa là gì? | 是什么意思？ | Ano ang ibig sabihin? | Unsay buot ipasabot?
+Type the missing word | Ketik kata yang hilang | Gõ từ còn thiếu | 打出缺少的词 | I-type ang kulang na salita | I-type ang kulang nga pulong
+Missing: {} | Yang hilang: {} | Còn thiếu: {} | 缺少：{} | Kulang: {} | Kulang: {}
+your answer | jawabanmu | câu trả lời | 你的答案 | sagot mo | imong tubag
+Your answer | Jawabanmu | Câu trả lời của bạn | 你的答案 | Ang sagot mo | Imong tubag
+Check | Periksa | Kiểm tra | 检查 | Suriin | Susiha
+✓ Right | ✓ Benar | ✓ Đúng | ✓ 对了 | ✓ Tama | ✓ Sakto
+✗ Not yet | ✗ Belum | ✗ Chưa đúng | ✗ 还没对 | ✗ Hindi pa | ✗ Dili pa
+You chose | Kamu pilih | Bạn đã chọn | 你选了 | Pinili mo ang | Imong gipili
+Listen again | Dengarkan lagi | Nghe lại | 再听一遍 | Pakinggan ulit | Paminawa pag-usab
+Which number is this? | Angka berapa ini? | Đây là số mấy? | 这是哪个数字？ | Anong numero ito? | Unsa ni nga numero?
+Swap one word to say: | Ganti satu bagian untuk bilang: | Thay một chỗ để nói: | 换一个词，说： | Palitan ang isang salita para sabihin: | Ilisi ang usa ka pulong aron isulti:
+Which word fits? | Kata mana yang cocok? | Từ nào phù hợp? | 哪个词合适？ | Aling salita ang bagay? | Asa nga pulong ang haom?
+Your sentence | Kalimatmu | Câu của bạn | 你的句子 | Ang pangungusap mo | Imong sentence
+Build what you hear | Susun yang kamu dengar | Ghép câu bạn nghe được | 拼出你听到的句子 | Buuin ang narinig mo | Buoha ang imong nadungog
+A short conversation | Percakapan pendek | Một đoạn hội thoại ngắn | 一段短对话 | Maikling usapan | Mubo nga istorya
+Play the conversation | Putar percakapan | Phát đoạn hội thoại | 播放对话 | Patugtugin ang usapan | Patokara ang istorya
+Which line is in this conversation? | Kalimat mana yang ada di percakapan ini? | Câu nào có trong đoạn hội thoại này? | 哪一句出现在这段对话里？ | Aling linya ang nasa usapang ito? | Asa nga linya ang naa ani nga istorya?
+Real speed, no text. | Kecepatan asli, tanpa teks. | Tốc độ thật, không có chữ. | 正常语速，没有文字。 | Totoong bilis, walang teksto. | Tinuod nga kapaspas, walay teksto.
+Listen as many times as you need. | Dengarkan sebanyak yang kamu perlu. | Nghe bao nhiêu lần cũng được. | 想听几遍都可以。 | Pakinggan nang ilang ulit kung kailangan. | Paminawa bisan pila ka higayon.
+Play | Putar | Phát | 播放 | Patugtugin | Patokara
+Slower | Lebih pelan | Chậm hơn | 慢一点 | Mas mabagal | Mas hinay
+Tap a line in the transcript to hear it again. | Ketuk satu baris untuk mendengarnya lagi. | Chạm vào một dòng để nghe lại. | 点文字里的一行可以再听。 | Pindutin ang isang linya para marinig ulit. | Pinduta ang usa ka linya aron madungog pag-usab.
+Say one true thing about you, aloud, with this word | Ucapkan satu hal yang benar tentang dirimu dengan kata ini | Nói to một điều thật về bạn với từ này | 用这个词大声说一句关于自己的真话 | Magsabi ng isang totoong bagay tungkol sa iyo gamit ang salitang ito | Pagsulti og usa ka tinuod nga butang bahin nimo gamit ani nga pulong
+Take 20 seconds. | Pakai waktu 20 detik. | Bạn có 20 giây. | 给自己 20 秒。 | Maglaan ng 20 segundo. | Paggahin og 20 segundo.
+Small mistakes are fine. | Salah sedikit tidak apa-apa. | Sai chút không sao. | 小错误没关系。 | Ayos lang ang maliliit na mali. | Okay ra ang gagmay nga sayop.
+For example | Contohnya | Ví dụ | 例如 | Halimbawa | Pananglitan
+The phone heard: | Ponsel mendengar: | Điện thoại nghe được: | 手机听到： | Narinig ng telepono: | Nadungog sa telepono:
+The phone heard nothing. | Ponsel tidak mendengar apa-apa. | Điện thoại không nghe thấy gì. | 手机什么都没听到。 | Walang narinig ang telepono. | Walay nadungog ang telepono.
+Say it anyway, then tap I said it. | Ucapkan saja, lalu ketuk Sudah kuucapkan. | Cứ nói đi, rồi chạm Tôi đã nói. | 还是说一遍，然后点"我说了"。 | Sabihin pa rin, tapos pindutin ang Nasabi ko na. | Isulti gihapon, dayon pinduta ang Nasulti na nako.
+🎤 Say it | 🎤 Ucapkan | 🎤 Nói | 🎤 说出来 | 🎤 Sabihin | 🎤 Isulti
+🎤 Try again | 🎤 Coba lagi | 🎤 Thử lại | 🎤 再试一次 | 🎤 Subukan ulit | 🎤 Sulayi pag-usab
+⏺ Listening, tap when done | ⏺ Mendengarkan, ketuk kalau selesai | ⏺ Đang nghe, chạm khi nói xong | ⏺ 正在听，说完点一下 | ⏺ Nakikinig, pindutin kapag tapos | ⏺ Naminaw, pinduta kung human na
+Show answer | Lihat jawaban | Xem đáp án | 看答案 | Ipakita ang sagot | Ipakita ang tubag
+✓ I remembered it | ✓ Aku ingat | ✓ Tôi nhớ được | ✓ 我记得 | ✓ Naalala ko | ✓ Nahinumdoman nako
+Answer out loud | Jawab dengan suara | Trả lời to | 大声回答 | Sumagot nang malakas | Tubaga og kusog
+Use tiles | Pakai kotak kata | Dùng ô chữ | 用词块 | Gamitin ang mga tile | Gamita ang mga tile
+Microphone blocked, so mark yourself. | Mikrofon diblokir, jadi nilai sendiri. | Micro bị chặn, hãy tự chấm. | 麦克风被禁用，请自己判断对错。 | Naka-block ang mikropono, kaya ikaw ang magmarka. | Naka-block ang mikropono, mao nga ikaw ang mag-marka.
+You can allow it in the browser settings. | Bisa diizinkan di pengaturan browser. | Bạn có thể cho phép trong cài đặt trình duyệt. | 可以在浏览器设置里允许。 | Pwede itong payagan sa settings ng browser. | Pwede ni tugotan sa settings sa browser.
+This browser cannot check your speech, so mark yourself. | Browser ini tidak bisa memeriksa ucapanmu, jadi nilai sendiri. | Trình duyệt này không kiểm tra được giọng nói, hãy tự chấm. | 这个浏览器不能检查发音，请自己判断。 | Hindi masuri ng browser na ito ang pagsasalita mo, kaya ikaw ang magmarka. | Dili masusi ani nga browser imong pagsulti, mao nga ikaw ang mag-marka.
+Chrome can. | Chrome bisa. | Chrome thì được. | Chrome 可以。 | Kaya ng Chrome. | Makahimo ang Chrome.
+I heard nothing. | Tidak terdengar apa-apa. | Tôi không nghe thấy gì. | 没听到声音。 | Wala akong narinig. | Wala koy nadungog.
+Speak a little closer to the phone. | Bicara lebih dekat ke ponsel. | Hãy nói gần điện thoại hơn. | 请离手机近一点说。 | Lumapit nang kaunti sa telepono. | Duol gamay sa telepono.
+I heard: | Terdengar: | Tôi nghe được: | 我听到： | Narinig ko: | Akong nadungog:
+. Dashed line: not understood. | . Garis putus-putus: tidak terdengar jelas. | . Gạch đứt: chưa nghe rõ. | 。虚线：没听懂。 | . Putol-putol na linya: hindi naintindihan. | . Putol-putol nga linya: wala masabti.
+The phone understood you. | Ponsel mengerti ucapanmu. | Điện thoại hiểu bạn nói. | 手机听懂了。 | Naintindihan ka ng telepono. | Nakasabot ang telepono nimo.
+Right letters, check the marks. | Hurufnya benar, periksa tandanya. | Đúng chữ, kiểm tra dấu. | 字母对了，检查符号。 | Tama ang mga letra, suriin ang marka. | Sakto ang mga letra, susiha ang marka.
+Great | Hebat | Giỏi | 真棒 | Galing | Nindot
+You recalled {} of {} new words without help. | Kamu ingat {} dari {} kata baru tanpa bantuan. | Bạn tự nhớ được {} trên {} từ mới. | {2} 个新词里，你自己想起了 {1} 个。 | Naalala mo ang {} sa {} bagong salita nang walang tulong. | Nahinumdoman nimo ang {} sa {} ka bag-ong pulong nga walay tabang.
+They all come back tomorrow, then after longer and longer gaps. | Semuanya muncul lagi besok, lalu makin lama makin jarang. | Tất cả sẽ quay lại ngày mai, rồi thưa dần. | 明天都会再出现，然后间隔越来越长。 | Babalik lahat bukas, tapos padalang nang padalang. | Mobalik tanan ugma, dayon magkadugay ang gintang.
+All of them come back tomorrow, then after longer and longer gaps. | Semuanya muncul lagi besok, lalu makin lama makin jarang. | Tất cả sẽ quay lại ngày mai, rồi thưa dần. | 明天都会再出现，然后间隔越来越长。 | Babalik lahat bukas, tapos padalang nang padalang. | Mobalik tanan ugma, dayon magkadugay ang gintang.
+Remember | Ingat ini | Ghi nhớ | 记住 | Tandaan | Hinumdomi
+Next: {} | Berikutnya: {} | Tiếp theo: {} | 下一步：{} | Susunod: {} | Sunod: {}
+Stop here | Berhenti di sini | Dừng ở đây | 今天到这里 | Tumigil dito | Hunong diri
+Done | Selesai | Xong | 完成 | Tapos na | Human na
+Later | Nanti | Để sau | 以后 | Mamaya | Unya
+Not yet | Belum | Chưa đạt | 还没通过 | Hindi pa | Dili pa
+{}: you own it. | {}: sudah kamu kuasai. | {}: bạn đã nắm vững. | {}：你已经掌握了。 | {}: kabisado mo na. | {}: kabisado na nimo.
+{} stops skipped, their words come back in your reviews. | {} pelajaran dilewati, kata-katanya muncul di ulanganmu. | Bỏ qua {} bài, các từ đó sẽ có trong phần ôn tập. | 跳过了 {} 课，那些词会在复习里出现。 | Nilaktawan ang {} aralin, babalik ang mga salita sa balik-aral. | Gilaktawan ang {} ka leksyon, mobalik ang mga pulong sa balik-tuon.
+{} stop skipped, their words come back in your reviews. | {} pelajaran dilewati, kata-katanya muncul di ulanganmu. | Bỏ qua {} bài, các từ đó sẽ có trong phần ôn tập. | 跳过了 {} 课，那些词会在复习里出现。 | Nilaktawan ang {} aralin, babalik ang mga salita sa balik-aral. | Gilaktawan ang {} ka leksyon, mobalik ang mga pulong sa balik-tuon.
+You need 80%. | Kamu perlu 80%. | Bạn cần 80%. | 需要 80%。 | Kailangan mo ng 80%. | Kinahanglan nimo og 80%.
+Do a few stops of this unit again, or review, then come back. | Ulangi beberapa pelajaran unit ini, atau ulang kata, lalu kembali. | Học lại vài bài của chặng này, hoặc ôn tập, rồi quay lại. | 再学几节这个单元的课，或先复习，然后再来。 | Ulitin ang ilang aralin ng yunit na ito, o magbalik-aral, tapos bumalik. | Usba ang pipila ka leksyon ani nga yunit, o pagbalik-tuon, dayon balik.
+Try again | Coba lagi | Thử lại | 再试一次 | Subukan ulit | Sulayi pag-usab
+Review done | Ulangan selesai | Ôn tập xong | 复习完成 | Tapos na ang balik-aral | Human na ang balik-tuon
+Practice done | Latihan selesai | Luyện tập xong | 练习完成 | Tapos na ang pagsasanay | Human na ang praktis
+Patterns done | Pola selesai | Xong mẫu câu | 句型完成 | Tapos na ang mga pattern | Human na ang mga pattern
+Listening done | Mendengar selesai | Nghe xong | 听力完成 | Tapos na ang pakikinig | Human na ang pagpaminaw
+Conversation done | Percakapan selesai | Hội thoại xong | 对话完成 | Tapos na ang usapan | Human na ang istorya
+Story done | Cerita selesai | Đọc truyện xong | 故事完成 | Tapos na ang kuwento | Human na ang sugilanon
+Shadowing done | Menirukan selesai | Nói nhại xong | 跟读完成 | Tapos na ang paggaya | Human na ang pagsundog
+right on the first try. | benar pada percobaan pertama. | đúng ngay lần đầu. | 第一次就答对。 | tama sa unang subok. | sakto sa unang sulay.
+What you recalled comes back later; the rest tomorrow. | Yang kamu ingat muncul lagi nanti; sisanya besok. | Từ bạn nhớ sẽ quay lại sau; còn lại vào ngày mai. | 记住的以后再出现，其他的明天再来。 | Babalik mamaya ang naalala mo; bukas ang iba. | Mobalik unya ang imong nahinumdoman; ugma ang uban.
+Do it again until you can reply without the English. | Ulangi sampai kamu bisa menjawab tanpa bahasa Indonesia. | Làm lại cho đến khi trả lời được mà không cần tiếng Việt. | 多练几次，直到不看中文也能回答。 | Ulitin hanggang makasagot ka nang walang Tagalog. | Usba hangtod makatubag ka nga walay Bisaya.
+{} more to review | {} lagi untuk diulang | Còn {} từ để ôn | 还有 {} 个要复习 | {} pa ang babalik-aralan | {} pa ang balik-tuonan
+Another one | Satu lagi | Thêm một cái nữa | 再来一个 | Isa pa | Usa pa
+Another 8 | 8 lagi | Thêm 8 câu | 再来 8 句 | 8 pa | 8 pa
+In a café | Di kafe | Ở quán cà phê | 在咖啡馆 | Sa kapihan | Sa kapehan
+A new friend | Teman baru | Một người bạn mới | 新朋友 | Bagong kaibigan | Bag-ong higala
+In a taxi | Di taksi | Trên taxi | 在出租车上 | Sa taxi | Sa taxi
+Dinner with a friend | Makan malam bersama teman | Ăn tối với bạn | 和朋友吃晚饭 | Hapunan kasama ang kaibigan | Panihapon uban sa higala
+Dinner in town | Makan malam di kota | Ăn tối ngoài phố | 在城里吃晚饭 | Hapunan sa bayan | Panihapon sa lungsod
+Making plans | Membuat rencana | Lên kế hoạch | 做计划 | Pagpaplano | Pagplano
+Buying clothes | Membeli baju | Mua quần áo | 买衣服 | Pagbili ng damit | Pagpalit og sinina
+The last evening | Malam terakhir | Buổi tối cuối cùng | 最后一晚 | Ang huling gabi | Ang katapusang gabii
+Dinner with a family | Makan malam bersama keluarga | Ăn tối với một gia đình | 和一家人吃晚饭 | Hapunan kasama ang isang pamilya | Panihapon uban sa usa ka pamilya
+On the trail | Di jalur pendakian | Trên đường leo núi | 在山路上 | Sa daan paakyat | Sa dalan sa bukid
+Two coffees | Dua kopi | Hai ly cà phê | 两杯咖啡 | Dalawang kape | Duha ka kape
+A long day | Hari yang panjang | Một ngày dài | 漫长的一天 | Mahabang araw | Taas nga adlaw
+The hotel | Hotelnya | Khách sạn | 酒店 | Ang hotel | Ang hotel
+My head hurts | Kepalaku sakit | Tôi đau đầu | 我头疼 | Masakit ang ulo ko | Sakit akong ulo
+The red clothes | Baju merah | Quần áo màu đỏ | 红衣服 | Ang pulang damit | Ang pula nga sinina
+I forgot my phone | Ponselku ketinggalan | Tôi quên điện thoại | 我忘了手机 | Nakalimutan ko ang telepono ko | Nakalimtan nako akong telepono
+The lost key | Kunci yang hilang | Chiếc chìa khoá bị mất | 丢了的钥匙 | Ang nawawalang susi | Ang nawala nga yawe
+My life here | Hidupku di sini | Cuộc sống của tôi ở đây | 我在这里的生活 | Ang buhay ko rito | Akong kinabuhi diri
+Tap a word for its meaning, a line's 🔊 to hear it. | Ketuk kata untuk artinya, 🔊 untuk mendengar kalimatnya. | Chạm vào từ để xem nghĩa, 🔊 để nghe câu. | 点单词看意思，点 🔊 听句子。 | Pindutin ang salita para sa kahulugan, 🔊 para marinig ang linya. | Pinduta ang pulong para sa kahulogan, 🔊 aron madungog ang linya.
+Try to understand before you open the English. | Coba pahami dulu sebelum membuka terjemahannya. | Cố hiểu trước khi mở bản dịch. | 先试着理解，再打开翻译。 | Subukang intindihin bago buksan ang salin. | Sulayi og sabot una ablihi ang hubad.
+🔊 Play the whole story | 🔊 Putar seluruh cerita | 🔊 Nghe cả câu chuyện | 🔊 播放整个故事 | 🔊 Patugtugin ang buong kuwento | 🔊 Patokara ang tibuok sugilanon
+Show the English | Tampilkan terjemahan | Xem bản dịch | 显示翻译 | Ipakita ang salin | Ipakita ang hubad
+Questions | Pertanyaan | Câu hỏi | 问题 | Mga tanong | Mga pangutana
+Hear this line | Dengarkan baris ini | Nghe câu này | 听这一句 | Pakinggan ang linyang ito | Paminawa kini nga linya
+Listen, then say it at the same time as the voice. | Dengarkan, lalu ucapkan bersamaan dengan suaranya. | Nghe, rồi nói cùng lúc với giọng đọc. | 先听，然后和声音同时说。 | Makinig, tapos sabayan ang boses. | Paminaw, dayon dungani ang tingog.
+Record yourself and compare. | Rekam suaramu dan bandingkan. | Ghi âm và so sánh. | 录下自己的声音，对比一下。 | I-record ang sarili at ihambing. | I-record imong kaugalingon ug itandi.
+Record me | Rekam aku | Ghi âm | 录音 | I-record ako | I-record ko
+Record again | Rekam lagi | Ghi âm lại | 重新录音 | I-record ulit | I-record pag-usab
+Stop | Berhenti | Dừng | 停止 | Ihinto | Hunong
+Recording... say the line, then tap Stop. | Merekam... ucapkan kalimatnya, lalu ketuk Berhenti. | Đang ghi... nói câu này rồi chạm Dừng. | 正在录音……说完后点"停止"。 | Nagre-record... sabihin ang linya, tapos pindutin ang Ihinto. | Nag-record... isulti ang linya, dayon pinduta ang Hunong.
+Now tap Listen, then Play mine, and compare. | Sekarang ketuk Dengarkan, lalu Putar suaraku, dan bandingkan. | Giờ chạm Nghe, rồi Nghe giọng tôi, và so sánh. | 现在点"听"，再点"播放我的"，对比一下。 | Pindutin ang Makinig, tapos ang Boses ko, at ihambing. | Pinduta ang Paminaw, dayon ang Akong tingog, ug itandi.
+Play mine | Putar suaraku | Nghe giọng tôi | 播放我的 | Boses ko | Akong tingog
+Voice, then me | Suara, lalu aku | Giọng đọc, rồi tôi | 先原声，再我的 | Boses, tapos ako | Tingog, dayon ako
+No microphone here. | Tidak ada mikrofon di sini. | Không có micro ở đây. | 这里没有麦克风。 | Walang mikropono rito. | Walay mikropono diri.
+Allow the microphone for this page. | Izinkan mikrofon untuk halaman ini. | Hãy cho phép micro cho trang này. | 请允许这个页面使用麦克风。 | Payagan ang mikropono para sa pahinang ito. | Tugoti ang mikropono para ani nga page.
+Some browsers block it on a saved file: use the GitHub Pages copy. | Sebagian browser memblokirnya pada file tersimpan: pakai versi website. | Một số trình duyệt chặn khi mở từ tệp: hãy dùng bản trên web. | 有些浏览器在本地文件里会禁用：请用网站版。 | Hinaharang ito ng ilang browser sa naka-save na file: gamitin ang website. | Gibabagan ni sa ubang browser sa na-save nga file: gamita ang website.
+Next line | Baris berikutnya | Câu tiếp theo | 下一句 | Susunod na linya | Sunod nga linya
+{} lines said aloud. | {} kalimat diucapkan. | Đã nói to {} câu. | 大声说了 {} 句。 | {} linyang binigkas. | {} ka linya nga gisulti.
+Doing this a few minutes a day trains your mouth, not just your ears. | Beberapa menit sehari melatih mulutmu, bukan hanya telinga. | Mỗi ngày vài phút sẽ luyện cả miệng, không chỉ tai. | 每天几分钟，不只练耳朵，也练嘴巴。 | Ilang minuto bawat araw, nasasanay ang bibig mo, hindi lang tainga. | Pipila ka minuto kada adlaw, mabansay imong baba, dili lang dalunggan.
+Match each English word with its English. | Cocokkan setiap kata Inggris dengan artinya. | Ghép mỗi từ tiếng Anh với nghĩa của nó. | 把每个英语单词和它的意思配对。 | Itugma ang bawat salitang Ingles sa kahulugan nito. | Paresa ang matag Iningles nga pulong sa kahulogan niini.
+Tap either side first. | Boleh mulai dari sisi mana saja. | Chạm bên nào trước cũng được. | 先点哪边都可以。 | Pindutin ang kahit aling panig. | Pinduta bisan asa nga kilid.
+Clean round. | Tanpa salah. | Không sai câu nào. | 全对。 | Walang mali. | Walay sayop.
+Tricky: {} | Yang sulit: {} | Từ khó: {} | 难点：{} | Mahirap: {} | Lisod: {}
+Next 5 | 5 berikutnya | 5 từ tiếp | 下五个 | Susunod na 5 | Sunod nga 5
+Not enough words yet. | Kata belum cukup. | Chưa đủ từ. | 单词还不够。 | Kulang pa ang mga salita. | Kulang pa ang mga pulong.
+New best | Rekor baru | Kỷ lục mới | 新纪录 | Bagong pinakamataas | Bag-ong pinakataas
+Time | Waktu habis | Hết giờ | 时间到 | Tapos ang oras | Human ang oras
+right in 60 seconds. | benar dalam 60 detik. | câu đúng trong 60 giây. | 个，60 秒内答对。 | tama sa 60 segundo. | sakto sa 60 segundo.
+Your best is {}. | Rekormu {}. | Kỷ lục của bạn là {}. | 你的最好成绩是 {}。 | Ang pinakamataas mo ay {}. | Imong pinakataas kay {}.
+Go again | Main lagi | Chơi lại | 再来一次 | Isa pa | Usa pa
+🥾 Hike | 🥾 Jalan | 🥾 Đi bộ | 🥾 走路 | 🥾 Lakad | 🥾 Lakaw
+🏃 Jog | 🏃 Joging | 🏃 Chạy bộ | 🏃 跑步 | 🏃 Jogging | 🏃 Jogging
+🌙 Bedtime | 🌙 Tidur | 🌙 Đi ngủ | 🌙 睡前 | 🌙 Tulog | 🌙 Tulog
+Listen, then say it out loud after each bell. | Dengarkan, lalu ucapkan setelah setiap bel. | Nghe, rồi nói to sau mỗi tiếng chuông. | 先听，每次铃声后大声说。 | Makinig, tapos sabihin nang malakas pagkatapos ng bawat bell. | Paminaw, dayon isulti og kusog human sa matag bell.
+Words come back again and again until they stick. | Kata-kata muncul terus sampai melekat. | Từ sẽ lặp lại nhiều lần cho đến khi nhớ. | 单词会反复出现，直到记住。 | Paulit-ulit ang mga salita hanggang tumatak. | Balik-balik ang mga pulong hangtod motapot.
+Running beat. | Irama lari. | Nhịp chạy. | 跑步节奏。 | Ritmong pantakbo. | Ritmo sa pagdagan.
+Mostly words you have met, few new ones. | Kebanyakan kata yang sudah kamu kenal, sedikit kata baru. | Chủ yếu là từ đã gặp, ít từ mới. | 大多是学过的词，新词很少。 | Karamihan ay mga salitang nakilala mo na, kaunti ang bago. | Kasagaran mga pulong nga nahibaloan na nimo, gamay ra ang bag-o.
+Learn first, whispering the words. | Belajar dulu sambil berbisik. | Học trước, thì thầm các từ. | 先学习，小声念单词。 | Matuto muna, ibulong ang mga salita. | Pagkat-on una, ihunghong ang mga pulong.
+Then the music fades and you sleep. | Lalu musiknya mengecil dan kamu tidur. | Rồi nhạc nhỏ dần và bạn ngủ. | 然后音乐变轻，你就睡着了。 | Tapos hihina ang musika at matutulog ka. | Dayon mohinay ang musika ug makatulog ka.
+{} min | {} menit | {} phút | {} 分钟 | {} min | {} min
+No limit | Bebas | Tự do | 不限时 | Tuloy | Padayon
+Music (quiet, under the voice) | Musik (pelan, di bawah suara) | Nhạc (nhỏ, dưới giọng đọc) | 音乐（很轻，在语音下面） | Musika (mahina, sa ilalim ng boses) | Musika (hinay, ilalom sa tingog)
+Lock the phone or open another app: it keeps playing. | Kunci ponsel atau buka aplikasi lain: tetap berjalan. | Khoá máy hoặc mở ứng dụng khác: vẫn phát tiếp. | 锁屏或打开别的应用，它会继续播放。 | I-lock ang telepono o magbukas ng ibang app: tuloy ang tugtog. | I-lock ang telepono o ablihi ang laing app: padayon ang tukar.
+Too easy or too hard? | Terlalu mudah atau terlalu sulit? | Quá dễ hay quá khó? | 太简单或太难？ | Masyadong madali o mahirap? | Sayon ra o lisod ra?
+Change the level while it plays. | Ganti level saat diputar. | Đổi mức độ khi đang phát. | 播放时可以调整难度。 | Palitan ang level habang tumutugtog. | Usba ang level samtang nagtukar.
+Volume low, phone plugged in. | Volume kecil, ponsel dicas. | Âm lượng nhỏ, cắm sạc điện thoại. | 音量调低，手机充着电。 | Mahina ang volume, naka-charge ang telepono. | Hinay ang volume, naka-charge ang telepono.
+Did the soft words wake you last night? | Apakah kata-kata pelan semalam membangunkanmu? | Đêm qua những từ nhỏ có làm bạn thức giấc không? | 昨晚轻声的单词吵醒你了吗？ | Nagising ka ba ng mahihinang salita kagabi? | Nakamata ba ka sa hinay nga mga pulong gabii?
+Yes, a bit | Ya, sedikit | Có, một chút | 有一点 | Oo, kaunti | Oo, gamay
+No | Tidak | Không | 没有 | Hindi | Wala
+Soft cues while I sleep (cue volume {}%) | Kata pelan saat aku tidur (volume {}%) | Nhắc từ nhỏ khi tôi ngủ (âm lượng {}%) | 睡着后轻声提示（音量 {}%） | Mahihinang salita habang tulog ako (volume {}%) | Hinay nga mga pulong samtang natulog ko (volume {}%)
+New | Baru | Mới | 新词 | Bago | Bag-o
+New sentence | Kalimat baru | Câu mới | 新句子 | Bagong pangungusap | Bag-ong sentence
+Whole sentence | Kalimat lengkap | Cả câu | 完整句子 | Buong pangungusap | Tibuok nga sentence
+Build it up | Susun sedikit demi sedikit | Ghép dần câu | 一点一点连起来 | Buuin nang paunti-unti | Buoha og hinay-hinay
+level {} | level {} | mức {} | 等级 {} | level {} | level {}
+Level {} | Level {} | Mức {} | 等级 {} | Level {} | Level {}
+🗣 Your turn | 🗣 Giliranmu | 🗣 Đến lượt bạn | 🗣 轮到你了 | 🗣 Ikaw naman | 🗣 Ikaw na
+➖ Easier | ➖ Lebih mudah | ➖ Dễ hơn | ➖ 简单点 | ➖ Mas madali | ➖ Mas sayon
+Harder ➕ | Lebih sulit ➕ | Khó hơn ➕ | 难一点 ➕ | Mas mahirap ➕ | Mas lisod ➕
+👎 Missed it | 👎 Lupa | 👎 Chưa nhớ | 👎 没记住 | 👎 Hindi ko alam | 👎 Wala ko kahibalo
+👍 Knew it | 👍 Ingat | 👍 Đã nhớ | 👍 记得 | 👍 Alam ko | 👍 Kahibalo ko
+↻ {} comes back soon | ↻ {} segera muncul lagi | ↻ {} sẽ sớm quay lại | ↻ {} 很快会再出现 | ↻ babalik agad ang {} | ↻ mobalik dayon ang {}
+✓ {} comes back later | ✓ {} muncul lagi nanti | ✓ {} sẽ quay lại sau | ✓ {} 以后再出现 | ✓ babalik mamaya ang {} | ✓ mobalik unya ang {}
+Google voice | suara Google | giọng Google | 谷歌语音 | boses ng Google | tingog sa Google
+phone voice | suara ponsel | giọng của máy | 手机语音 | boses ng telepono | tingog sa telepono
+{} lines spoken | {} kalimat diucapkan | đã đọc {} câu | 已读 {} 句 | {} linyang nasabi | {} ka linya nasulti
+{} saved on the phone | {} tersimpan di ponsel | {} câu lưu trên máy | {} 句已存在手机 | {} naka-save sa telepono | {} na-save sa telepono
+⚠ the phone voice stops when the screen is off | ⚠ suara ponsel berhenti saat layar mati | ⚠ giọng của máy dừng khi tắt màn hình | ⚠ 关屏后手机语音会停 | ⚠ tumitigil ang boses ng telepono kapag patay ang screen | ⚠ mohunong ang tingog sa telepono kung patay ang screen
+keeps playing with the screen off | tetap berjalan saat layar mati | vẫn phát khi tắt màn hình | 关屏后继续播放 | tuloy kahit patay ang screen | padayon bisan patay ang screen
+⚠ no voice played | ⚠ tidak ada suara | ⚠ không có giọng đọc | ⚠ 没有播放语音 | ⚠ walang boses na tumunog | ⚠ walay tingog nga mitukar
+{} new, {} recalls. | {} kata baru, {} kali mengingat. | {} từ mới, {} lần nhớ lại. | {} 个新词，{} 次回忆。 | {} bago, {} beses na inalala. | {} ka bag-o, {} ka paghinumdom.
+Who | Siapa | Ai | 谁 | Sino | Kinsa
+Last time | Terakhir kali | Lần trước | 上次 | Noong nakaraan | Sa miaging higayon
+Block {} | Bagian {} | Phần {} | 第 {} 组 | Bahagi {} | Bahin {}
+new word {} | kata baru {} | từ mới {} | 新词 {} | bagong salita {} | bag-ong pulong {}
+Do you remember? | Masih ingat? | Bạn còn nhớ không? | 还记得吗？ | Naaalala mo pa ba? | Nahinumdom pa ka?
+all 8 again | 8 kata lagi | ôn lại cả 8 từ | 8 个再来一遍 | lahat ng 8 ulit | tanan nga 8 pag-usab
+sentence | kalimat | câu | 句子 | pangungusap | sentence
+Mix of everything so far | Campuran semuanya | Trộn tất cả đến giờ | 目前所有的混合 | Halo ng lahat | Sagol sa tanan
+Music only. Close your eyes. | Hanya musik. Tutup matamu. | Chỉ có nhạc. Nhắm mắt lại. | 只有音乐。闭上眼睛。 | Musika lang. Ipikit ang mata. | Musika lang. Piyonga imong mata.
+Pause | Jeda | Tạm dừng | 暂停 | I-pause | I-pause
+Your progress | Kemajuanmu | Tiến độ của bạn | 你的进度 | Ang progreso mo | Imong progreso
+Progress lives on this phone only. | Kemajuan hanya tersimpan di ponsel ini. | Tiến độ chỉ lưu trên điện thoại này. | 进度只保存在这部手机上。 | Nasa teleponong ito lang ang progreso. | Naa ra ani nga telepono ang progreso.
+Progress follows your Claude account when you are signed in. | Kemajuan mengikuti akun Claude kalau kamu masuk. | Tiến độ theo tài khoản Claude khi bạn đăng nhập. | 登录后，进度会跟随你的 Claude 账号。 | Sumusunod ang progreso sa Claude account mo kapag naka-sign in. | Mosunod ang progreso sa imong Claude account kung naka-sign in.
+Save a copy now and then, or use one to move your progress between the website and the Claude copy. | Simpan salinan sesekali, atau pakai untuk memindahkan kemajuanmu antara website dan versi Claude. | Thỉnh thoảng hãy lưu một bản, hoặc dùng nó để chuyển tiến độ giữa trang web và bản Claude. | 偶尔保存一份备份，也可以用它在网站和 Claude 版本之间转移进度。 | Mag-save ng kopya paminsan-minsan, o gamitin ito para ilipat ang progreso sa pagitan ng website at ng kopya sa Claude. | Pag-save og kopya usahay, o gamita ni aron ibalhin ang progreso tali sa website ug sa kopya sa Claude.
+Save backup | Simpan cadangan | Lưu bản sao | 保存备份 | I-save ang backup | I-save ang backup
+Restore backup | Pulihkan cadangan | Khôi phục bản sao | 恢复备份 | Ibalik ang backup | Ibalik ang backup
+Backup found from {}. | Cadangan ditemukan dari {}. | Tìm thấy bản sao ngày {}. | 找到备份：{}。 | May nakitang backup mula {}. | Naay nakit-an nga backup gikan {}.
+Backup found. | Cadangan ditemukan. | Tìm thấy bản sao. | 找到备份。 | May nakitang backup. | Naay nakit-an nga backup.
+Replace my progress with it | Ganti kemajuanku dengan ini | Thay tiến độ của tôi bằng bản này | 用它替换我的进度 | Palitan nito ang progreso ko | Ilisi akong progreso ani
+That file is not a Leolingo backup. | File itu bukan cadangan Leolingo. | Tệp đó không phải bản sao Leolingo. | 这个文件不是 Leolingo 备份。 | Hindi backup ng Leolingo ang file na iyon. | Dili backup sa Leolingo kana nga file.
+Backup saved to your downloads. | Cadangan tersimpan di unduhanmu. | Đã lưu bản sao vào mục tải xuống. | 备份已保存到下载文件夹。 | Na-save ang backup sa downloads mo. | Na-save ang backup sa imong downloads.
+Backup saved. | Cadangan tersimpan. | Đã lưu bản sao. | 备份已保存。 | Na-save ang backup. | Na-save ang backup.
+Not saved. | Tidak tersimpan. | Chưa lưu. | 没有保存。 | Hindi na-save. | Wala ma-save.
+Saving a file is not possible in this view. | Di tampilan ini tidak bisa menyimpan file. | Không thể lưu tệp ở chế độ xem này. | 这个页面不能保存文件。 | Hindi makapag-save ng file sa view na ito. | Dili maka-save og file ani nga view.
+Open Leolingo in the browser and try again. | Buka Leolingo di browser dan coba lagi. | Hãy mở Leolingo trong trình duyệt và thử lại. | 请在浏览器里打开 Leolingo 再试。 | Buksan ang Leolingo sa browser at subukan ulit. | Ablihi ang Leolingo sa browser ug sulayi pag-usab.
+Before you travel | Sebelum bepergian | Trước khi đi xa | 出门之前 | Bago bumiyahe | Sa dili pa mobiyahe
+Run this with internet. | Jalankan saat ada internet. | Chạy khi có mạng. | 请在有网络时运行。 | Patakbuhin ito nang may internet. | Padagana ni nga naay internet.
+It checks that everything works without signal. | Ini memeriksa apakah semua berjalan tanpa sinyal. | Kiểm tra xem mọi thứ có chạy khi mất sóng không. | 检查没有信号时是否都能用。 | Sinusuri nito kung gumagana ang lahat kahit walang signal. | Susihon ani kung mogana ba tanan bisan walay signal.
+Run check | Periksa sekarang | Kiểm tra ngay | 开始检查 | Suriin ngayon | Susiha karon
+Checking... | Memeriksa... | Đang kiểm tra... | 正在检查…… | Sinusuri... | Gisusi...
+✓ {} | ✓ {} | ✓ {} | ✓ {} | ✓ {} | ✓ {}
+✗ {} | ✗ {} | ✗ {} | ✗ {} | ✗ {} | ✗ {}
+The app is saved on this phone and opens without signal. | Aplikasi tersimpan di ponsel ini dan bisa dibuka tanpa sinyal. | Ứng dụng đã lưu trên máy và mở được khi mất sóng. | 应用已保存在手机上，没有信号也能打开。 | Naka-save ang app sa teleponong ito at bumubukas kahit walang signal. | Na-save ang app ani nga telepono ug moabli bisan walay signal.
+Not saved yet. | Belum tersimpan. | Chưa lưu. | 还没保存。 | Hindi pa naka-save. | Wala pa ma-save.
+Stay online with this page open for a minute, then check again. | Tetap online dengan halaman ini terbuka satu menit, lalu periksa lagi. | Giữ mạng và mở trang này một phút, rồi kiểm tra lại. | 保持联网并打开这个页面一分钟，然后再检查。 | Manatiling online na bukas ang pahinang ito nang isang minuto, tapos suriin ulit. | Pabilin online nga abli ni nga page sulod sa usa ka minuto, dayon susiha pag-usab.
+Opened as a file: it works without signal. | Dibuka sebagai file: berjalan tanpa sinyal. | Đang mở từ tệp: chạy được khi mất sóng. | 以文件打开：没有信号也能用。 | Binuksan bilang file: gumagana kahit walang signal. | Giablihan isip file: mogana bisan walay signal.
+Keep the file somewhere safe on the phone. | Simpan file di tempat aman di ponsel. | Hãy giữ tệp ở nơi an toàn trong máy. | 请把文件放在手机里安全的地方。 | Itago ang file sa ligtas na lugar sa telepono. | Tipigi ang file sa luwas nga lugar sa telepono.
+The browser will keep your progress. | Browser akan menyimpan kemajuanmu. | Trình duyệt sẽ giữ tiến độ của bạn. | 浏览器会保留你的进度。 | Itatago ng browser ang progreso mo. | Tipigan sa browser imong progreso.
+The browser may clear progress when space runs low. | Browser bisa menghapus kemajuan saat ruang hampir habis. | Trình duyệt có thể xoá tiến độ khi gần hết bộ nhớ. | 空间不足时，浏览器可能会清除进度。 | Maaaring burahin ng browser ang progreso kapag kulang ang espasyo. | Mahimong papason sa browser ang progreso kung kulang ang espasyo.
+Save a backup (Settings). | Simpan cadangan (Pengaturan). | Hãy lưu bản sao (Cài đặt). | 请保存备份（设置）。 | Mag-save ng backup (Mga setting). | Pag-save og backup (Mga setting).
+English: voice works without signal | Bahasa Inggris: suara berjalan tanpa sinyal | Tiếng Anh: giọng đọc dùng được khi mất sóng | 英语：没有信号也有语音 | Ingles: gumagana ang boses kahit walang signal | Iningles: mogana ang tingog bisan walay signal
+English: voice needs internet, download it in your phone settings | Bahasa Inggris: suara perlu internet, unduh di pengaturan ponsel | Tiếng Anh: giọng đọc cần mạng, hãy tải trong cài đặt máy | 英语：语音需要网络，请在手机设置里下载 | Ingles: kailangan ng internet ang boses, i-download sa settings ng telepono | Iningles: kinahanglan og internet ang tingog, i-download sa settings sa telepono
+English: no voice installed, download one in your phone settings | Bahasa Inggris: belum ada suara, unduh di pengaturan ponsel | Tiếng Anh: chưa có giọng đọc, hãy tải trong cài đặt máy | 英语：没有安装语音，请在手机设置里下载 | Ingles: walang naka-install na boses, mag-download sa settings ng telepono | Iningles: walay na-install nga tingog, pag-download sa settings sa telepono
+Your phone has not listed a English voice. | Ponselmu tidak menampilkan suara bahasa Inggris. | Máy của bạn chưa có giọng tiếng Anh. | 你的手机没有列出英语语音。 | Walang nakalistang boses na Ingles sa telepono mo. | Walay nalista nga tingog nga Iningles sa imong telepono.
+Tap a line to try anyway. | Coba ketuk satu baris. | Cứ chạm vào một câu để thử. | 可以点一句试试。 | Subukan pa ring pindutin ang isang linya. | Sulayi gihapon og pindot ang usa ka linya.
+If nothing plays, turn off silent mode, then add the voice in your phone's text-to-speech settings. | Kalau tidak ada suara, matikan mode senyap, lalu tambahkan suara di pengaturan text-to-speech. | Nếu không có tiếng, hãy tắt chế độ im lặng, rồi thêm giọng đọc trong cài đặt của máy. | 如果没有声音，请关闭静音模式，然后在"文字转语音"设置里添加语音。 | Kung walang tunog, patayin ang silent mode, tapos idagdag ang boses sa text-to-speech settings. | Kung walay tingog, patya ang silent mode, dayon idugang ang tingog sa text-to-speech settings.
+Cover the meaning | Tutup artinya | Che nghĩa | 遮住意思 | Takpan ang kahulugan | Taboni ang kahulogan
+Cover English | Tutup bahasa Inggris | Che tiếng Anh | 遮住英语 | Takpan ang Ingles | Taboni ang Iningles
+Show all | Tampilkan semua | Hiện tất cả | 全部显示 | Ipakita lahat | Ipakita tanan
+Tap any line to hear it, or play a whole section. | Ketuk satu baris untuk mendengar, atau putar satu bagian. | Chạm vào câu để nghe, hoặc phát cả phần. | 点一句就能听，也可以播放整段。 | Pindutin ang linya para marinig, o patugtugin ang buong seksyon. | Pinduta ang linya aron madungog, o patokara ang tibuok seksyon.
+Say the meaning, then tap the line to check and hear it. | Sebutkan artinya, lalu ketuk baris untuk memeriksa dan mendengar. | Nói nghĩa, rồi chạm vào câu để kiểm tra và nghe. | 先说出意思，再点一下检查并听。 | Sabihin ang kahulugan, tapos pindutin ang linya para suriin at marinig. | Isulti ang kahulogan, dayon pinduta ang linya aron masusi ug madungog.
+Read the English, say it in English, then tap the line to check and hear it. | Baca artinya, katakan dalam bahasa Inggris, lalu ketuk untuk memeriksa. | Đọc nghĩa, nói bằng tiếng Anh, rồi chạm để kiểm tra và nghe. | 看意思，用英语说出来，再点一下检查。 | Basahin ang kahulugan, sabihin sa Ingles, tapos pindutin para suriin. | Basaha ang kahulogan, isulti sa Iningles, dayon pinduta aron masusi.
+▶ Play all | ▶ Putar semua | ▶ Phát tất cả | ▶ 全部播放 | ▶ Patugtugin lahat | ▶ Patokara tanan
+Basics | Dasar | Cơ bản | 基础 | Batayan | Basiko
+Eating | Makan | Ăn uống | 吃饭 | Pagkain | Pagkaon
+Getting around | Bepergian | Đi lại | 出行 | Paglilibot | Paglibot
+Sleeping | Menginap | Chỗ ngủ | 住宿 | Tulugan | Katulganan
+Money | Uang | Tiền | 钱 | Pera | Kwarta
+Emergency | Darurat | Khẩn cấp | 紧急情况 | Emergency | Emergency
+Talk with someone | Bicara dengan orang | Nói chuyện với ai đó | 和别人对话 | Makipag-usap | Pakigsulti
+Look up a word | Cari kata | Tra từ | 查单词 | Maghanap ng salita | Pangita og pulong
+Clear | Hapus | Xoá | 清空 | Burahin | Papasa
+Tap again to clear | Ketuk lagi untuk menghapus | Chạm lần nữa để xoá | 再点一次清空 | Pindutin ulit para burahin | Pinduta pag-usab aron mapapas
+Smaller text | Teks lebih kecil | Chữ nhỏ hơn | 缩小文字 | Mas maliit na teksto | Mas gamay nga teksto
+Larger text | Teks lebih besar | Chữ to hơn | 放大文字 | Mas malaking teksto | Mas dako nga teksto
+Full screen | Layar penuh | Toàn màn hình | 全屏 | Buong screen | Tibuok screen
+Close | Tutup | Đóng | 关闭 | Isara | Isira
+Tap your button and speak. | Ketuk tombolmu dan bicara. | Chạm nút của bạn và nói. | 点你的按钮，然后说话。 | Pindutin ang button mo at magsalita. | Pinduta imong button ug sulti.
+Each person speaks in turn: the translation appears here and is read aloud. | Bicara bergantian: terjemahan muncul di sini dan dibacakan. | Mỗi người nói một lượt: bản dịch hiện ở đây và được đọc to. | 两个人轮流说：翻译会显示在这里并读出来。 | Salitan sa pagsasalita: lalabas dito ang salin at babasahin nang malakas. | Pulihan og sulti: mogawas diri ang hubad ug basahon og kusog.
+Tap ☆ to get a line back in tomorrow's Review. | Ketuk ☆ supaya baris itu muncul di ulangan besok. | Chạm ☆ để câu đó có trong phần ôn tập ngày mai. | 点 ☆，这句明天会出现在复习里。 | Pindutin ang ☆ para bumalik ang linya sa balik-aral bukas. | Pinduta ang ☆ aron mobalik ang linya sa balik-tuon ugma.
+left, | kiri, | bên trái, | 左边， | kaliwa, | wala,
+right | kanan | bên phải | 右边 | kanan | tuo
+No microphone here: type, or use the keyboard mic. | Tidak ada mikrofon di sini: ketik, atau pakai mikrofon keyboard. | Không có micro ở đây: hãy gõ, hoặc dùng micro trên bàn phím. | 这里没有麦克风：请打字，或用键盘上的语音输入。 | Walang mikropono rito: mag-type, o gamitin ang mic ng keyboard. | Walay mikropono diri: pag-type, o gamita ang mic sa keyboard.
+The website copy of Leolingo has the mic buttons. | Versi website Leolingo punya tombol mikrofon. | Bản Leolingo trên web có nút micro. | Leolingo 网站版有麦克风按钮。 | May mga mic button ang website ng Leolingo. | Naay mic button ang website sa Leolingo.
+Send | Kirim | Gửi | 发送 | Ipadala | Ipadala
+Or type here | Atau ketik di sini | Hoặc gõ ở đây | 或者在这里打字 | O mag-type dito | O pag-type diri
+Sentence to translate | Kalimat untuk diterjemahkan | Câu cần dịch | 要翻译的句子 | Pangungusap na isasalin | Sentence nga hubaron
+Typing: auto | Mengetik: otomatis | Đang gõ: tự động | 输入：自动 | Nagta-type: auto | Nag-type: auto
+Typing: English | Mengetik: Inggris | Đang gõ: tiếng Anh | 输入：英语 | Nagta-type: Ingles | Nag-type: Iningles
+Typing: {} | Mengetik: {} | Đang gõ: {} | 输入：{} | Nagta-type: {} | Nag-type: {}
+Save as a card | Simpan sebagai kartu | Lưu thành thẻ | 存成卡片 | I-save bilang kard | I-save isip kard
+Nothing heard. | Tidak terdengar apa-apa. | Không nghe thấy gì. | 没听到声音。 | Walang narinig. | Walay nadungog.
+Tap and speak again. | Ketuk dan bicara lagi. | Chạm và nói lại. | 点一下再说。 | Pindutin at magsalita ulit. | Pinduta ug sulti pag-usab.
+Microphone blocked: allow it in the browser settings, or type instead. | Mikrofon diblokir: izinkan di pengaturan browser, atau ketik saja. | Micro bị chặn: hãy cho phép trong cài đặt trình duyệt, hoặc gõ chữ. | 麦克风被禁用：请在浏览器设置里允许，或打字。 | Naka-block ang mikropono: payagan sa settings ng browser, o mag-type. | Naka-block ang mikropono: tugoti sa settings sa browser, o pag-type.
+Speech recognition needs internet (in Chrome it uses Google, blocked in China). | Pengenalan suara perlu internet (di Chrome memakai Google, diblokir di Tiongkok). | Nhận dạng giọng nói cần mạng (Chrome dùng Google, bị chặn ở Trung Quốc). | 语音识别需要网络（Chrome 使用谷歌服务，在中国无法使用）。 | Kailangan ng internet ang speech recognition (Google ang gamit ng Chrome, naka-block sa China). | Kinahanglan og internet ang speech recognition (Google ang gamit sa Chrome, naka-block sa China).
+Type instead. | Ketik saja. | Hãy gõ chữ. | 请打字。 | Mag-type na lang. | Pag-type na lang.
+Microphone stopped. | Mikrofon berhenti. | Micro đã dừng. | 麦克风停止了。 | Huminto ang mikropono. | Mihunong ang mikropono.
+Microphone refused: type instead. | Mikrofon ditolak: ketik saja. | Micro bị từ chối: hãy gõ chữ. | 麦克风被拒绝：请打字。 | Tinanggihan ang mikropono: mag-type na lang. | Gibalibaran ang mikropono: pag-type na lang.
+Microphone not available: type instead. | Mikrofon tidak tersedia: ketik saja. | Không có micro: hãy gõ chữ. | 没有麦克风：请打字。 | Walang mikropono: mag-type na lang. | Walay mikropono: pag-type na lang.
+No connection: the conversation translator needs internet. | Tidak ada koneksi: penerjemah percakapan perlu internet. | Không có mạng: phần dịch hội thoại cần internet. | 没有网络：对话翻译需要联网。 | Walang koneksyon: kailangan ng internet ang tagasalin. | Walay koneksyon: kinahanglan og internet ang tighubad.
+The search below still works offline. | Pencarian kata tetap berjalan tanpa internet. | Tra từ vẫn dùng được khi không có mạng. | 查单词没有网络也能用。 | Gumagana pa rin offline ang paghahanap ng salita. | Mogana gihapon offline ang pagpangita og pulong.
+Too many requests, wait a moment. | Terlalu banyak permintaan, tunggu sebentar. | Quá nhiều yêu cầu, hãy đợi một chút. | 请求太多，请稍等。 | Masyadong maraming request, maghintay sandali. | Daghan ra kaayo og request, hulat kadali.
+Claude translation was refused. | Terjemahan Claude ditolak. | Bản dịch của Claude bị từ chối. | Claude 翻译被拒绝。 | Tinanggihan ang salin ng Claude. | Gibalibaran ang hubad sa Claude.
+Allow it to use the translator. | Izinkan untuk memakai penerjemah. | Hãy cho phép để dùng phần dịch. | 请允许后再使用翻译。 | Payagan ito para magamit ang tagasalin. | Tugoti aron magamit ang tighubad.
+Could not translate (no connection, or no service answered). | Gagal menerjemahkan (tidak ada koneksi, atau layanan tidak menjawab). | Không dịch được (không có mạng, hoặc dịch vụ không trả lời). | 翻译失败（没有网络，或服务没有回应）。 | Hindi naisalin (walang koneksyon, o walang sumagot na serbisyo). | Wala mahubad (walay koneksyon, o walay serbisyo nga mitubag).
+The sentence is back in the box: tap Send to try again. | Kalimatnya kembali ke kotak: ketuk Kirim untuk mencoba lagi. | Câu đã trở lại ô: chạm Gửi để thử lại. | 句子放回输入框了：点"发送"再试。 | Nasa kahon ulit ang pangungusap: pindutin ang Ipadala para subukan ulit. | Naa na sa kahon ang sentence: pinduta ang Ipadala aron sulayan pag-usab.
+Search in English or English | Inggris atau Indonesia | Tiếng Anh hoặc tiếng Việt | 英语或中文 | Ingles o Tagalog | Iningles o Bisaya
+Search | Cari | Tìm | 搜索 | Maghanap | Pangita
+★ Saved | ★ Tersimpan | ★ Đã lưu | ★ 已保存 | ★ Naka-save | ★ Na-save
+In a sentence | Dalam kalimat | Trong câu | 例句 | Sa pangungusap | Sa sentence
+Show | Tunjukkan | Hiện to | 展示 | Ipakita | Ipakita
+Numbers and prices | Angka dan harga | Số và giá tiền | 数字和价格 | Mga numero at presyo | Mga numero ug presyo
+1 to 999,999 | 1 sampai 999.999 | 1 đến 999.999 | 1 到 999,999 | 1 hanggang 999,999 | 1 hangtod 999,999
+Number | Angka | Số | 数字 | Numero | Numero
+Looking it up online… | Mencari di internet… | Đang tra trên mạng… | 正在联网查询… | Hinahanap online… | Gipangita online…
+Online translation | Terjemahan online | Bản dịch trên mạng | 在线翻译 | Online na salin | Online nga hubad
+(machine translation, may be wrong) | (terjemahan mesin, bisa salah) | (máy dịch, có thể sai) | （机器翻译，可能有错） | (salin ng makina, maaaring mali) | (hubad sa makina, posibleng sayop)
+Back to English: | Kembali ke bahasa Indonesia: | Dịch ngược về tiếng Việt: | 翻回中文： | Balik sa Tagalog: | Balik sa Bisaya:
+. Close to what you typed? | . Mirip dengan yang kamu ketik? | . Gần với câu bạn gõ không? | 。和你输入的差不多吗？ | . Malapit ba sa tinype mo? | . Duol ba sa imong gi-type?
+Then the meaning probably held (a quick check, not proof). | Berarti artinya mungkin tepat (cek cepat, bukan bukti). | Vậy nghĩa có lẽ đúng (kiểm tra nhanh, không phải bằng chứng). | 那意思应该没错（快速检查，不是保证）。 | Kung ganoon, malamang tama ang kahulugan (mabilis na suri, hindi patunay). | Kung mao, basin sakto ang kahulogan (paspas nga susi, dili pruweba).
+No online translation (no connection, or the service did not answer). | Tidak ada terjemahan online (tidak ada koneksi, atau layanan tidak menjawab). | Không có bản dịch trên mạng (không có mạng, hoặc dịch vụ không trả lời). | 没有在线翻译（没有网络，或服务没有回应）。 | Walang online na salin (walang koneksyon, o hindi sumagot ang serbisyo). | Walay online nga hubad (walay koneksyon, o wala motubag ang serbisyo).
+{} more: type a little more. | {} lagi: ketik lebih lengkap. | Còn {} kết quả: gõ thêm một chút. | 还有 {} 个：多打几个字。 | {} pa: mag-type pa nang kaunti. | {} pa: pag-type pa og gamay.
+Not in the offline dictionary. | Tidak ada di kamus offline. | Không có trong từ điển ngoại tuyến. | 离线词典里没有。 | Wala sa offline na diksyunaryo. | Wala sa offline nga diksyonaryo.
+Try a simpler word, or connect to the internet for an online translation. | Coba kata yang lebih sederhana, atau sambungkan internet. | Thử từ đơn giản hơn, hoặc kết nối mạng để dịch. | 换个简单的词，或联网翻译。 | Subukan ang mas simpleng salita, o kumonekta sa internet. | Sulayi ang mas simple nga pulong, o konek sa internet.
+Nothing saved yet. | Belum ada yang tersimpan. | Chưa lưu gì. | 还没有保存。 | Wala pang naka-save. | Wala pay na-save.
+These lines come back in your daily Review. | Baris ini muncul di ulangan harianmu. | Những câu này sẽ có trong phần ôn tập hằng ngày. | 这些句子会出现在每天的复习里。 | Babalik ang mga linyang ito sa araw-araw mong balik-aral. | Mobalik kini nga mga linya sa imong inadlaw nga balik-tuon.
+Tap ☆ on any line to save it, or add your own, like your hotel address. | Ketuk ☆ di baris mana pun untuk menyimpan, atau tambah sendiri, misalnya alamat hotelmu. | Chạm ☆ ở câu bất kỳ để lưu, hoặc tự thêm, như địa chỉ khách sạn. | 点任意一句的 ☆ 保存，也可以自己添加，比如酒店地址。 | Pindutin ang ☆ sa kahit anong linya para i-save, o magdagdag ng sarili mo, tulad ng address ng hotel. | Pinduta ang ☆ sa bisan unsang linya aron ma-save, o pagdugang og imoha, sama sa address sa hotel.
+Add your own card | Tambah kartu sendiri | Thêm thẻ của bạn | 添加自己的卡片 | Magdagdag ng sariling kard | Pagdugang og kaugalingong kard
+Save card | Simpan kartu | Lưu thẻ | 保存卡片 | I-save ang kard | I-save ang kard
+In English: your hotel address, an allergy, a name | Dalam bahasa Inggris: alamat hotel, alergi, nama | Bằng tiếng Anh: địa chỉ khách sạn, dị ứng, tên | 英语：酒店地址、过敏、名字 | Sa Ingles: address ng hotel, allergy, pangalan | Sa Iningles: address sa hotel, allergy, ngalan
+In English | Dalam bahasa Indonesia | Bằng tiếng Việt | 中文意思 | Sa Tagalog | Sa Bisaya
+They answer | Mereka menjawab | Họ trả lời | 对方回答 | Sasagot sila | Motubag sila
+Answer | Jawaban | Trả lời | 回答 | Sagot | Tubag
+Directions | Arah | Chỉ đường | 方向 | Direksyon | Direksyon
+Back | Kembali | Quay lại | 返回 | Bumalik | Balik
+They said | Mereka bilang | Họ nói | 对方说 | Sabi nila | Matod nila

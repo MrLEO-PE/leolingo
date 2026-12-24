@@ -12,7 +12,7 @@ def sub(s, old, new):
 hwp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else R / 'tools/node_modules/hanzi-writer/dist/hanzi-writer.min.js')
 b64 = rd('data/zhpack.b64').strip()
 J = lambda n, f: 'const ' + n + ' = ' + __import__('json').dumps(rd(f), ensure_ascii=False) + ';\n'
-code = J('CORE', 'data/core.tsv') + J('NOTES', 'data/notes.txt') + J('EMO', 'data/emoji.txt') + J('PART', 'data/particles.txt') + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/talk.js') + rd('src/practice.js')
+code = J('CORE', 'data/core.tsv') + J('NOTES', 'data/notes.txt') + J('EMO', 'data/emoji.txt') + J('PART', 'data/particles.txt') + rd('src/travel.js') + rd('src/translate.js') + rd('src/extras.js') + rd('src/flash.js') + rd('src/talk.js') + rd('src/practice.js') + J('UI', 'data/ui.txt') + rd('src/i18n.js')
 zt = rd('src/zhtools.js')
 CSS = """
 /* translate */
@@ -72,6 +72,7 @@ s = sub(s, '@media (prefers-reduced-motion:reduce){*{', CSS + '@media (prefers-r
 s = sub(s, '<div class="fb" id="fb" hidden', '<div id="show" hidden></div>\n<div class="fb" id="fb" hidden')
 s = sub(s, '/*ROUTE*/null', rd('data/route.json'))
 s = sub(s, '/*CHARS*/null', rd('data/chars.json'))
+s = sub(s, '/*ENGLISH*/', J('ENSRC', 'data/english.txt') + rd('src/english.js'))
 def inject(base, zdata_inline):
     pre = ('const ZH_INLINE = true;\nconst ZHDATA = "' + b64 + '";\n') if zdata_inline else 'const ZH_INLINE = false;\n'
     return sub(base, '// ================= sessions (a lesson', code + pre + zt + '\n// ================= sessions (a lesson')

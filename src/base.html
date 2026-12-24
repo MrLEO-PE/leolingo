@@ -276,10 +276,10 @@ function viTone(syl) {
   return 1;
 }
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-const norm = s => s.normalize('NFC').toLowerCase().replace(/[?!.,;:"“”…]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[?!.,;:"“”…]/g, ' ').replace(/\s+/g, ' ').trim();
 function checkWord(input, want) {
   const a = norm(input), b = norm(want);
-  if (a === b) return 'ok';
+  if (a.replace(/'/g, '') === b.replace(/'/g, '')) return 'ok';
   return a && plain(a) === plain(b) ? 'marks' : 'no';
 }
 function hanNum(n) { // 1..99
@@ -1584,6 +1584,7 @@ for (const k of ORDER) {
   }));
   X.lessons.forEach(L => L.dialog.lines = L.dialog.lines.map(l => l.length === 3 ? [l[0], l[1], '', l[2]] : l));
 }
+/*ENGLISH*/
 
 const METHOD = [
  ['Recall instead of rereading','Every screen asks you to pull something from memory. A word moves up only when you say or type it, not when you spot it among four, and a miss returns until you get it right.','Roediger & Karpicke 2006; Dunlosky et al. 2013','https://doi.org/10.1177/1529100612453266'],
@@ -1602,12 +1603,12 @@ const METHOD = [
 // ================= state =================
 const KEY = 'leolingo1', $ = s => document.querySelector(s), app = $('#app'), fb = $('#fb');
 const blank = () => ({ items: {}, done: [], streak: 0, last: 0, best: 0, tone: { n: 0, ok: 0, miss: {} } });
-const per = f => Object.fromEntries(ORDER.map(k => [k, f()]));
+const per = f => Object.fromEntries(ALLK.map(k => [k, f()]));
 const blankAll = () => ({ t: 0, lang: 'id', mode: 'learn', tab: per(() => 0), cover: false, p: per(blank) });
 function merge(raw) {
   const P = blankAll(); Object.assign(P, raw || {});
   P.tab = Object.assign(blankAll().tab, P.tab);
-  for (const k of ORDER) P.p[k] = Object.assign(blank(), (raw && raw.p && raw.p[k]) || {});
+  for (const k of ALLK) P.p[k] = Object.assign(blank(), (raw && raw.p && raw.p[k]) || {});
   if (!LANGS[P.lang]) P.lang = 'id';
   if (P.mode === 'cards') P.mode = 'practice'; // the old Cards tab now lives in Practice
   return P;
@@ -1654,7 +1655,7 @@ let voices = [], ctts = null;
 function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => X.voice.test(v.lang) && !(lang === 'zh' && /hk|yue|canton/i.test(v.lang + v.name)))
-      .sort((a, b) => /tw/i.test(a.lang) - /tw/i.test(b.lang));
+      .sort((a, b) => /tw/i.test(a.lang) - /tw/i.test(b.lang) || /en.(gb|us)/i.test(b.lang) - /en.(gb|us)/i.test(a.lang));
   } catch (e) { voices = []; }
 }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { loadVoices(); if (view === 'home') home(); }); }
@@ -1739,7 +1740,7 @@ function chrome() {
   $('#lng').innerHTML = `<span aria-hidden="true">${X.flag}</span>${X.name}`;
   $('#modes').querySelectorAll('button').forEach(b => { const on = b.dataset.mode === P.mode && view !== 'settings' && view !== 'langs'; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   $('#lng').setAttribute('aria-expanded', view === 'langs'); document.querySelector('.gear').setAttribute('aria-expanded', view === 'settings');
-  document.documentElement.lang = lang;
+  document.documentElement.lang = X.nat || lang; uiWalk($('header')); uiWalk($('#modes'));
   document.body.classList.remove('focus');
 }
 
@@ -1786,7 +1787,7 @@ function unitHtml(u, open) {
     return `<li class="stop ${done ? 'done' : on ? '' : 'locked'}"><span class="dot">${done ? 'ok' : i + 1}</span>
       <div class="head"><div><div class="city">${L.topic}</div><div class="muted">${L.city}${L.native !== L.city ? ` <span${X.han ? ' class="han"' : ''}>${L.native}</span>` : ''}</div></div>
       ${on ? `<button class="btn ${done ? 'quiet' : 'primary'}" data-act="lesson" data-i="${i}">${midOf(i) ? 'Continue' : done ? 'Again' : 'Start'}</button>` : ''}</div>
-      ${on ? `<details class="known"><summary>About this stop</summary>${bf ? briefHtml(bf) : ''}${done ? `<p class="postcard">${L.card}</p>` : ''}<ul>${((KNOWN[lang] || [])[i] || []).map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}
+      ${on ? `<details class="known"><summary>About this stop</summary>${bf ? briefHtml(bf) : ''}${done || X.nat ? `<p class="postcard">${L.card}</p>` : ''}<ul>${((KNOWN[lang] || [])[i] || []).map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}
     <li class="stop ${best >= 80 ? 'done' : ''}"><span class="dot">${best >= 80 ? 'ok' : '★'}</span><div class="head"><div><div class="city">Unit ${u + 1} test</div>
       <div class="muted">${best ? `Best: ${best}%. ` : ''}${best >= 80 ? 'Passed' : n === b - a ? '16 questions, 80% to pass' : 'Know this already? Pass it to skip ahead'}</div></div>
       <button class="btn quiet" data-act="test" data-u="${u}">${best ? 'Again' : 'Take it'}</button></div></li></ol></details>`;
@@ -1820,15 +1821,20 @@ function practice() {
     grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, both ways, out loud', 'after stop 1')])].join('');
   app.innerHTML = `<h1>Practice</h1><p class="say" style="margin:6px 0 16px">Not sure? Take the first one.</p>
     ${d ? `<button class="btn primary big1" data-act="review">Review ${Math.min(d, 30)} card${d === 1 ? '' : 's'}</button>` : n >= 8 ? `<button class="btn primary big1" data-act="mix">Mixed practice: your weak words</button>` : `<button class="btn primary big1" data-act="lesson" data-i="${Math.max(0, nextStop())}">Do your next stop</button>`}
-    <div style="height:26px"></div>${html}${later.length ? `<p class="say">Opens later: ${later.join(', ')}.</p>` : ''}`;
+    <div style="height:26px"></div>${html}${later.length ? `<p class="say">Opens later: ${later.map(x => `<span>${x}</span>`).join(', ')}.</p>` : ''}`;
 }
 
 // ================= language page and settings =================
 function langPage() {
   view = 'langs'; Q = null; clearInterval(timer); fb.hidden = true; chrome(); window.scrollTo(0, 0);
   if (!P.t) document.body.classList.add('focus');
+  const row = (k, flag, name, sub) => { const n = P.p[k].done.length; return `<button class="it ${k === lang && P.t ? 'on' : ''}" data-lang="${k}"><i aria-hidden="true">${flag}</i><span><b>${name}</b><small>${n ? `${n} / ${LANGS[k].lessons.length}` : sub}</small></span></button>`; };
+  // a phone set to one of the five languages sees its own English course first
+  const code = (navigator.language || '').toLowerCase(), myEn = ORDER.find(k => LANGS[k].voice.test(code) && k !== 'ceb'), own = X.nat || myEn, en = [...ORDER].sort((a, b) => (b === own) - (a === own));
+  const groups = [`<h2>I speak English</h2><div class="list">${ORDER.map(k => row(k, LANGS[k].flag, LANGS[k].name, k === 'ceb' ? 'Cebu, Bohol, Mindanao' : 'New')).join('')}</div>`,
+    `<h2>Learn English</h2><div class="list">${en.map(k => row('en-' + k, LANGS[k].flag, ...LEARN_EN[k])).join('')}</div>`];
   app.innerHTML = `<h1>${P.t ? 'Languages' : 'What do you want to learn?'}</h1><p class="say" style="margin:6px 0 10px">Every language works the same way: ${UNITS.length} units, ${X.lessons.length} stops. Switch any time, your progress stays.</p>
-    <div class="list">${ORDER.map(k => { const n = P.p[k].done.length; return `<button class="it ${k === lang && P.t ? 'on' : ''}" data-lang="${k}"><i aria-hidden="true">${LANGS[k].flag}</i><span><b>${LANGS[k].name}</b><small>${n ? `${n} of ${LANGS[k].lessons.length} stops` : k === 'ceb' ? 'Cebu, Bohol, Mindanao' : 'New'}</small></span></button>`; }).join('')}</div>`;
+    ${X.nat || (!P.t && myEn) ? groups.reverse().join('') : groups.join('')}`;
 }
 function settings() {
   view = 'settings'; Q = null; clearInterval(timer); fb.hidden = true; chrome();
@@ -1838,7 +1844,7 @@ function settings() {
     <div class="stack">${backupHtml()}
     <h2>Before you travel</h2><p class="say">Run this with internet. It checks that everything works without signal.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div>
     ${X.note ? `<p class="say">${X.note}</p>` : ''}
-    <details class="card"><summary><b>Why the app works this way</b></summary><div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div></details>
+    ${X.nat ? '' : `<details class="card"><summary><b>Why the app works this way</b></summary><div class="method">${METHOD.filter(m => !m[4] || X[m[4]]).map(m => `<div><b>${m[0]}</b><span>${m[1]}</span><small>${m[3] ? `<a href="${m[3]}">${m[2]}</a>` : m[2]}</small></div>`).join('')}</div></details>`}
     <button class="btn primary" data-act="settings">Done</button></div>`;
 }
 
@@ -1849,7 +1855,7 @@ function survival() {
   app.innerHTML = `<div class="stack">
     ${hasAudio() ? '' : `<p class="notice">Your phone has not listed a ${X.name} voice. Tap a line to try anyway. If nothing plays, turn off silent mode, then add the voice in your phone's text-to-speech settings.</p>`}
     <div class="row" style="justify-content:space-between"><h1>Phrases</h1>
-      <button class="btn quiet" id="cover" aria-pressed="${!!P.cover}">${P.cover === 'n' ? 'Show all' : P.cover ? 'Cover ' + X.short : 'Cover English'}</button></div>
+      <button class="btn quiet" id="cover" aria-pressed="${!!P.cover}">${P.cover === 'n' ? 'Show all' : P.cover ? 'Cover ' + X.short : X.nat ? 'Cover the meaning' : 'Cover English'}</button></div>
     <nav class="tabs" id="tabs">${T.map((t, i) => `<button data-tab="${i}" class="${i === cur ? 'on' : ''}">${t[0]}</button>`).join('')}</nav>
     <p class="say">${P.cover === 'n' ? 'Read the English, say it in ' + X.short + ', then tap the line to check and hear it.' : P.cover ? 'Say the meaning, then tap the line to check and hear it.' : 'Tap any line to hear it, or play a whole section.'}</p>
     <div class="sv ${P.cover === 'n' ? 'covered-n' : P.cover ? 'covered' : ''}" id="sv">${T[cur][1].map((sec, si) => `<div class="sh"><h2>${sec[0]}</h2><button class="btn quiet play" data-play="${si}">▶ Play all</button></div>` + sec[1].map(r => {
@@ -1996,6 +2002,12 @@ const toneOpts = () => Array.from({ length: X.tones.n }, (_, i) => `${contour(i 
 const toneCls = () => 'tones' + (X.tones.n > 4 ? ' six' : '');
 const sylList = it => X.han ? it.py.split(' ') : it.w.split(' ');
 
+// the question under a conversation. English courses have none written, so: which of these lines (in the learner's language) was in it?
+function dlg(li) {
+  const D = X.lessons[li].dialog; if (!X.nat) return D;
+  const all = L => L.dialog.lines.map(l => l[3]), mine = all(X.lessons[li]);
+  return { lines: D.lines, q: 'Which line is in this conversation?', opts: [pick(mine), ...shuffle(X.lessons.flatMap(all).filter(x => !mine.includes(x))).slice(0, 2)] };
+}
 const STEP = {
   brief(st, el) {
     el.innerHTML = `${briefHtml(briefOf(X.lessons[Q.li]))}<div class="row"><button class="btn primary" data-act="next">Got it</button></div>`;
@@ -2006,7 +2018,7 @@ const STEP = {
       <div class="card intro">${X.han ? cellsHtml(it.w, it.w.length > 2 ? 92 : 124) : ''}
         <div class="stack"><div class="row"><span class="big">${it.pic}</span><div>${txt(it.w, it.py)}</div></div>
           ${X.tones ? `<div class="row">${sylList(it).map(s => { const t = X.han ? parseSyl(s).tone : viTone(s); return `<span class="row ${X.tones.cls}${t}">${contour(t)}<small>${s}: ${X.han && !t ? '' : 'tone ' + t + ', '}${X.tones.names[t]}</small></span>`; }).join('')}</div>` : ''}
-          <p class="hook">${it.hook}</p></div></div>
+          ${it.hook ? `<p class="hook">${it.hook}</p>` : ''}</div></div>
       <p class="say">Say it aloud twice${X.tones ? ' and trace the tone in the air with your hand' : ''}.</p>
       <div class="row">${listenBtn(it.w, 'Listen')}<button class="btn primary" data-act="next">I said it</button></div>`;
     say(it.w);
@@ -2037,7 +2049,7 @@ const STEP = {
       : X.han
       ? `<p class="prompt">Type the pinyin, with tone numbers</p><div class="big han">${it.w}</div>`
       : `<p class="prompt">Type it in ${X.short}: ${it.en}</p><div class="big">${it.pic}</div>`;
-    el.innerHTML += `<form class="row" id="f"><input class="pin" id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${X.han ? 'en' : lang}" placeholder="${X.han ? 'like gou3 or tian1qi4' : 'your answer'}" aria-label="Your answer">
+    el.innerHTML += `<form class="row" id="f"><input class="pin" id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${X.han || X.nat ? 'en' : lang}" placeholder="${X.han ? 'like gou3 or tian1qi4' : 'your answer'}" aria-label="Your answer">
       <button class="btn primary">Check</button></form>${X.han ? `<p class="say">${sn ? 'Missing: ' : ''}${esc(it.en)}</p>
       <div class="row say">${[1, 2, 3, 4].map(t => `<span class="row t${t}">${contour(t)}${markSyl('a', t)} = ${t}</span>`).join('')}<span>light tone: no number</span></div>`
       : lang === 'vi' ? `<p class="say">Use your phone's Vietnamese keyboard for the marks.</p>` : ''}`;
@@ -2075,7 +2087,7 @@ const STEP = {
     choices(el, opts.map(o => `<span class="wd">${o}</span>`), k => opts[k] === n, ok => answer(ok, st, `${w} = ${n}`));
   },
   dialog(st, el) {
-    const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
+    const D = dlg(st.li), opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
     el.innerHTML = `<p class="prompt">A short conversation</p>
       <div class="card">${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div>${txt(l[1], l[2])}</div><span class="en" hidden>${l[3]}</span></div>`).join('')}
         <div class="row">${hasAudio() ? `<button class="btn" id="play">Play the conversation</button>` : ''}</div></div>
@@ -2146,7 +2158,7 @@ const STEP = {
     };
   },
   ear(st, el) {
-    const D = X.lessons[st.li].dialog, opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
+    const D = dlg(st.li), opts = shuffle(D.opts), all = D.lines.map(l => l[1]);
     el.innerHTML = `<p class="prompt">Real speed, no text. Listen as many times as you need.</p>
       <div class="row"><button class="btn primary" id="play">Play</button><button class="btn quiet" id="slow">Slower</button></div>
       <div class="card" id="tr" hidden>${D.lines.map(l => `<div class="line"><span class="who">${l[0]}</span><div data-say="${esc(l[1])}" style="cursor:pointer">${txt(l[1], l[2])}</div><span class="en">${l[3]}</span></div>`).join('')}</div>
@@ -2209,7 +2221,7 @@ function finish() {
     const got = Q.fin || {}, sure = L.items.filter(it => got[it.w]).length; S.mid = null;
     L.items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = { b: got[it.w] ? 1 : 0, d: today() + 1 }; }); // not recalled at the end: one more early review
     save();
-    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang]}</div><h1>Stop ${Q.li + 1} done</h1>
+    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang] || 'Great'}</div><h1>Stop ${Q.li + 1} done</h1>
       <p>You recalled ${sure} of ${L.items.length} new words without help. ${sure === L.items.length ? 'All of them come' : 'They all come'} back tomorrow, then after longer and longer gaps.</p>
       <div class="card"><h3>Remember</h3><p>${L.card}</p></div>
       ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}

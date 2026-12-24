@@ -170,9 +170,9 @@ const doneN = () => S.done.length;
 function allDone(n) { for (let i = 0; i < n; i++) if (!S.done.includes(i)) return false; return true; }
 const doneLessons = () => S.done.filter(i => X.lessons[i]);
 // per-language practice data (the *_PATS, *_CONV and *_STORIES arrays live in src/talk.js)
-const PT = () => ({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS })[lang] || [];
-const CV = () => ({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV })[lang] || [];
-const ST = () => ({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES })[lang] || [];
+const PT = () => X.pats || ({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS })[lang] || [];
+const CV = () => X.conv || ({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV })[lang] || [];
+const ST = () => X.stories || ({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES })[lang] || [];
 ORDER.forEach(k => { // stops 18 and up, from data/route.json
   const R = ROUTE[k], add = (a, b) => a.push(...b);
   add({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS }[k], R.P); add({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV }[k], R.C);
@@ -191,13 +191,13 @@ function patSentence(p, f) {
 }
 // look-alikes: the pair you have got right least often in a row; only pairs from finished stops, because one form at a time comes first
 function cmpStep(n) {
-  const got = g => (S.cmp || {})[g[1]] || 0, G = (CMP[lang] || []).filter(g => g[0] <= n), low = Math.min(...G.map(got)), g = pick(G.filter(x => got(x) === low));
+  const got = g => (S.cmp || {})[g[1]] || 0, G = (X.cmp || CMP[lang] || []).filter(g => g[0] <= n), low = Math.min(...G.map(got)), g = pick(G.filter(x => got(x) === low));
   return g ? [{ k: 'cmp', o: g[1], r: g[2], s: pick(g[3]) }] : [];
 }
 // one free sentence about you, with an old word you can already recall and a line from the app as an example
 function freeStep(n) {
-  const old = S.free || [], sents = X.lessons.slice(0, n).flatMap((L, i) => lessonSents(i)).filter(x => /^(I|My|We|Today|This|It|She|He)\b(?! am not mum)/.test(x.en));
-  const c = shuffle(learned().filter(id => IT[id].li < n && S.items[id].b > 1)).sort((a, b) => old.indexOf(a) - old.indexOf(b)).map(id => ({ k: 'free', id, q: (FREE.find(f => f[0].test(IT[id].en)) || [])[1], sn: carrier(id, sents) })).find(x => x.q && x.sn);
+  const old = S.free || [], sents = X.lessons.slice(0, n).flatMap((L, i) => lessonSents(i)).filter(x => /^(I|My|We|Today|This|It|She|He)\b(?! am not mum)/.test(X.nat ? x.hz : x.en));
+  const c = shuffle(learned().filter(id => IT[id].li < n && S.items[id].b > 1)).sort((a, b) => old.indexOf(a) - old.indexOf(b)).map(id => ({ k: 'free', id, q: ((X.free || FREE).find(f => f[0].test(X.nat ? id : IT[id].en)) || [])[1], sn: carrier(id, sents) })).find(x => x.q && x.sn);
   return c ? [c] : [];
 }
 function earSteps(n) { return shuffle(doneLessons()).slice(0, n || 5).map(li => ({ k: 'ear', li })); }
@@ -338,8 +338,8 @@ function near(a, b) { // one letter off in a longer word is the recogniser's spe
   let i = 0; while (i < a.length && a[i] === b[i]) i++; const s = a.length === b.length ? [1, 1] : a.length > b.length ? [1, 0] : [0, 1]; return a.slice(i + s[0]) === b.slice(i + s[1]);
 }
 function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 understood, 1 right sound but wrong tone, 0 missed; best guess of the recogniser counts
-  const digits = s => s.replace(/\d+/g, n => +n > 0 && +n < 1000000 ? ' ' + BIG[lang](+n) + ' ' : n), words = s => norm(digits(s)).replace(/-/g, ' ').replace(/terima kasih/g, 'makasih').split(' ').filter(Boolean).map(w => (SAME[lang] || {})[w] || w);
-  const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (cutPy(hz, py || '').split(' ').length === face.length ? cutPy(hz, py) : pyOf(hz)).split(' ') : face.map(w => words(w)[0] || w);
+  const digits = s => s.replace(/\d+/g, n => +n > 0 && +n < 1000000 ? ' ' + BIG[lang](+n) + ' ' : n), words = s => (X.nat ? norm(digits(s)).replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/n't\b/g, ' not').replace(/'(m|re|s|ll|ve|d)\b/g, '') : norm(digits(s))).replace(/-/g, ' ').replace(/terima kasih/g, 'makasih').split(' ').filter(Boolean).map(w => (SAME[lang] || {})[w] || w);
+  const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (cutPy(hz, py || '').split(' ').length === face.length ? cutPy(hz, py) : pyOf(hz)).split(' ') : face.map(w => words(w)[X.nat && /n['’]t$/.test(w) ? 1 : 0] || w);
   const cmp = X.han ? (a, b) => { const p = parseSyl(a), q = parseSyl(b); return p.base !== q.base ? 0 : p.tone === q.tone || !p.tone || !q.tone || p.base === 'bu' || p.base === 'yi' ? 2 : 1; }
     : (a, b) => a === b ? 2 : lang === 'vi' ? (plain(a) === plain(b) ? 1 : 0) : near(a, b) ? 2 : 0;
   const mark = got => { const n = want.length, m = got.length, D = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
@@ -347,7 +347,8 @@ function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 unde
     const out = new Array(n).fill(0); for (let i = 0, j = 0; i < n && j < m;) { const c = cmp(want[i], got[j]); if (c && D[i][j] === c + D[i + 1][j + 1]) { out[i] = c; i++; j++; } else if (D[i][j] === D[i + 1][j]) i++; else j++; }
     return out; };
   let best = null; for (const a of alts) { const k = mark(X.han ? pyOf([...digits(a)].filter(isHan).join('')).split(' ') : words(a)), s = k.reduce((x, y) => x + y, 0) / (2 * want.length); if (!best || s > best.s) best = { k, s, heard: a }; }
-  return { ok: best.s >= 0.75, heard: best.heard, tone: best.k.includes(1), off: face.filter((c, i) => best.k[i] === 1).join(', '),
+  const flip = /^(not|no|never|he|she|nggak|bukan|không|chưa|不|没|hindi|dili|wala)$/, lost = face.some((c, i) => !best.k[i] && (flip.test(want[i]) || flip.test(c.toLowerCase().replace(/[.,!?]/g, '')))); // without this word the sentence says the opposite
+  return { ok: best.s >= 0.75 && !lost, heard: best.heard, tone: best.k.includes(1), off: face.filter((c, i) => best.k[i] === 1).join(', '),
     html: X.han ? `<span class="ruby">${face.map((c, i) => `<span class="rb hk${best.k[i] || 0}"><i>${want[i] || ''}</i><b>${c}</b></span>`).join('')}</span>` : face.map((w, i) => `<span class="hk${best.k[i]}">${esc(w)}</span>`).join(' ') };
 }
 

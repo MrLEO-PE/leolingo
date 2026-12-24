@@ -1,6 +1,6 @@
 # Leolingo
 
-Phone language app for Bahasa Indonesia, Vietnamese, Mandarin, Tagalog and Bisaya. Works offline after one visit.
+Phone language app for Bahasa Indonesia, Vietnamese, Mandarin, Tagalog and Bisaya, and English for speakers of each of these five. Works offline after one visit.
 
 Live site (GitHub Pages): https://mrleo-pe.github.io/leolingo/ . Open it once with internet, then Add to Home Screen.
 
@@ -28,6 +28,8 @@ Mandarin character data: Make Me a Hanzi (skishore/makemeahanzi), which derives 
 
 ## Known gaps
 No word dictionary yet (CC-CEDICT), so the Mandarin reader explains one character at a time. Vietnamese, Tagalog, Bisaya and the phrasebook were written by Claude and need a native check. Tagalog and Bisaya number joining rules above 99 are from memory.
+
+English courses: `data/english.txt` (stops 1 to 17, topics and grammar tips; stops 18 to 36 are the route turned around by `src/english.js`) and `data/ui.txt` (every menu and instruction in the five languages, swapped in by `src/i18n.js`: a new interface text needs a line there). Written by Claude, not checked by native speakers.
 
 Stops 18 to 36: `data/route/shared.txt` (one English plan) + `data/route/<lang>.txt`; run `python3 tools/make_route.py` (needs pypinyin), then `python3 tools/build.py`.
 
