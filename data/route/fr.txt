@@ -1,0 +1,354 @@
+01 Paris|Paris
+k The Eiffel Tower, built for the 1889 World's Fair and meant to last 20 years / A baguette bought still warm, with the end eaten on the way home
+t Say bonjour before anything else, even in a shop. Without it, a question sounds rude in France.
+w bonjour|Hello, until the evening. Then bonsoir. With friends, salut. / merci|Thank you. The r is made at the back of the throat. / je|I. Before a vowel it becomes j': j'aime. / vous|You, for strangers, older people and groups. With friends: tu.|tu, vous / bien|Well. Ça va bien, it is going well.|bon, bien / oui|Yes, said "wee". In fast speech: ouais. / non|No. The n is not said: the sound goes through the nose.
+d Bonjour ! / Bonjour ! Comment allez-vous ? / Je vais bien, merci. Et vous ? / Moi aussi, je vais bien !
+b Comment+allez-vous / Oui+je+vais+bien / Non+merci
+p Je+{}|vais bien / suis ici / suis prêt
+02 Lyon|Lyon
+k Bouchons, small restaurants with checked tablecloths / Hidden passages between houses, once used by silk workers
+t To be: je suis, tu es, il est, nous sommes, vous êtes, ils sont. The last letter is usually silent.
+w il|He. The same word is also "it" for a masculine thing. / elle|She, and "it" for a feminine thing. / nous|We. In speech almost everyone says on: on est amis. / ils|They. It sounds exactly like il. For only women: elles. / ami|Friend. For a woman amie, the same sound. In speech: un pote. / professeur|Teacher. In speech: prof.|professeur, professeure
+d Qui est-ce ? / C'est mon ami. / Elle est professeure ? / Oui, c'est ma professeure.
+b C'est+mon+amie=>C'est mon amie (elle) / Nous+sommes+amis / Ce+sont+de+bons+professeurs
+p C'est+mon+{}|ami / professeur / frère
+03 Marseille|Marseille
+k Bouillabaisse, a fish soup once made from what the fishermen could not sell / The Calanques, white cliffs above clear water
+t Not takes two pieces around the verb: je ne suis pas. In speech the ne disappears: je suis pas.
+w nom|Name. Nom is often the family name; the first name is prénom. / mon|My, before a masculine word. Feminine: ma. Several: mes. / votre|Your, polite. With friends: ton, ta, tes.|ton, ta, votre / ne ... pas|Not: the two pieces hug the verb.|ne … pas / comment|How. In "what is your name" French says "how do you call yourself?".|quoi, quel|how, what (in "what is your name")~❓ / enchanté|Nice to meet you: "delighted". A woman writes enchantée, the same sound.
+d Comment vous appelez-vous ? / Je m'appelle Anna. / Enchanté ! / Moi de même !::Likewise!=>Enchantée, moi aussi !
+b Comment+vous+appelez-vous / Je+ne+suis+pas+professeur / Ce+n'est+pas+mon+amie
+p Je+ne+suis+pas+{}|professeur / prêt / d'ici
+04 Bordeaux|Bordeaux
+k Wine, and a museum shaped like wine swirling in a glass / Canelés, small dark cakes with rum and vanilla
+t Some of something: du café, de la viande, de l'eau. After a "not" it is always de: pas de café.
+w manger|To eat. / boire|To drink. I drink is je bois. / eau|Water. Three letters, one sound: "oh". A free jug is une carafe d'eau. / café|Coffee. If you ask for un café, you get a small strong one. / thé|Tea. The h is silent. / je voudrais|I would like. Je veux, I want, sounds hard in French.|vouloir|I would like~🙏
+d Qu'est-ce que vous voulez ? / Je voudrais un café. / Vous voulez de l'eau ? / Non, merci.
+b Je voudrais+manger / Vous+voulez+du+thé / Je+bois+du+café
+p Je voudrais+{}|un café::I would like a coffee.=>Je veux du café / un thé::I would like a tea.=>Je veux du thé / de l'eau::I would like some water.=>Je veux de l'eau
+05 Strasbourg|Strasbourg
+k A Christmas market that began in 1570 / Flammekueche, thin bread with cream, onion and bacon
+t With aimer, use the general word: j'aime le café, I like coffee. Not to like: je n'aime pas le café.
+w j'aime|I like. Careful: with a person, je t'aime means I love you.|aimer bien|I like~😋 / nourriture|Food. In speech: la bouffe. / riz|Rice. The z is silent. / fruits|Fruit. The t and the s are silent. / j'adore|I love a thing or a place. Stronger than j'aime.|aimer, adorer|I love (a thing)~❤️ / beaucoup|A lot. Merci beaucoup, thank you very much. The p is silent.
+d Vous aimez le riz ? / Oui, j'aime beaucoup. / Vous aimez le café ? / Non, je n'aime pas le café.
+b J'adore+cette+nourriture / Elle+aime+les+fruits / Je+ne+bois+pas+de+thé
+p Je+n'aime+pas+{}|le café / le thé / les fruits
+06 Lille|Lille
+k The Braderie, the biggest flea market in Europe, each September / Mussels and chips, moules-frites
+t Un before a masculine word, une before a feminine one: un café, une personne. The s of the plural is silent.
+w un|One, and "a". Feminine: une. / deux|Two. The x is silent, but before a vowel it becomes z: deux amis. / trois|Three. Said "trwa". / quatre|Four. In speech: "kat". / cinq|Five. / personnes|People. One is une personne, also for a man.|personnes, gens
+d Combien de personnes ? / Trois personnes, s'il vous plaît. / Combien de cafés ? / Deux cafés et un thé.
+b Cinq+personnes+s'il vous plaît / Je voudrais+trois+cafés / J'ai+un+ami+ici
+p Je voudrais+{}+cafés|deux / quatre / cinq
+07 Nantes|Nantes
+k A mechanical elephant, 12 metres tall, that carries people / The castle of the Dukes of Brittany
+t The famous ones: 70 is soixante-dix (60 + 10), 80 is quatre-vingts (4 × 20), 90 is quatre-vingt-dix. In Belgium and Switzerland: septante, nonante.
+w six|Six. Alone, "sees". Before a consonant, "see". / sept|Seven. The p is silent: "set". / huit|Eight. / neuf|Nine. The same word also means brand new. / dix|Ten. Alone, "dees". / cent|A hundred. The t is silent.
+d C'est six euros ?::Is it six euros?=>C'est six dollars ? / Non, c'est neuf euros.::No, it's nine euros.=>Non, c'est neuf dollars. / Deux, s'il vous plaît. / D'accord, dix-huit euros.::OK, eighteen euros.=>D'accord, dix-huit dollars.
+b Ça+coûte+cent+euros::This costs a hundred euros=>C'est cent dollars / Sept+personnes+s'il vous plaît / J'ai+dix+euros::I have ten euros=>J'ai dix dollars
+p C'est+{}+euros|sept::It's seven euros.=>C'est sept dollars / huit::It's eight euros.=>C'est huit dollars / dix::It's ten euros.=>C'est dix dollars
+08 Nice|Nice
+k A seafront walk paid for by English visitors, the Promenade des Anglais / Socca, a big thin pancake of chickpea flour
+t Ça is the easiest word in French: point and say it. C'est combien, ça?
+w acheter|To buy. / ça|This, that: anything you point at.|ceci, ça|this (thing)~👇 / là-bas|Over there.|cela, là-bas|over there~👉 / combien|How much, how many. C'est combien? How much is it? / cher|Expensive. The word also means "dear" in letters. / pas cher|"Not expensive": the normal way to say cheap.
+d C'est combien, ça ? / Vingt euros.::Twenty euros.=>C'est vingt dollars. / C'est trop cher ! / D'accord, celui-ci n'est pas cher.
+b C'est+combien / Ça+ce+n'est+pas cher::This is cheap=>C'est très bon marché / Je voudrais+acheter+ça
+p Je voudrais+acheter+{}|de l'eau / des fruits / du café
+09 Toulouse|Toulouse
+k The "pink city", built in pink brick / The factory where Airbus planes are put together
+t The hour is counted: il est trois heures. Shops and trains use 24 hours: quinze heures is 3 pm.
+w maintenant|Now. / aujourd'hui|Today. Learn it as one block: "oh-joor-dwee". / demain|Tomorrow. À demain! See you tomorrow! / hier|Yesterday. The h is silent, the r is said. / heures|O'clock, hours. The s is silent. / libre|Free, for a person, a seat or a taxi. No cost is gratuit.
+d Il est quelle heure maintenant ? / Il est trois heures. / Vous êtes libre demain ? / Non, je suis libre aujourd'hui.
+b Il+est+quelle+heure / Demain+je+rentre+à la maison / Hier+j'étais+ici
+p Il+est+{}+heures|deux / cinq / neuf
+10 Montréal|Montréal
+k One of the largest French-speaking cities in the world / Poutine: fries, cheese and gravy
+t Il y a means both "there is" and "there are". In speech: "ya".
+w où|Where. The accent separates it from ou, "or". / ici|Here. / là|There, and in speech also here: je suis là. / les toilettes|The toilet, always plural. In Québec: la toilette. / l'hôtel|Hotel. The h is silent, so le becomes l'.|l'hôtel / près|Near. With a place: près d'ici, near here. Far is loin.
+d Où sont les toilettes ? / Là-bas, près du magasin. / Il y a un hôtel près d'ici ? / Oui, il y a deux hôtels.
+b Vous+êtes+où / L'hôtel+est+près+d'ici / Les toilettes+sont+là
+p Où+est+{}|le magasin::Where is the shop?=>Où sont les toilettes / l'hôtel / mon café
+11 Brussels|Bruxelles
+k Comic strips painted on the walls, Tintin first / Waffles, chocolate and cones of fries with twenty sauces
+t J'ai besoin de + thing: I need. Literally "I have need of". J'ai besoin d'eau.
+w magasin|Shop. Not a magazine! / argent|Money, and also silver. Coins and cash: du liquide. / ouvert|Open. The t is silent. / fermé|Closed. Many shops close on Sunday. / bouteille|Bottle. ill sounds like y. / j'ai besoin|I need: "I have need".|avoir besoin de|I need~🆘
+d Le magasin est ouvert ? / Non, il est fermé maintenant. / J'ai besoin d'une bouteille d'eau. / Il y a de l'eau à l'hôtel.
+b J'ai besoin+d'argent / Le+magasin+est+ouvert+aujourd'hui / Je voudrais+deux+bouteilles+d'eau
+p J'ai besoin+{}|d'eau / d'argent / d'un taxi
+12 Geneva|Genève
+k A jet of water 140 metres high on the lake / The home of the Red Cross and of many UN offices
+t Age uses "have": j'ai vingt ans, I have twenty years. The word ans is never left out.
+w mère|Mother. Mum is maman. / père|Father. Dad is papa. / frère|Brother. Older: grand frère, little: petit frère.|frère|brother~👦 / sœur|Sister. o and e are written together.|sœur|sister~👧 / famille|Family. / ans|Years. Vous avez quel âge? How old are you?|vieux, âgé ; ans
+d C'est votre famille ? / Oui, c'est ma mère et ma sœur. / Votre sœur a quel âge ? / Elle a dix ans.
+b J'ai+deux+frères / Vous+avez+quel+âge / J'aime+ma+famille
+p C'est+{}|ma mère / mon père / mon frère
+13 Dakar|Dakar
+k Thieboudienne, rice with fish and vegetables in one big shared dish / The island of Gorée, a place to remember the slave trade
+t Je vais, vous allez, on y va! With transport: en bus, en taxi, en train, but à pied, on foot.
+w aller|To go. I go is je vais. On y va! Let's go! / bus|Bus. The s is said here. / taxi|Taxi. In Dakar they are yellow and black. / train|Train. The n is not said: the sound goes through the nose. / à gauche|To the left. Tournez à gauche, turn left.|tourner à gauche / à droite|To the right. Straight on is tout droit: listen for the t!|tourner à droite
+d Comment aller à l'hôtel ? / Tournez à gauche, puis à droite. / C'est loin ? / Oui. Prenez un taxi.
+b Je voudrais+aller+au+magasin / Tournez+à gauche+ici / Je+rentre+en+train
+p J'y+vais+en+{}|bus / taxi / train
+14 Abidjan|Abidjan
+k Attiéké, grains of cassava with grilled fish / Coupé-décalé, a music style loved across Africa
+t Past: j'ai + mangé, vous avez + mangé. With aller it is être: je suis allé, vous êtes allé.
+w déjà|Already, and also "ever": Vous êtes déjà allé à Abidjan? Have you ever been to Abidjan?|(question au passé)|ever, already (in a question)~🌍 / je suis allé|I went, I have been. A woman writes allée, the same sound.|allé (aller) / j'ai mangé|I ate, I have eaten.|mangé (manger) / c'est fait|"It is done": already finished.|déjà|it is done~✔️ / pas encore|Not yet. / jamais|Never. With the verb: je ne bois jamais de café.
+d Vous avez mangé ? / Oui, j'ai déjà mangé. / Vous êtes allé au magasin ? / Non, pas encore.
+b Hier+je+suis+rentré / Nous+avons+déjà+mangé / Je+ne+bois+jamais+de+café
+p Hier+je suis allé+{}|chez moi / là-bas / au magasin
+15 Québec City|Québec
+k The only walled city left north of Mexico / A winter carnival with an ice palace
+t Je peux is "I can" and "may I": Je peux m'asseoir ici? For a language, just say je parle français.
+w pouvoir|Can, to be able to. I can is je peux. / parler|To speak. Je parle français. / essayer|To try, also clothes in a shop. / s'il vous plaît|Please: "if it pleases you". With friends: s'il te plaît. / j'aimerais|I would like to. Softer than je veux.|vouloir (poli)|I would like to~🤲 / un peu|A little.
+d Vous parlez français ?::Do you speak French?=>Vous parlez anglais ? / Oui, un peu. / Je peux m'asseoir ici ? / Oui, je vous en prie !
+b Je voudrais+un+café+s'il vous plaît / Je+peux+essayer+ça / Je+parle+un peu+français::I speak a little French=>Je parle un peu anglais
+p Je+peux+{}+ici|m'asseoir / manger / attendre
+16 Rennes|Rennes
+k Galettes, buckwheat pancakes with ham, egg and cheese, and cider in bowls / Crooked wooden houses in every colour
+t Hot, cold, hungry use "have": j'ai chaud, j'ai froid, j'ai faim. The weather uses "make": il fait chaud.
+w chaud|Hot. Il fait chaud, it is hot. J'ai chaud, I am hot. The d is silent. / froid|Cold. Il fait froid, j'ai froid. / pluie|Rain. Il pleut, it is raining. / faim|Hunger. J'ai faim, I am hungry. It sounds almost like fin, end.|avoir faim|hunger, hungry~🍴 / fatigué|Tired. A woman writes fatiguée, the same sound. / très|Very. Too much is trop.
+d Il fait très chaud aujourd'hui. / Oui. Vous êtes fatigué ? / Un peu. J'ai faim aussi. / D'accord, allons manger !
+b Je+suis+très+fatigué / Il+fait+froid+aujourd'hui / Je+n'aime+pas+la+pluie
+p J'ai+très+{}|faim / chaud::I'm very hot.=>Je suis très fatigué / froid
+17 Saint-Malo|Saint-Malo
+k A walled town of pirates with a king's permission / Tides that rise by more than 12 metres
+t Jobs come without "a": je suis professeur. Cities take à, countries en or au: à Paris, en France, au Japon.
+w habiter|To live somewhere. J'habite en France. / travailler|To work. In speech: bosser. / de|From, and also "of". Before a vowel: d'. / étudiant|Student at university. A school pupil is élève. / travail|Work, job. In speech: le boulot. / école|School. Then collège from 11 and lycée from 15.
+d Vous venez d'où ? / Je viens de France. / Qu'est-ce que vous faites comme travail ? / Je suis professeur. Je travaille dans une école.
+b J'habite+en+France / Vous+travaillez+où / Ma+sœur+est+étudiante
+p Je+suis+{}|étudiant / professeur / médecin
+18 Montpellier|Montpellier
+k One of the oldest medical schools still open / A tram painted by fashion designers
+t Je n'ai pas compris means "I did not get that". Then: Vous pouvez répéter, s'il vous plaît?
+w comprendre|To understand. I understand is je comprends. / lentement|Slowly. In speech: doucement. / encore une fois|One more time: "again one time". / sens|Meaning. In speech: Ça veut dire quoi? What does it mean?|sens, signification / écrire|To write. / anglais|English. Languages have no capital letter in French.
+d Vous comprenez ? / Je ne comprends pas. Vous pouvez parler lentement ? / D'accord, encore une fois. / Merci. Ça veut dire quoi ?
+b Je+ne+comprends+pas / Vous+pouvez+l'écrire / Vous+pouvez+le+dire+encore une fois
+p Je+ne+comprends+pas+{}|ça / l'anglais / cet homme
+19 Dijon|Dijon
+k Mustard, and gingerbread sold in shops from another century / A stone owl that brings luck if you touch it with the left hand
+t The waiter waits for your sign: L'addition, s'il vous plaît. Service is included, a tip is optional.
+w menu|A set meal at a fixed price. The list of dishes is la carte. / délicieux|Delicious. In speech: C'est super bon! / épicé|Spicy. In speech: ça pique, it stings. / viande|Meat. Bœuf beef, poulet chicken, porc pork. / légumes|Vegetables. / payer|To pay.
+d Qu'est-ce que vous voulez manger ? / Je voudrais des légumes, pas de viande. / C'est délicieux ? / Très délicieux ! Je voudrais payer.
+b Je+ne+mange+pas+de+viande / Je+peux+voir+le+menu / C'est+vraiment+délicieux
+p Trop+{}|épicé / cher / chaud
+20 Annecy|Annecy
+k Canals between old houses, and a lake you can swim in / Fondue and tartiflette, hot cheese after a cold day
+t Some verbs carry se: se réveiller. Je me réveille, vous vous réveillez.
+w chambre|Room in a hotel, bedroom. Any other room is une pièce. / dormir|To sleep. I sleep is je dors. / se réveiller|To wake up. I wake up: je me réveille. / prendre une douche|To take a shower. / mot de passe|Password: "word of pass". WiFi is said "wifi". / cassé|Broken. In speech also en panne, for machines.
+d Bonjour, vous avez une chambre ? / Oui. Combien de personnes ? / Deux personnes. Quel est le mot de passe du WiFi ? / Il est ici.
+b Je voudrais+dormir / Je+me réveille+à+sept+heures / Les toilettes+sont+cassées
+p Je voudrais+{}|dormir / prendre une douche / manger
+21 Vichy|Vichy
+k Hot springs that people drink from numbered taps / Small white octagonal sweets, sold since 1825
+t J'ai mal à + body part: j'ai mal à la tête, au ventre, au pied. Literally "I have pain at".
+w médecin|Doctor. You call them docteur. / avoir mal|To hurt: "to have pain". J'ai mal! It hurts! / tête|Head. / ventre|Stomach, belly. / fièvre|Fever. J'ai de la fièvre, I have a fever. / médicament|Medicine you take. A pharmacy is a green cross: pharmacie.
+d Qu'est-ce qui ne va pas ? / J'ai mal à la tête. / Vous avez de la fièvre ? / Un peu. Je voudrais acheter des médicaments.
+b J'ai mal+au+ventre / Je voudrais+voir+un+médecin / C'est+combien+les+médicaments
+p J'ai mal+{}|à la tête / au ventre / au pied
+22 Avignon|Avignon
+k The bridge of the song, which stops in the middle of the river / A palace where seven popes lived
+t The easy future: je vais + verb. Je vais voyager, I am going to travel.
+w ensemble|Together. / la semaine prochaine|Next week. / voyager|To travel. Un voyage is a trip. / d'abord|First, to begin with. / puis|Then. In speech: après. / billet|Ticket for a train, a plane or a show. For a bus or metro: un ticket.
+d Qu'est-ce que vous faites la semaine prochaine ? / Je vais voyager. / On y va ensemble ? / D'accord ! D'abord, on achète les billets.
+b Demain+on+y+va+ensemble / D'abord+manger+puis+dormir / Je voudrais+acheter+deux+billets
+p La semaine prochaine+{}|je vais voyager / je rentre / je travaille
+23 Grenoble|Grenoble
+k Round glass cable cars called "the bubbles" / Mountains at the end of every street
+t Happening now: je suis en train de + verb. Often the simple form is enough: je mange, I am eating.
+w occupé|Busy. In speech: pris. / attendre|To wait. Attendez! Wait! / étudier|To study. / aider|To help. In danger: Au secours! / chercher|To look for. There is no extra word: je cherche l'hôtel. / lire|To read.
+d Qu'est-ce que vous faites ? / J'étudie. / Vous êtes occupé ? Vous pouvez m'aider ? / Je ne suis pas occupé. Attendez un moment.
+b Je+vous+attends / Je+cherche+l'hôtel / Vous+pouvez+m'aider
+p Je suis en train+{}|d'étudier / de lire / de manger
+24 Rouen|Rouen
+k The square where Joan of Arc died in 1431 / The cathedral that Monet painted more than 30 times
+t Parce que gives the reason; before a vowel it is parce qu': parce qu'il est tard.
+w pourquoi|Why. Pourquoi pas? Why not? / parce que|Because. / et|And. The t is silent, always. / mais|But. / si|If. Also a special yes, after a "no" question: Si! / peut-être|Maybe: "can be".
+d Pourquoi vous ne mangez pas ? / Parce que j'ai mal au ventre. / Mais vous buvez de l'eau. / Je vais peut-être manger demain.
+b Je+suis+fatigué+mais+je+n'ai+pas+faim / Je voudrais+de+l'eau+et+du+riz / Si+vous+y+allez+j'y+vais+aussi
+p Parce que+{}|je suis fatigué / c'est cher / c'est loin
+25 Reims|Reims
+k Kilometres of champagne cellars under the streets / The cathedral where kings of France were crowned
+t Plus … que: more than. Le plus …: the most. Better is meilleur for things, mieux for actions.
+w grand|Big, and tall for people. Small is petit. / haut|High. The h and the t are silent: "oh". A person is grand.|grand, haut / plus que|More than, around the word: plus cher que ça. / le plus|"The most": le plus cher, the most expensive. / pareil|The same. / rapide|Fast.
+d Celui-ci est grand ? / Oui, mais celui-là est plus grand. / Je voudrais le plus grand. / D'accord. Le plus grand est aussi le plus cher.
+b C'est+plus+cher+que+ça / Elle+est+plus+grande+que+moi / Les+deux+sont+pareils
+p C'est+le plus+{}|grand / cher / loin
+26 Papeete|Papeete, Tahiti
+k Flower crowns, and poisson cru: raw fish in lime and coconut milk / Dancing contests with drums every July
+t Colours come after the thing and agree with it: une robe noire, des chaussures rouges.
+w vêtements|Clothes. In speech: les fringues. / porter|To wear, and also to carry. To put on: mettre. / couleur|Colour. / rouge|Red. / noir|Black. Feminine: noire. / blanc|White. The c is silent. Feminine: blanche.
+d Ces vêtements sont beaux ! / Quelle couleur voulez-vous ? / Vous avez du rouge ? / Non. Nous avons du noir et du blanc.
+b J'aime+le+rouge / Je+peux+l'essayer / Je+n'ai+pas+de+vêtements+noirs
+p Je voudrais+le+{}|rouge / noir / blanc
+27 Casablanca|Casablanca
+k A mosque by the ocean with a minaret 200 metres tall / Mint tea, poured from high above the glass
+t Little words go before the verb: je vous appelle, I call you; vous me donnez, you give me.
+w téléphone|Phone. In speech: mon portable. / appeler|To call. I call: j'appelle. / photo|Photo. Prendre une photo, to take a photo. / envoyer|To send. I send: j'envoie. / numéro|Number, for phones and rooms. For counting: un nombre. / donner|To give.
+d Quel est votre numéro de téléphone ? / Je vous le donne. / Vous pouvez m'envoyer la photo ? / D'accord, je l'envoie maintenant.
+b Je+vous+appelle+demain / Mon+téléphone+est+cassé / Je+peux+prendre+une+photo
+p Vous+pouvez+m'envoyer+{}|la photo / l'adresse / le numéro
+28 Cannes|Cannes
+k A film festival each May, with the red carpet on 24 steps / Handprints of film stars in the pavement
+t Opinion: je trouve que, I find that. To agree: vous avez raison, "you have reason".
+w penser|To think. I think that: je pense que. / intéressant|Interesting. / difficile|Difficult. / facile|Easy. / juste|Right, correct. / faux|Wrong, false. The x is silent. Feminine: fausse.
+d Vous pensez que cette langue est difficile ? / Je pense que c'est un peu difficile, mais intéressant. / C'est juste ? / C'est juste ! Très bien.
+b Je+pense+que+c'est+facile / Ce+n'est+pas+juste / C'est+difficile+mais+intéressant
+p Je+pense+que+{}|c'est cher / c'est délicieux / c'est difficile
+29 Carcassonne|Carcassonne
+k A medieval fortress with 52 towers / Cassoulet, beans, duck and sausage cooked for hours
+t Two pasts in a story: j'étais, il faisait paint the scene; j'ai mangé, je suis allé move it forward.
+w après|After. Après manger, after eating. / quand|When. The d is silent. / heureux|Happy. A woman is heureuse. For a moment: content. / rencontrer|To meet by chance or for the first time. For a planned meeting: retrouver. / oublier|To forget. / peur|Fear. J'ai peur, I am afraid.|avoir peur|fear, afraid~😨
+d Hier, j'ai rencontré un ami. / Vous étiez heureux ? / Très heureux ! Mais j'ai oublié mon téléphone. / Où est votre téléphone ?
+b Quand+j'étais+ici+j'étais+très+heureux / Après+manger+on+rentre / J'ai+oublié+le+mot de passe
+p J'ai+oublié+mon+{}|téléphone / billet / argent
+30 Biarritz|Biarritz
+k Surfing came to Europe here in the 1950s / A seaside palace built for the wife of Napoleon III
+t Goodbyes: à demain (tomorrow), à bientôt (soon), à tout à l'heure (later today), bonne journée (have a good day).
+w la prochaine fois|Next time. / revenir|To come back. I come back: je reviens. / cadeau|Gift. / j'espère|I hope.|espérer|I hope~🤞 / triste|Sad. / bon voyage|Have a good trip!
+d Je rentre demain. / Je suis un peu triste. / J'espère revenir. / Bon voyage ! Ce cadeau est pour vous.
+b À+la prochaine fois / Ce+cadeau+est+pour+vous / J'espère+que+vous+allez+bien
+p J'espère+{}|que vous venez / qu'il ne fait pas froid demain / que ce n'est pas cher
+31 Tours|Tours
+k The castles of the Loire, one after the other along the river / Said to have the clearest accent in France
+t Depuis + time with the present: j'habite ici depuis un mois, I have been living here for a month.
+w tous les jours|Every day: "all the days". / minute|Minute. / mois|Month. The s is silent. / combien de temps|How long: "how much time". Depuis combien de temps: since when. / longtemps|A long time. / la semaine dernière|Last week.
+d Vous êtes ici depuis combien de temps ? / Un mois. J'étudie tous les jours. / Combien de minutes par jour ? / Trente minutes.
+b J'étudie+tous les jours / Attendez+dix+minutes / Je+suis+venu+la semaine dernière
+p Je+suis+ici+depuis+{}|un mois / longtemps / deux semaines
+32 Luxembourg|Luxembourg
+k Fortress tunnels under the city, the Casemates / People who switch between French, German and Luxembourgish all day
+t J'ai perdu, I lost. J'ai trouvé, I found. Lost and found is les objets trouvés, "the found objects".
+w perdre|To lose. Lost is perdu. Je suis perdu, I am lost. / sac|Bag. / passeport|Passport. / clé|Key. Also written clef. / trouver|To find. / s'inquiéter|To worry. Ne vous inquiétez pas, do not worry.
+d J'ai perdu mon sac ! / Ne vous inquiétez pas. Où l'avez-vous perdu ? / Peut-être dans le taxi. Mon passeport est dans le sac. / Je l'ai trouvé ! Il est ici.
+b J'ai+perdu+ma+clé / J'ai+trouvé+votre+téléphone / Ne+vous+inquiétez+pas
+p Je+ne+trouve+pas+{}|mon sac / mon passeport / ma clé
+33 Chamonix|Chamonix
+k Mont Blanc, 4,800 metres of snow above the town / A small red train to the Mer de Glace, a glacier that is shrinking
+t On a trail everyone says bonjour. Bon courage! is what you say to those still going up.
+w montagne|Mountain. / rivière|River. A big one that reaches the sea is un fleuve. / chemin|Path, way. A road for cars is une route. / monter|To go up, to climb. / descendre|To go down, to get off a bus. / faire attention|To be careful. Attention! Careful!
+d La montagne est haute ? / Oui. C'est loin, mais c'est beau. / On peut monter aujourd'hui ? / Oui, mais faites attention en descendant.
+b La+rivière+est+très+belle / Demain+on+monte+au+sommet::Tomorrow we go up to the top=>Demain, on gravit la montagne / Faites+attention+en+descendant
+p {}+est loin|La montagne / La rivière / L'hôtel
+34 Ajaccio|Ajaccio
+k The town where Napoleon was born / Corsican songs for several men's voices, without instruments
+t Guests bring something: wine, flowers or dessert. Before eating: bon appétit! With a glass: santé!
+w entrer|To come in. Entrez! Come in! / cuisiner|To cook. In speech: faire à manger. La cuisine is the kitchen. / je n'ai plus faim|I am not hungry any more: the polite "I am full".|rassasié, plein|I am full~😌 / encore|More, again. Encore un peu? A little more? / enfant|Child, boy or girl. / faites comme chez vous|"Do like at your home": make yourself at home.|ne soyez pas timide
+d Bonjour, entrez ! / Merci ! Votre maison est belle. / J'ai cuisiné. Prenez-en encore ! / C'est délicieux, mais je n'ai plus faim.
+b Je n'ai plus faim+merci / Votre+enfant+a+quel+âge / Faites comme chez vous+mangez+encore
+p Je+peux+cuisiner+{}|du riz / de la viande / des légumes
+35 Saint-Denis|Saint-Denis, La Réunion
+k One of the most active volcanoes in the world / Cari, a Creole stew with turmeric, rice and beans
+t Je voudrais commencer à + verb: I want to start doing something. The à is always there.
+w commencer|To start. / pratiquer|To practise. For music or sport: s'entraîner. / important|Important. / vie|Life. C'est la vie: that is life. / rêve|Dream. / l'avenir|The future. À l'avenir, in future.
+d Quel est votre rêve ? / Voyager et apprendre cette langue. / Vous commencez quand ? / J'ai déjà commencé. Je pratique tous les jours !
+b C'est+important+pour+moi / Dans+l'avenir+je voudrais+vivre+ici / J'aime+la+vie+ici
+p Je voudrais+commencer+à+{}|étudier / pratiquer / travailler
+36 Nouméa|Nouméa
+k A lagoon among the largest in the world, on the other side of the globe / Bougna, chicken or fish cooked in banana leaves by the Kanak people
+t Keep it going with: Ah bon?, C'est vrai?, Et alors?, Et vous? Ah bon does not mean good, it means "really?".
+w vraiment|Really. / bien sûr|Of course: "well sure". / par exemple|For example. / en fait|Actually, in fact. The t is said. Careful: actuellement means "at the moment". / au fait|By the way. The t is said. / être d'accord|To agree. Je suis d'accord. In speech, just d'accord: OK.
+d Vous aimez vraiment être ici ? / Bien sûr ! En fait, je voudrais vivre ici. / Vraiment ? Pourquoi ? / Par exemple, la nourriture, les montagnes et les gens.
+b Au fait+comment+vous+appelez-vous / Je+ne+suis+pas+d'accord / Bien sûr+je voudrais+revenir
+p En fait+{}|je suis un peu fatigué / je ne mange pas de viande / je ne comprends pas
+= conv
+Bonjour ! Comment allez-vous ?~Je+vais+bien+merci
+Qu'est-ce que vous voulez boire ?~Je voudrais+deux+cafés
+Vous voulez de l'eau ?~Non+merci
+C'est neuf euros.::It's nine euros.=>C'est neuf dollars.~Celui-ci+c'est+combien
+= conv
+Bonjour ! Comment vous appelez-vous ?~Je+m'appelle+Anna
+Enchanté !~Enchantée+moi+aussi
+Vous êtes professeure ?~Non+je+ne+suis+pas+professeure
+Vous aimez cette nourriture ?~Oui+j'aime+beaucoup
+= conv
+Bonjour ! Vous voulez aller où ?~Je voudrais+aller+à+l'hôtel
+C'est près d'ici ?~Oui+tournez+à gauche+ici
+Vous êtes fatigué ?~Oui+je+suis+très+fatigué
+C'est dix euros.::It's ten euros.=>C'est dix dollars.~Ce+n'est+pas cher+merci
+= conv
+Vous avez mangé ?~Pas encore+j'ai+faim
+Qu'est-ce que vous voulez ?~Je voudrais+du+riz+s'il vous plaît
+Vous êtes libre demain ?~Oui+je+suis+libre+demain
+Il est quelle heure maintenant ?~Il+est+neuf+heures
+= story
+J'aime beaucoup le café.
+Mon ami aime le thé.
+Nous voulons acheter un café et un thé.
+C'est dix euros. C'est trop cher !::It's ten euros. That's too expensive!=>C'est dix dollars. C'est trop cher !
+D'accord, nous buvons de l'eau.
+= story
+Hier, je suis allé à l'hôtel en bus.
+Il faisait très chaud.
+J'étais fatigué et j'avais faim.
+Le magasin était fermé.
+Mon ami cuisine bien. Nous avons beaucoup mangé !
+= conv
+Bonjour ! Combien de personnes ?~Deux+personnes
+Voici le menu. Vous mangez de la viande ?~Je+ne+mange+pas+de+viande
+Vous le voulez épicé ?~Non+pas+trop+épicé::No, not too spicy.=>Je ne le veux pas épicé.
+C'est délicieux ?~Très+délicieux+je voudrais+payer
+= conv
+Qu'est-ce que vous faites ?~Je+vous+attends
+Vous êtes occupé demain ?~Je+ne+suis+pas+occupé+pourquoi
+Vous voulez y aller ensemble ?~D'accord+on+y+va+ensemble
+À quelle heure ?~À+neuf+heures
+= conv
+Bonjour ! Qu'est-ce que vous cherchez ?~Je+cherche+des+vêtements
+Vous aimez quelle couleur ?~J'aime+le+noir
+Le noir est le plus cher.~D'accord+je voudrais+le+rouge
+Ça va ?~C'est+un peu+grand
+= conv
+Vous rentrez demain ?~Oui+je+suis+un peu+triste
+Vous aimez être ici ?~J'aime+beaucoup+être+ici
+Vous allez revenir ?~J'espère+revenir
+Ce cadeau est pour vous !~Merci+à+la prochaine fois
+= story
+Je suis fatigué et j'ai faim.
+Je cherche l'hôtel.
+L'hôtel a une chambre, mais les toilettes sont cassées !
+D'abord je prends une douche, puis je dors.
+Je me réveille à neuf heures.
+= story
+Aujourd'hui, j'ai mal à la tête.
+J'ai peut-être de la fièvre.
+Je vais voir le médecin.
+Le médecin dit : buvez de l'eau et dormez.
+Les médicaments ne sont pas chers.
+Si je ne suis pas malade demain, je vais voyager.
+= story
+La semaine prochaine, je retrouve un ami.
+Je voudrais acheter des vêtements.
+Les rouges sont les plus beaux, mais les plus chers.
+Mon ami dit : j'aime le noir.
+D'accord, je vais acheter les noirs.
+= story
+Hier, j'ai rencontré un ami.
+Nous avons mangé ensemble.
+La nourriture était délicieuse, mais très épicée.
+Après manger, j'ai oublié mon téléphone.
+Le téléphone était à l'hôtel.
+Je suis très heureux maintenant !
+= conv
+Bonjour, entrez !~Merci+votre+maison+est+belle
+Prenez-en encore ! Faites comme chez vous.~C'est+délicieux+mais+je n'ai plus faim
+Vous êtes ici depuis combien de temps ?~Je+suis+ici+depuis+deux+semaines
+Vous aimez être ici ?~Bien sûr+je voudrais+revenir
+= conv
+Bonjour ! Vous montez au sommet ?::Hello! Are you going up to the top?=>Bonjour ! Vous gravissez la montagne ?~Oui+c'est+loin
+Pas loin. Mais faites attention en descendant.~Merci+combien+de+minutes
+Quarante minutes. Vous avez de l'eau ?~J'ai+deux+bouteilles+d'eau
+Bien. Vous parlez très bien !~Vraiment+je+pratique+tous les jours
+= story
+Hier, nous sommes montés au sommet.::Yesterday we went up to the top.=>Hier, nous avons gravi la montagne.
+Le chemin était long et j'étais très fatigué.
+À l'hôtel, je ne trouvais pas ma clé.
+Mon ami a dit : ne vous inquiétez pas.
+Nous avons cherché trente minutes.
+La clé était dans mon sac !
+= story
+Je suis ici depuis un mois.
+J'étudie tous les jours, parce que c'est important pour moi.
+C'est difficile, mais mes amis m'aident.
+Hier, un ami a cuisiné pour moi.
+J'ai dit : je n'ai plus faim ! Il a dit : encore !
+En fait, je ne veux pas rentrer.

@@ -76,3 +76,75 @@ ceb|gyud|really
 ceb|kaayo|very
 ceb|ni|this / of
 ceb|si|(before a name)
+ko|저는|I (topic)
+ko|제가|I (who does it)
+ko|안|not
+ko|못|cannot
+ko|좀|a bit / please
+ko|거|thing
+ko|수|possibility
+ko|도|also
+ja|は|(topic marker)
+ja|が|(who, what)
+ja|を|(object marker)
+ja|に|to, at, in
+ja|で|at / by
+ja|と|and, with
+ja|も|also
+ja|の|'s (of)
+ja|か|? (question)
+ja|ね|right?
+ja|よ|I tell you
+ja|から|from / because
+ja|まで|until, to
+ja|です|is, am, are
+ja|ですか|is it?
+es|el|the
+es|la|the / it, her
+es|los|the
+es|las|the
+es|un|a
+es|una|a
+es|de|of, from
+es|del|of the
+es|al|to the
+es|que|that / than
+es|se|(oneself)
+es|lo|it, him
+es|le|to him, to her
+es|me|me, to me
+es|te|you, to you
+es|a|to
+es|en|in, at, by
+es|es|is
+es|son|are
+es|está|is (now, where)
+es|estoy|I am (now, where)
+es|soy|I am
+es|hay|there is
+es|muy|very
+fr|le|the / it, him
+fr|la|the / it, her
+fr|les|the / them
+fr|un|a
+fr|une|a
+fr|des|some
+fr|du|some / of the
+fr|de|of, from
+fr|au|to the
+fr|à|to, at
+fr|en|in, by / some of it
+fr|que|that / than
+fr|qu'est-ce que|what
+fr|est-ce que|(question)
+fr|ne|not (part 1)
+fr|pas|not (part 2)
+fr|ce|this
+fr|c'est|it is
+fr|est|is
+fr|suis|am
+fr|êtes|are
+fr|ai|have
+fr|se|(oneself)
+fr|y|there
+fr|on|we, people

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eef4ec">
 <title>Leolingo</title>
-<meta name="claude:search" content="A phone-friendly language learning app for Bahasa Indonesia, Vietnamese, Mandarin Chinese, Tagalog and Bisaya. Learn routes with spaced review, quick survival phrase tabs with audio, flashcards, and a translate tab with an offline dictionary, word-by-word breakdowns and a direct sentence translator that reads translations aloud. Similar to Duolingo plus a phrasebook.">
+<meta name="claude:search" content="A phone-friendly language learning app for Bahasa Indonesia, Vietnamese, Mandarin Chinese, Tagalog, Bisaya, Korean, Japanese, Spanish and French. Learn routes with spaced review, quick survival phrase tabs with audio, flashcards, and a translate tab with an offline dictionary, word-by-word breakdowns and a direct sentence translator that reads translations aloud. Similar to Duolingo plus a phrasebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +43,7 @@ h2{font-size:1.45rem;font-weight:700}
 h3{font-size:1.1rem;font-weight:700}
 p{margin:0}
 .muted{color:var(--muted)}
+:root:lang(ja){--han:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",sans-serif}:root:lang(ko){--han:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}
 .han{font-family:var(--han)}
 
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -276,7 +277,7 @@ function viTone(syl) {
   return 1;
 }
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-const norm = s => s.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[?!.,;:"“”…]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => s.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/[?!.,;:"“”…¿¡«»。、，？！]/g, ' ').replace(/\s+/g, ' ').trim();
 function checkWord(input, want) {
   const a = norm(input), b = norm(want);
   if (a.replace(/'/g, '') === b.replace(/'/g, '')) return 'ok';
@@ -1551,6 +1552,7 @@ const CEB_TABS = [
  ['When you are lost',[['Wala ko kasabot',"I don't understand"],['Hinay-hinay lang','Slowly, please'],['Balika daw','Say it again, please'],['Unsay buot ipasabot sa ...?','What does ... mean?'],['Unsaon pag-ingon ... sa Bisaya?','How do you say ... in Bisaya?'],['Sakto ba?','Is that right?'],['Nagtuon ko og Bisaya',"I'm learning Bisaya"],['Kahibalo ka mo-Ingles?','Can you speak English?']]]]],
 ];
 
+/*MORE*/
 // ================= languages =================
 const LANGS = {
   id: { flag:'🇮🇩', name:'Bahasa Indonesia', short:'Indonesia', lang:'id-ID', voice:/^(id|in)([-_]|$)/i, hello:'Halo', lessons:ID_LESSONS, tabs:ID_TABS, num:idNum },
@@ -1563,14 +1565,22 @@ const LANGS = {
   tl: { flag:'🇵🇭', name:'Tagalog', short:'Tagalog', lang:'fil-PH', voice:/^(fil|tl)([-_]|$)/i, hello:'Kumusta', lessons:TL_LESSONS, tabs:TL_TABS, num:tlNum },
   // shortcut: phones have no Cebuano voice, so Bisaya is read by a Filipino voice; swap the regex if one appears
   ceb: { flag:'🇵🇭', name:'Bisaya', short:'Bisaya', lang:'fil-PH', voice:/^(ceb|fil|tl)([-_]|$)/i, hello:'Maayong adlaw', lessons:CEB_LESSONS, tabs:CEB_TABS, num:cebNum },
+  ko: { flag:'🇰🇷', name:'한국어 Korean', short:'한국어', lang:'ko-KR', voice:/^ko/i, hello:'안녕하세요', num:koNum, rom:koRom },
+  ja: { flag:'🇯🇵', name:'日本語 Japanese', short:'日本語', lang:'ja-JP', voice:/^ja/i, hello:'こんにちは', num:jaNum, rom:jaRom },
+  es: { flag:'🇪🇸', name:'Español', short:'Español', lang:'es-ES', voice:/^es/i, hello:'Hola', num:esNum },
+  fr: { flag:'🇫🇷', name:'Français', short:'Français', lang:'fr-FR', voice:/^fr/i, hello:'Bonjour', num:frNum },
 };
 LANGS.vi.note = 'Northern (Hà Nội) pronunciation.';
 LANGS.ceb.note = 'Phones have no Bisaya voice yet, so a Filipino voice reads it.';
-const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb'];
+LANGS.es.note = 'Words of Spain, understood everywhere. Big differences in Latin America are in the notes.';
+LANGS.zh.rd = LANGS.ko.rd = LANGS.ja.rd = true; // another script: the sound is shown in Latin letters
+const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb', 'ko', 'ja', 'es', 'fr'], FULL = ['ko', 'ja', 'es', 'fr']; // FULL: all 36 stops come from data/route/
 // stops 18 and up: one plan for every language (data/route/, built by tools/make_route.py)
 ['Time and days', 'Where is it?', 'Buying things', 'Family and age', 'Getting around', 'Done, not yet, ever', 'Can, may, would like', 'Weather and feelings', 'About me']
-  .forEach((t, i) => ORDER.forEach(k => { LANGS[k].lessons[8 + i].topic = t; })); // same name for the same stop in every language
+  .forEach((t, i) => ORDER.forEach(k => { if (LANGS[k].lessons) LANGS[k].lessons[8 + i].topic = t; })); // same name for the same stop in every language
 const ROUTE = /*ROUTE*/null, NEWCHARS = /*CHARS*/null;
+FULL.forEach(k => { const R = ROUTE[k], L = LANGS[k]; Object.assign(L, { lessons: [], pats: R.P, conv: R.C, stories: R.S, sounds: SOUNDS[k] });
+  Object.defineProperty(L, 'tabs', { get: () => TRAVEL.map(([cat, rs]) => [cat, [[cat, rs.map(r => [r[TCOL[k]], r[0], L.rom ? L.rom(r[TCOL[k]]) : ''])]]]) }); }); // Phrases: the travel phrasebook
 ORDER.forEach(k => LANGS[k].lessons.push(...ROUTE[k].L)); Object.assign(CHARS, NEWCHARS);
 // the same four units in every language: [name, what you can do after it, first stop, end]
 const UNITS = [['First words', 'Say hello, count, order, buy', 0, 8], ['Everyday talk', 'Time, places, family, feelings', 8, 17], ['On the road', 'Restaurant, hotel, doctor, plans', 17, 24], ['Real talk', 'Compare, give opinions, tell stories', 24, 30], ['Like a local', 'Trails, homes, dreams, long talks', 30, 36]];
@@ -1579,7 +1589,7 @@ const ITEMS = {};
 for (const k of ORDER) {
   const X = LANGS[k]; ITEMS[k] = {};
   X.lessons.forEach((L, li) => L.items = L.items.map(r => {
-    const [w, py, en, pic, hook] = X.han ? r : [r[0], '', r[1], r[2], r[3]];
+    const [w, py, en, pic, hook] = X.han ? r : [r[0], X.rom ? X.rom(r[0]) : '', r[1], r[2], r[3]];
     return ITEMS[k][w] = { w, py, en, pic, hook, li };
   }));
   X.lessons.forEach(L => L.dialog.lines = L.dialog.lines.map(l => l.length === 3 ? [l[0], l[1], '', l[2]] : l));
@@ -1656,7 +1666,7 @@ let voices = [], ctts = null;
 function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => X.voice.test(v.lang) && !(lang === 'zh' && /hk|yue|canton/i.test(v.lang + v.name)))
-      .sort((a, b) => /tw/i.test(a.lang) - /tw/i.test(b.lang) || /en.(gb|us)/i.test(b.lang) - /en.(gb|us)/i.test(a.lang));
+      .sort((a, b) => /tw/i.test(a.lang) - /tw/i.test(b.lang) || /en.(gb|us)/i.test(b.lang) - /en.(gb|us)/i.test(a.lang) || (/^(es|fr)/.test(X.lang) ? (b.lang.replace('_', '-') === X.lang) - (a.lang.replace('_', '-') === X.lang) : 0)); // Spanish of Spain and French of France first
     const main = X.nat ? voices.filter(v => /en.(gb|us|au|ca|nz|ie)/i.test(v.lang)) : []; if (main.length) voices = main; // the accents a learner meets first
   } catch (e) { voices = []; }
 }
@@ -1665,6 +1675,7 @@ if (window.claude && claude.use) claude.use('tts').then(t => { ctts = t; if (vie
 const hasSynth = 'speechSynthesis' in window;
 const hasAudio = () => { if (!voices.length) loadVoices(); return voices.length > 0 || !!ctts; }; // phones often list voices late, so look again
 const spoken = t => t.replace(/^(Leo|Her|A|B):\s*/, '').replace(/\.\.\.|…/g, ' ').replace(/\(.*?\)/g, '').replace(/\s\/\s/g, ', ');
+const noGap = t => lang === 'ja' ? t.replace(/([^\x00-\x7f])\s+(?=[^\x00-\x7f])/g, '$1') : t; // the app writes Japanese with spaces between words; a voice would stop at each one
 let whoT;
 function showWho(sp) {
   let el = document.getElementById('who');
@@ -1674,7 +1685,7 @@ function showWho(sp) {
 // The original single voice (Leo prefers it: it sounds more authentic than mixed speakers).
 // who === true varies the voice for tone training; a { r } object only changes the speed (ear training, Slower).
 function say(text, who) {
-  const lines = [].concat(text).map(spoken), vary = who === true, fixed = who && typeof who === 'object' && who.r ? who.r : 0;
+  const lines = [].concat(text).map(t => noGap(spoken(t))), vary = who === true, fixed = who && typeof who === 'object' && who.r ? who.r : 0;
   if (!voices.length) loadVoices();
   if (hasSynth && (voices.length || !ctts)) {
     // shortcut: with no listed voice we still speak, letting the phone pick its default voice for this language
@@ -1715,6 +1726,10 @@ function ruby(hz, py, full) {
 const knownHtml = i => { const k = (KNOWN[lang] || [])[i]; return k ? `<details class="known"><summary>Known for</summary><ul>${k.map(t => `<li>${t}</li>`).join('')}</ul></details>` : ''; };
 function txt(w, py) {
   if (X.han) return ruby(w, py || '');
+  if (X.rom) { // Korean, Japanese: the sound over each word; a word you know well loses it (tap to show)
+    const known = t => P.pyfade !== false && (S.items[t.replace(/[^\p{L}\p{N} ]/gu, '')] || {}).b >= 3, all = known(w);
+    return `<span class="ruby">${w.split(/\s+/).filter(Boolean).map(t => `<span class="rb${all || known(t) ? ' fd' : ''}"><i>${esc(X.rom(t)) || '&nbsp;'}</i><b>${t}</b></span>`).join(' ')}</span>`;
+  }
   if (lang === 'vi') return `<span class="word">${w.split(/(\s+)/).map(s => /\S/.test(s) && /\p{L}/u.test(s) ? `<span class="v${viTone(s)}">${s}</span>` : s).join('')}</span>`;
   return `<span class="word">${w}</span>`;
 }
@@ -1773,7 +1788,7 @@ function plan() {
   if (i >= 0 && !holdNew()) out.push({ k: 'n', ok: p.n, t: `Stop ${i + 1}: ${X.lessons[i].topic}`, s: midOf(i) ? 'Continue where you left' : `${X.lessons[i].city}, about 10 minutes`, a: `data-act="lesson" data-i="${i}"` });
   if (p.n && i >= 0 && !holdNew()) Object.assign(out[out.length - 1], { t: 'New stop', s: '' });
   if (S.done.length) {
-    const ear = !hasAudio() ? null : X.sounds ? ['sounds', 'English sounds', 'Ship or sheep?', S.snd?.n || 0] : X.gym ? ['tones', 'Tones', 'Hear the difference', S.tone.n + (S.pairs?.n || 0)] : null;
+    const ear = !hasAudio() ? null : X.sounds ? ['sounds', soundName(), X.nat ? 'Ship or sheep?' : 'One small difference', S.snd?.n || 0] : X.gym ? ['tones', 'Tones', 'Hear the difference', S.tone.n + (S.pairs?.n || 0)] : null;
     const T = [...(convOpen().length ? [['chat', 'Conversation', 'Reply to a local']] : []), ...(hasAudio() ? [['ear', 'Listening', 'Real speed, no text'], ['shadow', 'Speaking', 'Say it with the voice']] : []), ...(storiesOpen().length ? [['story', 'Story', 'A short read']] : []), ...(ear ? [ear] : [])];
     // tones carry the meaning and take time: every second day until about 200 answers, then in turn with the rest
     const x = ear && ear[3] < 200 && today() % 2 ? ear : T.length ? T[today() % T.length] : ['mix', 'Mixed practice', 'Your weak words'];
@@ -1781,6 +1796,7 @@ function plan() {
   }
   return out;
 }
+const soundName = () => (X.nat ? 'English' : X.short) + ' sounds';
 const planNext = () => plan().find(x => !x.ok);
 function unitHtml(u, open) {
   const [name, sub, a, b] = UNITS[u], ls = X.lessons.slice(a, b), n = ls.filter((L, i) => S.done.includes(a + i)).length, next = nextStop(), best = (S.test || {})[u];
@@ -1819,7 +1835,7 @@ function practice() {
   const grp = (h, rows) => rows.join('') ? `<h2>${h}</h2><div class="list">${rows.join('')}</div>` : '';
   const html = [
     grp('Listen', [it(hasAudio(), 'sleep', '🎧', 'Audio lessons', 'Hands free: walking, jogging or in bed', 'needs a voice'), it(au, 'ear', '👂', 'Ear training', 'Conversations at real speed', 'after stop 1'),
-      X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '', X.sounds ? it(hasAudio(), 'sounds', '🐑', 'English sounds', S.snd?.n ? Math.round(100 * S.snd.ok / S.snd.n) + '% right so far' : 'Ship or sheep? 2 minutes', 'needs a voice') : '']),
+      X.gym ? it(hasAudio(), 'tones', '🎵', 'Tones', S.tone.n ? Math.round(100 * S.tone.ok / S.tone.n) + '% right so far' : 'Hear the difference, 2 minutes', 'needs a voice') : '', X.sounds ? it(hasAudio(), 'sounds', X.nat ? '🐑' : '👂', soundName(), S.snd?.n ? Math.round(100 * S.snd.ok / S.snd.n) + '% right so far' : X.nat ? 'Ship or sheep? 2 minutes' : 'Two words, one small difference', 'needs a voice') : '']),
     grp('Speak', [it(convOpen().length, 'chat', '🗣️', 'Conversations', `${convOpen().length} of ${CV().length} open`, 'after stop 8'), it(au, 'shadow', '🎙️', 'Shadowing', 'Copy the voice, record, compare', 'after stop 1')]),
     grp('Read and play', [it(storiesOpen().length, 'story', '📚', 'Stories', `${storiesOpen().length} of ${ST().length} open`, 'after stop 8'), it(true, 'match', '🃏', 'Match words', 'Pairs of five, no pressure', ''), it(n >= 4, 'speed', '⚡', 'Speed round', S.best ? `Your best: ${S.best} in 60 seconds` : '60 seconds, both ways, out loud', 'after stop 1')])].join('');
   app.innerHTML = `<h1>Practice</h1><p class="say" style="margin:6px 0 16px">Not sure? Take the first one.</p>
@@ -1842,7 +1858,7 @@ function settings() {
   view = 'settings'; Q = null; clearInterval(timer); fb.hidden = true; chrome();
   const sw = (act, on, t, s) => `<button class="it plain" data-act="${act}" role="switch" aria-checked="${on}" style="cursor:pointer"><i aria-hidden="true">${on ? '🟢' : '⚪'}</i><span><b>${t}: ${on ? 'on' : 'off'}</b><small>${s}</small></span></button>`;
   app.innerHTML = `<h1>Settings</h1>
-    ${X.han ? `<div class="list">${sw('pyfade', P.pyfade !== false, 'Hide pinyin on words I know', 'Tap a word to see it again')}${sw('nowrite', !P.nowrite, 'Writing characters', 'Stroke practice in lessons and reviews')}</div>` : '<div style="height:14px"></div>'}
+    ${X.han ? `<div class="list">${sw('pyfade', P.pyfade !== false, 'Hide pinyin on words I know', 'Tap a word to see it again')}${sw('nowrite', !P.nowrite, 'Writing characters', 'Stroke practice in lessons and reviews')}</div>` : X.rom ? `<div class="list">${sw('pyfade', P.pyfade !== false, 'Hide the Latin letters on words I know', 'Tap a word to see them again')}</div>` : '<div style="height:14px"></div>'}
     <div class="stack">${backupHtml()}
     <h2>Before you travel</h2><p class="say">Run this with internet. It checks that everything works without signal.</p><div class="row"><button class="btn" id="chk">Run check</button></div><div id="chkout"></div>
     ${X.note ? `<p class="say">${X.note}</p>` : ''}
@@ -2031,7 +2047,7 @@ const STEP = {
     if (st.mode === 'listen') { el.innerHTML = `<p class="prompt">What does this mean?</p><div class="row">${listenBtn(it.w)}</div>`; say(it.w); }
     else if (st.mode === 'read') el.innerHTML = `<p class="prompt">What does this mean?</p>${bigText(it)}`;
     else el.innerHTML = `<p class="prompt">Which one means: ${it.en}?</p>${it.x ? '' : `<div class="big">${it.pic}</div>`}`;
-    choices(el, opts.map(o => st.mode === 'pick' ? (X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `${pic(o)}<span>${esc(o.en)}</span>`),
+    choices(el, opts.map(o => st.mode === 'pick' ? (X.rd ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${o.w}</span>`) : `${pic(o)}<span>${esc(o.en)}</span>`),
       k => opts[k] === it, (ok, k) => { show(); answer(ok, st, ok ? '' : `You chose ${txt(opts[k].w, opts[k].py)} ${esc(opts[k].en)}`); });
     // the choices wait 3 seconds: trying to remember first is what makes the word stay. A tap shows them at once.
     const box = el.querySelector('.opts'), tip = document.createElement('p'); tip.className = 'say'; tip.textContent = 'Think of it first…'; box.before(tip); box.classList.add('wait');
@@ -2047,23 +2063,23 @@ const STEP = {
   type(st, el) {
     const it = itOf(st.id), sn = st.sn;
     el.innerHTML = sn ? `<p class="prompt">Type the missing word${X.han ? ' in pinyin, with tone numbers' : ''}</p>
-        <div class="card pat">${sn.tiles.map(t => t.toLowerCase() === it.w.toLowerCase() ? '<span class="blank">?</span>' : txt(t, X.han ? pyOf(t) : '')).join(' ')}</div><p class="say">${esc(sn.en)}${X.han ? '' : `<br>Missing: ${esc(it.en)}`}</p>`
+        <div class="card pat">${sn.tiles.map(t => t.toLowerCase() === it.w.toLowerCase() ? '<span class="blank">?</span>' : txt(t, tilePy(t))).join(' ')}</div><p class="say">${esc(sn.en)}${X.han ? '' : `<br>Missing: ${esc(it.en)}`}</p>`
       : X.han
       ? `<p class="prompt">Type the pinyin, with tone numbers</p><div class="big han">${it.w}</div>`
       : `<p class="prompt">Type it in ${X.short}: ${it.en}</p><div class="big">${it.pic}</div>`;
-    el.innerHTML += `<form class="row" id="f"><input class="pin" id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${X.han || X.nat ? 'en' : lang}" placeholder="${X.han ? 'like gou3 or tian1qi4' : 'your answer'}" aria-label="Your answer">
+    el.innerHTML += `<form class="row" id="f"><input class="pin" id="pin" autocomplete="off" autocapitalize="off" spellcheck="false" lang="${X.rd || X.nat ? 'en' : lang}" placeholder="${X.han ? 'like gou3 or tian1qi4' : X.rom ? `like ${X.rom(X.hello)}, or ${X.hello}` : 'your answer'}" aria-label="Your answer">
       <button class="btn primary">Check</button></form>${X.han ? `<p class="say">${sn ? 'Missing: ' : ''}${esc(it.en)}</p>
       <div class="row say">${[1, 2, 3, 4].map(t => `<span class="row t${t}">${contour(t)}${markSyl('a', t)} = ${t}</span>`).join('')}<span>light tone: no number</span></div>`
-      : lang === 'vi' ? `<p class="say">Use your phone's Vietnamese keyboard for the marks.</p>` : ''}`;
+      : lang === 'vi' ? `<p class="say">Use your phone's Vietnamese keyboard for the marks.</p>` : X.rom ? `<p class="say">Latin letters are fine. Spaces and long marks do not count.</p>` : ''}`;
     $('#pin').focus();
     $('#f').addEventListener('submit', e => {
       e.preventDefault();
       const v = $('#pin').value;
       if (!v.trim()) return;
-      const r = X.han ? checkPinyin(v, it.py) : checkWord(v, it.w);
+      const r = X.han ? checkPinyin(v, it.py) : X.rom && near(ROMKEY(v), ROMKEY(X.rom(it.w))) ? 'ok' : checkWord(noGap(v), noGap(it.w));
       $('#pin').disabled = true;
       const close = r === 'tones' ? 'Right letters, check the tones. ' : r === 'marks' ? 'Right letters, check the marks. ' : '';
-      answer(r === 'ok', st, r === 'ok' ? '' : X.han ? `${close}Type it as <b>${pyKey(it.py)}</b>` : close); if (sn) say(sn.hz);
+      answer(r === 'ok' || (r === 'marks' && /^(es|fr)$/.test(lang)), st, r === 'ok' ? '' : /^(es|fr)$/.test(lang) && r === 'marks' ? 'Mind the accents.' : X.han ? `${close}Type it as <b>${pyKey(it.py)}</b>` : close); if (sn) say(sn.hz);
     });
   },
   write(st, el) {
@@ -2109,7 +2125,7 @@ const STEP = {
     const here = () => Q && Q.steps[Q.i] === st && el.isConnected, row = h => { $('#srow').innerHTML = h; };
     const done = (ok, note) => { el.querySelectorAll('button').forEach(b => b.disabled = true); answer(ok, st, note); };
     const mark = card => { // the answer is visible: try again or mark yourself
-      $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${card || (X.han && py ? ruby(hz, py, true) : esc(hz))}</div></div>`;
+      $('#ansr').innerHTML = `<div class="card"><div class="bigw${X.han ? ' han' : ''}">${card || (X.han && py ? ruby(hz, py, true) : X.rom ? txt(hz) : esc(hz))}</div></div>`;
       row(`${canListen() && card ? '<button class="btn primary" id="mic">🎤 Try again</button>' : ''}<button class="btn ${card ? '' : 'primary'}" id="yes">✓ I remembered it</button><button class="btn" id="no">✗ Not yet</button>`);
       $('#yes').onclick = () => done(true); $('#no').onclick = () => done(false); if ($('#mic')) $('#mic').onclick = hear;
     };
@@ -2135,11 +2151,11 @@ const STEP = {
   },
   cmp(st, el) {
     const o = st.o.split(' / '), opts = shuffle(o.slice()), [en, line] = st.s, [a, w, z] = line.split(/\[(.+?)\]/), cut = s => X.han ? s.trim().split(' ').filter(Boolean) : [s.trim()].filter(Boolean);
-    const show = s => cut(s).map(t => txt(t, X.han ? pyOf(t) : '')).join(' '), full = [...cut(a), w, ...cut(z)], hz = full.join(X.han ? '' : ' ');
+    const show = s => cut(s).map(t => txt(t, tilePy(t))).join(' '), full = [...cut(a), w, ...cut(z)], hz = full.join(X.han ? '' : ' ');
     el.innerHTML = `<p class="prompt">Which word fits? <b>${esc(en)}</b></p><div class="card pat">${show(a)} <span class="blank">?</span> ${show(z)}</div>`;
-    choices(el, opts.map(t => X.han ? `<span class="hz">${t}<small class="hzpy">${pyOf(t)}</small></span>` : `<span class="wd">${t}</span>`), k => opts[k] === w, ok => {
+    choices(el, opts.map(t => X.rd ? `<span class="hz">${t}<small class="hzpy">${pyOf(t)}</small></span>` : `<span class="wd">${t}</span>`), k => opts[k].toLowerCase() === w.toLowerCase(), ok => { // the first word of a sentence has a capital
       S.cmp = { ...S.cmp, [st.o]: ok ? ((S.cmp || {})[st.o] || 0) + 1 : 0 }; save();
-      answer(ok, st, `${X.han ? txt(hz, full.map(pyOf).join(' ')) : esc(hz[0].toUpperCase() + hz.slice(1))}</span><span>${esc(st.r)}`); say(hz); });
+      answer(ok, st, `${X.rd ? txt(hz, full.map(pyOf).join(' ')) : esc(hz.replace(/^\P{L}*./u, x => x.toUpperCase()))}</span><span>${esc(st.r)}`); say(hz); });
   },
   free(st, el) { // no right or wrong here: you say something true, then hear one example
     const it = IT[st.id], here = () => Q && Q.steps[Q.i] === st && el.isConnected;
@@ -2186,10 +2202,9 @@ const STEP = {
     if (tiles.join('|') === want) tiles.reverse();
     el.innerHTML = `${st.ear ? `<p class="prompt">Build what you hear</p><div class="row">${listenBtn(st.tiles.join(sep))}</div>` : `<p class="prompt">Say it in ${X.short}: ${st.en}</p>`}<div class="tiles answer" id="ans" aria-label="Your sentence"></div><div class="tiles" id="bank"></div>
       <div class="row"><button class="btn primary" id="chk" disabled>Check</button></div>`;
-    const tl = X.han ? 'tl han' : 'tl';
+    const tl = X.rd ? 'tl han' : 'tl';
     // tiny pinyin under each Chinese tile, always shown, so sound and sign are learnt together
-    const tpy = t => X.han ? pyOf(t) : '';
-    const face = t => tpy(t) ? `${t}<small>${tpy(t)}</small>` : t;
+    const tpy = tilePy, face = t => tpy(t) ? `${t}<small>${tpy(t)}</small>` : t;
     const tell = (ok, line, en) => answer(ok, st, line + (en ? `</span><span>${en}` : ''));
     const paint = () => {
       $('#ans').innerHTML = got.map((k, j) => `<button class="${tl}" data-j="${j}">${face(tiles[k])}</button>`).join('');
@@ -2202,7 +2217,7 @@ const STEP = {
     $('#chk').onclick = () => {
       const ok = got.map(k => tiles[k]).join('|') === want;
       el.querySelectorAll('.tl,#chk').forEach(b => b.disabled = true);
-      tell(ok, X.han ? txt(st.tiles.join(''), st.tiles.map(tpy).join(' ')) : `<span>${st.tiles.join(' ')}</span>`, st.ear || !ok ? st.en : ''); say(st.tiles.join(sep));
+      tell(ok, X.rd ? txt(st.tiles.join(sep), st.tiles.map(tpy).join(' ')) : `<span>${st.tiles.join(' ')}</span>`, st.ear || !ok ? st.en : ''); say(st.tiles.join(sep));
     };
     paint(); if (st.ear) say(st.tiles.join(sep));
   },
@@ -2223,7 +2238,7 @@ function finish() {
     const got = Q.fin || {}, sure = L.items.filter(it => got[it.w]).length; S.mid = null;
     L.items.forEach(it => { if (!S.items[it.w]) S.items[it.w] = { b: got[it.w] ? 1 : 0, d: today() + 1 }; }); // not recalled at the end: one more early review
     save();
-    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot' }[lang] || 'Great'}</div><h1>Stop ${Q.li + 1} done</h1>
+    app.innerHTML = `<div class="stack"><div class="stamp" aria-hidden="true">${{ id: 'Bagus', vi: 'Giỏi', zh: '<span class="han">好</span>', tl: 'Galing', ceb: 'Nindot', ko: '잘했어요', ja: 'すごい', es: '¡Bien!', fr: 'Bravo' }[lang] || 'Great'}</div><h1>Stop ${Q.li + 1} done</h1>
       <p>You recalled ${sure} of ${L.items.length} new words without help. ${sure === L.items.length ? 'All of them come' : 'They all come'} back tomorrow, then after longer and longer gaps.</p>
       <div class="card"><h3>Remember</h3><p>${L.card}</p></div>
       ${(KNOWN[lang] || [])[Q.li] ? `<div class="card"><h3>${L.city} is known for</h3><ul class="known">${KNOWN[lang][Q.li].map(t => `<li>${t}</li>`).join('')}</ul></div>` : ''}
@@ -2340,7 +2355,7 @@ function speed() {
     const pic = o => o.pic ? `<span class="pic">${o.pic}</span>` : '', big = sn ? `<div class="bigw${X.han ? ' han' : ''}">${esc(it.w)}</div>` : bigText(it);
     $('#st').innerHTML = out ? `<p class="prompt">Say it in ${X.short}, then tap it</p><div class="row">${pic(it)}<div class="bigw">${esc(it.en)}</div></div>` : `<p class="prompt">What does it mean?</p>${big}`;
     if (!out) say(it.w);
-    choices($('#st'), opts.map(o => !out ? `${pic(o)}<span>${esc(o.en)}</span>` : X.han ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${esc(o.w)}</span>`), k => opts[k] === it, ok => {
+    choices($('#st'), opts.map(o => !out ? `${pic(o)}<span>${esc(o.en)}</span>` : X.rd ? `<span class="hz">${o.w}<small class="hzpy">${o.py || ''}</small></span>` : `<span class="wd">${esc(o.w)}</span>`), k => opts[k] === it, ok => {
       if (ok) $('#sc').textContent = ++score;
       if (out || !ok) say(it.w);
       hold = true; const t0 = Date.now(), w = setInterval(() => { // the clock waits until the word has been said

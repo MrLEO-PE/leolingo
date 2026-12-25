@@ -1,0 +1,354 @@
+01 Madrid|Madrid
+k The Prado, with rooms full of Velázquez and Goya / Dinner at ten at night, even with children
+t Spanish has two verbs "to be". For how you feel and where you are, use estar: estoy bien, estoy aquí.
+w hola|The h is silent: "ola". Good with everyone, all day. / gracias|In most of Spain the c sounds like th; in Latin America like s. / yo|Usually left out: the verb already says who. Estoy bien, I am well. / tú|You, for friends and people your age. Usted is the respectful you. / bien|Well: estoy bien. For things use bueno, good.|bueno, bien / sí|Yes. With the accent. Si without it means "if". / no|No, and also "not": just put it before the verb.
+d ¡Hola! / ¡Hola! ¿Cómo estás? / Estoy bien, gracias. ¿Y tú? / ¡Yo también estoy bien!
+b Cómo+estás / Sí+estoy+bien / No+gracias
+p Estoy+{}|bien / aquí / listo
+02 Barcelona|Barcelona
+k The Sagrada Família, under construction since 1882 / Catalan, heard in the streets next to Spanish
+t For who and what someone is, use ser: soy, eres, es, somos, son. Estar is for how and where.
+w él|He. The accent matters: el without it means "the". / ella|She. The ll sounds like y: "eya". / nosotros|We. A group of women says nosotras. / ellos|They. For only women: ellas. / amigo|A male friend. A female friend is amiga. / profesor|Teacher. A woman is profesora. At primary school, maestro.|profesor, profesora
+d ¿Quién es él? / Es mi amigo. / ¿Ella es profesora? / Sí, es mi profesora.
+b Ella+es+mi+amiga / Nosotros+somos+amigos / Ellos+son+buenos+profesores
+p Él+es+mi+{}|amigo / profesor / hermano
+03 Mexico City|Ciudad de México
+k Tacos al pastor, sliced from a spit with a piece of pineapple / The ruins of the Aztec Great Temple, right in the centre
+t To say no, put no before the verb: no soy profesor. No extra word like "do".
+w nombre|Name. More often people ask ¿Cómo te llamas? "How do you call yourself?" / mi|My. With several things: mis amigos. / tu|Your, without accent. Tú with the accent is "you". / no soy|I am not. No goes before every verb.|no|I am not~🚫 / qué|What. With the accent in every question. / mucho gusto|Nice to meet you: "much pleasure". In Spain also encantado, or encantada for a woman.
+d ¿Cómo te llamas? / Me llamo Anna. / ¡Mucho gusto! / ¡Igualmente!::Likewise!=>¡Mucho gusto también!
+b Cómo+te+llamas / No+soy+profesor / Ella+no+es+mi+amiga
+p No+soy+{}|profesor / estudiante::I'm not a student.=>No estoy listo / de aquí
+04 Valencia|Valencia
+k Paella, born in the rice fields around the city / Las Fallas, giant figures burned in the streets every March
+t The ending says who: quiero, I want; quieres, you want; quiere, he or she wants.
+w comer|To eat. In Spain, comer is also "to have lunch". / beber|To drink. In Latin America you hear tomar. / agua|Water. Agua del grifo is tap water, agua con gas is sparkling. / café|Coffee. Café con leche is half milk. / té|Tea, with the accent. / quiero|I want. Te quiero means I love you.|querer|I want~🙏
+d ¿Qué quieres? / Quiero un café. / ¿Quieres agua? / No, gracias.
+b Quiero+comer / Quieres+té / Bebo+café
+p Quiero+{}|café / té / agua
+05 Buenos Aires|Buenos Aires
+k Tango, danced in the streets of San Telmo / Mate, a bitter tea shared from one cup
+t Me gusta = "it pleases me". One thing: me gusta el café. Several things: me gustan las frutas.
+w me gusta|I like: "it pleases me". You like: te gusta.|gustar|I like~😋 / comida|Food, and also a meal. / arroz|Rice. The rr is a rolled r. / fruta|Fruit. / me encanta|"It enchants me": I love it. For people: te quiero.|amar, encantar|I love (a thing)~❤️ / mucho|A lot. Me gusta mucho, I like it a lot.
+d ¿Te gusta el arroz? / Sí, me gusta mucho. / ¿Te gusta el café? / No, no me gusta el café.
+b Me encanta+esta+comida / Le+gusta+la+fruta=>A ella le gusta la fruta / No+bebo+té
+p No+me gusta+{}|el café / el té / la fruta
+06 Seville|Sevilla
+k Flamenco, and the April Fair with its striped tents / Bitter oranges on the street trees, used for marmalade
+t Un before a masculine word, una before a feminine one: un café, una persona. The plural takes s: dos cafés.
+w uno|One. Before a thing: un café, una fruta. / dos|Two. / tres|Three. / cuatro|Four. / cinco|Five. / personas|People, persons. One is una persona, also for a man.
+d ¿Cuántas personas? / Tres personas, por favor. / ¿Cuántos cafés? / Dos cafés y un té.
+b Cinco+personas+por favor / Quiero+tres+cafés / Tengo+un+amigo+aquí
+p Quiero+{}+cafés|dos / cuatro / cinco
+07 Bogotá|Bogotá
+k The Gold Museum, with thousands of pieces from before the Spanish / Sunday mornings when cars give the main avenues to bikes
+t From 31: number + y + number. Treinta y uno, cuarenta y dos. Before that, one word: dieciocho, veintitrés.
+w seis|Six. / siete|Seven. / ocho|Eight. The ch is like in "church". / nueve|Nine. Nuevo, with an o, is "new". / diez|Ten. / cien|A hundred. From 101 it is ciento: ciento uno.
+d ¿Son seis euros?::Is it six euros?=>¿Son seis dólares? / No, son nueve euros.::No, it's nine euros.=>No, son nueve dólares. / Dos, por favor. / Vale, dieciocho euros.::OK, eighteen euros.=>Vale, dieciocho dólares.
+b Esto+cuesta+cien+euros::This costs a hundred euros=>Son cien dólares / Siete+personas+por favor / Tengo+diez+euros::I have ten euros=>Tengo diez dólares
+p Son+{}+euros|siete::It's seven euros.=>Son siete dólares / ocho::It's eight euros.=>Son ocho dólares / diez::It's ten euros.=>Son diez dólares
+08 Lima|Lima
+k Ceviche, raw fish cooked by lime juice / A city on cliffs above the Pacific, almost without rain
+t Este, ese, aquel go with a thing: este café. Alone, for something you do not name: esto, eso.
+w comprar|To buy. / esto|This, when you point at something. With a word: este libro, esta mesa. / eso|That. Eso es! means "exactly!". / cuánto cuesta|How much does it cost? Several things: ¿cuánto cuestan? / caro|Expensive. With a feminine word: cara. / barato|Cheap. With a feminine word: barata.
+d ¿Cuánto cuesta esto? / Veinte euros.::Twenty euros.=>Son veinte dólares. / ¡Es demasiado caro! / Vale, este es barato.
+b Cuánto cuesta+eso / Esto+es+muy+barato / Quiero+comprar+esto
+p Quiero+comprar+{}|agua / fruta / café
+09 Granada|Granada
+k The Alhambra, a palace of water and carved plaster / A free tapa with every drink
+t The hour: es la una, but son las dos, son las tres. Half past is y media.
+w ahora|Now. In Mexico, ahorita can mean now, soon or never. / hoy|Today. / mañana|Tomorrow. La mañana is also the morning. / ayer|Yesterday. / las|"The", for hours: a las tres, at three. Only one o'clock takes la.|en punto (hora)|o'clock (las tres = three o'clock)~🕒 / libre|Free: not busy, or a free seat. No cost is gratis.
+d ¿Qué hora es ahora? / Son las tres. / ¿Estás libre mañana? / No, estoy libre hoy.
+b Qué+hora+es / Mañana+voy+a+casa / Ayer+estuve+aquí
+p Son+las+{}|dos / cinco / nueve
+10 Córdoba|Córdoba
+k The Mosque-Cathedral, a forest of red and white arches / Courtyards full of flowers, open to all in May
+t Hay = there is and there are. Está = where a known thing is: hay un hotel; el hotel está aquí.
+w dónde|Where. With the accent in questions. / aquí|Here. In Latin America also acá. / allí|There. / el baño|The bathroom, toilet. In public places in Spain: los servicios.|el baño / el hotel|The h is silent. A small family one is un hostal.|el hotel / cerca|Near. With a place: cerca de aquí. Far is lejos.
+d ¿Dónde está el baño? / Está allí, cerca de la tienda. / ¿Hay un hotel cerca de aquí? / Sí, hay dos hoteles.
+b Dónde+estás / El hotel+está+cerca+de+aquí / El baño+está+allí
+p Dónde+está+{}|el baño / el hotel / mi café
+11 Oaxaca|Oaxaca
+k Seven kinds of mole, one with chocolate / Day of the Dead altars with marigolds and photos
+t Tengo is "I have", necesito is "I need", quiero is "I want". Three verbs that solve a whole day.
+w tienda|Shop. Ir de tiendas is to go shopping. Also means tent. / dinero|Money. Cash is efectivo. / abierto|Open. A shop is feminine: la tienda está abierta. / cerrado|Closed. La tienda está cerrada. / botella|Bottle. ll sounds like y. / necesito|I need.|necesitar|I need~🆘
+d ¿Está abierta la tienda? / No, ahora está cerrada. / Necesito una botella de agua. / El hotel tiene agua.
+b Necesito+dinero / La+tienda+está+abierta+hoy / Quiero+dos+botellas+de+agua
+p Necesito+{}|agua / dinero / un taxi
+12 Medellín|Medellín
+k A cable car that is part of the city metro / A flower festival, with people carrying flowers on their backs
+t Age uses "have", not "be": tengo veinte años, I have twenty years.
+w madre|Mother. Mum is mamá. / padre|Father. Dad is papá, with the accent at the end. Papa without it is a potato. / hermano|Brother. Older: hermano mayor. Younger: hermano menor.|hermano|brother~👦 / hermana|Sister.|hermana|sister~👧 / familia|Family. / años|Years. ¿Cuántos años tienes? How old are you? Do not forget the ñ!|viejo, mayor; años
+d ¿Es tu familia? / Sí, son mi madre y mi hermana. / ¿Cuántos años tiene tu hermana? / Tiene diez años.
+b Tengo+dos+hermanos / Cuántos+años+tienes / Quiero+a+mi+familia
+p Es+mi+{}|madre / padre / hermano
+13 Santiago|Santiago de Chile
+k Snow mountains at the end of every street / Completo, a hot dog under a mountain of avocado
+t Voy, vas, va: I go, you go, he goes. A means "to", en means "by": voy en tren.
+w ir|To go. I go is voy, a verb that looks nothing like its name. / autobús|Bus. The word changes by country: guagua, camión, colectivo, micro. / taxi|Taxi. / tren|Train. / a la izquierda|To the left. Gira a la izquierda, turn left.|girar a la izquierda / a la derecha|To the right.|girar a la derecha
+d ¿Cómo voy al hotel? / Gira a la izquierda y luego a la derecha. / ¿Está lejos? / Sí. Toma un taxi.
+b Quiero+ir+a+la+tienda / Gira+a la izquierda+aquí / Voy+a+casa+en+tren
+p Voy+en+{}|autobús / taxi / tren
+14 Cusco|Cusco
+k The capital of the Incas, at 3,400 metres / The train to Machu Picchu starts near here
+t Past for a finished moment: fui (I went), comí (I ate), compré (I bought). With ayer, always this one.
+w alguna vez|Ever: ¿Has ido alguna vez a Perú? Have you ever been to Peru?|(pregunta en pasado) / fui|I went. It also means "I was".|fui, fue (ir) / comí|I ate.|comí, comió (comer) / ya|Already. Ya he comido, I have already eaten. Ya! alone is "enough" or "now!". / todavía no|Not yet. / nunca|Never. Nunca bebo café.
+d ¿Has comido?::Have you eaten?=>¿Comiste? / Sí, ya he comido. / ¿Fuiste a la tienda? / No, todavía no.
+b Ayer+fui+a+casa / Ya+hemos+comido / Nunca+bebo+café
+p Ayer+fui+{}|a casa / allí / a la tienda
+15 Montevideo|Montevideo
+k A 22-kilometre walk along the water, the Rambla / More grilled meat and more mate than almost anywhere
+t Puedo is "I can" or "may I": ¿Puedo sentarme? For something you learned, like a language: hablo or sé.
+w poder|Can, to be able to. I can is puedo. / hablar|To speak. Hablo español, I speak Spanish. / probar|To try food or clothes. / por favor|Please. / quisiera|I would like. Softer than quiero. Me gustaría is just as polite.|querer (con cortesía)|I would like~🤲 / un poco|A little.
+d ¿Hablas español?::Do you speak Spanish?=>¿Hablas inglés? / Sí, un poco. / ¿Puedo sentarme aquí? / ¡Sí, por favor!
+b Quisiera+un+café+por favor / Puedo+probar+esto / Hablo+un poco+de+español::I speak a little Spanish=>Hablo un poco de inglés
+p Puedo+{}+aquí|sentarme / comer / esperar
+16 Cartagena|Cartagena de Indias
+k Coloured balconies inside old city walls / Arepas de huevo, fried corn cakes with an egg inside
+t Hot, cold and hungry use "have": tengo calor, tengo frío, tengo hambre. The weather uses "make": hace calor.
+w calor|Heat. Hace calor, it is hot. Tengo calor, I am hot.|caliente, calor|heat, hot~🔥 / frío|Cold. Hace frío, tengo frío.|frío / lluvia|Rain. It is raining: está lloviendo. / hambre|Hunger. Tengo hambre, I am hungry.|con hambre|hunger, hungry~🍴 / cansado|Tired. A woman says cansada. / muy|Very, before a describing word: muy cansado. With calor and hambre use mucho.
+d Hoy hace mucho calor. / Sí. ¿Estás cansado? / Un poco. También tengo hambre. / ¡Vale, vamos a comer!
+b Estoy+muy+cansado / Hoy+hace+frío / No+me gusta+la+lluvia
+p Tengo+{}|mucha hambre / mucho calor::I'm very hot.=>Estoy muy cansado / mucho frío
+17 San Sebastián|Donostia / San Sebastián
+k Pintxos, small bites on bread, along every bar / La Concha, a beach shaped like a shell
+t Jobs come without "a": soy profesor. Where you are from: soy de Francia.
+w vivir|To live. Vivo en … is I live in … / trabajar|To work. Trabajo en … is I work in … / de|From, and also "of": soy de Francia. / estudiante|Student, for a man or a woman. / trabajo|Work, job. The same word means "I work". / escuela|School. In Spain also colegio.|escuela, colegio
+d ¿De dónde eres? / Soy de Francia.=>Soy de España. / ¿Cuál es tu trabajo? / Soy profesor. Trabajo en una escuela.
+b Vivo+en+Francia=>Vivo en España / Dónde+trabajas / Mi+hermana+es+estudiante
+p Soy+{}|estudiante / profesor / médico
+18 Salamanca|Salamanca
+k A university older than 800 years / Students looking for a tiny frog carved on its door
+t No entiendo is your best friend. Más despacio, por favor makes everyone slow down.
+w entender|To understand. I understand is entiendo. / despacio|Slowly. Más despacio, slower. / otra vez|Again: "other time". / significado|Meaning. ¿Qué significa? What does it mean? / escribir|To write. / inglés|English. Languages have no capital letter in Spanish.
+d ¿Entiendes? / No entiendo. ¿Puedes hablar despacio? / Vale, otra vez. / Gracias. ¿Qué significa esto?
+b No+entiendo / Puedes+escribirlo / Puedes+decirlo+otra vez
+p No+entiendo+{}|esto / inglés / a ese hombre
+19 Bilbao|Bilbao
+k The Guggenheim, a museum of curved titanium / Lunch at two, the big meal of the day
+t Menú del día is a cheap full lunch: first dish, second dish, dessert, bread and a drink.
+w menú|The set lunch. The list of dishes is la carta. / delicioso|Delicious. In speech: ¡Qué rico! / picante|Spicy. Caliente is hot in temperature. / carne|Meat. In a menu, often beef. / verduras|Vegetables. / pagar|To pay. La cuenta, por favor: the bill, please.
+d ¿Qué quieres comer? / Quiero verduras, sin carne. / ¿Está delicioso? / ¡Muy delicioso! Quiero pagar.
+b No+como+carne / Puedo+ver+el+menú / Esto+está+muy+delicioso
+p Demasiado+{}|picante / caro / caliente
+20 Quito|Quito
+k A monument on the equator, one foot in each half of the world / The biggest colonial centre in South America, at 2,850 metres
+t Some verbs carry se: ducharse, to shower oneself. I shower is me ducho.
+w habitación|Room in a hotel. / dormir|To sleep. I sleep is duermo. / despertarse|To wake up. I wake up: me despierto. / ducharse|To take a shower. I shower: me ducho. / contraseña|Password: "counter-sign". WiFi is said "wifi". / roto|Broken. With a feminine word: rota.
+d Hola, ¿tiene una habitación? / Sí. ¿Cuántas personas? / Dos personas. ¿Cuál es la contraseña del WiFi? / Está aquí.
+b Quiero+dormir / Me despierto+a+las+siete / El baño+está+roto
+p Quiero+{}|dormir / ducharme / comer
+21 La Paz|La Paz
+k Cable cars over the highest big city in the world / A market with dried herbs and charms for good luck
+t Pain works like gustar: me duele la cabeza, "the head hurts to me".
+w médico|Doctor. You call them doctor or doctora. / doler|To hurt. Me duele, it hurts me. / cabeza|Head. / estómago|Stomach. / fiebre|Fever. Tengo fiebre, I have a fever. / medicina|Medicine. In Spain also medicamento. A pharmacy is farmacia, with a green cross.
+d ¿Qué te pasa? / Me duele la cabeza. / ¿Tienes fiebre? / Un poco. Quiero comprar medicina.
+b Me duele+el+estómago / Quiero+ver+a+un+médico / Cuánto cuesta+la+medicina
+p Me duele+{}|la cabeza / el estómago / el pie
+22 Havana|La Habana
+k American cars from the 1950s, still used as taxis / Son music, the grandmother of salsa
+t The easy future: voy a + verb. Voy a viajar, I am going to travel.
+w juntos|Together. Only women: juntas. / la próxima semana|Next week. / viajar|To travel. / primero|First. / luego|Then, later. Hasta luego is see you later. / billete|Ticket, in Spain. In Latin America: boleto. A concert ticket is entrada.
+d ¿Qué haces la próxima semana? / Voy a viajar. / ¿Vamos juntos? / ¡Vale! Primero compramos los billetes.
+b Mañana+vamos+juntos / Primero+comer+luego+dormir / Quiero+comprar+dos+billetes
+p La próxima semana+{}|voy a viajar / voy a casa / trabajo
+23 Guanajuato|Guanajuato
+k Houses in every colour, and streets that run in tunnels / Student musicians who walk and sing at night
+t Happening now: estoy + -ando or -iendo. Estoy comiendo, I am eating.
+w ocupado|Busy. A woman says ocupada. / esperar|To wait, and also to hope. / estudiar|To study. / ayudar|To help. ¡Ayuda! is Help! / buscar|To look for. There is no extra word: busco el hotel. / leer|To read.
+d ¿Qué estás haciendo? / Estoy estudiando. / ¿Estás ocupado? ¿Me puedes ayudar? / No estoy ocupado. Espera un momento.
+b Te+estoy+esperando / Estoy+buscando+el hotel / Me+puedes+ayudar
+p Estoy+{}|estudiando / leyendo / comiendo
+24 Málaga|Málaga
+k The house where Picasso was born / Sardines grilled on sticks at the beach
+t ¿Por qué? in two words asks why. Porque in one word answers because.
+w por qué|Why: two words, with the accent. / porque|Because: one word, no accent. / y|And, said "ee". Before an i sound it becomes e. / pero|But. One r. With two, perro is a dog. / si|If, no accent. / quizás|Maybe. Also quizá, tal vez, a lo mejor.
+d ¿Por qué no comes? / Porque me duele el estómago. / Pero estás bebiendo agua. / Quizás como mañana.
+b Estoy+cansado+pero+no+tengo+hambre / Quiero+agua+y+arroz / Si+vas+yo+también+voy
+p Porque+{}|estoy cansado / es caro / está lejos
+25 Mendoza|Mendoza
+k Malbec wine from vineyards under the Andes / Aconcagua, the highest mountain of the Americas
+t Más … que: more than. El más …: the most. Better is mejor, worse is peor.
+w grande|Big. Small is pequeño. / alto|High, tall. A woman is alta. / más que|More than, around the word: más caro que esto. / el más|"The most": el más caro, the most expensive. / igual|The same, equal. / rápido|Fast, quickly.
+d ¿Este es grande? / Sí, pero ese es más grande. / Quiero el más grande. / Vale. El más grande también es el más caro.
+b Esto+es+más+caro+que+eso / Ella+es+más+alta+que+yo / Los+dos+son+iguales
+p Este+es+el más+{}|grande / caro / lejano
+26 Antigua|Antigua Guatemala
+k Carpets of coloured sawdust for Holy Week / Three volcanoes around the town, one of them smoking
+t Colours follow the thing and agree with it: ropa roja, zapatos rojos.
+w ropa|Clothes. Always singular in Spanish. / llevar|To wear, and also to carry. To put on: ponerse. / color|Colour. The stress is on the end: co-LOR. / rojo|Red. The j is a strong h. / negro|Black. / blanco|White.
+d ¡Esta ropa es bonita! / ¿Qué color quieres? / ¿Tiene en rojo? / No. Tenemos en negro y blanco.
+b Me gusta+el+rojo / Puedo+probármelo / No+tengo+ropa+negra
+p Quiero+el+{}|rojo / negro / blanco
+27 Guadalajara|Guadalajara
+k The home of mariachi and tequila / Mexico's biggest technology companies
+t Little words go before the verb: te llamo, I call you; me das, you give me.
+w teléfono|Phone. A mobile is móvil in Spain, celular in Latin America. / llamar|To call. Te llamo, I will call you. / foto|Photo. It ends in o but is feminine: la foto. / enviar|To send. In speech also mandar. / número|Number. / dar|To give. I give is doy.
+d ¿Cuál es tu número de teléfono? / Te lo doy. / ¿Me puedes enviar la foto? / Vale, la envío ahora.
+b Te+llamo+mañana / Mi+teléfono+está+roto / Puedo+hacer+una+foto
+p Me+puedes+enviar+{}|la foto / la dirección / el número
+28 Santo Domingo|Santo Domingo
+k The first cathedral and the first street of the Americas / Bachata and merengue, born on this island
+t Opinion: creo que + sentence. To agree: tienes razón, "you have reason", you are right.
+w creer|To think, to believe. I think so: creo que sí. / interesante|Interesting. / difícil|Difficult. / fácil|Easy. / correcto|Right, correct. / mal|Wrong, badly. Está mal, it is wrong.
+d ¿Crees que este idioma es difícil? / Creo que es un poco difícil, pero interesante. / ¿Esto es correcto? / ¡Correcto! Muy bien.
+b Creo+que+esto+es+fácil / Esto+no+es+correcto / Es+difícil+pero+interesante
+p Creo+que+{}|es caro / está delicioso / es difícil
+29 Toledo|Toledo
+k A walled city where Christians, Muslims and Jews lived side by side / Marzipan made by nuns, and steel swords
+t Two pasts in a story: era, estaba paint the scene; fui, comí, conocí move it forward.
+w después|After, afterwards. Después de comer, after eating. / cuando|When. In questions it has an accent: ¿cuándo? / feliz|Happy. For a moment: contento. / conocer|To meet for the first time, to know a person. For a date with friends: quedar.|conocer, encontrarse / olvidar|To forget. / miedo|Fear. Tengo miedo, I am afraid.|con miedo|fear, afraid~😨
+d Ayer vi a un amigo. / ¿Estabas feliz? / ¡Muy feliz! Pero olvidé mi teléfono. / ¿Dónde está tu teléfono?
+b Cuando+estaba+aquí+estaba+muy+feliz / Después+de+comer+vamos+a+casa / Olvidé+la+contraseña
+p Olvidé+mi+{}|teléfono / billete / dinero
+30 San Juan|San Juan
+k Blue cobblestones and two great forts facing the sea / Salsa, and the piña colada
+t Goodbyes: hasta luego (later), hasta mañana (tomorrow), hasta pronto (soon). Adiós is more final.
+w la próxima vez|Next time. / volver|To come back. I come back is vuelvo. / regalo|Gift. / espero|I hope, and also I wait.|esperar (tener esperanza)|I hope~🤞 / triste|Sad. / buen viaje|Have a good trip!
+d Mañana vuelvo a casa. / Estoy un poco triste. / Espero volver. / ¡Buen viaje! Este regalo es para ti.
+b Hasta+la próxima vez / Este+regalo+es+para+ti / Espero+que+estés+bien
+p Espero+que+{}|vengas / mañana no haga frío / no sea caro
+31 Compostela|Santiago de Compostela
+k The end of the Camino, a walk of weeks across Spain / Galician octopus with paprika, on a wooden plate
+t Llevo + time: how long you have been doing something. Llevo un mes aquí, I have been here for a month.
+w todos los días|Every day: "all the days". / minuto|Minute. / mes|Month. / cuánto tiempo|How long: "how much time". / mucho tiempo|A long time. / la semana pasada|Last week.
+d ¿Cuánto tiempo llevas aquí? / Un mes. Estudio todos los días. / ¿Cuántos minutos al día? / Treinta minutos.
+b Estudio+todos los días / Espera+diez+minutos / Vine+la semana pasada
+p Llevo+{}+aquí|un mes / mucho tiempo / dos semanas
+32 San José|San José
+k Pura vida, which means hello, thanks and all is well / A quarter of the country is protected nature
+t No encuentro + thing: I cannot find it. Lo encontré: I found it.
+w perder|To lose. I lost is perdí. / bolso|Handbag. A bag from a shop is bolsa. A backpack: mochila. / pasaporte|Passport. / llave|Key. ll sounds like y. / encontrar|To find. I find is encuentro. / preocuparse|To worry. No te preocupes, do not worry.
+d ¡Perdí mi bolso! / No te preocupes. ¿Dónde lo perdiste? / Quizás en el taxi. Mi pasaporte está en el bolso. / ¡Lo encontré! Está aquí.
+b Perdí+mi+llave / Encontré+tu+teléfono / No+te+preocupes
+p No+encuentro+mi+{}|bolso / pasaporte / llave
+33 El Chaltén|El Chaltén
+k Fitz Roy, sharp granite peaks at the end of Patagonia / Trails that start at the last house of the village
+t On a trail everyone says hola or buenas. ¿Falta mucho? asks if there is a long way to go.
+w montaña|Mountain. / río|River. The accent splits it: RI-o. / camino|Road, path, way. / subir|To go up, to climb. / bajar|To go down, to get off a bus. / tener cuidado|To be careful. ¡Cuidado! Careful!
+d ¿La montaña es alta? / Sí. Está lejos, pero es bonita. / ¿Podemos subir hoy? / Sí, pero ten cuidado al bajar.
+b El+río+es+muy+bonito / Mañana+subimos+la+montaña / Ten+cuidado+al+bajar
+p Está+lejos+{}|la montaña / el río / el hotel
+34 Mérida|Mérida
+k The white city, close to the Maya pyramid of Chichén Itzá / Cochinita pibil, pork baked underground in banana leaves
+t Mi casa es su casa. Say ¡Buen provecho! to people who are eating, even strangers.
+w pasar|To come in, to pass. ¡Pasa! or ¡Adelante! Come in! / cocinar|To cook. La cocina is the kitchen. / lleno|Full. A woman says llena. / más|More. With the accent. / niño|Child, boy. A girl is niña. / no tengas pena|Do not be shy, in Mexico and Central America. In Spain pena means pity: say no seas tímido.|no seas tímido
+d ¡Hola, pasa! / ¡Gracias! Tu casa es bonita. / He cocinado. ¡Come más! / Está delicioso, pero estoy lleno.
+b Ya+estoy+lleno / Cuántos+años+tiene+tu+hijo / No tengas pena+come+más
+p Puedo+cocinar+{}|arroz / carne / verduras
+35 Valparaíso|Valparaíso
+k Painted houses on steep hills, with old lifts to reach them / La Sebastiana, the house of the poet Pablo Neruda
+t Quiero empezar a + verb: I want to start doing something. The a is always there.
+w empezar|To start. I start is empiezo. Also comenzar. / practicar|To practise. / importante|Important. / vida|Life. / sueño|Dream, and also sleep: tengo sueño, I am sleepy. / el futuro|The future.
+d ¿Cuál es tu sueño? / Viajar y aprender este idioma. / ¿Cuándo empiezas? / Ya empecé. ¡Practico todos los días!
+b Esto+es+importante+para+mí / En+el futuro+quiero+vivir+aquí / Me gusta+la+vida+aquí
+p Quiero+empezar+a+{}|estudiar / practicar / trabajar
+36 Palma|Palma
+k A cathedral with its feet almost in the sea / Ensaimada, a soft spiral pastry sold in big round boxes
+t Keep it going: ¿de verdad?, ¿en serio?, ¡qué bien!, claro. And hands that talk too.
+w de verdad|Really, truly. ¿De verdad? Really? / claro|Of course, clear. ¡Claro que sí! Of course yes! / por ejemplo|For example. / en realidad|Actually, in reality. Careful: actualmente means "nowadays". / por cierto|By the way. / estar de acuerdo|To agree. Estoy de acuerdo, I agree.
+d ¿De verdad te gusta estar aquí? / ¡Claro! En realidad, quiero vivir aquí. / ¿De verdad? ¿Por qué? / Por ejemplo, la comida, las montañas y la gente.
+b Por cierto+cómo+te+llamas / No+estoy+de+acuerdo / Claro+que+quiero+volver
+p En realidad+{}|estoy un poco cansado / no como carne / no entiendo
+= conv
+¡Hola! ¿Cómo estás?~Estoy+bien+gracias
+¿Qué quieres beber?~Quiero+dos+cafés
+¿Quieres agua?~No+gracias
+Son nueve euros.::It's nine euros.=>Son nueve dólares.~Cuánto cuesta+este
+= conv
+¡Hola! ¿Cómo te llamas?~Me+llamo+Anna
+¡Mucho gusto!~Mucho gusto+también
+¿Eres profesor?~No+no+soy+profesor
+¿Te gusta esta comida?~Sí+me gusta+mucho
+= conv
+¡Hola! ¿Adónde quieres ir?~Quiero+ir+al+hotel
+¿Está cerca de aquí?~Sí+gira+a la izquierda+aquí
+¿Estás cansado?~Sí+estoy+muy+cansado
+Son diez euros.::It's ten euros.=>Son diez dólares.~Es+barato+gracias
+= conv
+¿Has comido?::Have you eaten?=>¿Comiste?~Todavía no+tengo+hambre
+¿Qué quieres?~Quisiera+arroz+por favor
+¿Estás libre mañana?~Sí+estoy+libre+mañana
+¿Qué hora es ahora?~Son+las+nueve
+= story
+Me gusta mucho el café.
+A mi amigo le gusta el té.
+Queremos comprar un café y un té.
+Son diez euros. ¡Es demasiado caro!::It's ten euros. That's too expensive!=>Son diez dólares. ¡Es demasiado caro!
+Vale, bebemos agua.
+= story
+Ayer fui al hotel en autobús.
+Hacía mucho calor.
+Yo estaba cansado y tenía hambre.
+La tienda estaba cerrada.
+Mi amigo cocina bien. ¡Comimos mucho!
+= conv
+¡Hola! ¿Cuántas personas?~Dos+personas
+Aquí está el menú. ¿Comes carne?~No+como+carne
+¿Lo quieres picante?~No+lo+quiero+picante
+¿Está delicioso?~Muy+delicioso+quiero+pagar
+= conv
+¿Qué estás haciendo?~Te+estoy+esperando
+¿Estás ocupado mañana?~No+estoy+ocupado+por qué
+¿Quieres ir juntos?~Vale+vamos+juntos
+¿A qué hora?~A+las+nueve
+= conv
+¡Hola! ¿Qué buscas?~Busco+ropa
+¿Qué color te gusta?~Me gusta+el+negro
+El negro es el más caro.~Vale+quiero+el+rojo
+¿Está bien?~Es+un poco+grande
+= conv
+¿Vuelves a casa mañana?~Sí+estoy+un poco+triste
+¿Te gusta estar aquí?~Me gusta+mucho+estar+aquí
+¿Vas a volver?~Espero+volver
+¡Este regalo es para ti!~Gracias+hasta+la próxima vez
+= story
+Estoy cansado y tengo hambre.
+Estoy buscando el hotel.
+El hotel tiene una habitación, ¡pero el baño está roto!
+Primero me ducho, luego duermo.
+Me despierto a las nueve.
+= story
+Hoy me duele la cabeza.
+Quizás tengo fiebre.
+Voy a ver al médico.
+El médico dice: bebe agua y duerme.
+La medicina no es cara.
+Si mañana no estoy enfermo, voy a viajar.
+= story
+La próxima semana voy a ver a un amigo.
+Quiero comprar ropa.
+La roja es la más bonita, pero la más cara.
+Mi amigo dice: me gusta el negro.
+Vale, voy a comprar la negra.
+= story
+Ayer vi a un amigo.
+Comimos juntos.
+La comida estaba deliciosa, pero muy picante.
+Después de comer, olvidé mi teléfono.
+El teléfono estaba en el hotel.
+¡Ahora estoy muy feliz!
+= conv
+¡Hola, pasa!~Gracias+tu+casa+es+bonita
+¡Come más! No tengas pena.~Está+delicioso+pero+estoy+lleno
+¿Cuánto tiempo llevas aquí?~Llevo+dos+semanas+aquí
+¿Te gusta estar aquí?~Claro+quiero+volver
+= conv
+¡Hola! ¿Subes la montaña?~Sí+está+lejos
+No está lejos. Pero ten cuidado al bajar.~Gracias+cuántos+minutos
+Cuarenta minutos. ¿Tienes agua?~Tengo+dos+botellas+de+agua
+Bien. ¡Hablas muy bien!~De verdad+practico+todos los días
+= story
+Ayer subimos la montaña.
+El camino era largo y yo estaba muy cansado.
+En el hotel, no encontraba mi llave.
+Mi amigo dijo: no te preocupes.
+Buscamos treinta minutos.
+¡La llave estaba en mi bolso!
+= story
+Llevo un mes aquí.
+Estudio todos los días porque es importante para mí.
+Es difícil, pero mis amigos me ayudan.
+Ayer un amigo cocinó para mí.
+Yo dije: ¡estoy lleno! Él dijo: ¡come más!
+En realidad, no quiero volver a casa.

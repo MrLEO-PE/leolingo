@@ -42,3 +42,47 @@ thank you|ceb|salamat; daghang salamat is thank you very much.
 very|ceb|kaayo comes after the word: nindot kaayo (very nice).
 delicious, tasty|ceb|lami; lami kaayo is very tasty.
 how much (price)|ceb|tagpila asks the price; pila asks how many.
+I, me|ko|저 is polite and safe with everyone; 나 is for friends and family.
+you|ko|Koreans avoid "you". Use the name + 씨, or a title: 선생님, 사장님. 너 is only for close friends.
+yes|ko|네 is yes, and also "I am listening". 어 or 응 is for close friends.
+thank you|ko|감사합니다 is polite and safe everywhere. 고마워요 is warmer, 고마워 is for friends.
+sorry|ko|죄송합니다 is a real apology; 미안해요 is softer, for people you know; 저기요 gets attention.
+hello|ko|안녕하세요 works with everyone, all day. 안녕 is for friends and children, and also means bye.
+goodbye|ko|안녕히 가세요 to the person who leaves; 안녕히 계세요 to the person who stays.
+older brother|ko|A man says 형, a woman says 오빠.
+older sister|ko|A man says 누나, a woman says 언니.
+two|ko|둘 (두 before a counter) for things, people and hours; 이 for money, dates and minutes.
+want|ko|To ask for something, 주세요 (please give me) is more natural than 원해요. To want to do: verb + 고 싶어요.
+no|ko|아니요 is no. To refuse politely: 괜찮아요, it is fine.
+I, me|ja|私 is polite for everyone. 僕 is softer, used by men; 俺 is rough, among friends.
+you|ja|Avoid あなた: use the name + さん. あなた can sound cold, or like a wife to her husband.
+hello|ja|おはようございます in the morning, こんにちは in the day, こんばんは in the evening.
+thank you|ja|ありがとうございます is polite; ありがとう is for friends; どうも is a quick thanks.
+sorry|ja|すみません is sorry, excuse me and even thank you. ごめんなさい is a more personal sorry.
+no|ja|いいえ is direct. People prefer ちょっと… (it is a bit...) or 大丈夫です (I am fine) to refuse.
+two|ja|二 (ni) for counting; ふたつ (futatsu) for ordering things; 二人 (futari) for people.
+delicious, tasty|ja|美味しい is polite for everyone. うまい is casual, mostly men.
+hot|ja|暑い for weather, 熱い for things. Same sound: atsui.
+older brother|ja|兄 is your own; お兄さん is someone else's, or how you call him.
+goodbye|ja|さようなら sounds final. Every day people say じゃあ、また or お先に失礼します at work.
+you|es|tú for friends and people your age, usted for respect. In Argentina and Uruguay: vos.
+be, is, am, are|es|ser for who and what you are, estar for how you feel and where things are.
+love (verb)|es|te quiero is for family, friends and partners; te amo is stronger, romantic.
+I love you|es|te quiero is warm and everyday; te amo is stronger and more romantic.
+why|es|por qué (two words) asks; porque (one word) answers.
+hot|es|caliente for things, hace calor for the weather, tengo calor for you. Estoy caliente means something else.
+car|es|coche in Spain, carro in most of Latin America, auto in Argentina and Chile.
+bus|es|autobús is understood everywhere. Locals say guagua (Caribbean), camión (Mexico), colectivo (Argentina).
+juice|es|zumo in Spain, jugo in Latin America.
+take|es|coger is normal in Spain, but rude in Mexico and Argentina: say tomar.
+sorry|es|perdón for small things and to pass; lo siento for a real sorry.
+you|fr|vous for strangers, older people and groups; tu for friends, family and children. When in doubt, vous.
+hello|fr|bonjour until the evening, then bonsoir. salut only with friends.
+we|fr|In speech people say on: on y va, we are going. nous is for writing and careful speech.
+want|fr|je voudrais (I would like) is polite; je veux (I want) sounds like an order.
+love (verb)|fr|aimer for people is to love; aimer bien for people is only to like. For things: adorer.
+I love you|fr|je t'aime is strong. je t'aime bien is only "I like you".
+sorry|fr|pardon for small things and to pass; je suis désolé for a real sorry; excusez-moi to ask something.
+no|fr|To refuse: non merci. Careful: merci alone, with a small hand sign, can mean no thank you.
+good|fr|bon for food and things, bien for how something goes: c'est bon (tasty), c'est bien (well done).
+hot|fr|il fait chaud for the weather, j'ai chaud for you. Je suis chaud means something else.

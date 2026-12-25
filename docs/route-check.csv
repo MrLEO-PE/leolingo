@@ -2189,3 +2189,3015 @@ ceb,36,story,"Lisod, pero gitabangan ko sa akong mga higala.",,"It is difficult,
 ceb,36,story,"Gahapon, nagluto ang usa ka higala para nako.",,Yesterday a friend cooked for me.
 ceb,36,story,Ingon ko: busog na ko! Ingon siya: kaon pa!,,I said: I am full! He said: eat more!
 ceb,36,story,"Sa tinuod lang, dili ko gusto mouli.",,"Actually, I do not want to go home."
+ko,1,word,안녕하세요,,hello
+ko,1,word,감사합니다,,thank you
+ko,1,word,저,,"I, me"
+ko,1,word,지내요,,"to be doing, to get along"
+ko,1,word,잘,,"good, well"
+ko,1,word,네,,yes
+ko,1,word,아니요,,no
+ko,1,dialog,안녕하세요!,,Hello!
+ko,1,dialog,안녕하세요! 잘 지내요?,,Hello! How are you?
+ko,1,dialog,"네, 잘 지내요. 유나 씨는요?",,"Yes, I'm good. And you, Yuna?"
+ko,1,dialog,저도 잘 지내요!,,I'm good too!
+ko,1,sentence,잘 지내요,,How are you?
+ko,1,sentence,네 잘 지내요,,"Yes, I'm good"
+ko,1,sentence,아니요 괜찮아요,,"No, thank you"
+ko,1,pattern,저는 잘 지내요,,I'm good.
+ko,1,pattern,저는 여기 있어요,,I'm here.
+ko,1,pattern,저는 준비됐어요,,I'm ready.
+ko,2,word,그 사람,,"he, that person"
+ko,2,word,이분,,this person (polite)
+ko,2,word,우리,,we
+ko,2,word,사람들,,people
+ko,2,word,친구,,friend
+ko,2,word,선생님,,teacher
+ko,2,dialog,이 사람은 누구예요?,,Who is this person?
+ko,2,dialog,제 친구예요.,,This is my friend.
+ko,2,dialog,이분은 선생님이에요?,,Is this person a teacher?
+ko,2,dialog,"네, 제 선생님이에요.",,"Yes, she's my teacher."
+ko,2,sentence,제 친구예요,,She is my friend
+ko,2,sentence,우리는 친구예요,,We are friends
+ko,2,sentence,좋은 선생님들이에요,,They are good teachers
+ko,2,pattern,제 친구예요,,He is my friend.
+ko,2,pattern,제 선생님이에요,,He is my teacher.
+ko,2,pattern,제 형이에요,,He is my brother.
+ko,3,word,이름,,name
+ko,3,word,제,,my
+ko,3,word,씨,,"Mr, Ms (after a name)"
+ko,3,word,아니에요,,not
+ko,3,word,뭐,,what
+ko,3,word,반가워요,,nice to meet you
+ko,3,dialog,이름이 뭐예요?,,What's your name?
+ko,3,dialog,저는 안나예요.,,I'm Anna.
+ko,3,dialog,만나서 반가워요!,,Nice to meet you!
+ko,3,dialog,저도 반가워요!,,Nice to meet you too!
+ko,3,sentence,이름이 뭐예요,,What is your name?
+ko,3,sentence,저는 선생님이 아니에요,,I'm not a teacher
+ko,3,sentence,제 친구가 아니에요,,She is not my friend
+ko,3,pattern,저는 선생님이 아니에요,,I'm not a teacher.
+ko,3,pattern,저는 학생이 아니에요,,I'm not a student.
+ko,3,pattern,저는 여기 사람이 아니에요,,I'm not from here.
+ko,4,word,먹어요,,to eat
+ko,4,word,마셔요,,to drink
+ko,4,word,물,,water
+ko,4,word,커피,,coffee
+ko,4,word,차,,tea
+ko,4,word,원해요,,to want
+ko,4,dialog,뭐 마셔요?,,What are you drinking?
+ko,4,dialog,커피 주세요.,,"Coffee, please."
+ko,4,dialog,물 드릴까요?,,Would you like water?
+ko,4,dialog,"아니요, 괜찮아요.",,"No, thank you."
+ko,4,sentence,저는 먹고 싶어요,,I want to eat
+ko,4,sentence,차를 원해요,,Do you want tea?
+ko,4,sentence,저는 커피를 마셔요,,I drink coffee
+ko,4,pattern,커피 주세요,,"Coffee, please."
+ko,4,pattern,차 주세요,,"Tea, please."
+ko,4,pattern,물 주세요,,"Water, please."
+ko,5,word,좋아해요,,to like
+ko,5,word,음식,,food
+ko,5,word,밥,,rice
+ko,5,word,과일,,fruit
+ko,5,word,사랑해요,,to love
+ko,5,word,정말,,"a lot, very much"
+ko,5,dialog,밥 좋아해요?,,Do you like rice?
+ko,5,dialog,"네, 정말 좋아해요.",,"Yes, I like it a lot."
+ko,5,dialog,커피 좋아해요?,,Do you like coffee?
+ko,5,dialog,"아니요, 커피는 안 좋아해요.",,"No, I don't like coffee."
+ko,5,sentence,이 음식을 정말 좋아해요,,I love this food
+ko,5,sentence,과일을 좋아해요,,She likes fruit
+ko,5,sentence,저는 차를 안 마셔요,,I don't drink tea
+ko,5,pattern,저는 커피를 안 좋아해요,,I don't like coffee.
+ko,5,pattern,저는 차를 안 좋아해요,,I don't like tea.
+ko,5,pattern,저는 과일을 안 좋아해요,,I don't like fruit.
+ko,6,word,하나,,one
+ko,6,word,둘,,two
+ko,6,word,셋,,three
+ko,6,word,넷,,four
+ko,6,word,다섯,,five
+ko,6,word,명,,"people, person"
+ko,6,dialog,몇 명이에요?,,How many people?
+ko,6,dialog,세 명이에요.,,"Three people, please."
+ko,6,dialog,커피 몇 잔이에요?,,How many coffees?
+ko,6,dialog,커피 두 잔하고 차 한 잔 주세요.,,Two coffees and one tea.
+ko,6,sentence,다섯 명이에요,,"Five people, please"
+ko,6,sentence,커피 세 잔 주세요,,I want three coffees
+ko,6,sentence,여기 친구가 한 명 있어요,,I have one friend here
+ko,6,pattern,커피 두 잔 주세요,,I want two coffees.
+ko,6,pattern,커피 네 잔 주세요,,I want four coffees.
+ko,6,pattern,커피 다섯 잔 주세요,,I want five coffees.
+ko,7,word,육,,six
+ko,7,word,칠,,seven
+ko,7,word,팔,,eight
+ko,7,word,구,,nine
+ko,7,word,십,,ten
+ko,7,word,백,,a hundred
+ko,7,dialog,육천 원이에요?,,Is it six thousand won?
+ko,7,dialog,"아니요, 구천 원이에요.",,"No, it's nine thousand won."
+ko,7,dialog,두 개 주세요.,,"Two, please."
+ko,7,dialog,"네, 만 팔천 원이에요.",,"OK, eighteen thousand won."
+ko,7,sentence,이거 십만 원이에요,,It is a hundred thousand won
+ko,7,sentence,일곱 명이에요,,"Seven people, please"
+ko,7,sentence,저는 만 원 있어요,,I have ten thousand won
+ko,7,pattern,칠천 원이에요,,It's seven thousand won.
+ko,7,pattern,팔천 원이에요,,It's eight thousand won.
+ko,7,pattern,만 원이에요,,It's ten thousand won.
+ko,8,word,사요,,to buy
+ko,8,word,이거,,this
+ko,8,word,저거,,that
+ko,8,word,얼마예요,,how much
+ko,8,word,비싸요,,expensive
+ko,8,word,싸요,,cheap
+ko,8,dialog,이거 얼마예요?,,How much is this?
+ko,8,dialog,이만 원이에요.,,It's twenty thousand won.
+ko,8,dialog,너무 비싸요!,,That's too expensive!
+ko,8,dialog,"네, 이거는 싸요.",,"OK, this one is cheap."
+ko,8,sentence,저거 얼마예요,,How much is that?
+ko,8,sentence,이거 정말 싸요,,This is very cheap
+ko,8,sentence,이거 사고 싶어요,,I want to buy this
+ko,8,pattern,물 사고 싶어요,,I want to buy water.
+ko,8,pattern,과일 사고 싶어요,,I want to buy fruit.
+ko,8,pattern,커피 사고 싶어요,,I want to buy coffee.
+ko,9,word,지금,,now
+ko,9,word,오늘,,today
+ko,9,word,내일,,tomorrow
+ko,9,word,어제,,yesterday
+ko,9,word,시,,o'clock
+ko,9,word,시간,,time; free time
+ko,9,dialog,지금 몇 시예요?,,What time is it now?
+ko,9,dialog,세 시예요.,,It's three o'clock.
+ko,9,dialog,내일 시간 있어요?,,Are you free tomorrow?
+ko,9,dialog,"아니요, 오늘 시간 있어요.",,"No, I'm free today."
+ko,9,sentence,지금 몇 시예요,,What time is it?
+ko,9,sentence,저는 내일 집에 가요,,I'm going home tomorrow
+ko,9,sentence,어제 여기 있었어요,,I was here yesterday
+ko,9,pattern,지금 두 시예요,,It's two o'clock now.
+ko,9,pattern,지금 다섯 시예요,,It's five o'clock now.
+ko,9,pattern,지금 아홉 시예요,,It's nine o'clock now.
+ko,10,word,어디,,where
+ko,10,word,여기,,here
+ko,10,word,저기,,there
+ko,10,word,화장실,,toilet
+ko,10,word,호텔,,hotel
+ko,10,word,근처,,near
+ko,10,dialog,화장실이 어디예요?,,Where's the toilet?
+ko,10,dialog,"저기, 가게 근처에 있어요.",,"It's there, near the shop."
+ko,10,dialog,이 근처에 호텔 있어요?,,Is there a hotel near here?
+ko,10,dialog,"네, 호텔이 두 개 있어요.",,"Yes, there are two hotels."
+ko,10,sentence,지금 어디예요,,Where are you now?
+ko,10,sentence,호텔이 이 근처에 있어요,,The hotel is near here
+ko,10,sentence,화장실이 저기 있어요,,The toilet is there
+ko,10,pattern,화장실이 어디예요,,Where is the toilet?
+ko,10,pattern,호텔이 어디예요,,Where is the hotel?
+ko,10,pattern,제 커피가 어디예요,,Where is my coffee?
+ko,11,word,가게,,shop
+ko,11,word,돈,,money
+ko,11,word,열었어요,,open
+ko,11,word,닫았어요,,closed
+ko,11,word,병,,bottle
+ko,11,word,필요해요,,to need
+ko,11,dialog,가게 열었어요?,,Is the shop open?
+ko,11,dialog,"아니요, 지금 닫았어요.",,"No, it's closed now."
+ko,11,dialog,물 한 병 필요해요.,,I need a bottle of water.
+ko,11,dialog,호텔에 물이 있어요.,,The hotel has water.
+ko,11,sentence,저는 돈이 필요해요,,I need money
+ko,11,sentence,오늘 가게 열었어요,,The shop is open today
+ko,11,sentence,물 두 병 주세요,,I want two bottles of water
+ko,11,pattern,물이 필요해요,,I need water.
+ko,11,pattern,돈이 필요해요,,I need money.
+ko,11,pattern,택시가 필요해요,,I need a taxi.
+ko,12,word,어머니,,mother
+ko,12,word,아버지,,father
+ko,12,word,형,,older brother
+ko,12,word,여동생,,younger sister
+ko,12,word,가족,,family
+ko,12,word,살,,"years old, age"
+ko,12,dialog,가족이에요?,,Is this your family?
+ko,12,dialog,"네, 제 어머니하고 여동생이에요.",,"Yes, this is my mother and my sister."
+ko,12,dialog,여동생은 몇 살이에요?,,How old is your sister?
+ko,12,dialog,열 살이에요.,,She's ten years old.
+ko,12,sentence,저는 형이 두 명 있어요,,I have two older brothers
+ko,12,sentence,몇 살이에요,,How old are you?
+ko,12,sentence,저는 가족을 사랑해요,,I love my family
+ko,12,pattern,제 어머니예요,,This is my mother.
+ko,12,pattern,제 아버지예요,,This is my father.
+ko,12,pattern,제 형이에요,,This is my brother.
+ko,13,word,가요,,to go
+ko,13,word,버스,,bus
+ko,13,word,택시,,taxi
+ko,13,word,기차,,train
+ko,13,word,왼쪽,,turn left
+ko,13,word,오른쪽,,turn right
+ko,13,dialog,호텔에 어떻게 가요?,,How do I go to the hotel?
+ko,13,dialog,왼쪽으로 가세요. 그리고 오른쪽으로 가세요.,,"Turn left, then turn right."
+ko,13,dialog,멀어요?,,Is it far?
+ko,13,dialog,네. 택시를 타세요.,,Yes. Take a taxi.
+ko,13,sentence,저는 가게에 가고 싶어요,,I want to go to the shop
+ko,13,sentence,여기에서 왼쪽으로 가세요,,Turn left here
+ko,13,sentence,저는 기차로 집에 가요,,I take the train home
+ko,13,pattern,저는 버스로 가요,,I go by bus.
+ko,13,pattern,저는 택시로 가요,,I go by taxi.
+ko,13,pattern,저는 기차로 가요,,I go by train.
+ko,14,word,적 있어요,,"have ever, once in your life"
+ko,14,word,갔어요,,went
+ko,14,word,먹었어요,,ate
+ko,14,word,벌써,,already
+ko,14,word,아직,,not yet
+ko,14,word,적 없어요,,never
+ko,14,dialog,밥 먹었어요?,,Did you eat?
+ko,14,dialog,"네, 벌써 먹었어요.",,"Yes, I already ate."
+ko,14,dialog,가게에 갔어요?,,Did you go to the shop?
+ko,14,dialog,"아니요, 아직 안 갔어요.",,"No, not yet."
+ko,14,sentence,어제 집에 갔어요,,I went home yesterday
+ko,14,sentence,우리는 벌써 먹었어요,,We already ate
+ko,14,sentence,저는 커피를 마신 적 없어요,,I have never drunk coffee
+ko,14,pattern,어제 집에 갔어요,,Yesterday I went home.
+ko,14,pattern,어제 거기에 갔어요,,Yesterday I went there.
+ko,14,pattern,어제 가게에 갔어요,,Yesterday I went to the shop.
+ko,15,word,할 수 있어요,,"can, to be able"
+ko,15,word,말해요,,to speak
+ko,15,word,해 봐요,,to try
+ko,15,word,주세요,,please
+ko,15,word,싶어요,,would like
+ko,15,word,조금,,a little
+ko,15,dialog,한국어 할 수 있어요?,,Can you speak Korean?
+ko,15,dialog,"네, 조금 할 수 있어요.",,"Yes, a little."
+ko,15,dialog,여기 앉아도 돼요?,,Can I sit here?
+ko,15,dialog,"네, 앉으세요!",,"Yes, please!"
+ko,15,sentence,커피 한 잔 주세요,,"I would like a coffee, please"
+ko,15,sentence,이거 해 봐도 돼요,,Can I try this?
+ko,15,sentence,한국어 조금 할 수 있어요,,I can speak a little Korean
+ko,15,pattern,여기에서 앉아도 돼요,,Can I sit here?
+ko,15,pattern,여기에서 먹어도 돼요,,Can I eat here?
+ko,15,pattern,여기에서 기다려도 돼요,,Can I wait here?
+ko,16,word,더워요,,hot
+ko,16,word,추워요,,cold
+ko,16,word,비,,rain
+ko,16,word,배고파요,,hungry
+ko,16,word,피곤해요,,tired
+ko,16,word,너무,,very
+ko,16,dialog,오늘 너무 더워요.,,It's very hot today.
+ko,16,dialog,네. 피곤해요?,,Yes. Are you tired?
+ko,16,dialog,조금요. 배도 고파요.,,A little. I'm hungry too.
+ko,16,dialog,"네, 먹으러 가요!",,"OK, let's eat!"
+ko,16,sentence,저는 너무 피곤해요,,I'm very tired
+ko,16,sentence,오늘 추워요,,It is cold today
+ko,16,sentence,저는 비를 안 좋아해요,,I don't like the rain
+ko,16,pattern,저는 너무 배고파요,,I'm very hungry.
+ko,16,pattern,저는 너무 피곤해요,,I'm very tired.
+ko,16,pattern,저는 너무 추워요,,I'm very cold.
+ko,17,word,살아요,,to live (somewhere)
+ko,17,word,일해요,,to work
+ko,17,word,에서,,from
+ko,17,word,학생,,student
+ko,17,word,직업,,job
+ko,17,word,학교,,school
+ko,17,dialog,어디에서 왔어요?,,Where are you from?
+ko,17,dialog,저는 프랑스에서 왔어요.,,I'm from France.
+ko,17,dialog,직업이 뭐예요?,,What's your job?
+ko,17,dialog,선생님이에요. 학교에서 일해요.,,I'm a teacher. I work at a school.
+ko,17,sentence,저는 프랑스에 살아요,,I live in France
+ko,17,sentence,어디에서 일해요,,Where do you work?
+ko,17,sentence,제 여동생은 학생이에요,,My sister is a student
+ko,17,pattern,저는 학생이에요,,I'm a student.
+ko,17,pattern,저는 선생님이에요,,I'm a teacher.
+ko,17,pattern,저는 의사예요,,I'm a doctor.
+ko,18,word,이해해요,,to understand
+ko,18,word,천천히,,slowly
+ko,18,word,다시,,"one more time, again"
+ko,18,word,뜻,,meaning
+ko,18,word,써요,,to write
+ko,18,word,영어,,English (language)
+ko,18,dialog,이해해요?,,Do you understand?
+ko,18,dialog,이해 못 해요. 천천히 말해 주세요.,,I do not understand. Can you speak slowly?
+ko,18,dialog,"네, 다시 한 번 말할게요.",,"OK, one more time."
+ko,18,dialog,감사합니다. 이거 무슨 뜻이에요?,,Thank you. What does this mean?
+ko,18,sentence,저는 이해 못 해요,,I do not understand
+ko,18,sentence,써 줄 수 있어요,,Can you write it?
+ko,18,sentence,다시 한 번 말해 주세요,,Can you say it one more time?
+ko,18,pattern,이거 이해 못 해요,,I do not understand this.
+ko,18,pattern,영어를 이해 못 해요,,I do not understand English.
+ko,18,pattern,그 사람을 이해 못 해요,,I do not understand him.
+ko,19,word,메뉴,,menu
+ko,19,word,맛있어요,,delicious
+ko,19,word,매워요,,spicy
+ko,19,word,고기,,meat
+ko,19,word,채소,,vegetables
+ko,19,word,계산해요,,"to pay, the bill"
+ko,19,dialog,뭐 드시겠어요?,,What would you like to eat?
+ko,19,dialog,고기는 말고 채소 주세요.,,"I want vegetables, no meat."
+ko,19,dialog,맛있어요?,,Is it delicious?
+ko,19,dialog,정말 맛있어요! 계산해 주세요.,,Very delicious! I want to pay.
+ko,19,sentence,저는 고기를 안 먹어요,,I do not eat meat
+ko,19,sentence,메뉴 좀 보여 주세요,,May I see the menu?
+ko,19,sentence,이거 정말 맛있어요,,This is very delicious
+ko,19,mixed,저는 메뉴를 이해 못 해요,,I do not understand the menu
+ko,19,mixed,영어 메뉴 있어요,,Do you have a menu in English?
+ko,19,pattern,너무 매워요,,Too spicy!
+ko,19,pattern,너무 비싸요,,Too expensive!
+ko,19,pattern,너무 뜨거워요,,Too hot!
+ko,20,word,방,,room
+ko,20,word,자요,,to sleep
+ko,20,word,일어나요,,to wake up
+ko,20,word,샤워해요,,to shower
+ko,20,word,비밀번호,,password
+ko,20,word,고장났어요,,broken
+ko,20,dialog,"안녕하세요, 방 있어요?",,"Hello, do you have a room?"
+ko,20,dialog,네. 몇 명이에요?,,Yes. How many people?
+ko,20,dialog,두 명이에요. 와이파이 비밀번호가 뭐예요?,,Two people. What is the WiFi password?
+ko,20,dialog,여기 있어요.,,It is here.
+ko,20,sentence,저는 자고 싶어요,,I want to sleep
+ko,20,sentence,저는 일곱 시에 일어나요,,I wake up at seven
+ko,20,sentence,화장실이 고장났어요,,The toilet is broken
+ko,20,mixed,비밀번호를 써 줄 수 있어요,,Can you write the password?
+ko,20,mixed,채소는 안 매워요,,The vegetables are not spicy
+ko,20,pattern,저는 자고 싶어요,,I want to sleep.
+ko,20,pattern,저는 샤워하고 싶어요,,I want to shower.
+ko,20,pattern,저는 먹고 싶어요,,I want to eat.
+ko,21,word,의사,,doctor
+ko,21,word,아파요,,to hurt
+ko,21,word,머리,,head
+ko,21,word,배,,stomach
+ko,21,word,열,,fever
+ko,21,word,약,,medicine
+ko,21,dialog,어디가 아파요?,,What is wrong?
+ko,21,dialog,머리가 아파요.,,My head hurts.
+ko,21,dialog,열이 있어요?,,Do you have a fever?
+ko,21,dialog,조금요. 약을 사고 싶어요.,,A little. I want to buy medicine.
+ko,21,sentence,배가 아파요,,My stomach hurts
+ko,21,sentence,의사를 만나고 싶어요,,I want to see a doctor
+ko,21,sentence,이 약 얼마예요,,How much is the medicine?
+ko,21,mixed,의사가 천천히 말해요,,The doctor speaks slowly
+ko,21,mixed,배가 아파요 고기는 안 먹고 싶어요,,"My stomach hurts, I do not want meat"
+ko,21,pattern,머리가 아파요,,My head hurts.
+ko,21,pattern,배가 아파요,,My stomach hurts.
+ko,21,pattern,발이 아파요,,My foot hurts.
+ko,22,word,같이,,together
+ko,22,word,다음 주,,next week
+ko,22,word,여행해요,,to travel
+ko,22,word,먼저,,first
+ko,22,word,그다음에,,then
+ko,22,word,표,,ticket
+ko,22,dialog,다음 주에 뭐 해요?,,What are you doing next week?
+ko,22,dialog,여행 가요.,,I am going travelling.
+ko,22,dialog,같이 갈까요?,,Shall we go together?
+ko,22,dialog,네! 먼저 표를 사요.,,OK! First we buy tickets.
+ko,22,sentence,내일 같이 가요,,Tomorrow we go together
+ko,22,sentence,먼저 먹고 그다음에 자요,,"First eat, then sleep"
+ko,22,sentence,표 두 장 주세요,,I want to buy two tickets
+ko,22,mixed,먼저 계산하고 그다음에 먹어요,,"First pay, then eat"
+ko,22,mixed,다음 주에 의사를 만나러 가요,,Next week I am going to see the doctor
+ko,22,pattern,저는 다음 주에 여행 가요,,Next week I am going travelling.
+ko,22,pattern,저는 다음 주에 집에 가요,,Next week I am going home.
+ko,22,pattern,저는 다음 주에 일해요,,Next week I am working.
+ko,23,word,바빠요,,busy
+ko,23,word,기다려요,,to wait
+ko,23,word,공부해요,,to study
+ko,23,word,도와줘요,,to help
+ko,23,word,찾아요,,to look for
+ko,23,word,읽어요,,to read
+ko,23,dialog,뭐 하고 있어요?,,What are you doing?
+ko,23,dialog,공부하고 있어요.,,I am studying.
+ko,23,dialog,바빠요? 좀 도와줄 수 있어요?,,Are you busy? Can you help me?
+ko,23,dialog,안 바빠요. 잠깐만 기다려요.,,I am not busy. Wait a moment.
+ko,23,sentence,저는 기다리고 있어요,,I am waiting
+ko,23,sentence,저는 호텔을 찾고 있어요,,I am looking for the hotel
+ko,23,sentence,좀 도와줄 수 있어요,,Can you help me?
+ko,23,mixed,쓰는 거 좀 도와줄 수 있어요,,Can you help me write it?
+ko,23,mixed,저는 약을 찾고 있어요,,I am looking for medicine
+ko,23,pattern,저는 공부하고 있어요,,I am studying.
+ko,23,pattern,저는 읽고 있어요,,I am reading.
+ko,23,pattern,저는 먹고 있어요,,I am eating.
+ko,24,word,왜,,why
+ko,24,word,왜냐하면,,because
+ko,24,word,하고,,and
+ko,24,word,하지만,,but
+ko,24,word,만약,,if
+ko,24,word,아마,,maybe
+ko,24,dialog,왜 안 먹어요?,,Why are you not eating?
+ko,24,dialog,왜냐하면 배가 아파요.,,Because my stomach hurts.
+ko,24,dialog,하지만 물은 마시고 있어요.,,But you are drinking water.
+ko,24,dialog,아마 내일 먹을 거예요.,,Maybe I will eat tomorrow.
+ko,24,sentence,피곤해요 하지만 배는 안 고파요,,I am tired but not hungry
+ko,24,sentence,물 하고 밥 주세요,,I want water and rice
+ko,24,sentence,만약 가면 저도 가요,,"If you go, I go too"
+ko,24,mixed,열이 있어서 자고 싶어요,,I want to sleep because I have a fever
+ko,24,mixed,바쁘면 제가 기다릴 수 있어요,,"If you are busy, I can wait"
+ko,24,pattern,왜냐하면 피곤해요,,Because I am tired.
+ko,24,pattern,왜냐하면 비싸요,,Because it is expensive.
+ko,24,pattern,왜냐하면 멀어요,,Because it is far.
+ko,25,word,커요,,big
+ko,25,word,높아요,,"high, tall"
+ko,25,word,더,,more ... than
+ko,25,word,제일,,the most
+ko,25,word,같아요,,the same
+ko,25,word,빨라요,,fast
+ko,25,dialog,이거 커요?,,Is this one big?
+ko,25,dialog,"네, 하지만 저거는 더 커요.",,"Yes, but that one is bigger."
+ko,25,dialog,제일 큰 거 주세요.,,I want the biggest one.
+ko,25,dialog,네. 제일 큰 거는 제일 비싸요.,,OK. The biggest is also the most expensive.
+ko,25,sentence,이거는 저거보다 더 비싸요,,This is more expensive than that
+ko,25,sentence,그 사람은 저보다 키가 커요,,She is taller than me
+ko,25,sentence,두 개가 같아요,,The two are the same
+ko,25,mixed,이 방이 저 방보다 더 커요,,This room is bigger than that one
+ko,25,mixed,택시는 빨라요 하지만 비싸요,,"The taxi is fast, but expensive"
+ko,25,mixed,뜻이 같아요,,The meaning is the same
+ko,25,pattern,이거는 제일 커요,,This one is the biggest.
+ko,25,pattern,이거는 제일 비싸요,,This one is the most expensive.
+ko,25,pattern,이거는 제일 멀어요,,This one is the farthest.
+ko,26,word,옷,,clothes
+ko,26,word,입어요,,"to wear, to put on"
+ko,26,word,색,,colour
+ko,26,word,빨간색,,red
+ko,26,word,검은색,,black
+ko,26,word,흰색,,white
+ko,26,dialog,이 옷 정말 예뻐요!,,These clothes are beautiful!
+ko,26,dialog,무슨 색 드릴까요?,,What colour would you like?
+ko,26,dialog,빨간색 있어요?,,Do you have red?
+ko,26,dialog,아니요. 검은색하고 흰색이 있어요.,,No. We have black and white.
+ko,26,sentence,저는 빨간색을 좋아해요,,I like red
+ko,26,sentence,입어 봐도 돼요,,May I try it on?
+ko,26,sentence,저는 검은색 옷이 없어요,,I have no black clothes
+ko,26,mixed,흰색 옷이 제일 비싸요,,The white clothes are the most expensive
+ko,26,mixed,왜 검은색 옷을 입고 있어요,,Why are you wearing black?
+ko,26,pattern,빨간색 주세요,,I want the red one.
+ko,26,pattern,검은색 주세요,,I want the black one.
+ko,26,pattern,흰색 주세요,,I want the white one.
+ko,27,word,핸드폰,,phone
+ko,27,word,전화해요,,to call (phone)
+ko,27,word,사진,,photo
+ko,27,word,보내요,,to send
+ko,27,word,번호,,number
+ko,27,word,줘요,,to give
+ko,27,dialog,전화번호가 뭐예요?,,What is your phone number?
+ko,27,dialog,제가 줄게요.,,I will give it to you.
+ko,27,dialog,사진 좀 보내 줄 수 있어요?,,Can you send me the photo?
+ko,27,dialog,"네, 지금 보내요.",,"OK, I am sending it now."
+ko,27,sentence,내일 전화할게요,,I will call you tomorrow
+ko,27,sentence,제 핸드폰이 고장났어요,,My phone is broken
+ko,27,sentence,사진 찍어도 돼요,,May I take a photo?
+ko,27,mixed,제가 표를 줄게요,,I will give you the ticket
+ko,27,mixed,번호를 다시 한 번 말해 줄 수 있어요,,Can you say the number one more time?
+ko,27,pattern,사진 보내 줄 수 있어요,,Can you send me the photo?
+ko,27,pattern,주소 보내 줄 수 있어요,,Can you send me the address?
+ko,27,pattern,번호 보내 줄 수 있어요,,Can you send me the number?
+ko,28,word,생각해요,,"to think, in my opinion"
+ko,28,word,재미있어요,,interesting
+ko,28,word,어려워요,,difficult
+ko,28,word,쉬워요,,easy
+ko,28,word,맞아요,,"right, correct"
+ko,28,word,틀려요,,wrong
+ko,28,dialog,이 언어가 어렵다고 생각해요?,,Do you think this language is difficult?
+ko,28,dialog,조금 어려워요. 하지만 재미있어요.,,"I think it is a bit difficult, but interesting."
+ko,28,dialog,이거 맞아요?,,Is this right?
+ko,28,dialog,맞아요! 아주 잘했어요.,,Right! Very good.
+ko,28,sentence,이거는 쉽다고 생각해요,,I think this is easy
+ko,28,sentence,이거는 안 맞아요,,This is not right
+ko,28,sentence,어려워요 하지만 재미있어요,,It is difficult but interesting
+ko,28,mixed,이 사진이 아름답다고 생각해요,,I think this photo is beautiful
+ko,28,mixed,읽는 거는 어려워요 하지만 재미있어요,,"Reading is difficult, but interesting"
+ko,28,mixed,이 번호는 틀려요,,This number is wrong
+ko,28,pattern,저는 이거 비싸다고 생각해요,,I think this is expensive.
+ko,28,pattern,저는 이거 맛있다고 생각해요,,I think this is delicious.
+ko,28,pattern,저는 이거 어렵다고 생각해요,,I think this is difficult.
+ko,29,word,후에,,after
+ko,29,word,때,,when (at the time)
+ko,29,word,행복해요,,happy
+ko,29,word,만나요,,to meet
+ko,29,word,잊어버려요,,to forget
+ko,29,word,무서워요,,afraid
+ko,29,dialog,어제 친구를 만났어요.,,Yesterday I met a friend.
+ko,29,dialog,행복했어요?,,Were you happy?
+ko,29,dialog,정말 행복했어요! 하지만 핸드폰을 잊어버렸어요.,,Very happy! But I forgot my phone.
+ko,29,dialog,핸드폰이 어디에 있어요?,,Where is your phone?
+ko,29,sentence,여기 있을 때 정말 행복했어요,,"When I was here, I was very happy"
+ko,29,sentence,먹은 후에 집에 가요,,"After eating, we go home"
+ko,29,sentence,비밀번호를 잊어버렸어요,,I forgot the password
+ko,29,mixed,일어났을 때 머리가 아팠어요,,My head hurt when I woke up
+ko,29,mixed,먹은 후에 전화할게요,,"After eating, I will call you"
+ko,29,mixed,저는 의사가 무서워요,,I am afraid of the doctor
+ko,29,pattern,제가 핸드폰을 잊어버렸어요,,I forgot my phone.
+ko,29,pattern,제가 표를 잊어버렸어요,,I forgot my ticket.
+ko,29,pattern,제가 돈을 잊어버렸어요,,I forgot my money.
+ko,30,word,다음에,,next time
+ko,30,word,돌아와요,,to come back
+ko,30,word,선물,,gift
+ko,30,word,바라요,,to hope
+ko,30,word,슬퍼요,,sad
+ko,30,word,조심히 가세요,,have a safe trip
+ko,30,dialog,저는 내일 집에 가요.,,I am going home tomorrow.
+ko,30,dialog,저는 조금 슬퍼요.,,I am a bit sad.
+ko,30,dialog,다시 돌아오고 싶어요.,,I hope to come back.
+ko,30,dialog,조심히 가세요! 이 선물 받으세요.,,Have a safe trip! This gift is for you.
+ko,30,sentence,다음에 봐요,,See you next time
+ko,30,sentence,이 선물 받으세요,,This gift is for you
+ko,30,sentence,잘 지내기를 바라요,,I hope you are well
+ko,30,mixed,다음에 같이 여행해요,,Next time we travel together
+ko,30,mixed,집에 가서 슬퍼요,,I am sad because you are going home
+ko,30,mixed,이 방이 맞아요,,Is this the right room?
+ko,30,pattern,오기를 바라요,,I hope you come.
+ko,30,pattern,내일 안 춥기를 바라요,,I hope it is not cold tomorrow.
+ko,30,pattern,안 비싸기를 바라요,,I hope it is not expensive.
+ko,31,word,매일,,every day
+ko,31,word,분,,minute
+ko,31,word,달,,month
+ko,31,word,얼마나,,how long
+ko,31,word,오래,,a long time
+ko,31,word,지난주,,last week
+ko,31,dialog,여기 온 지 얼마나 됐어요?,,How long have you been here?
+ko,31,dialog,한 달 됐어요. 매일 공부해요.,,One month. I study every day.
+ko,31,dialog,하루에 몇 분 해요?,,How many minutes a day?
+ko,31,dialog,삼십 분요.,,Thirty minutes.
+ko,31,sentence,저는 매일 공부해요,,I study every day
+ko,31,sentence,십 분 기다리세요,,Wait ten minutes
+ko,31,sentence,저는 지난주에 왔어요,,I came last week
+ko,31,mixed,저는 매일 여섯 시에 일어나요,,I wake up at six every day
+ko,31,mixed,우리는 오래 못 만났어요,,We have not met for a long time
+ko,31,mixed,얼마나 기다려요,,How long do we wait?
+ko,31,mixed,조심히 가세요 다음 달에 봐요,,"Have a safe trip, see you next month"
+ko,31,pattern,여기 온 지 한 달 됐어요,,I have been here for one month.
+ko,31,pattern,여기 온 지 오래 됐어요,,I have been here for a long time.
+ko,31,pattern,여기 온 지 이 주 됐어요,,I have been here for two weeks.
+ko,32,word,잃어버려요,,"to lose, lost"
+ko,32,word,가방,,bag
+ko,32,word,여권,,passport
+ko,32,word,열쇠,,key
+ko,32,word,찾았어요,,to find
+ko,32,word,걱정해요,,to worry
+ko,32,dialog,가방을 잃어버렸어요!,,I lost my bag!
+ko,32,dialog,걱정하지 마세요. 어디에서 잃어버렸어요?,,Do not worry. Where did you lose it?
+ko,32,dialog,아마 택시에서요. 여권이 가방에 있어요.,,Maybe in the taxi. My passport is in the bag.
+ko,32,dialog,찾았어요! 여기 있어요.,,I found it! It is here.
+ko,32,sentence,열쇠를 잃어버렸어요,,I lost my key
+ko,32,sentence,핸드폰을 찾았어요,,I found your phone
+ko,32,sentence,걱정하지 마세요,,Do not worry
+ko,32,mixed,열쇠를 잊어버리지 마세요,,Do not forget your key
+ko,32,mixed,이 가방 색이 마음에 들어요,,I like the colour of this bag
+ko,32,mixed,걱정하지 마세요 쉬워요,,"Do not worry, it is easy"
+ko,32,pattern,가방을 못 찾겠어요,,I cannot find my bag.
+ko,32,pattern,여권을 못 찾겠어요,,I cannot find my passport.
+ko,32,pattern,열쇠를 못 찾겠어요,,I cannot find my key.
+ko,33,word,산,,mountain
+ko,33,word,강,,river
+ko,33,word,길,,"road, path"
+ko,33,word,올라가요,,"to climb, to hike up"
+ko,33,word,내려가요,,to go down
+ko,33,word,조심해요,,to be careful
+ko,33,dialog,산이 높아요?,,Is the mountain high?
+ko,33,dialog,네. 멀지만 아름다워요.,,"Yes. It is far, but beautiful."
+ko,33,dialog,오늘 올라갈 수 있어요?,,Can we climb it today?
+ko,33,dialog,"네, 하지만 내려갈 때 조심하세요.",,"Yes, but be careful when you go down."
+ko,33,sentence,강이 정말 아름다워요,,The river is very beautiful
+ko,33,sentence,내일 우리는 산에 올라가요,,Tomorrow we climb the mountain
+ko,33,sentence,내려갈 때 조심하세요,,Be careful when you go down
+ko,33,mixed,길이 길어서 발이 아파요,,"My foot hurts, because the road is long"
+ko,33,mixed,우리는 지난주에 산에 올라갔어요,,We climbed the mountain last week
+ko,33,mixed,길에서 여권을 잃어버렸어요,,I lost my passport on the road
+ko,33,mixed,산 사진 좀 보내 줄 수 있어요,,Can you send me the photo of the mountain?
+ko,33,pattern,산이 멀어요,,Is the mountain far?
+ko,33,pattern,강이 멀어요,,Is the river far?
+ko,33,pattern,호텔이 멀어요,,Is the hotel far?
+ko,34,word,들어오세요,,to come in
+ko,34,word,요리해요,,to cook
+ko,34,word,배불러요,,full (after eating)
+ko,34,word,더 드세요,,please eat more
+ko,34,word,아이,,child
+ko,34,word,편하게,,do not be shy
+ko,34,dialog,"안녕하세요, 들어오세요!",,"Hello, come in!"
+ko,34,dialog,감사합니다! 집이 정말 아름다워요.,,Thank you! Your home is beautiful.
+ko,34,dialog,제가 요리했어요. 더 드세요!,,I cooked. Eat more!
+ko,34,dialog,맛있어요. 하지만 배불러요.,,"It is delicious, but I am full."
+ko,34,sentence,저는 벌써 배불러요,,I am already full
+ko,34,sentence,아이가 몇 살이에요,,How old is your child?
+ko,34,sentence,편하게 많이 드세요,,"Do not be shy, eat more"
+ko,34,mixed,제 아이는 강을 무서워해요,,My child is afraid of the river
+ko,34,mixed,요리한 후에 같이 먹어요,,"After cooking, we eat together"
+ko,34,mixed,이 선물은 아이를 위한 거예요,,This gift is for your child
+ko,34,pattern,저는 밥을 요리할 수 있어요,,I can cook rice.
+ko,34,pattern,저는 고기를 요리할 수 있어요,,I can cook meat.
+ko,34,pattern,저는 채소를 요리할 수 있어요,,I can cook vegetables.
+ko,35,word,시작해요,,to start
+ko,35,word,연습해요,,to practise
+ko,35,word,중요해요,,important
+ko,35,word,인생,,life
+ko,35,word,꿈,,dream
+ko,35,word,미래,,the future
+ko,35,dialog,꿈이 뭐예요?,,What is your dream?
+ko,35,dialog,여행하고 이 언어를 배우는 거예요.,,To travel and to learn this language.
+ko,35,dialog,언제 시작해요?,,When do you start?
+ko,35,dialog,벌써 시작했어요. 매일 연습해요!,,I already started. I practise every day!
+ko,35,sentence,이거는 저한테 중요해요,,This is important to me
+ko,35,sentence,미래에 여기 살고 싶어요,,In the future I want to live here
+ko,35,sentence,여기 인생이 좋아요,,I like life here
+ko,35,mixed,저는 다음 달에 일을 시작해요,,I start work next month
+ko,35,mixed,저는 매일 아이하고 연습해요,,I practise with my child every day
+ko,35,pattern,공부를 시작하고 싶어요,,I want to start studying.
+ko,35,pattern,연습을 시작하고 싶어요,,I want to start practising.
+ko,35,pattern,일을 시작하고 싶어요,,I want to start working.
+ko,36,word,진짜,,really
+ko,36,word,물론이에요,,of course
+ko,36,word,예를 들면,,for example
+ko,36,word,사실,,actually
+ko,36,word,그런데,,by the way
+ko,36,word,동의해요,,to agree
+ko,36,dialog,여기 진짜 좋아해요?,,Do you really like it here?
+ko,36,dialog,물론이에요! 사실 여기 살고 싶어요.,,"Of course! Actually, I want to live here."
+ko,36,dialog,진짜요? 왜요?,,Really? Why?
+ko,36,dialog,"예를 들면 음식, 산, 그리고 사람들요.",,"For example, the food, the mountains and the people."
+ko,36,sentence,그런데 이름이 뭐예요,,"By the way, what is your name?"
+ko,36,sentence,저는 동의 안 해요,,I do not agree
+ko,36,sentence,물론이에요 다시 오고 싶어요,,Of course I want to come back
+ko,36,mixed,사실 제 꿈은 여행하는 거예요,,"Actually, my dream is to travel"
+ko,36,mixed,물론이에요 제가 도와줄 수 있어요,,Of course I can help you
+ko,36,mixed,여기 생활이 재미있다고 생각해요,,I think life here is interesting
+ko,36,mixed,미래에 다시 돌아오고 싶어요,,"In the future, I hope to come back"
+ko,36,mixed,그런데 가방 찾았어요,,"By the way, did you find your bag?"
+ko,36,mixed,동의하면 시작해요,,"If you agree, we start"
+ko,36,mixed,이거는 진짜 중요해요,,This is really important
+ko,36,mixed,예를 들면 저는 매일 읽어요,,"For example, I read every day"
+ko,36,pattern,사실 조금 피곤해요,,"Actually, I am a bit tired."
+ko,36,pattern,사실 고기를 안 먹어요,,"Actually, I do not eat meat."
+ko,36,pattern,사실 이해 못 해요,,"Actually, I do not understand."
+ko,8,conversation,안녕하세요! 잘 지내요?,,Hello! How are you?
+ko,8,reply,네 잘 지내요,,"I'm good, thank you."
+ko,8,conversation,뭐 마시고 싶어요?,,What do you want to drink?
+ko,8,reply,커피 두 잔 주세요,,"Two coffees, please."
+ko,8,conversation,물 드릴까요?,,Do you want water?
+ko,8,reply,아니요 괜찮아요,,"No, thank you."
+ko,8,conversation,구천 원이에요.,,It's nine thousand won.
+ko,8,reply,이거 얼마예요,,How much is this one?
+ko,8,conversation,안녕하세요! 이름이 뭐예요?,,Hello! What's your name?
+ko,8,reply,저는 안나예요,,My name is Anna.
+ko,8,conversation,만나서 반가워요!,,Nice to meet you!
+ko,8,reply,저도 반가워요,,Nice to meet you too.
+ko,8,conversation,선생님이에요?,,Are you a teacher?
+ko,8,reply,아니요 저는 선생님이 아니에요,,"No, I'm not a teacher."
+ko,8,conversation,이 음식 좋아해요?,,Do you like this food?
+ko,8,reply,네 정말 좋아해요,,"Yes, I like it a lot."
+ko,16,conversation,안녕하세요! 어디에 가고 싶어요?,,Hello! Where do you want to go?
+ko,16,reply,호텔에 가고 싶어요,,I want to go to the hotel.
+ko,16,conversation,이 근처예요?,,Is it near here?
+ko,16,reply,네 여기에서 왼쪽으로 가세요,,Yes. Turn left here.
+ko,16,conversation,피곤해요?,,Are you tired?
+ko,16,reply,네 너무 피곤해요,,"Yes, I'm very tired."
+ko,16,conversation,만 원이에요.,,It's ten thousand won.
+ko,16,reply,싸요 감사합니다,,"That's cheap, thank you!"
+ko,16,conversation,밥 먹었어요?,,Did you eat?
+ko,16,reply,아직요 배고파요,,Not yet. I'm hungry.
+ko,16,conversation,뭐 드시겠어요?,,What would you like?
+ko,16,reply,밥 주세요,,"I would like rice, please."
+ko,16,conversation,내일 시간 있어요?,,Are you free tomorrow?
+ko,16,reply,네 내일 시간 있어요,,"Yes, I'm free tomorrow."
+ko,16,conversation,지금 몇 시예요?,,What time is it now?
+ko,16,reply,아홉 시예요,,It's nine o'clock.
+ko,8,story,저는 커피를 정말 좋아해요.,,I like coffee a lot.
+ko,8,story,제 친구는 차를 좋아해요.,,My friend likes tea.
+ko,8,story,우리는 커피 한 잔하고 차 한 잔을 사고 싶어요.,,We want to buy one coffee and one tea.
+ko,8,story,만 원이에요. 너무 비싸요!,,It's ten thousand won. That's too expensive!
+ko,8,story,"네, 우리는 물을 마셔요.",,"OK, we drink water."
+ko,16,story,어제 버스로 호텔에 갔어요.,,Yesterday I went to the hotel by bus.
+ko,16,story,너무 더웠어요.,,It was very hot.
+ko,16,story,저는 피곤하고 배고팠어요.,,I was tired and hungry.
+ko,16,story,가게는 닫았어요.,,The shop was closed.
+ko,16,story,제 친구는 요리를 잘해요. 우리는 많이 먹었어요!,,My friend is a good cook. We ate a lot!
+ko,24,conversation,안녕하세요! 몇 명이에요?,,Hello! How many people?
+ko,24,reply,두 명이에요,,Two people.
+ko,24,conversation,메뉴 여기 있어요. 고기 먹어요?,,Here is the menu. Do you eat meat?
+ko,24,reply,저는 고기를 안 먹어요,,I do not eat meat.
+ko,24,conversation,매운 거 원해요?,,Do you want it spicy?
+ko,24,reply,아니요 안 맵게 해 주세요,,I do not want it spicy.
+ko,24,conversation,맛있어요?,,Is it delicious?
+ko,24,reply,정말 맛있어요 계산해 주세요,,Very delicious! I want to pay.
+ko,24,conversation,뭐 하고 있어요?,,What are you doing?
+ko,24,reply,지금 기다리고 있어요,,I am waiting for you.
+ko,24,conversation,내일 바빠요?,,Are you busy tomorrow?
+ko,24,reply,안 바빠요 왜요,,I am not busy. Why?
+ko,24,conversation,같이 갈까요?,,Do you want to go together?
+ko,24,reply,네 같이 가요,,"OK, we go together."
+ko,24,conversation,몇 시에요?,,What time?
+ko,24,reply,아홉 시요,,Nine o'clock.
+ko,30,conversation,안녕하세요! 뭐 찾으세요?,,Hello! What are you looking for?
+ko,30,reply,옷을 찾고 있어요,,I am looking for clothes.
+ko,30,conversation,무슨 색 좋아해요?,,What colour do you like?
+ko,30,reply,저는 검은색을 좋아해요,,I like black.
+ko,30,conversation,검은색이 제일 비싸요.,,Black is the most expensive.
+ko,30,reply,네 빨간색 주세요,,"OK, I want the red one."
+ko,30,conversation,괜찮아요?,,Is it good?
+ko,30,reply,조금 커요,,It is a bit big.
+ko,30,conversation,내일 집에 가요?,,Are you going home tomorrow?
+ko,30,reply,네 조금 슬퍼요,,Yes. I am a bit sad.
+ko,30,conversation,여기 좋아해요?,,Do you like it here?
+ko,30,reply,네 여기 정말 좋아해요,,I like it here a lot.
+ko,30,conversation,다시 올 거예요?,,Will you come back?
+ko,30,reply,다시 돌아오고 싶어요,,I hope to come back.
+ko,30,conversation,이 선물 받으세요!,,This gift is for you!
+ko,30,reply,감사합니다 다음에 봐요,,Thank you! See you next time.
+ko,24,story,저는 피곤하고 배고파요.,,I am tired and hungry.
+ko,24,story,호텔을 찾고 있어요.,,I am looking for the hotel.
+ko,24,story,호텔에 방이 있어요. 하지만 화장실이 고장났어요!,,"The hotel has a room, but the toilet is broken!"
+ko,24,story,먼저 샤워하고 그다음에 자요.,,"First I shower, then I sleep."
+ko,24,story,아홉 시에 일어나요.,,I wake up at nine.
+ko,24,story,오늘 머리가 아파요.,,Today my head hurts.
+ko,24,story,아마 열이 있어요.,,Maybe I have a fever.
+ko,24,story,의사를 만나러 가요.,,I go to see the doctor.
+ko,24,story,의사가 말해요. 물을 마시고 자요.,,The doctor says: drink water and sleep.
+ko,24,story,약은 안 비싸요.,,The medicine is not expensive.
+ko,24,story,내일 안 아프면 여행 갈 거예요.,,"If I am not sick tomorrow, I will go travelling."
+ko,30,story,다음 주에 친구를 만나요.,,Next week I am meeting a friend.
+ko,30,story,옷을 사고 싶어요.,,I want to buy clothes.
+ko,30,story,빨간색이 제일 예뻐요. 하지만 제일 비싸요.,,"The red ones are the most beautiful, but the most expensive."
+ko,30,story,제 친구가 말해요. 저는 검은색을 좋아해요.,,My friend says: I like black.
+ko,30,story,"네, 검은색을 살 거예요.",,"OK, I will buy the black ones."
+ko,30,story,어제 친구를 만났어요.,,Yesterday I met a friend.
+ko,30,story,우리는 같이 먹었어요.,,We ate together.
+ko,30,story,음식이 맛있었어요. 하지만 너무 매웠어요.,,"The food was delicious, but very spicy."
+ko,30,story,먹은 후에 핸드폰을 잊어버렸어요.,,"After eating, I forgot my phone."
+ko,30,story,핸드폰은 호텔에 있었어요.,,The phone was at the hotel.
+ko,30,story,지금 정말 행복해요!,,I am very happy now!
+ko,36,conversation,"안녕하세요, 들어오세요!",,"Hello, come in!"
+ko,36,reply,감사합니다 집이 정말 아름다워요,,Thank you! Your home is beautiful.
+ko,36,conversation,더 드세요! 편하게 하세요.,,Eat more! Do not be shy.
+ko,36,reply,맛있어요 하지만 배불러요,,"It is delicious, but I am full."
+ko,36,conversation,여기 온 지 얼마나 됐어요?,,How long have you been here?
+ko,36,reply,이 주 됐어요,,I have been here for two weeks.
+ko,36,conversation,여기 좋아해요?,,Do you like it here?
+ko,36,reply,물론이에요 다시 오고 싶어요,,Of course! I want to come back.
+ko,36,conversation,안녕하세요! 산에 올라가요?,,Hello! Are you climbing the mountain?
+ko,36,reply,네 산이 멀어요,,Yes. Is it far?
+ko,36,conversation,안 멀어요. 하지만 내려갈 때 조심하세요.,,Not far. But be careful when you go down.
+ko,36,reply,감사합니다 몇 분 걸려요,,Thank you. How many minutes?
+ko,36,conversation,사십 분요. 물 있어요?,,Forty minutes. Do you have water?
+ko,36,reply,물 두 병 있어요,,I have two bottles of water.
+ko,36,conversation,좋아요. 한국어 진짜 잘해요!,,Good. You speak very well!
+ko,36,reply,진짜요 매일 연습해요,,Really? I practise every day.
+ko,36,story,어제 우리는 산에 올라갔어요.,,Yesterday we climbed the mountain.
+ko,36,story,길이 길었어요. 그리고 저는 너무 피곤했어요.,,"The road was long, and I was very tired."
+ko,36,story,호텔에서 열쇠를 못 찾았어요.,,"At the hotel, I could not find my key."
+ko,36,story,제 친구가 말했어요. 걱정하지 마세요.,,My friend said: do not worry.
+ko,36,story,우리는 삼십 분 찾았어요.,,We looked for thirty minutes.
+ko,36,story,열쇠는 제 가방에 있었어요!,,The key was in my bag!
+ko,36,story,여기 온 지 한 달 됐어요.,,I have been here for one month.
+ko,36,story,저는 매일 공부해요. 왜냐하면 저한테 중요해요.,,"I study every day, because it is important to me."
+ko,36,story,어려워요. 하지만 친구들이 도와줘요.,,"It is difficult, but my friends help me."
+ko,36,story,어제 친구가 요리해 줬어요.,,Yesterday a friend cooked for me.
+ko,36,story,제가 말했어요. 배불러요! 친구가 말했어요. 더 드세요!,,I said: I am full! He said: eat more!
+ko,36,story,사실 집에 안 가고 싶어요.,,"Actually, I do not want to go home."
+ja,1,word,こんにちは,,hello
+ja,1,word,ありがとう,,thank you
+ja,1,word,私,,"I, me"
+ja,1,word,あなた,,you
+ja,1,word,元気,,"good, well"
+ja,1,word,はい,,yes
+ja,1,word,いいえ,,no
+ja,1,dialog,こんにちは！,,Hello!
+ja,1,dialog,こんにちは！ お元気 ですか？,,Hello! How are you?
+ja,1,dialog,はい、 元気 です。 ゆうさんは？,,"Yes, I'm good. And you, Yu?"
+ja,1,dialog,私も 元気 です！,,I'm good too!
+ja,1,sentence,お元気 ですか,,How are you?
+ja,1,sentence,はい 元気 です,,"Yes, I'm good"
+ja,1,sentence,いいえ 大丈夫 です,,"No, thank you"
+ja,1,pattern,私は 元気 です,,I'm good.
+ja,1,pattern,私は ここに います,,I'm here.
+ja,1,pattern,私は 準備 できました,,I'm ready.
+ja,2,word,彼,,he
+ja,2,word,彼女,,she
+ja,2,word,私たち,,we
+ja,2,word,彼ら,,they
+ja,2,word,友達,,friend
+ja,2,word,先生,,teacher
+ja,2,dialog,彼は 誰 ですか？,,Who is he?
+ja,2,dialog,彼は 私の 友達 です。,,He's my friend.
+ja,2,dialog,彼女は 先生 ですか？,,Is she a teacher?
+ja,2,dialog,はい、 私の 先生 です。,,"Yes, she's my teacher."
+ja,2,sentence,彼女は 私の 友達 です,,She is my friend
+ja,2,sentence,私たちは 友達 です,,We are friends
+ja,2,sentence,彼らは いい 先生 です,,They are good teachers
+ja,2,pattern,彼は 私の 友達 です,,He is my friend.
+ja,2,pattern,彼は 私の 先生 です,,He is my teacher.
+ja,2,pattern,彼は 私の 兄 です,,He is my brother.
+ja,3,word,名前,,name
+ja,3,word,私の,,my
+ja,3,word,さん,,"Mr, Ms (after a name)"
+ja,3,word,じゃない,,not
+ja,3,word,何,,what
+ja,3,word,初めまして,,nice to meet you
+ja,3,dialog,お名前は 何 ですか？,,What's your name?
+ja,3,dialog,私は アンナ です。,,I'm Anna.
+ja,3,dialog,初めまして！,,Nice to meet you!
+ja,3,dialog,こちらこそ、 初めまして！,,Nice to meet you too!
+ja,3,sentence,お名前は 何 ですか,,What is your name?
+ja,3,sentence,私は 先生 じゃない です,,I'm not a teacher
+ja,3,sentence,彼女は 私の 友達 じゃない です,,She is not my friend
+ja,3,pattern,私は 先生 じゃない です,,I'm not a teacher.
+ja,3,pattern,私は 学生 じゃない です,,I'm not a student.
+ja,3,pattern,私は ここの 人 じゃない です,,I'm not from here.
+ja,4,word,食べます,,to eat
+ja,4,word,飲みます,,to drink
+ja,4,word,水,,water
+ja,4,word,コーヒー,,coffee
+ja,4,word,お茶,,tea
+ja,4,word,欲しい,,to want
+ja,4,dialog,何が 欲しい ですか？,,What do you want?
+ja,4,dialog,コーヒーが 欲しい です。,,I want coffee.
+ja,4,dialog,水が 欲しい ですか？,,Do you want water?
+ja,4,dialog,いいえ、 大丈夫 です。,,"No, thank you."
+ja,4,sentence,私は 食べたい です,,I want to eat
+ja,4,sentence,お茶が 欲しい ですか,,Do you want tea?
+ja,4,sentence,私は コーヒーを 飲みます,,I drink coffee
+ja,4,pattern,コーヒー ください,,"Coffee, please."
+ja,4,pattern,お茶 ください,,"Tea, please."
+ja,4,pattern,お水 ください,,"Water, please."
+ja,5,word,好き,,to like
+ja,5,word,食べ物,,food
+ja,5,word,ご飯,,rice
+ja,5,word,果物,,fruit
+ja,5,word,大好き,,to love
+ja,5,word,とても,,"a lot, very much"
+ja,5,dialog,ご飯が 好き ですか？,,Do you like rice?
+ja,5,dialog,はい、 とても 好き です。,,"Yes, I like it a lot."
+ja,5,dialog,コーヒーが 好き ですか？,,Do you like coffee?
+ja,5,dialog,いいえ、 コーヒーは 好きじゃない です。,,"No, I don't like coffee."
+ja,5,sentence,この 食べ物が 大好き です,,I love this food
+ja,5,sentence,彼女は 果物が 好き です,,She likes fruit
+ja,5,sentence,私は お茶を 飲みません,,I don't drink tea
+ja,5,pattern,コーヒーは 好きじゃない です,,I don't like coffee.
+ja,5,pattern,お茶は 好きじゃない です,,I don't like tea.
+ja,5,pattern,果物は 好きじゃない です,,I don't like fruit.
+ja,6,word,一,,one
+ja,6,word,二,,two
+ja,6,word,三,,three
+ja,6,word,四,,four
+ja,6,word,五,,five
+ja,6,word,人,,"people, person"
+ja,6,dialog,何人 ですか？,,How many people?
+ja,6,dialog,三人 です。,,"Three people, please."
+ja,6,dialog,コーヒーは いくつ ですか？,,How many coffees?
+ja,6,dialog,コーヒーを ふたつと、 お茶を ひとつ ください。,,Two coffees and one tea.
+ja,6,sentence,五人 です,,"Five people, please"
+ja,6,sentence,コーヒーを みっつ ください,,I want three coffees
+ja,6,sentence,ここに 友達が 一人 います,,I have one friend here
+ja,6,pattern,コーヒーを ふたつ ください,,I want two coffees.
+ja,6,pattern,コーヒーを よっつ ください,,I want four coffees.
+ja,6,pattern,コーヒーを いつつ ください,,I want five coffees.
+ja,7,word,六,,six
+ja,7,word,七,,seven
+ja,7,word,八,,eight
+ja,7,word,九,,nine
+ja,7,word,十,,ten
+ja,7,word,百,,a hundred
+ja,7,dialog,六百円 ですか？,,Is it six hundred yen?
+ja,7,dialog,いいえ、 九百円 です。,,"No, it's nine hundred yen."
+ja,7,dialog,ふたつ ください。,,"Two, please."
+ja,7,dialog,はい、 千八百円 です。,,"OK, eighteen hundred yen."
+ja,7,sentence,これは 一万円 です,,This is ten thousand yen
+ja,7,sentence,七人 です,,"Seven people, please"
+ja,7,sentence,千円 あります,,I have a thousand yen
+ja,7,pattern,七百円 です,,It's seven hundred yen.
+ja,7,pattern,八百円 です,,It's eight hundred yen.
+ja,7,pattern,千円 です,,It's a thousand yen.
+ja,8,word,買います,,to buy
+ja,8,word,これ,,this
+ja,8,word,あれ,,that
+ja,8,word,いくら,,how much
+ja,8,word,高い,,expensive
+ja,8,word,安い,,cheap
+ja,8,dialog,これは いくら ですか？,,How much is this?
+ja,8,dialog,二千円 です。,,It's two thousand yen.
+ja,8,dialog,高すぎます！,,That's too expensive!
+ja,8,dialog,じゃあ、 これは 安い です。,,"OK, this one is cheap."
+ja,8,sentence,あれは いくら ですか,,How much is that?
+ja,8,sentence,これは とても 安い です,,This is very cheap
+ja,8,sentence,これを 買いたい です,,I want to buy this
+ja,8,pattern,水を 買いたい です,,I want to buy water.
+ja,8,pattern,果物を 買いたい です,,I want to buy fruit.
+ja,8,pattern,コーヒーを 買いたい です,,I want to buy coffee.
+ja,9,word,今,,now
+ja,9,word,今日,,today
+ja,9,word,明日,,tomorrow
+ja,9,word,昨日,,yesterday
+ja,9,word,何時,,what time
+ja,9,word,暇,,"free, not busy"
+ja,9,dialog,今、 何時 ですか？,,What time is it now?
+ja,9,dialog,三時 です。,,It's three o'clock.
+ja,9,dialog,明日は 暇 ですか？,,Are you free tomorrow?
+ja,9,dialog,いいえ、 今日は 暇 です。,,"No, I'm free today."
+ja,9,sentence,今 何時 ですか,,What time is it?
+ja,9,sentence,明日 家に 帰ります,,I'm going home tomorrow
+ja,9,sentence,昨日 ここに いました,,I was here yesterday
+ja,9,pattern,今 二時 です,,It's two o'clock now.
+ja,9,pattern,今 五時 です,,It's five o'clock now.
+ja,9,pattern,今 九時 です,,It's nine o'clock now.
+ja,10,word,どこ,,where
+ja,10,word,ここ,,here
+ja,10,word,あそこ,,there
+ja,10,word,トイレ,,toilet
+ja,10,word,ホテル,,hotel
+ja,10,word,近く,,near
+ja,10,dialog,トイレは どこ ですか？,,Where's the toilet?
+ja,10,dialog,あそこ です。 店の 近く です。,,"It's there, near the shop."
+ja,10,dialog,この 近くに ホテルが ありますか？,,Is there a hotel near here?
+ja,10,dialog,はい、 ふたつ あります。,,"Yes, there are two hotels."
+ja,10,sentence,今 どこ ですか,,Where are you now?
+ja,10,sentence,ホテルは この 近く です,,The hotel is near here
+ja,10,sentence,トイレは あそこ です,,The toilet is there
+ja,10,pattern,トイレは どこ ですか,,Where is the toilet?
+ja,10,pattern,ホテルは どこ ですか,,Where is the hotel?
+ja,10,pattern,私の コーヒーは どこ ですか,,Where is my coffee?
+ja,11,word,店,,shop
+ja,11,word,お金,,money
+ja,11,word,開いています,,open
+ja,11,word,閉まっています,,closed
+ja,11,word,本,,bottle
+ja,11,word,必要,,to need
+ja,11,dialog,店は 開いていますか？,,Is the shop open?
+ja,11,dialog,いいえ、 今は 閉まっています。,,"No, it's closed now."
+ja,11,dialog,水が 一本 必要 です。,,I need a bottle of water.
+ja,11,dialog,ホテルに 水が あります。,,The hotel has water.
+ja,11,sentence,お金が 必要 です,,I need money
+ja,11,sentence,店は 今日 開いています,,The shop is open today
+ja,11,sentence,水を 二本 ください,,I want two bottles of water
+ja,11,pattern,水が 必要 です,,I need water.
+ja,11,pattern,お金が 必要 です,,I need money.
+ja,11,pattern,タクシーが 必要 です,,I need a taxi.
+ja,12,word,お母さん,,mother
+ja,12,word,お父さん,,father
+ja,12,word,お兄さん,,older brother
+ja,12,word,妹,,younger sister
+ja,12,word,家族,,family
+ja,12,word,歳,,"years old, age"
+ja,12,dialog,ご家族 ですか？,,Is this your family?
+ja,12,dialog,はい、 母と 妹 です。,,"Yes, this is my mother and my sister."
+ja,12,dialog,妹さんは 何歳 ですか？,,How old is your sister?
+ja,12,dialog,十歳 です。,,She's ten years old.
+ja,12,sentence,兄が 二人 います,,I have two older brothers
+ja,12,sentence,何歳 ですか,,How old are you?
+ja,12,sentence,家族が 大好き です,,I love my family
+ja,12,pattern,これは 母 です,,This is my mother.
+ja,12,pattern,これは 父 です,,This is my father.
+ja,12,pattern,これは 兄 です,,This is my brother.
+ja,13,word,行きます,,to go
+ja,13,word,バス,,bus
+ja,13,word,タクシー,,taxi
+ja,13,word,電車,,train
+ja,13,word,左,,turn left
+ja,13,word,右,,turn right
+ja,13,dialog,ホテルには どう 行きますか？,,How do I go to the hotel?
+ja,13,dialog,左に 曲がって、 それから 右に 曲がって ください。,,"Turn left, then turn right."
+ja,13,dialog,遠い ですか？,,Is it far?
+ja,13,dialog,はい。 タクシーで 行って ください。,,Yes. Take a taxi.
+ja,13,sentence,店に 行きたい です,,I want to go to the shop
+ja,13,sentence,ここで 左に 曲がって ください,,Turn left here
+ja,13,sentence,電車で 家に 帰ります,,I take the train home
+ja,13,pattern,バスで 行きます,,I go by bus.
+ja,13,pattern,タクシーで 行きます,,I go by taxi.
+ja,13,pattern,電車で 行きます,,I go by train.
+ja,14,word,ことがあります,,"have ever, once in your life"
+ja,14,word,行きました,,went
+ja,14,word,食べました,,ate
+ja,14,word,もう,,already
+ja,14,word,まだ,,not yet
+ja,14,word,ことがありません,,never
+ja,14,dialog,もう 食べましたか？,,Did you eat?
+ja,14,dialog,はい、 もう 食べました。,,"Yes, I already ate."
+ja,14,dialog,店に 行きましたか？,,Did you go to the shop?
+ja,14,dialog,いいえ、 まだ です。,,"No, not yet."
+ja,14,sentence,昨日 家に 帰りました,,I went home yesterday
+ja,14,sentence,私たちは もう 食べました,,We already ate
+ja,14,sentence,コーヒーを 飲んだ ことがありません,,I have never drunk coffee
+ja,14,pattern,昨日 友達の 家に 行きました,,Yesterday I went to a friend's home.
+ja,14,pattern,昨日 あそこに 行きました,,Yesterday I went there.
+ja,14,pattern,昨日 店に 行きました,,Yesterday I went to the shop.
+ja,15,word,できます,,"can, to be able"
+ja,15,word,話します,,to speak
+ja,15,word,試します,,to try
+ja,15,word,お願いします,,please
+ja,15,word,したい,,would like
+ja,15,word,少し,,a little
+ja,15,dialog,日本語が できますか？,,Can you speak Japanese?
+ja,15,dialog,はい、 少し できます。,,"Yes, a little."
+ja,15,dialog,ここに 座っても いい ですか？,,Can I sit here?
+ja,15,dialog,はい、 どうぞ！,,"Yes, please!"
+ja,15,sentence,コーヒーを ひとつ お願いします,,"I would like a coffee, please"
+ja,15,sentence,これを 試しても いい ですか,,Can I try this?
+ja,15,sentence,日本語が 少し できます,,I can speak a little Japanese
+ja,15,pattern,ここで 座っても いい ですか,,Can I sit here?
+ja,15,pattern,ここで 食べても いい ですか,,Can I eat here?
+ja,15,pattern,ここで 待っても いい ですか,,Can I wait here?
+ja,16,word,暑い,,hot
+ja,16,word,寒い,,cold
+ja,16,word,雨,,rain
+ja,16,word,お腹がすきました,,hungry
+ja,16,word,疲れました,,tired
+ja,16,word,すごく,,very
+ja,16,dialog,今日は すごく 暑い ですね。,,It's very hot today.
+ja,16,dialog,はい。 疲れましたか？,,Yes. Are you tired?
+ja,16,dialog,少し。 お腹も すきました。,,A little. I'm hungry too.
+ja,16,dialog,じゃあ、 食べましょう！,,"OK, let's eat!"
+ja,16,sentence,すごく 疲れました,,I'm very tired
+ja,16,sentence,今日は 寒い です,,It is cold today
+ja,16,sentence,雨は 好きじゃない です,,I don't like the rain
+ja,16,pattern,すごく お腹がすきました,,I'm very hungry.
+ja,16,pattern,すごく 疲れました,,I'm very tired.
+ja,16,pattern,すごく 寒い です,,I'm very cold.
+ja,17,word,住んでいます,,to live (somewhere)
+ja,17,word,働いています,,to work
+ja,17,word,から,,from
+ja,17,word,学生,,student
+ja,17,word,仕事,,job
+ja,17,word,学校,,school
+ja,17,dialog,どこから 来ましたか？,,Where are you from?
+ja,17,dialog,フランスから 来ました。,,I'm from France.
+ja,17,dialog,お仕事は 何 ですか？,,What's your job?
+ja,17,dialog,教師 です。 学校で 働いています。,,I'm a teacher. I work at a school.
+ja,17,sentence,フランスに 住んでいます,,I live in France
+ja,17,sentence,どこで 働いていますか,,Where do you work?
+ja,17,sentence,妹は 学生 です,,My sister is a student
+ja,17,pattern,私は 学生 です,,I'm a student.
+ja,17,pattern,私は 教師 です,,I'm a teacher.
+ja,17,pattern,私は 医者 です,,I'm a doctor.
+ja,18,word,わかります,,to understand
+ja,18,word,ゆっくり,,slowly
+ja,18,word,もう一度,,"one more time, again"
+ja,18,word,意味,,meaning
+ja,18,word,書きます,,to write
+ja,18,word,英語,,English (language)
+ja,18,dialog,わかりますか？,,Do you understand?
+ja,18,dialog,わかりません。 ゆっくり 話して ください。,,I do not understand. Can you speak slowly?
+ja,18,dialog,はい、 もう一度 言います。,,"OK, one more time."
+ja,18,dialog,ありがとう ございます。 これは どういう 意味 ですか？,,Thank you. What does this mean?
+ja,18,sentence,私は わかりません,,I do not understand
+ja,18,sentence,書いて もらえますか,,Can you write it?
+ja,18,sentence,もう一度 言って もらえますか,,Can you say it one more time?
+ja,18,pattern,これは わかりません,,I do not understand this.
+ja,18,pattern,英語は わかりません,,I do not understand English.
+ja,18,pattern,彼のことは わかりません,,I do not understand him.
+ja,19,word,メニュー,,menu
+ja,19,word,美味しい,,delicious
+ja,19,word,辛い,,spicy
+ja,19,word,肉,,meat
+ja,19,word,野菜,,vegetables
+ja,19,word,会計,,"to pay, the bill"
+ja,19,dialog,何が いい ですか？,,What would you like to eat?
+ja,19,dialog,肉は いりません。 野菜を ください。,,"I want vegetables, no meat."
+ja,19,dialog,美味しい ですか？,,Is it delicious?
+ja,19,dialog,とても 美味しい です！ お会計 お願いします。,,Very delicious! I want to pay.
+ja,19,sentence,肉は 食べません,,I do not eat meat
+ja,19,sentence,メニューを 見せて ください,,May I see the menu?
+ja,19,sentence,これは とても 美味しい です,,This is very delicious
+ja,19,mixed,メニューが わかりません,,I do not understand the menu
+ja,19,mixed,英語の メニューは ありますか,,Do you have a menu in English?
+ja,19,pattern,これは 辛すぎます,,Too spicy!
+ja,19,pattern,これは 高すぎます,,Too expensive!
+ja,19,pattern,これは 熱すぎます,,Too hot!
+ja,20,word,部屋,,room
+ja,20,word,寝ます,,to sleep
+ja,20,word,起きます,,to wake up
+ja,20,word,シャワーを浴びます,,to shower
+ja,20,word,パスワード,,password
+ja,20,word,壊れています,,broken
+ja,20,dialog,こんにちは、 部屋は ありますか？,,"Hello, do you have a room?"
+ja,20,dialog,はい。 何人 ですか？,,Yes. How many people?
+ja,20,dialog,二人 です。 WiFiの パスワードは 何 ですか？,,Two people. What is the WiFi password?
+ja,20,dialog,こちら です。,,It is here.
+ja,20,sentence,私は 寝たい です,,I want to sleep
+ja,20,sentence,七時に 起きます,,I wake up at seven
+ja,20,sentence,トイレが 壊れています,,The toilet is broken
+ja,20,mixed,パスワードを 書いて もらえますか,,Can you write the password?
+ja,20,mixed,野菜は 辛くない です,,The vegetables are not spicy
+ja,20,pattern,私は 寝たい です,,I want to sleep.
+ja,20,pattern,私は シャワーを 浴びたい です,,I want to shower.
+ja,20,pattern,私は 食べたい です,,I want to eat.
+ja,21,word,医者,,doctor
+ja,21,word,痛い,,to hurt
+ja,21,word,頭,,head
+ja,21,word,お腹,,stomach
+ja,21,word,熱,,fever
+ja,21,word,薬,,medicine
+ja,21,dialog,どう しましたか？,,What is wrong?
+ja,21,dialog,頭が 痛い です。,,My head hurts.
+ja,21,dialog,熱が ありますか？,,Do you have a fever?
+ja,21,dialog,少し。 薬を 買いたい です。,,A little. I want to buy medicine.
+ja,21,sentence,お腹が 痛い です,,My stomach hurts
+ja,21,sentence,医者に 行きたい です,,I want to see a doctor
+ja,21,sentence,薬は いくら ですか,,How much is the medicine?
+ja,21,mixed,医者は ゆっくり 話します,,The doctor speaks slowly
+ja,21,mixed,お腹が 痛い です 肉は 食べたくない です,,"My stomach hurts, I do not want meat"
+ja,21,pattern,頭が 痛い です,,My head hurts.
+ja,21,pattern,お腹が 痛い です,,My stomach hurts.
+ja,21,pattern,足が 痛い です,,My foot hurts.
+ja,22,word,一緒に,,together
+ja,22,word,来週,,next week
+ja,22,word,旅行します,,to travel
+ja,22,word,まず,,first
+ja,22,word,それから,,then
+ja,22,word,切符,,ticket
+ja,22,dialog,来週、 何を しますか？,,What are you doing next week?
+ja,22,dialog,旅行 します。,,I am going travelling.
+ja,22,dialog,一緒に 行きませんか？,,Shall we go together?
+ja,22,dialog,いい ですね！ まず 切符を 買いましょう。,,OK! First we buy tickets.
+ja,22,sentence,明日 一緒に 行きましょう,,Tomorrow we go together
+ja,22,sentence,まず 食べて それから 寝ます,,"First eat, then sleep"
+ja,22,sentence,切符を 二枚 ください,,I want to buy two tickets
+ja,22,mixed,まず 払って それから 食べます,,"First pay, then eat"
+ja,22,mixed,来週 医者に 行きます,,Next week I am going to see the doctor
+ja,22,pattern,来週 旅行 します,,Next week I am going travelling.
+ja,22,pattern,来週 家に 帰ります,,Next week I am going home.
+ja,22,pattern,来週 働きます,,Next week I am working.
+ja,23,word,忙しい,,busy
+ja,23,word,待ちます,,to wait
+ja,23,word,勉強します,,to study
+ja,23,word,手伝います,,to help
+ja,23,word,探します,,to look for
+ja,23,word,読みます,,to read
+ja,23,dialog,何を して いますか？,,What are you doing?
+ja,23,dialog,勉強して います。,,I am studying.
+ja,23,dialog,忙しい ですか？ 手伝って もらえますか？,,Are you busy? Can you help me?
+ja,23,dialog,忙しくない です。 ちょっと 待って ください。,,I am not busy. Wait a moment.
+ja,23,sentence,あなたを 待って います,,I am waiting for you
+ja,23,sentence,ホテルを 探して います,,I am looking for the hotel
+ja,23,sentence,手伝って もらえますか,,Can you help me?
+ja,23,mixed,書くのを 手伝って もらえますか,,Can you help me write it?
+ja,23,mixed,薬を 探して います,,I am looking for medicine
+ja,23,pattern,勉強して います,,I am studying.
+ja,23,pattern,読んで います,,I am reading.
+ja,23,pattern,食べて います,,I am eating.
+ja,24,word,なぜ,,why
+ja,24,word,からです,,because
+ja,24,word,と,,and
+ja,24,word,でも,,but
+ja,24,word,もし,,if
+ja,24,word,たぶん,,maybe
+ja,24,dialog,なぜ 食べない んですか？,,Why are you not eating?
+ja,24,dialog,お腹が 痛い からです。,,Because my stomach hurts.
+ja,24,dialog,でも、 水を 飲んで いますね。,,But you are drinking water.
+ja,24,dialog,たぶん 明日 食べます。,,Maybe I will eat tomorrow.
+ja,24,sentence,疲れました でも お腹は すいていません,,I am tired but not hungry
+ja,24,sentence,水と ご飯を ください,,I want water and rice
+ja,24,sentence,もし あなたが 行ったら 私も 行きます,,"If you go, I go too"
+ja,24,mixed,熱が ある から 寝たい です,,I want to sleep because I have a fever
+ja,24,mixed,忙しかったら 待ちます,,"If you are busy, I can wait"
+ja,24,pattern,疲れた からです,,Because I am tired.
+ja,24,pattern,高い からです,,Because it is expensive.
+ja,24,pattern,遠い からです,,Because it is far.
+ja,25,word,大きい,,big
+ja,25,word,背が高い,,"high, tall"
+ja,25,word,より,,more than
+ja,25,word,一番,,the most
+ja,25,word,同じ,,the same
+ja,25,word,速い,,fast
+ja,25,dialog,これは 大きい ですか？,,Is this one big?
+ja,25,dialog,はい。 でも、 あれは もっと 大きい です。,,"Yes, but that one is bigger."
+ja,25,dialog,一番 大きいのを ください。,,I want the biggest one.
+ja,25,dialog,はい。 一番 大きいのは 一番 高い です。,,OK. The biggest is also the most expensive.
+ja,25,sentence,これは あれより 高い です,,This is more expensive than that
+ja,25,sentence,彼女は 私より 背が 高い です,,She is taller than me
+ja,25,sentence,ふたつは 同じ です,,The two are the same
+ja,25,mixed,この 部屋は あの 部屋より 大きい です,,This room is bigger than that one
+ja,25,mixed,タクシーは 速い です でも 高い です,,"The taxi is fast, but expensive"
+ja,25,mixed,意味は 同じ です,,The meaning is the same
+ja,25,pattern,これが 一番 大きい です,,This one is the biggest.
+ja,25,pattern,これが 一番 高い です,,This one is the most expensive.
+ja,25,pattern,これが 一番 遠い です,,This one is the farthest.
+ja,26,word,服,,clothes
+ja,26,word,着ます,,"to wear, to put on"
+ja,26,word,色,,colour
+ja,26,word,赤,,red
+ja,26,word,黒,,black
+ja,26,word,白,,white
+ja,26,dialog,この 服、 きれい ですね！,,These clothes are beautiful!
+ja,26,dialog,何色が いい ですか？,,What colour would you like?
+ja,26,dialog,赤は ありますか？,,Do you have red?
+ja,26,dialog,いいえ。 黒と 白が あります。,,No. We have black and white.
+ja,26,sentence,赤が 好き です,,I like red
+ja,26,sentence,着て みても いい ですか,,May I try it on?
+ja,26,sentence,黒い 服は ありません,,I have no black clothes
+ja,26,mixed,白い 服が 一番 高い です,,The white clothes are the most expensive
+ja,26,mixed,なぜ 黒い 服を 着て いますか,,Why are you wearing black?
+ja,26,pattern,赤いのを ください,,I want the red one.
+ja,26,pattern,黒いのを ください,,I want the black one.
+ja,26,pattern,白いのを ください,,I want the white one.
+ja,27,word,携帯,,phone
+ja,27,word,電話します,,to call (phone)
+ja,27,word,写真,,photo
+ja,27,word,送ります,,to send
+ja,27,word,番号,,number
+ja,27,word,あげます,,to give
+ja,27,dialog,電話番号は 何番 ですか？,,What is your phone number?
+ja,27,dialog,今 あげます。,,I will give it to you.
+ja,27,dialog,写真を 送って もらえますか？,,Can you send me the photo?
+ja,27,dialog,はい、 今 送ります。,,"OK, I am sending it now."
+ja,27,sentence,明日 電話します,,I will call you tomorrow
+ja,27,sentence,携帯が 壊れています,,My phone is broken
+ja,27,sentence,写真を 撮っても いい ですか,,May I take a photo?
+ja,27,mixed,切符を あげます,,I will give you the ticket
+ja,27,mixed,番号を もう一度 言って もらえますか,,Can you say the number one more time?
+ja,27,pattern,写真を 送って もらえますか,,Can you send me the photo?
+ja,27,pattern,住所を 送って もらえますか,,Can you send me the address?
+ja,27,pattern,番号を 送って もらえますか,,Can you send me the number?
+ja,28,word,思います,,"to think, in my opinion"
+ja,28,word,面白い,,interesting
+ja,28,word,難しい,,difficult
+ja,28,word,簡単,,easy
+ja,28,word,正しい,,"right, correct"
+ja,28,word,間違い,,wrong
+ja,28,dialog,この 言葉は 難しい と 思いますか？,,Do you think this language is difficult?
+ja,28,dialog,少し 難しい です。 でも、 面白い です。,,"I think it is a bit difficult, but interesting."
+ja,28,dialog,これは 正しい ですか？,,Is this right?
+ja,28,dialog,正しい です！ とても いい です。,,Right! Very good.
+ja,28,sentence,これは 簡単だと 思います,,I think this is easy
+ja,28,sentence,これは 正しくない です,,This is not right
+ja,28,sentence,難しい です でも 面白い です,,It is difficult but interesting
+ja,28,mixed,この 写真は きれいだと 思います,,I think this photo is beautiful
+ja,28,mixed,読むのは 難しい です でも 面白い です,,"Reading is difficult, but interesting"
+ja,28,mixed,この 番号は 間違い です,,This number is wrong
+ja,28,pattern,高いと 思います,,I think this is expensive.
+ja,28,pattern,美味しいと 思います,,I think this is delicious.
+ja,28,pattern,難しいと 思います,,I think this is difficult.
+ja,29,word,後で,,after
+ja,29,word,時,,when (at the time)
+ja,29,word,嬉しい,,happy
+ja,29,word,会います,,to meet
+ja,29,word,忘れます,,to forget
+ja,29,word,怖い,,afraid
+ja,29,dialog,昨日、 友達に 会いました。,,Yesterday I met a friend.
+ja,29,dialog,嬉しかった ですか？,,Were you happy?
+ja,29,dialog,とても 嬉しかった です！ でも、 携帯を 忘れました。,,Very happy! But I forgot my phone.
+ja,29,dialog,携帯は どこ ですか？,,Where is your phone?
+ja,29,sentence,ここに いた 時 とても 嬉しかった です,,"When I was here, I was very happy"
+ja,29,sentence,食べた 後で 家に 帰ります,,"After eating, we go home"
+ja,29,sentence,パスワードを 忘れました,,I forgot the password
+ja,29,mixed,起きた 時 頭が 痛かった です,,My head hurt when I woke up
+ja,29,mixed,食べた 後で 電話します,,"After eating, I will call you"
+ja,29,mixed,医者が 怖い です,,I am afraid of the doctor
+ja,29,pattern,携帯を 忘れました,,I forgot my phone.
+ja,29,pattern,切符を 忘れました,,I forgot my ticket.
+ja,29,pattern,お金を 忘れました,,I forgot my money.
+ja,30,word,今度,,next time
+ja,30,word,戻ります,,to come back
+ja,30,word,お土産,,gift
+ja,30,word,願います,,to hope
+ja,30,word,悲しい,,sad
+ja,30,word,お気をつけて,,have a safe trip
+ja,30,dialog,明日、 家に 帰ります。,,I am going home tomorrow.
+ja,30,dialog,少し 悲しい です。,,I am a bit sad.
+ja,30,dialog,また 戻りたい です。,,I hope to come back.
+ja,30,dialog,お気をつけて！ この お土産を どうぞ。,,Have a safe trip! This gift is for you.
+ja,30,sentence,また 今度,,See you next time
+ja,30,sentence,この お土産を どうぞ,,This gift is for you
+ja,30,sentence,お元気で いると いい ですね,,I hope you are well
+ja,30,mixed,今度 一緒に 旅行しましょう,,Next time we travel together
+ja,30,mixed,あなたが 帰る から 悲しい です,,I am sad because you are going home
+ja,30,mixed,この 部屋で 正しい ですか,,Is this the right room?
+ja,30,pattern,来ると いい ですね,,I hope you come.
+ja,30,pattern,明日 寒くないと いい ですね,,I hope it is not cold tomorrow.
+ja,30,pattern,高くないと いい ですね,,I hope it is not expensive.
+ja,31,word,毎日,,every day
+ja,31,word,分,,minute
+ja,31,word,月,,month
+ja,31,word,どのくらい,,how long
+ja,31,word,長い間,,a long time
+ja,31,word,先週,,last week
+ja,31,dialog,ここに どのくらい いますか？,,How long have you been here?
+ja,31,dialog,一か月 です。 毎日 勉強して います。,,One month. I study every day.
+ja,31,dialog,一日に 何分 ですか？,,How many minutes a day?
+ja,31,dialog,三十分 です。,,Thirty minutes.
+ja,31,sentence,毎日 勉強します,,I study every day
+ja,31,sentence,十分 待って ください,,Wait ten minutes
+ja,31,sentence,先週 来ました,,I came last week
+ja,31,mixed,毎日 六時に 起きます,,I wake up at six every day
+ja,31,mixed,長い間 会っていません,,We have not met for a long time
+ja,31,mixed,どのくらい 待ちますか,,How long do we wait?
+ja,31,mixed,お気をつけて また 来月,,"Have a safe trip, see you next month"
+ja,31,pattern,ここに 一か月 います,,I have been here for one month.
+ja,31,pattern,ここに 長い間 います,,I have been here for a long time.
+ja,31,pattern,ここに 二週間 います,,I have been here for two weeks.
+ja,32,word,なくします,,"to lose, lost"
+ja,32,word,鞄,,bag
+ja,32,word,パスポート,,passport
+ja,32,word,鍵,,key
+ja,32,word,見つけます,,to find
+ja,32,word,心配します,,to worry
+ja,32,dialog,鞄を なくしました！,,I lost my bag!
+ja,32,dialog,心配 しないで ください。 どこで なくしましたか？,,Do not worry. Where did you lose it?
+ja,32,dialog,たぶん タクシーで。 パスポートは 鞄の 中 です。,,Maybe in the taxi. My passport is in the bag.
+ja,32,dialog,見つけました！ ここに あります。,,I found it! It is here.
+ja,32,sentence,鍵を なくしました,,I lost my key
+ja,32,sentence,あなたの 携帯を 見つけました,,I found your phone
+ja,32,sentence,心配 しないで ください,,Do not worry
+ja,32,mixed,鍵を 忘れないで ください,,Do not forget your key
+ja,32,mixed,この 鞄の 色が 好き です,,I like the colour of this bag
+ja,32,mixed,心配 しないで ください 簡単 です,,"Do not worry, it is easy"
+ja,32,pattern,鞄が 見つかりません,,I cannot find my bag.
+ja,32,pattern,パスポートが 見つかりません,,I cannot find my passport.
+ja,32,pattern,鍵が 見つかりません,,I cannot find my key.
+ja,33,word,山,,mountain
+ja,33,word,川,,river
+ja,33,word,道,,"road, path"
+ja,33,word,登ります,,"to climb, to hike up"
+ja,33,word,下ります,,to go down
+ja,33,word,気をつけます,,to be careful
+ja,33,dialog,山は 高い ですか？,,Is the mountain high?
+ja,33,dialog,はい。 遠い です。 でも、 きれい です。,,"Yes. It is far, but beautiful."
+ja,33,dialog,今日 登れますか？,,Can we climb it today?
+ja,33,dialog,はい。 でも、 下りる 時は 気をつけて ください。,,"Yes, but be careful when you go down."
+ja,33,sentence,川は とても きれい です,,The river is very beautiful
+ja,33,sentence,明日 山に 登ります,,Tomorrow we climb the mountain
+ja,33,sentence,下りる 時は 気をつけて ください,,Be careful when you go down
+ja,33,mixed,道が 長い から 足が 痛い です,,"My foot hurts, because the road is long"
+ja,33,mixed,先週 山に 登りました,,We climbed the mountain last week
+ja,33,mixed,道で パスポートを なくしました,,I lost my passport on the road
+ja,33,mixed,山の 写真を 送って もらえますか,,Can you send me the photo of the mountain?
+ja,33,pattern,山は 遠い ですか,,Is the mountain far?
+ja,33,pattern,川は 遠い ですか,,Is the river far?
+ja,33,pattern,ホテルは 遠い ですか,,Is the hotel far?
+ja,34,word,入ってください,,to come in
+ja,34,word,料理します,,to cook
+ja,34,word,お腹がいっぱい,,full (after eating)
+ja,34,word,もっと,,more
+ja,34,word,子供,,child
+ja,34,word,遠慮しないで,,do not be shy
+ja,34,dialog,こんにちは、 どうぞ 入ってください！,,"Hello, come in!"
+ja,34,dialog,ありがとう ございます！ きれいな 家 ですね。,,Thank you! Your home is beautiful.
+ja,34,dialog,料理 しました。 もっと 食べて ください！,,I cooked. Eat more!
+ja,34,dialog,美味しい です。 でも、 お腹が いっぱい です。,,"It is delicious, but I am full."
+ja,34,sentence,もう お腹がいっぱい です,,I am already full
+ja,34,sentence,お子さんは 何歳 ですか,,How old is your child?
+ja,34,sentence,遠慮しないで もっと 食べて ください,,"Do not be shy, eat more"
+ja,34,mixed,私の 子供は 川が 怖い です,,My child is afraid of the river
+ja,34,mixed,料理した 後で 一緒に 食べます,,"After cooking, we eat together"
+ja,34,mixed,この お土産は お子さんに どうぞ,,This gift is for your child
+ja,34,pattern,ご飯を 料理 できます,,I can cook rice.
+ja,34,pattern,肉を 料理 できます,,I can cook meat.
+ja,34,pattern,野菜を 料理 できます,,I can cook vegetables.
+ja,35,word,始めます,,to start
+ja,35,word,練習します,,to practise
+ja,35,word,大切,,important
+ja,35,word,人生,,life
+ja,35,word,夢,,dream
+ja,35,word,将来,,the future
+ja,35,dialog,夢は 何 ですか？,,What is your dream?
+ja,35,dialog,旅行して、 この 言葉を 学ぶ こと です。,,To travel and to learn this language.
+ja,35,dialog,いつ 始めますか？,,When do you start?
+ja,35,dialog,もう 始めました。 毎日 練習 して います！,,I already started. I practise every day!
+ja,35,sentence,これは 私に 大切 です,,This is important to me
+ja,35,sentence,将来 ここに 住みたい です,,In the future I want to live here
+ja,35,sentence,ここの 生活が 好き です,,I like life here
+ja,35,mixed,来月 仕事を 始めます,,I start work next month
+ja,35,mixed,毎日 子供と 練習します,,I practise with my child every day
+ja,35,pattern,勉強を 始めたい です,,I want to start studying.
+ja,35,pattern,練習を 始めたい です,,I want to start practising.
+ja,35,pattern,仕事を 始めたい です,,I want to start working.
+ja,36,word,本当に,,really
+ja,36,word,もちろん,,of course
+ja,36,word,例えば,,for example
+ja,36,word,実は,,actually
+ja,36,word,ところで,,by the way
+ja,36,word,賛成します,,to agree
+ja,36,dialog,本当に ここが 好き ですか？,,Do you really like it here?
+ja,36,dialog,もちろん！ 実は、 ここに 住みたい です。,,"Of course! Actually, I want to live here."
+ja,36,dialog,本当？ なぜ ですか？,,Really? Why?
+ja,36,dialog,例えば、 食べ物と 山と 人 です。,,"For example, the food, the mountains and the people."
+ja,36,sentence,ところで お名前は 何 ですか,,"By the way, what is your name?"
+ja,36,sentence,私は 賛成 しません,,I do not agree
+ja,36,sentence,もちろん また 来たい です,,Of course I want to come back
+ja,36,mixed,実は 私の 夢は 旅行です,,"Actually, my dream is to travel"
+ja,36,mixed,もちろん 手伝います,,Of course I can help you
+ja,36,mixed,ここの 生活は 面白いと 思います,,I think life here is interesting
+ja,36,mixed,将来 また 戻りたい です,,"In the future, I hope to come back"
+ja,36,mixed,ところで 鞄は 見つけましたか,,"By the way, did you find your bag?"
+ja,36,mixed,賛成なら 始めましょう,,"If you agree, we start"
+ja,36,mixed,これは 本当に 大切 です,,This is really important
+ja,36,mixed,例えば 毎日 読みます,,"For example, I read every day"
+ja,36,pattern,実は 少し 疲れました,,"Actually, I am a bit tired."
+ja,36,pattern,実は 肉は 食べません,,"Actually, I do not eat meat."
+ja,36,pattern,実は わかりません,,"Actually, I do not understand."
+ja,8,conversation,こんにちは！ お元気 ですか？,,Hello! How are you?
+ja,8,reply,はい 元気 です,,"I'm good, thank you."
+ja,8,conversation,何を 飲みたい ですか？,,What do you want to drink?
+ja,8,reply,コーヒーを ふたつ ください,,"Two coffees, please."
+ja,8,conversation,お水は いかが ですか？,,Do you want water?
+ja,8,reply,いいえ 大丈夫 です,,"No, thank you."
+ja,8,conversation,九百円 です。,,It's nine hundred yen.
+ja,8,reply,これは いくら ですか,,How much is this one?
+ja,8,conversation,こんにちは！ お名前は 何 ですか？,,Hello! What's your name?
+ja,8,reply,私は アンナ です,,My name is Anna.
+ja,8,conversation,初めまして！,,Nice to meet you!
+ja,8,reply,こちらこそ 初めまして,,Nice to meet you too.
+ja,8,conversation,先生 ですか？,,Are you a teacher?
+ja,8,reply,いいえ 先生 じゃない です,,"No, I'm not a teacher."
+ja,8,conversation,この 食べ物は 好き ですか？,,Do you like this food?
+ja,8,reply,はい とても 好き です,,"Yes, I like it a lot."
+ja,16,conversation,こんにちは！ どこに 行きたい ですか？,,Hello! Where do you want to go?
+ja,16,reply,ホテルに 行きたい です,,I want to go to the hotel.
+ja,16,conversation,この 近く ですか？,,Is it near here?
+ja,16,reply,はい ここで 左に 曲がって ください,,Yes. Turn left here.
+ja,16,conversation,疲れましたか？,,Are you tired?
+ja,16,reply,はい すごく 疲れました,,"Yes, I'm very tired."
+ja,16,conversation,千円 です。,,It's a thousand yen.
+ja,16,reply,安い ですね ありがとう,,"That's cheap, thank you!"
+ja,16,conversation,もう 食べましたか？,,Did you eat?
+ja,16,reply,まだ です お腹が すきました,,Not yet. I'm hungry.
+ja,16,conversation,何が いい ですか？,,What would you like?
+ja,16,reply,ご飯を お願いします,,"I would like rice, please."
+ja,16,conversation,明日は 暇 ですか？,,Are you free tomorrow?
+ja,16,reply,はい 明日は 暇 です,,"Yes, I'm free tomorrow."
+ja,16,conversation,今、 何時 ですか？,,What time is it now?
+ja,16,reply,九時 です,,It's nine o'clock.
+ja,8,story,私は コーヒーが とても 好き です。,,I like coffee a lot.
+ja,8,story,友達は お茶が 好き です。,,My friend likes tea.
+ja,8,story,私たちは コーヒーと お茶を ひとつずつ 買いたい です。,,We want to buy one coffee and one tea.
+ja,8,story,千円 です。 高すぎます！,,It's a thousand yen. That's too expensive!
+ja,8,story,じゃあ、 水を 飲みます。,,"OK, we drink water."
+ja,16,story,昨日、 バスで ホテルに 行きました。,,Yesterday I went to the hotel by bus.
+ja,16,story,とても 暑かった です。,,It was very hot.
+ja,16,story,疲れました。 お腹も すきました。,,I was tired and hungry.
+ja,16,story,店は 閉まっていました。,,The shop was closed.
+ja,16,story,友達は 料理が 上手 です。 たくさん 食べました！,,My friend is a good cook. We ate a lot!
+ja,24,conversation,こんにちは！ 何人 ですか？,,Hello! How many people?
+ja,24,reply,二人 です,,Two people.
+ja,24,conversation,メニュー です。 肉は 食べますか？,,Here is the menu. Do you eat meat?
+ja,24,reply,肉は 食べません,,I do not eat meat.
+ja,24,conversation,辛いのは いかが ですか？,,Do you want it spicy?
+ja,24,reply,辛くないのを ください,,I do not want it spicy.
+ja,24,conversation,美味しい ですか？,,Is it delicious?
+ja,24,reply,とても 美味しい です お会計 お願いします,,Very delicious! I want to pay.
+ja,24,conversation,何を して いますか？,,What are you doing?
+ja,24,reply,あなたを 待って います,,I am waiting for you.
+ja,24,conversation,明日は 忙しい ですか？,,Are you busy tomorrow?
+ja,24,reply,忙しくない です なぜ ですか,,I am not busy. Why?
+ja,24,conversation,一緒に 行きませんか？,,Do you want to go together?
+ja,24,reply,はい 一緒に 行きましょう,,"OK, we go together."
+ja,24,conversation,何時に しますか？,,What time?
+ja,24,reply,九時 です,,Nine o'clock.
+ja,30,conversation,こんにちは！ 何を お探し ですか？,,Hello! What are you looking for?
+ja,30,reply,服を 探して います,,I am looking for clothes.
+ja,30,conversation,何色が 好き ですか？,,What colour do you like?
+ja,30,reply,黒が 好き です,,I like black.
+ja,30,conversation,黒は 一番 高い です。,,Black is the most expensive.
+ja,30,reply,じゃあ 赤いのを ください,,"OK, I want the red one."
+ja,30,conversation,どう ですか？,,Is it good?
+ja,30,reply,少し 大きい です,,It is a bit big.
+ja,30,conversation,明日、 家に 帰りますか？,,Are you going home tomorrow?
+ja,30,reply,はい 少し 悲しい です,,Yes. I am a bit sad.
+ja,30,conversation,ここが 好き ですか？,,Do you like it here?
+ja,30,reply,ここが 大好き です,,I like it here a lot.
+ja,30,conversation,また 来ますか？,,Will you come back?
+ja,30,reply,また 戻りたい です,,I hope to come back.
+ja,30,conversation,この お土産を どうぞ！,,This gift is for you!
+ja,30,reply,ありがとう また 今度,,Thank you! See you next time.
+ja,24,story,疲れました。 お腹も すきました。,,I am tired and hungry.
+ja,24,story,ホテルを 探して います。,,I am looking for the hotel.
+ja,24,story,ホテルに 部屋が あります。 でも、 トイレが 壊れています！,,"The hotel has a room, but the toilet is broken!"
+ja,24,story,まず シャワーを 浴びて、 それから 寝ます。,,"First I shower, then I sleep."
+ja,24,story,九時に 起きます。,,I wake up at nine.
+ja,24,story,今日は 頭が 痛い です。,,Today my head hurts.
+ja,24,story,たぶん 熱が あります。,,Maybe I have a fever.
+ja,24,story,医者に 行きます。,,I go to see the doctor.
+ja,24,story,医者は 言います。 水を 飲んで、 寝て ください。,,The doctor says: drink water and sleep.
+ja,24,story,薬は 高くない です。,,The medicine is not expensive.
+ja,24,story,明日 痛くなかったら、 旅行 します。,,"If I am not sick tomorrow, I will go travelling."
+ja,30,story,来週、 友達に 会います。,,Next week I am meeting a friend.
+ja,30,story,服を 買いたい です。,,I want to buy clothes.
+ja,30,story,赤いのが 一番 きれい です。 でも、 一番 高い です。,,"The red ones are the most beautiful, but the most expensive."
+ja,30,story,友達は 言います。 黒が 好き です。,,My friend says: I like black.
+ja,30,story,じゃあ、 黒いのを 買います。,,"OK, I will buy the black ones."
+ja,30,story,昨日、 友達に 会いました。,,Yesterday I met a friend.
+ja,30,story,一緒に 食べました。,,We ate together.
+ja,30,story,食べ物は 美味しかった です。 でも、 とても 辛かった です。,,"The food was delicious, but very spicy."
+ja,30,story,食べた 後で、 携帯を 忘れました。,,"After eating, I forgot my phone."
+ja,30,story,携帯は ホテルに ありました。,,The phone was at the hotel.
+ja,30,story,今、 とても 嬉しい です！,,I am very happy now!
+ja,36,conversation,こんにちは、 どうぞ 入ってください！,,"Hello, come in!"
+ja,36,reply,ありがとう きれいな 家 ですね,,Thank you! Your home is beautiful.
+ja,36,conversation,もっと 食べて ください！ 遠慮しないで。,,Eat more! Do not be shy.
+ja,36,reply,美味しい です でも お腹が いっぱい です,,"It is delicious, but I am full."
+ja,36,conversation,ここに どのくらい いますか？,,How long have you been here?
+ja,36,reply,ここに 二週間 います,,I have been here for two weeks.
+ja,36,conversation,ここが 好き ですか？,,Do you like it here?
+ja,36,reply,もちろん また 来たい です,,Of course! I want to come back.
+ja,36,conversation,こんにちは！ 山に 登りますか？,,Hello! Are you climbing the mountain?
+ja,36,reply,はい 遠い ですか,,Yes. Is it far?
+ja,36,conversation,遠くない です。 でも、 下りる 時は 気をつけて ください。,,Not far. But be careful when you go down.
+ja,36,reply,ありがとう 何分 ですか,,Thank you. How many minutes?
+ja,36,conversation,四十分 です。 水は ありますか？,,Forty minutes. Do you have water?
+ja,36,reply,水が 二本 あります,,I have two bottles of water.
+ja,36,conversation,いい ですね。 日本語が 上手 ですね！,,Good. You speak very well!
+ja,36,reply,本当 毎日 練習 して います,,Really? I practise every day.
+ja,36,story,昨日、 私たちは 山に 登りました。,,Yesterday we climbed the mountain.
+ja,36,story,道は 長かった です。 とても 疲れました。,,"The road was long, and I was very tired."
+ja,36,story,ホテルで、 鍵が 見つかりませんでした。,,"At the hotel, I could not find my key."
+ja,36,story,友達は 言いました。 心配 しないで ください。,,My friend said: do not worry.
+ja,36,story,三十分 探しました。,,We looked for thirty minutes.
+ja,36,story,鍵は 私の 鞄の 中に ありました！,,The key was in my bag!
+ja,36,story,ここに 一か月 います。,,I have been here for one month.
+ja,36,story,毎日 勉強します。 私に 大切 だからです。,,"I study every day, because it is important to me."
+ja,36,story,難しい です。 でも、 友達が 手伝って くれます。,,"It is difficult, but my friends help me."
+ja,36,story,昨日、 友達が 料理 して くれました。,,Yesterday a friend cooked for me.
+ja,36,story,私は 言いました。 お腹が いっぱい です！ 友達は 言いました。 もっと 食べて！,,I said: I am full! He said: eat more!
+ja,36,story,実は、 家に 帰りたくない です。,,"Actually, I do not want to go home."
+es,1,word,hola,,hello
+es,1,word,gracias,,thank you
+es,1,word,yo,,"I, me"
+es,1,word,tú,,you
+es,1,word,bien,,"good, well"
+es,1,word,sí,,yes
+es,1,word,no,,no
+es,1,dialog,¡Hola!,,Hello!
+es,1,dialog,¡Hola! ¿Cómo estás?,,Hello! How are you?
+es,1,dialog,"Estoy bien, gracias. ¿Y tú?",,"I'm good, thank you. And you?"
+es,1,dialog,¡Yo también estoy bien!,,I'm good too!
+es,1,sentence,Cómo estás,,How are you?
+es,1,sentence,Sí estoy bien,,"Yes, I'm good"
+es,1,sentence,No gracias,,"No, thank you"
+es,1,pattern,Estoy bien,,I'm good.
+es,1,pattern,Estoy aquí,,I'm here.
+es,1,pattern,Estoy listo,,I'm ready.
+es,2,word,él,,he
+es,2,word,ella,,she
+es,2,word,nosotros,,we
+es,2,word,ellos,,they
+es,2,word,amigo,,friend
+es,2,word,profesor,,teacher
+es,2,dialog,¿Quién es él?,,Who is he?
+es,2,dialog,Es mi amigo.,,He's my friend.
+es,2,dialog,¿Ella es profesora?,,Is she a teacher?
+es,2,dialog,"Sí, es mi profesora.",,"Yes, she's my teacher."
+es,2,sentence,Ella es mi amiga,,She is my friend
+es,2,sentence,Nosotros somos amigos,,We are friends
+es,2,sentence,Ellos son buenos profesores,,They are good teachers
+es,2,pattern,Él es mi amigo,,He is my friend.
+es,2,pattern,Él es mi profesor,,He is my teacher.
+es,2,pattern,Él es mi hermano,,He is my brother.
+es,3,word,nombre,,name
+es,3,word,mi,,my
+es,3,word,tu,,your
+es,3,word,no soy,,I am not
+es,3,word,qué,,what
+es,3,word,mucho gusto,,nice to meet you
+es,3,dialog,¿Cómo te llamas?,,What's your name?
+es,3,dialog,Me llamo Anna.,,My name is Anna.
+es,3,dialog,¡Mucho gusto!,,Nice to meet you!
+es,3,dialog,¡Igualmente!,,Likewise!
+es,3,sentence,Cómo te llamas,,What is your name?
+es,3,sentence,No soy profesor,,I'm not a teacher
+es,3,sentence,Ella no es mi amiga,,She is not my friend
+es,3,pattern,No soy profesor,,I'm not a teacher.
+es,3,pattern,No soy estudiante,,I'm not a student.
+es,3,pattern,No soy de aquí,,I'm not from here.
+es,4,word,comer,,to eat
+es,4,word,beber,,to drink
+es,4,word,agua,,water
+es,4,word,café,,coffee
+es,4,word,té,,tea
+es,4,word,quiero,,I want
+es,4,dialog,¿Qué quieres?,,What do you want?
+es,4,dialog,Quiero un café.,,I want coffee.
+es,4,dialog,¿Quieres agua?,,Do you want water?
+es,4,dialog,"No, gracias.",,"No, thank you."
+es,4,sentence,Quiero comer,,I want to eat
+es,4,sentence,Quieres té,,Do you want tea?
+es,4,sentence,Bebo café,,I drink coffee
+es,4,pattern,Quiero café,,I want coffee.
+es,4,pattern,Quiero té,,I want tea.
+es,4,pattern,Quiero agua,,I want water.
+es,5,word,me gusta,,I like
+es,5,word,comida,,food
+es,5,word,arroz,,rice
+es,5,word,fruta,,fruit
+es,5,word,me encanta,,I love (a thing)
+es,5,word,mucho,,"a lot, very much"
+es,5,dialog,¿Te gusta el arroz?,,Do you like rice?
+es,5,dialog,"Sí, me gusta mucho.",,"Yes, I like it a lot."
+es,5,dialog,¿Te gusta el café?,,Do you like coffee?
+es,5,dialog,"No, no me gusta el café.",,"No, I don't like coffee."
+es,5,sentence,Me encanta esta comida,,I love this food
+es,5,sentence,Le gusta la fruta,,She likes fruit
+es,5,sentence,No bebo té,,I don't drink tea
+es,5,pattern,No me gusta el café,,I don't like coffee.
+es,5,pattern,No me gusta el té,,I don't like tea.
+es,5,pattern,No me gusta la fruta,,I don't like fruit.
+es,6,word,uno,,one
+es,6,word,dos,,two
+es,6,word,tres,,three
+es,6,word,cuatro,,four
+es,6,word,cinco,,five
+es,6,word,personas,,"people, person"
+es,6,dialog,¿Cuántas personas?,,How many people?
+es,6,dialog,"Tres personas, por favor.",,"Three people, please."
+es,6,dialog,¿Cuántos cafés?,,How many coffees?
+es,6,dialog,Dos cafés y un té.,,Two coffees and one tea.
+es,6,sentence,Cinco personas por favor,,"Five people, please"
+es,6,sentence,Quiero tres cafés,,I want three coffees
+es,6,sentence,Tengo un amigo aquí,,I have one friend here
+es,6,pattern,Quiero dos cafés,,I want two coffees.
+es,6,pattern,Quiero cuatro cafés,,I want four coffees.
+es,6,pattern,Quiero cinco cafés,,I want five coffees.
+es,7,word,seis,,six
+es,7,word,siete,,seven
+es,7,word,ocho,,eight
+es,7,word,nueve,,nine
+es,7,word,diez,,ten
+es,7,word,cien,,a hundred
+es,7,dialog,¿Son seis euros?,,Is it six euros?
+es,7,dialog,"No, son nueve euros.",,"No, it's nine euros."
+es,7,dialog,"Dos, por favor.",,"Two, please."
+es,7,dialog,"Vale, dieciocho euros.",,"OK, eighteen euros."
+es,7,sentence,Esto cuesta cien euros,,This costs a hundred euros
+es,7,sentence,Siete personas por favor,,"Seven people, please"
+es,7,sentence,Tengo diez euros,,I have ten euros
+es,7,pattern,Son siete euros,,It's seven euros.
+es,7,pattern,Son ocho euros,,It's eight euros.
+es,7,pattern,Son diez euros,,It's ten euros.
+es,8,word,comprar,,to buy
+es,8,word,esto,,this
+es,8,word,eso,,that
+es,8,word,cuánto cuesta,,how much
+es,8,word,caro,,expensive
+es,8,word,barato,,cheap
+es,8,dialog,¿Cuánto cuesta esto?,,How much is this?
+es,8,dialog,Veinte euros.,,Twenty euros.
+es,8,dialog,¡Es demasiado caro!,,That's too expensive!
+es,8,dialog,"Vale, este es barato.",,"OK, this one is cheap."
+es,8,sentence,Cuánto cuesta eso,,How much is that?
+es,8,sentence,Esto es muy barato,,This is very cheap
+es,8,sentence,Quiero comprar esto,,I want to buy this
+es,8,pattern,Quiero comprar agua,,I want to buy water.
+es,8,pattern,Quiero comprar fruta,,I want to buy fruit.
+es,8,pattern,Quiero comprar café,,I want to buy coffee.
+es,9,word,ahora,,now
+es,9,word,hoy,,today
+es,9,word,mañana,,tomorrow
+es,9,word,ayer,,yesterday
+es,9,word,las,,o'clock (las tres = three o'clock)
+es,9,word,libre,,"free, not busy"
+es,9,dialog,¿Qué hora es ahora?,,What time is it now?
+es,9,dialog,Son las tres.,,It's three o'clock.
+es,9,dialog,¿Estás libre mañana?,,Are you free tomorrow?
+es,9,dialog,"No, estoy libre hoy.",,"No, I'm free today."
+es,9,sentence,Qué hora es,,What time is it?
+es,9,sentence,Mañana voy a casa,,I'm going home tomorrow
+es,9,sentence,Ayer estuve aquí,,I was here yesterday
+es,9,pattern,Son las dos,,It's two o'clock.
+es,9,pattern,Son las cinco,,It's five o'clock.
+es,9,pattern,Son las nueve,,It's nine o'clock.
+es,10,word,dónde,,where
+es,10,word,aquí,,here
+es,10,word,allí,,there
+es,10,word,el baño,,toilet
+es,10,word,el hotel,,hotel
+es,10,word,cerca,,near
+es,10,dialog,¿Dónde está el baño?,,Where's the toilet?
+es,10,dialog,"Está allí, cerca de la tienda.",,"It's there, near the shop."
+es,10,dialog,¿Hay un hotel cerca de aquí?,,Is there a hotel near here?
+es,10,dialog,"Sí, hay dos hoteles.",,"Yes, there are two hotels."
+es,10,sentence,Dónde estás,,Where are you?
+es,10,sentence,El hotel está cerca de aquí,,The hotel is near here
+es,10,sentence,El baño está allí,,The toilet is there
+es,10,pattern,Dónde está el baño,,Where is the toilet?
+es,10,pattern,Dónde está el hotel,,Where is the hotel?
+es,10,pattern,Dónde está mi café,,Where is my coffee?
+es,11,word,tienda,,shop
+es,11,word,dinero,,money
+es,11,word,abierto,,open
+es,11,word,cerrado,,closed
+es,11,word,botella,,bottle
+es,11,word,necesito,,I need
+es,11,dialog,¿Está abierta la tienda?,,Is the shop open?
+es,11,dialog,"No, ahora está cerrada.",,"No, it's closed now."
+es,11,dialog,Necesito una botella de agua.,,I need a bottle of water.
+es,11,dialog,El hotel tiene agua.,,The hotel has water.
+es,11,sentence,Necesito dinero,,I need money
+es,11,sentence,La tienda está abierta hoy,,The shop is open today
+es,11,sentence,Quiero dos botellas de agua,,I want two bottles of water
+es,11,pattern,Necesito agua,,I need water.
+es,11,pattern,Necesito dinero,,I need money.
+es,11,pattern,Necesito un taxi,,I need a taxi.
+es,12,word,madre,,mother
+es,12,word,padre,,father
+es,12,word,hermano,,brother
+es,12,word,hermana,,sister
+es,12,word,familia,,family
+es,12,word,años,,"years old, age"
+es,12,dialog,¿Es tu familia?,,Is this your family?
+es,12,dialog,"Sí, son mi madre y mi hermana.",,"Yes, this is my mother and my sister."
+es,12,dialog,¿Cuántos años tiene tu hermana?,,How old is your sister?
+es,12,dialog,Tiene diez años.,,She's ten years old.
+es,12,sentence,Tengo dos hermanos,,I have two brothers
+es,12,sentence,Cuántos años tienes,,How old are you?
+es,12,sentence,Quiero a mi familia,,I love my family
+es,12,pattern,Es mi madre,,This is my mother.
+es,12,pattern,Es mi padre,,This is my father.
+es,12,pattern,Es mi hermano,,This is my brother.
+es,13,word,ir,,to go
+es,13,word,autobús,,bus
+es,13,word,taxi,,taxi
+es,13,word,tren,,train
+es,13,word,a la izquierda,,turn left
+es,13,word,a la derecha,,turn right
+es,13,dialog,¿Cómo voy al hotel?,,How do I go to the hotel?
+es,13,dialog,Gira a la izquierda y luego a la derecha.,,"Turn left, then turn right."
+es,13,dialog,¿Está lejos?,,Is it far?
+es,13,dialog,Sí. Toma un taxi.,,Yes. Take a taxi.
+es,13,sentence,Quiero ir a la tienda,,I want to go to the shop
+es,13,sentence,Gira a la izquierda aquí,,Turn left here
+es,13,sentence,Voy a casa en tren,,I take the train home
+es,13,pattern,Voy en autobús,,I go by bus.
+es,13,pattern,Voy en taxi,,I go by taxi.
+es,13,pattern,Voy en tren,,I go by train.
+es,14,word,alguna vez,,"ever, once in your life"
+es,14,word,fui,,went
+es,14,word,comí,,ate
+es,14,word,ya,,already
+es,14,word,todavía no,,not yet
+es,14,word,nunca,,never
+es,14,dialog,¿Has comido?,,Have you eaten?
+es,14,dialog,"Sí, ya he comido.",,"Yes, I already ate."
+es,14,dialog,¿Fuiste a la tienda?,,Did you go to the shop?
+es,14,dialog,"No, todavía no.",,"No, not yet."
+es,14,sentence,Ayer fui a casa,,I went home yesterday
+es,14,sentence,Ya hemos comido,,We already ate
+es,14,sentence,Nunca bebo café,,I never drink coffee
+es,14,pattern,Ayer fui a casa,,Yesterday I went home.
+es,14,pattern,Ayer fui allí,,Yesterday I went there.
+es,14,pattern,Ayer fui a la tienda,,Yesterday I went to the shop.
+es,15,word,poder,,"can, to be able"
+es,15,word,hablar,,to speak
+es,15,word,probar,,to try
+es,15,word,por favor,,please
+es,15,word,quisiera,,I would like
+es,15,word,un poco,,a little
+es,15,dialog,¿Hablas español?,,Do you speak Spanish?
+es,15,dialog,"Sí, un poco.",,"Yes, a little."
+es,15,dialog,¿Puedo sentarme aquí?,,Can I sit here?
+es,15,dialog,"¡Sí, por favor!",,"Yes, please!"
+es,15,sentence,Quisiera un café por favor,,"I would like a coffee, please"
+es,15,sentence,Puedo probar esto,,Can I try this?
+es,15,sentence,Hablo un poco de español,,I speak a little Spanish
+es,15,pattern,Puedo sentarme aquí,,Can I sit here?
+es,15,pattern,Puedo comer aquí,,Can I eat here?
+es,15,pattern,Puedo esperar aquí,,Can I wait here?
+es,16,word,calor,,"heat, hot"
+es,16,word,frío,,cold
+es,16,word,lluvia,,rain
+es,16,word,hambre,,"hunger, hungry"
+es,16,word,cansado,,tired
+es,16,word,muy,,very
+es,16,dialog,Hoy hace mucho calor.,,It's very hot today.
+es,16,dialog,Sí. ¿Estás cansado?,,Yes. Are you tired?
+es,16,dialog,Un poco. También tengo hambre.,,A little. I'm hungry too.
+es,16,dialog,"¡Vale, vamos a comer!",,"OK, let's eat!"
+es,16,sentence,Estoy muy cansado,,I'm very tired
+es,16,sentence,Hoy hace frío,,It is cold today
+es,16,sentence,No me gusta la lluvia,,I don't like the rain
+es,16,pattern,Tengo mucha hambre,,I'm very hungry.
+es,16,pattern,Tengo mucho calor,,I'm very hot.
+es,16,pattern,Tengo mucho frío,,I'm very cold.
+es,17,word,vivir,,to live (somewhere)
+es,17,word,trabajar,,to work
+es,17,word,de,,from
+es,17,word,estudiante,,student
+es,17,word,trabajo,,job
+es,17,word,escuela,,school
+es,17,dialog,¿De dónde eres?,,Where are you from?
+es,17,dialog,Soy de Francia.,,I'm from France.
+es,17,dialog,¿Cuál es tu trabajo?,,What's your job?
+es,17,dialog,Soy profesor. Trabajo en una escuela.,,I'm a teacher. I work at a school.
+es,17,sentence,Vivo en Francia,,I live in France
+es,17,sentence,Dónde trabajas,,Where do you work?
+es,17,sentence,Mi hermana es estudiante,,My sister is a student
+es,17,pattern,Soy estudiante,,I'm a student.
+es,17,pattern,Soy profesor,,I'm a teacher.
+es,17,pattern,Soy médico,,I'm a doctor.
+es,18,word,entender,,to understand
+es,18,word,despacio,,slowly
+es,18,word,otra vez,,"one more time, again"
+es,18,word,significado,,meaning
+es,18,word,escribir,,to write
+es,18,word,inglés,,English (language)
+es,18,dialog,¿Entiendes?,,Do you understand?
+es,18,dialog,No entiendo. ¿Puedes hablar despacio?,,I do not understand. Can you speak slowly?
+es,18,dialog,"Vale, otra vez.",,"OK, one more time."
+es,18,dialog,Gracias. ¿Qué significa esto?,,Thank you. What does this mean?
+es,18,sentence,No entiendo,,I do not understand
+es,18,sentence,Puedes escribirlo,,Can you write it?
+es,18,sentence,Puedes decirlo otra vez,,Can you say it one more time?
+es,18,pattern,No entiendo esto,,I do not understand this.
+es,18,pattern,No entiendo inglés,,I do not understand English.
+es,18,pattern,No entiendo a ese hombre,,I do not understand him.
+es,19,word,menú,,menu
+es,19,word,delicioso,,delicious
+es,19,word,picante,,spicy
+es,19,word,carne,,meat
+es,19,word,verduras,,vegetables
+es,19,word,pagar,,"to pay, the bill"
+es,19,dialog,¿Qué quieres comer?,,What would you like to eat?
+es,19,dialog,"Quiero verduras, sin carne.",,"I want vegetables, no meat."
+es,19,dialog,¿Está delicioso?,,Is it delicious?
+es,19,dialog,¡Muy delicioso! Quiero pagar.,,Very delicious! I want to pay.
+es,19,sentence,No como carne,,I do not eat meat
+es,19,sentence,Puedo ver el menú,,May I see the menu?
+es,19,sentence,Esto está muy delicioso,,This is very delicious
+es,19,mixed,No entiendo el menú,,I do not understand the menu
+es,19,mixed,Tienen un menú en inglés,,Do you have a menu in English?
+es,19,pattern,Demasiado picante,,Too spicy!
+es,19,pattern,Demasiado caro,,Too expensive!
+es,19,pattern,Demasiado caliente,,Too hot!
+es,20,word,habitación,,room
+es,20,word,dormir,,to sleep
+es,20,word,despertarse,,to wake up
+es,20,word,ducharse,,to shower
+es,20,word,contraseña,,password
+es,20,word,roto,,broken
+es,20,dialog,"Hola, ¿tiene una habitación?",,"Hello, do you have a room?"
+es,20,dialog,Sí. ¿Cuántas personas?,,Yes. How many people?
+es,20,dialog,Dos personas. ¿Cuál es la contraseña del WiFi?,,Two people. What is the WiFi password?
+es,20,dialog,Está aquí.,,It is here.
+es,20,sentence,Quiero dormir,,I want to sleep
+es,20,sentence,Me despierto a las siete,,I wake up at seven
+es,20,sentence,El baño está roto,,The toilet is broken
+es,20,mixed,Puedes escribir la contraseña,,Can you write the password?
+es,20,mixed,Las verduras no son picantes,,The vegetables are not spicy
+es,20,pattern,Quiero dormir,,I want to sleep.
+es,20,pattern,Quiero ducharme,,I want to shower.
+es,20,pattern,Quiero comer,,I want to eat.
+es,21,word,médico,,doctor
+es,21,word,doler,,to hurt
+es,21,word,cabeza,,head
+es,21,word,estómago,,stomach
+es,21,word,fiebre,,fever
+es,21,word,medicina,,medicine
+es,21,dialog,¿Qué te pasa?,,What is wrong?
+es,21,dialog,Me duele la cabeza.,,My head hurts.
+es,21,dialog,¿Tienes fiebre?,,Do you have a fever?
+es,21,dialog,Un poco. Quiero comprar medicina.,,A little. I want to buy medicine.
+es,21,sentence,Me duele el estómago,,My stomach hurts
+es,21,sentence,Quiero ver a un médico,,I want to see a doctor
+es,21,sentence,Cuánto cuesta la medicina,,How much is the medicine?
+es,21,mixed,El médico habla despacio,,The doctor speaks slowly
+es,21,mixed,Me duele el estómago no quiero carne,,"My stomach hurts, I do not want meat"
+es,21,pattern,Me duele la cabeza,,My head hurts.
+es,21,pattern,Me duele el estómago,,My stomach hurts.
+es,21,pattern,Me duele el pie,,My foot hurts.
+es,22,word,juntos,,together
+es,22,word,la próxima semana,,next week
+es,22,word,viajar,,to travel
+es,22,word,primero,,first
+es,22,word,luego,,then
+es,22,word,billete,,ticket
+es,22,dialog,¿Qué haces la próxima semana?,,What are you doing next week?
+es,22,dialog,Voy a viajar.,,I am going travelling.
+es,22,dialog,¿Vamos juntos?,,Shall we go together?
+es,22,dialog,¡Vale! Primero compramos los billetes.,,OK! First we buy tickets.
+es,22,sentence,Mañana vamos juntos,,Tomorrow we go together
+es,22,sentence,Primero comer luego dormir,,"First eat, then sleep"
+es,22,sentence,Quiero comprar dos billetes,,I want to buy two tickets
+es,22,mixed,Primero pagar luego comer,,"First pay, then eat"
+es,22,mixed,La próxima semana voy al médico,,Next week I am going to see the doctor
+es,22,pattern,La próxima semana voy a viajar,,Next week I am going travelling.
+es,22,pattern,La próxima semana voy a casa,,Next week I am going home.
+es,22,pattern,La próxima semana trabajo,,Next week I am working.
+es,23,word,ocupado,,busy
+es,23,word,esperar,,to wait
+es,23,word,estudiar,,to study
+es,23,word,ayudar,,to help
+es,23,word,buscar,,to look for
+es,23,word,leer,,to read
+es,23,dialog,¿Qué estás haciendo?,,What are you doing?
+es,23,dialog,Estoy estudiando.,,I am studying.
+es,23,dialog,¿Estás ocupado? ¿Me puedes ayudar?,,Are you busy? Can you help me?
+es,23,dialog,No estoy ocupado. Espera un momento.,,I am not busy. Wait a moment.
+es,23,sentence,Te estoy esperando,,I am waiting for you
+es,23,sentence,Estoy buscando el hotel,,I am looking for the hotel
+es,23,sentence,Me puedes ayudar,,Can you help me?
+es,23,mixed,Me puedes ayudar a escribirlo,,Can you help me write it?
+es,23,mixed,Estoy buscando medicina,,I am looking for medicine
+es,23,pattern,Estoy estudiando,,I am studying.
+es,23,pattern,Estoy leyendo,,I am reading.
+es,23,pattern,Estoy comiendo,,I am eating.
+es,24,word,por qué,,why
+es,24,word,porque,,because
+es,24,word,y,,and
+es,24,word,pero,,but
+es,24,word,si,,if
+es,24,word,quizás,,maybe
+es,24,dialog,¿Por qué no comes?,,Why are you not eating?
+es,24,dialog,Porque me duele el estómago.,,Because my stomach hurts.
+es,24,dialog,Pero estás bebiendo agua.,,But you are drinking water.
+es,24,dialog,Quizás como mañana.,,Maybe I will eat tomorrow.
+es,24,sentence,Estoy cansado pero no tengo hambre,,I am tired but not hungry
+es,24,sentence,Quiero agua y arroz,,I want water and rice
+es,24,sentence,Si vas yo también voy,,"If you go, I go too"
+es,24,mixed,Quiero dormir porque tengo fiebre,,I want to sleep because I have a fever
+es,24,mixed,Si estás ocupado puedo esperar,,"If you are busy, I can wait"
+es,24,pattern,Porque estoy cansado,,Because I am tired.
+es,24,pattern,Porque es caro,,Because it is expensive.
+es,24,pattern,Porque está lejos,,Because it is far.
+es,25,word,grande,,big
+es,25,word,alto,,"high, tall"
+es,25,word,más que,,more ... than
+es,25,word,el más,,the most
+es,25,word,igual,,the same
+es,25,word,rápido,,fast
+es,25,dialog,¿Este es grande?,,Is this one big?
+es,25,dialog,"Sí, pero ese es más grande.",,"Yes, but that one is bigger."
+es,25,dialog,Quiero el más grande.,,I want the biggest one.
+es,25,dialog,Vale. El más grande también es el más caro.,,OK. The biggest is also the most expensive.
+es,25,sentence,Esto es más caro que eso,,This is more expensive than that
+es,25,sentence,Ella es más alta que yo,,She is taller than me
+es,25,sentence,Los dos son iguales,,The two are the same
+es,25,mixed,Esta habitación es más grande que esa,,This room is bigger than that one
+es,25,mixed,El taxi es rápido pero caro,,"The taxi is fast, but expensive"
+es,25,mixed,El significado es igual,,The meaning is the same
+es,25,pattern,Este es el más grande,,This one is the biggest.
+es,25,pattern,Este es el más caro,,This one is the most expensive.
+es,25,pattern,Este es el más lejano,,This one is the farthest.
+es,26,word,ropa,,clothes
+es,26,word,llevar,,"to wear, to put on"
+es,26,word,color,,colour
+es,26,word,rojo,,red
+es,26,word,negro,,black
+es,26,word,blanco,,white
+es,26,dialog,¡Esta ropa es bonita!,,These clothes are beautiful!
+es,26,dialog,¿Qué color quieres?,,What colour would you like?
+es,26,dialog,¿Tiene en rojo?,,Do you have red?
+es,26,dialog,No. Tenemos en negro y blanco.,,No. We have black and white.
+es,26,sentence,Me gusta el rojo,,I like red
+es,26,sentence,Puedo probármelo,,May I try it on?
+es,26,sentence,No tengo ropa negra,,I have no black clothes
+es,26,mixed,La ropa blanca es la más cara,,The white clothes are the most expensive
+es,26,mixed,Por qué llevas ropa negra,,Why are you wearing black?
+es,26,pattern,Quiero el rojo,,I want the red one.
+es,26,pattern,Quiero el negro,,I want the black one.
+es,26,pattern,Quiero el blanco,,I want the white one.
+es,27,word,teléfono,,phone
+es,27,word,llamar,,to call (phone)
+es,27,word,foto,,photo
+es,27,word,enviar,,to send
+es,27,word,número,,number
+es,27,word,dar,,to give
+es,27,dialog,¿Cuál es tu número de teléfono?,,What is your phone number?
+es,27,dialog,Te lo doy.,,I will give it to you.
+es,27,dialog,¿Me puedes enviar la foto?,,Can you send me the photo?
+es,27,dialog,"Vale, la envío ahora.",,"OK, I am sending it now."
+es,27,sentence,Te llamo mañana,,I will call you tomorrow
+es,27,sentence,Mi teléfono está roto,,My phone is broken
+es,27,sentence,Puedo hacer una foto,,May I take a photo?
+es,27,mixed,Te doy el billete,,I will give you the ticket
+es,27,mixed,Puedes decir el número otra vez,,Can you say the number one more time?
+es,27,pattern,Me puedes enviar la foto,,Can you send me the photo?
+es,27,pattern,Me puedes enviar la dirección,,Can you send me the address?
+es,27,pattern,Me puedes enviar el número,,Can you send me the number?
+es,28,word,creer,,"to think, in my opinion"
+es,28,word,interesante,,interesting
+es,28,word,difícil,,difficult
+es,28,word,fácil,,easy
+es,28,word,correcto,,"right, correct"
+es,28,word,mal,,wrong
+es,28,dialog,¿Crees que este idioma es difícil?,,Do you think this language is difficult?
+es,28,dialog,"Creo que es un poco difícil, pero interesante.",,"I think it is a bit difficult, but interesting."
+es,28,dialog,¿Esto es correcto?,,Is this right?
+es,28,dialog,¡Correcto! Muy bien.,,Right! Very good.
+es,28,sentence,Creo que esto es fácil,,I think this is easy
+es,28,sentence,Esto no es correcto,,This is not right
+es,28,sentence,Es difícil pero interesante,,It is difficult but interesting
+es,28,mixed,Creo que esta foto es bonita,,I think this photo is beautiful
+es,28,mixed,Leer es difícil pero interesante,,"Reading is difficult, but interesting"
+es,28,mixed,Este número está mal,,This number is wrong
+es,28,pattern,Creo que es caro,,I think this is expensive.
+es,28,pattern,Creo que está delicioso,,I think this is delicious.
+es,28,pattern,Creo que es difícil,,I think this is difficult.
+es,29,word,después,,after
+es,29,word,cuando,,when (at the time)
+es,29,word,feliz,,happy
+es,29,word,conocer,,to meet
+es,29,word,olvidar,,to forget
+es,29,word,miedo,,"fear, afraid"
+es,29,dialog,Ayer vi a un amigo.,,Yesterday I met a friend.
+es,29,dialog,¿Estabas feliz?,,Were you happy?
+es,29,dialog,¡Muy feliz! Pero olvidé mi teléfono.,,Very happy! But I forgot my phone.
+es,29,dialog,¿Dónde está tu teléfono?,,Where is your phone?
+es,29,sentence,Cuando estaba aquí estaba muy feliz,,"When I was here, I was very happy"
+es,29,sentence,Después de comer vamos a casa,,"After eating, we go home"
+es,29,sentence,Olvidé la contraseña,,I forgot the password
+es,29,mixed,Me dolía la cabeza cuando me desperté,,My head hurt when I woke up
+es,29,mixed,Después de comer te llamo,,"After eating, I will call you"
+es,29,mixed,Tengo miedo del médico,,I am afraid of the doctor
+es,29,pattern,Olvidé mi teléfono,,I forgot my phone.
+es,29,pattern,Olvidé mi billete,,I forgot my ticket.
+es,29,pattern,Olvidé mi dinero,,I forgot my money.
+es,30,word,la próxima vez,,next time
+es,30,word,volver,,to come back
+es,30,word,regalo,,gift
+es,30,word,espero,,I hope
+es,30,word,triste,,sad
+es,30,word,buen viaje,,have a safe trip
+es,30,dialog,Mañana vuelvo a casa.,,I am going home tomorrow.
+es,30,dialog,Estoy un poco triste.,,I am a bit sad.
+es,30,dialog,Espero volver.,,I hope to come back.
+es,30,dialog,¡Buen viaje! Este regalo es para ti.,,Have a safe trip! This gift is for you.
+es,30,sentence,Hasta la próxima vez,,See you next time
+es,30,sentence,Este regalo es para ti,,This gift is for you
+es,30,sentence,Espero que estés bien,,I hope you are well
+es,30,mixed,La próxima vez viajamos juntos,,Next time we travel together
+es,30,mixed,Estoy triste porque vuelves a casa,,I am sad because you are going home
+es,30,mixed,Es esta la habitación correcta,,Is this the right room?
+es,30,pattern,Espero que vengas,,I hope you come.
+es,30,pattern,Espero que mañana no haga frío,,I hope it is not cold tomorrow.
+es,30,pattern,Espero que no sea caro,,I hope it is not expensive.
+es,31,word,todos los días,,every day
+es,31,word,minuto,,minute
+es,31,word,mes,,month
+es,31,word,cuánto tiempo,,how long
+es,31,word,mucho tiempo,,a long time
+es,31,word,la semana pasada,,last week
+es,31,dialog,¿Cuánto tiempo llevas aquí?,,How long have you been here?
+es,31,dialog,Un mes. Estudio todos los días.,,One month. I study every day.
+es,31,dialog,¿Cuántos minutos al día?,,How many minutes a day?
+es,31,dialog,Treinta minutos.,,Thirty minutes.
+es,31,sentence,Estudio todos los días,,I study every day
+es,31,sentence,Espera diez minutos,,Wait ten minutes
+es,31,sentence,Vine la semana pasada,,I came last week
+es,31,mixed,Me despierto a las seis todos los días,,I wake up at six every day
+es,31,mixed,No nos vemos desde hace mucho tiempo,,We have not met for a long time
+es,31,mixed,Cuánto tiempo esperamos,,How long do we wait?
+es,31,mixed,Buen viaje hasta el próximo mes,,"Have a safe trip, see you next month"
+es,31,pattern,Llevo un mes aquí,,I have been here for one month.
+es,31,pattern,Llevo mucho tiempo aquí,,I have been here for a long time.
+es,31,pattern,Llevo dos semanas aquí,,I have been here for two weeks.
+es,32,word,perder,,"to lose, lost"
+es,32,word,bolso,,bag
+es,32,word,pasaporte,,passport
+es,32,word,llave,,key
+es,32,word,encontrar,,to find
+es,32,word,preocuparse,,to worry
+es,32,dialog,¡Perdí mi bolso!,,I lost my bag!
+es,32,dialog,No te preocupes. ¿Dónde lo perdiste?,,Do not worry. Where did you lose it?
+es,32,dialog,Quizás en el taxi. Mi pasaporte está en el bolso.,,Maybe in the taxi. My passport is in the bag.
+es,32,dialog,¡Lo encontré! Está aquí.,,I found it! It is here.
+es,32,sentence,Perdí mi llave,,I lost my key
+es,32,sentence,Encontré tu teléfono,,I found your phone
+es,32,sentence,No te preocupes,,Do not worry
+es,32,mixed,No olvides tu llave,,Do not forget your key
+es,32,mixed,Me gusta el color de este bolso,,I like the colour of this bag
+es,32,mixed,No te preocupes es fácil,,"Do not worry, it is easy"
+es,32,pattern,No encuentro mi bolso,,I cannot find my bag.
+es,32,pattern,No encuentro mi pasaporte,,I cannot find my passport.
+es,32,pattern,No encuentro mi llave,,I cannot find my key.
+es,33,word,montaña,,mountain
+es,33,word,río,,river
+es,33,word,camino,,"road, path"
+es,33,word,subir,,"to climb, to hike up"
+es,33,word,bajar,,to go down
+es,33,word,tener cuidado,,to be careful
+es,33,dialog,¿La montaña es alta?,,Is the mountain high?
+es,33,dialog,"Sí. Está lejos, pero es bonita.",,"Yes. It is far, but beautiful."
+es,33,dialog,¿Podemos subir hoy?,,Can we climb it today?
+es,33,dialog,"Sí, pero ten cuidado al bajar.",,"Yes, but be careful when you go down."
+es,33,sentence,El río es muy bonito,,The river is very beautiful
+es,33,sentence,Mañana subimos la montaña,,Tomorrow we climb the mountain
+es,33,sentence,Ten cuidado al bajar,,Be careful when you go down
+es,33,mixed,Me duele el pie porque el camino es largo,,"My foot hurts, because the road is long"
+es,33,mixed,Subimos la montaña la semana pasada,,We climbed the mountain last week
+es,33,mixed,Perdí mi pasaporte en el camino,,I lost my passport on the road
+es,33,mixed,Me puedes enviar la foto de la montaña,,Can you send me the photo of the mountain?
+es,33,pattern,Está lejos la montaña,,Is the mountain far?
+es,33,pattern,Está lejos el río,,Is the river far?
+es,33,pattern,Está lejos el hotel,,Is the hotel far?
+es,34,word,pasar,,to come in
+es,34,word,cocinar,,to cook
+es,34,word,lleno,,full (after eating)
+es,34,word,más,,more
+es,34,word,niño,,child
+es,34,word,no tengas pena,,do not be shy
+es,34,dialog,"¡Hola, pasa!",,"Hello, come in!"
+es,34,dialog,¡Gracias! Tu casa es bonita.,,Thank you! Your home is beautiful.
+es,34,dialog,He cocinado. ¡Come más!,,I cooked. Eat more!
+es,34,dialog,"Está delicioso, pero estoy lleno.",,"It is delicious, but I am full."
+es,34,sentence,Ya estoy lleno,,I am already full
+es,34,sentence,Cuántos años tiene tu hijo,,How old is your child?
+es,34,sentence,No tengas pena come más,,"Do not be shy, eat more"
+es,34,mixed,Mi hijo tiene miedo del río,,My child is afraid of the river
+es,34,mixed,Después de cocinar comemos juntos,,"After cooking, we eat together"
+es,34,mixed,Este regalo es para tu hijo,,This gift is for your child
+es,34,pattern,Puedo cocinar arroz,,I can cook rice.
+es,34,pattern,Puedo cocinar carne,,I can cook meat.
+es,34,pattern,Puedo cocinar verduras,,I can cook vegetables.
+es,35,word,empezar,,to start
+es,35,word,practicar,,to practise
+es,35,word,importante,,important
+es,35,word,vida,,life
+es,35,word,sueño,,dream
+es,35,word,el futuro,,the future
+es,35,dialog,¿Cuál es tu sueño?,,What is your dream?
+es,35,dialog,Viajar y aprender este idioma.,,To travel and to learn this language.
+es,35,dialog,¿Cuándo empiezas?,,When do you start?
+es,35,dialog,Ya empecé. ¡Practico todos los días!,,I already started. I practise every day!
+es,35,sentence,Esto es importante para mí,,This is important to me
+es,35,sentence,En el futuro quiero vivir aquí,,In the future I want to live here
+es,35,sentence,Me gusta la vida aquí,,I like life here
+es,35,mixed,Empiezo a trabajar el próximo mes,,I start work next month
+es,35,mixed,Practico con mi hijo todos los días,,I practise with my child every day
+es,35,pattern,Quiero empezar a estudiar,,I want to start studying.
+es,35,pattern,Quiero empezar a practicar,,I want to start practising.
+es,35,pattern,Quiero empezar a trabajar,,I want to start working.
+es,36,word,de verdad,,really
+es,36,word,claro,,of course
+es,36,word,por ejemplo,,for example
+es,36,word,en realidad,,actually
+es,36,word,por cierto,,by the way
+es,36,word,estar de acuerdo,,to agree
+es,36,dialog,¿De verdad te gusta estar aquí?,,Do you really like it here?
+es,36,dialog,"¡Claro! En realidad, quiero vivir aquí.",,"Of course! Actually, I want to live here."
+es,36,dialog,¿De verdad? ¿Por qué?,,Really? Why?
+es,36,dialog,"Por ejemplo, la comida, las montañas y la gente.",,"For example, the food, the mountains and the people."
+es,36,sentence,Por cierto cómo te llamas,,"By the way, what is your name?"
+es,36,sentence,No estoy de acuerdo,,I do not agree
+es,36,sentence,Claro que quiero volver,,Of course I want to come back
+es,36,mixed,En realidad mi sueño es viajar,,"Actually, my dream is to travel"
+es,36,mixed,Claro que te puedo ayudar,,Of course I can help you
+es,36,mixed,Creo que la vida aquí es interesante,,I think life here is interesting
+es,36,mixed,En el futuro espero volver,,"In the future, I hope to come back"
+es,36,mixed,Por cierto encontraste tu bolso,,"By the way, did you find your bag?"
+es,36,mixed,Si estás de acuerdo empezamos,,"If you agree, we start"
+es,36,mixed,Esto es muy importante de verdad,,This is really important
+es,36,mixed,Por ejemplo leo todos los días,,"For example, I read every day"
+es,36,pattern,En realidad estoy un poco cansado,,"Actually, I am a bit tired."
+es,36,pattern,En realidad no como carne,,"Actually, I do not eat meat."
+es,36,pattern,En realidad no entiendo,,"Actually, I do not understand."
+es,8,conversation,¡Hola! ¿Cómo estás?,,Hello! How are you?
+es,8,reply,Estoy bien gracias,,"I'm good, thank you."
+es,8,conversation,¿Qué quieres beber?,,What do you want to drink?
+es,8,reply,Quiero dos cafés,,I want two coffees.
+es,8,conversation,¿Quieres agua?,,Do you want water?
+es,8,reply,No gracias,,"No, thank you."
+es,8,conversation,Son nueve euros.,,It's nine euros.
+es,8,reply,Cuánto cuesta este,,How much is this one?
+es,8,conversation,¡Hola! ¿Cómo te llamas?,,Hello! What's your name?
+es,8,reply,Me llamo Anna,,My name is Anna.
+es,8,conversation,¡Mucho gusto!,,Nice to meet you!
+es,8,reply,Mucho gusto también,,Nice to meet you too.
+es,8,conversation,¿Eres profesor?,,Are you a teacher?
+es,8,reply,No no soy profesor,,"No, I'm not a teacher."
+es,8,conversation,¿Te gusta esta comida?,,Do you like this food?
+es,8,reply,Sí me gusta mucho,,"Yes, I like it a lot."
+es,16,conversation,¡Hola! ¿Adónde quieres ir?,,Hello! Where do you want to go?
+es,16,reply,Quiero ir al hotel,,I want to go to the hotel.
+es,16,conversation,¿Está cerca de aquí?,,Is it near here?
+es,16,reply,Sí gira a la izquierda aquí,,Yes. Turn left here.
+es,16,conversation,¿Estás cansado?,,Are you tired?
+es,16,reply,Sí estoy muy cansado,,"Yes, I'm very tired."
+es,16,conversation,Son diez euros.,,It's ten euros.
+es,16,reply,Es barato gracias,,"That's cheap, thank you!"
+es,16,conversation,¿Has comido?,,Have you eaten?
+es,16,reply,Todavía no tengo hambre,,Not yet. I'm hungry.
+es,16,conversation,¿Qué quieres?,,What would you like?
+es,16,reply,Quisiera arroz por favor,,"I would like rice, please."
+es,16,conversation,¿Estás libre mañana?,,Are you free tomorrow?
+es,16,reply,Sí estoy libre mañana,,"Yes, I'm free tomorrow."
+es,16,conversation,¿Qué hora es ahora?,,What time is it now?
+es,16,reply,Son las nueve,,It's nine o'clock.
+es,8,story,Me gusta mucho el café.,,I like coffee a lot.
+es,8,story,A mi amigo le gusta el té.,,My friend likes tea.
+es,8,story,Queremos comprar un café y un té.,,We want to buy one coffee and one tea.
+es,8,story,Son diez euros. ¡Es demasiado caro!,,It's ten euros. That's too expensive!
+es,8,story,"Vale, bebemos agua.",,"OK, we drink water."
+es,16,story,Ayer fui al hotel en autobús.,,Yesterday I went to the hotel by bus.
+es,16,story,Hacía mucho calor.,,It was very hot.
+es,16,story,Yo estaba cansado y tenía hambre.,,I was tired and hungry.
+es,16,story,La tienda estaba cerrada.,,The shop was closed.
+es,16,story,Mi amigo cocina bien. ¡Comimos mucho!,,My friend is a good cook. We ate a lot!
+es,24,conversation,¡Hola! ¿Cuántas personas?,,Hello! How many people?
+es,24,reply,Dos personas,,Two people.
+es,24,conversation,Aquí está el menú. ¿Comes carne?,,Here is the menu. Do you eat meat?
+es,24,reply,No como carne,,I do not eat meat.
+es,24,conversation,¿Lo quieres picante?,,Do you want it spicy?
+es,24,reply,No lo quiero picante,,I do not want it spicy.
+es,24,conversation,¿Está delicioso?,,Is it delicious?
+es,24,reply,Muy delicioso quiero pagar,,Very delicious! I want to pay.
+es,24,conversation,¿Qué estás haciendo?,,What are you doing?
+es,24,reply,Te estoy esperando,,I am waiting for you.
+es,24,conversation,¿Estás ocupado mañana?,,Are you busy tomorrow?
+es,24,reply,No estoy ocupado por qué,,I am not busy. Why?
+es,24,conversation,¿Quieres ir juntos?,,Do you want to go together?
+es,24,reply,Vale vamos juntos,,"OK, we go together."
+es,24,conversation,¿A qué hora?,,What time?
+es,24,reply,A las nueve,,Nine o'clock.
+es,30,conversation,¡Hola! ¿Qué buscas?,,Hello! What are you looking for?
+es,30,reply,Busco ropa,,I am looking for clothes.
+es,30,conversation,¿Qué color te gusta?,,What colour do you like?
+es,30,reply,Me gusta el negro,,I like black.
+es,30,conversation,El negro es el más caro.,,Black is the most expensive.
+es,30,reply,Vale quiero el rojo,,"OK, I want the red one."
+es,30,conversation,¿Está bien?,,Is it good?
+es,30,reply,Es un poco grande,,It is a bit big.
+es,30,conversation,¿Vuelves a casa mañana?,,Are you going home tomorrow?
+es,30,reply,Sí estoy un poco triste,,Yes. I am a bit sad.
+es,30,conversation,¿Te gusta estar aquí?,,Do you like it here?
+es,30,reply,Me gusta mucho estar aquí,,I like it here a lot.
+es,30,conversation,¿Vas a volver?,,Will you come back?
+es,30,reply,Espero volver,,I hope to come back.
+es,30,conversation,¡Este regalo es para ti!,,This gift is for you!
+es,30,reply,Gracias hasta la próxima vez,,Thank you! See you next time.
+es,24,story,Estoy cansado y tengo hambre.,,I am tired and hungry.
+es,24,story,Estoy buscando el hotel.,,I am looking for the hotel.
+es,24,story,"El hotel tiene una habitación, ¡pero el baño está roto!",,"The hotel has a room, but the toilet is broken!"
+es,24,story,"Primero me ducho, luego duermo.",,"First I shower, then I sleep."
+es,24,story,Me despierto a las nueve.,,I wake up at nine.
+es,24,story,Hoy me duele la cabeza.,,Today my head hurts.
+es,24,story,Quizás tengo fiebre.,,Maybe I have a fever.
+es,24,story,Voy a ver al médico.,,I go to see the doctor.
+es,24,story,El médico dice: bebe agua y duerme.,,The doctor says: drink water and sleep.
+es,24,story,La medicina no es cara.,,The medicine is not expensive.
+es,24,story,"Si mañana no estoy enfermo, voy a viajar.",,"If I am not sick tomorrow, I will go travelling."
+es,30,story,La próxima semana voy a ver a un amigo.,,Next week I am meeting a friend.
+es,30,story,Quiero comprar ropa.,,I want to buy clothes.
+es,30,story,"La roja es la más bonita, pero la más cara.",,"The red ones are the most beautiful, but the most expensive."
+es,30,story,Mi amigo dice: me gusta el negro.,,My friend says: I like black.
+es,30,story,"Vale, voy a comprar la negra.",,"OK, I will buy the black ones."
+es,30,story,Ayer vi a un amigo.,,Yesterday I met a friend.
+es,30,story,Comimos juntos.,,We ate together.
+es,30,story,"La comida estaba deliciosa, pero muy picante.",,"The food was delicious, but very spicy."
+es,30,story,"Después de comer, olvidé mi teléfono.",,"After eating, I forgot my phone."
+es,30,story,El teléfono estaba en el hotel.,,The phone was at the hotel.
+es,30,story,¡Ahora estoy muy feliz!,,I am very happy now!
+es,36,conversation,"¡Hola, pasa!",,"Hello, come in!"
+es,36,reply,Gracias tu casa es bonita,,Thank you! Your home is beautiful.
+es,36,conversation,¡Come más! No tengas pena.,,Eat more! Do not be shy.
+es,36,reply,Está delicioso pero estoy lleno,,"It is delicious, but I am full."
+es,36,conversation,¿Cuánto tiempo llevas aquí?,,How long have you been here?
+es,36,reply,Llevo dos semanas aquí,,I have been here for two weeks.
+es,36,conversation,¿Te gusta estar aquí?,,Do you like it here?
+es,36,reply,Claro quiero volver,,Of course! I want to come back.
+es,36,conversation,¡Hola! ¿Subes la montaña?,,Hello! Are you climbing the mountain?
+es,36,reply,Sí está lejos,,Yes. Is it far?
+es,36,conversation,No está lejos. Pero ten cuidado al bajar.,,Not far. But be careful when you go down.
+es,36,reply,Gracias cuántos minutos,,Thank you. How many minutes?
+es,36,conversation,Cuarenta minutos. ¿Tienes agua?,,Forty minutes. Do you have water?
+es,36,reply,Tengo dos botellas de agua,,I have two bottles of water.
+es,36,conversation,Bien. ¡Hablas muy bien!,,Good. You speak very well!
+es,36,reply,De verdad practico todos los días,,Really? I practise every day.
+es,36,story,Ayer subimos la montaña.,,Yesterday we climbed the mountain.
+es,36,story,El camino era largo y yo estaba muy cansado.,,"The road was long, and I was very tired."
+es,36,story,"En el hotel, no encontraba mi llave.",,"At the hotel, I could not find my key."
+es,36,story,Mi amigo dijo: no te preocupes.,,My friend said: do not worry.
+es,36,story,Buscamos treinta minutos.,,We looked for thirty minutes.
+es,36,story,¡La llave estaba en mi bolso!,,The key was in my bag!
+es,36,story,Llevo un mes aquí.,,I have been here for one month.
+es,36,story,Estudio todos los días porque es importante para mí.,,"I study every day, because it is important to me."
+es,36,story,"Es difícil, pero mis amigos me ayudan.",,"It is difficult, but my friends help me."
+es,36,story,Ayer un amigo cocinó para mí.,,Yesterday a friend cooked for me.
+es,36,story,Yo dije: ¡estoy lleno! Él dijo: ¡come más!,,I said: I am full! He said: eat more!
+es,36,story,"En realidad, no quiero volver a casa.",,"Actually, I do not want to go home."
+fr,1,word,bonjour,,hello
+fr,1,word,merci,,thank you
+fr,1,word,je,,"I, me"
+fr,1,word,vous,,you
+fr,1,word,bien,,"good, well"
+fr,1,word,oui,,yes
+fr,1,word,non,,no
+fr,1,dialog,Bonjour !,,Hello!
+fr,1,dialog,Bonjour ! Comment allez-vous ?,,Hello! How are you?
+fr,1,dialog,"Je vais bien, merci. Et vous ?",,"I'm good, thank you. And you?"
+fr,1,dialog,"Moi aussi, je vais bien !",,I'm good too!
+fr,1,sentence,Comment allez-vous,,How are you?
+fr,1,sentence,Oui je vais bien,,"Yes, I'm good"
+fr,1,sentence,Non merci,,"No, thank you"
+fr,1,pattern,Je vais bien,,I'm good.
+fr,1,pattern,Je suis ici,,I'm here.
+fr,1,pattern,Je suis prêt,,I'm ready.
+fr,2,word,il,,he
+fr,2,word,elle,,she
+fr,2,word,nous,,we
+fr,2,word,ils,,they
+fr,2,word,ami,,friend
+fr,2,word,professeur,,teacher
+fr,2,dialog,Qui est-ce ?,,Who is he?
+fr,2,dialog,C'est mon ami.,,He's my friend.
+fr,2,dialog,Elle est professeure ?,,Is she a teacher?
+fr,2,dialog,"Oui, c'est ma professeure.",,"Yes, she's my teacher."
+fr,2,sentence,C'est mon amie,,She is my friend
+fr,2,sentence,Nous sommes amis,,We are friends
+fr,2,sentence,Ce sont de bons professeurs,,They are good teachers
+fr,2,pattern,C'est mon ami,,He is my friend.
+fr,2,pattern,C'est mon professeur,,He is my teacher.
+fr,2,pattern,C'est mon frère,,He is my brother.
+fr,3,word,nom,,name
+fr,3,word,mon,,my
+fr,3,word,votre,,your
+fr,3,word,ne ... pas,,not
+fr,3,word,comment,,"how, what (in ""what is your name"")"
+fr,3,word,enchanté,,nice to meet you
+fr,3,dialog,Comment vous appelez-vous ?,,What's your name?
+fr,3,dialog,Je m'appelle Anna.,,My name is Anna.
+fr,3,dialog,Enchanté !,,Nice to meet you!
+fr,3,dialog,Moi de même !,,Likewise!
+fr,3,sentence,Comment vous appelez-vous,,What is your name?
+fr,3,sentence,Je ne suis pas professeur,,I'm not a teacher
+fr,3,sentence,Ce n'est pas mon amie,,She is not my friend
+fr,3,pattern,Je ne suis pas professeur,,I'm not a teacher.
+fr,3,pattern,Je ne suis pas prêt,,I'm not ready.
+fr,3,pattern,Je ne suis pas d'ici,,I'm not from here.
+fr,4,word,manger,,to eat
+fr,4,word,boire,,to drink
+fr,4,word,eau,,water
+fr,4,word,café,,coffee
+fr,4,word,thé,,tea
+fr,4,word,je voudrais,,I would like
+fr,4,dialog,Qu'est-ce que vous voulez ?,,What do you want?
+fr,4,dialog,Je voudrais un café.,,I want coffee.
+fr,4,dialog,Vous voulez de l'eau ?,,Do you want water?
+fr,4,dialog,"Non, merci.",,"No, thank you."
+fr,4,sentence,Je voudrais manger,,I want to eat
+fr,4,sentence,Vous voulez du thé,,Do you want tea?
+fr,4,sentence,Je bois du café,,I drink coffee
+fr,4,pattern,Je voudrais un café,,I would like a coffee.
+fr,4,pattern,Je voudrais un thé,,I would like a tea.
+fr,4,pattern,Je voudrais de l'eau,,I would like some water.
+fr,5,word,j'aime,,I like
+fr,5,word,nourriture,,food
+fr,5,word,riz,,rice
+fr,5,word,fruits,,fruit
+fr,5,word,j'adore,,I love (a thing)
+fr,5,word,beaucoup,,"a lot, very much"
+fr,5,dialog,Vous aimez le riz ?,,Do you like rice?
+fr,5,dialog,"Oui, j'aime beaucoup.",,"Yes, I like it a lot."
+fr,5,dialog,Vous aimez le café ?,,Do you like coffee?
+fr,5,dialog,"Non, je n'aime pas le café.",,"No, I don't like coffee."
+fr,5,sentence,J'adore cette nourriture,,I love this food
+fr,5,sentence,Elle aime les fruits,,She likes fruit
+fr,5,sentence,Je ne bois pas de thé,,I don't drink tea
+fr,5,pattern,Je n'aime pas le café,,I don't like coffee.
+fr,5,pattern,Je n'aime pas le thé,,I don't like tea.
+fr,5,pattern,Je n'aime pas les fruits,,I don't like fruit.
+fr,6,word,un,,one
+fr,6,word,deux,,two
+fr,6,word,trois,,three
+fr,6,word,quatre,,four
+fr,6,word,cinq,,five
+fr,6,word,personnes,,"people, person"
+fr,6,dialog,Combien de personnes ?,,How many people?
+fr,6,dialog,"Trois personnes, s'il vous plaît.",,"Three people, please."
+fr,6,dialog,Combien de cafés ?,,How many coffees?
+fr,6,dialog,Deux cafés et un thé.,,Two coffees and one tea.
+fr,6,sentence,Cinq personnes s'il vous plaît,,"Five people, please"
+fr,6,sentence,Je voudrais trois cafés,,I want three coffees
+fr,6,sentence,J'ai un ami ici,,I have one friend here
+fr,6,pattern,Je voudrais deux cafés,,I want two coffees.
+fr,6,pattern,Je voudrais quatre cafés,,I want four coffees.
+fr,6,pattern,Je voudrais cinq cafés,,I want five coffees.
+fr,7,word,six,,six
+fr,7,word,sept,,seven
+fr,7,word,huit,,eight
+fr,7,word,neuf,,nine
+fr,7,word,dix,,ten
+fr,7,word,cent,,a hundred
+fr,7,dialog,C'est six euros ?,,Is it six euros?
+fr,7,dialog,"Non, c'est neuf euros.",,"No, it's nine euros."
+fr,7,dialog,"Deux, s'il vous plaît.",,"Two, please."
+fr,7,dialog,"D'accord, dix-huit euros.",,"OK, eighteen euros."
+fr,7,sentence,Ça coûte cent euros,,This costs a hundred euros
+fr,7,sentence,Sept personnes s'il vous plaît,,"Seven people, please"
+fr,7,sentence,J'ai dix euros,,I have ten euros
+fr,7,pattern,C'est sept euros,,It's seven euros.
+fr,7,pattern,C'est huit euros,,It's eight euros.
+fr,7,pattern,C'est dix euros,,It's ten euros.
+fr,8,word,acheter,,to buy
+fr,8,word,ça,,this (thing)
+fr,8,word,là-bas,,over there
+fr,8,word,combien,,how much
+fr,8,word,cher,,expensive
+fr,8,word,pas cher,,cheap
+fr,8,dialog,"C'est combien, ça ?",,How much is this?
+fr,8,dialog,Vingt euros.,,Twenty euros.
+fr,8,dialog,C'est trop cher !,,That's too expensive!
+fr,8,dialog,"D'accord, celui-ci n'est pas cher.",,"OK, this one is cheap."
+fr,8,sentence,C'est combien,,How much is that?
+fr,8,sentence,Ça ce n'est pas cher,,This is cheap
+fr,8,sentence,Je voudrais acheter ça,,I want to buy this
+fr,8,pattern,Je voudrais acheter de l'eau,,I want to buy water.
+fr,8,pattern,Je voudrais acheter des fruits,,I want to buy fruit.
+fr,8,pattern,Je voudrais acheter du café,,I want to buy coffee.
+fr,9,word,maintenant,,now
+fr,9,word,aujourd'hui,,today
+fr,9,word,demain,,tomorrow
+fr,9,word,hier,,yesterday
+fr,9,word,heures,,o'clock
+fr,9,word,libre,,"free, not busy"
+fr,9,dialog,Il est quelle heure maintenant ?,,What time is it now?
+fr,9,dialog,Il est trois heures.,,It's three o'clock.
+fr,9,dialog,Vous êtes libre demain ?,,Are you free tomorrow?
+fr,9,dialog,"Non, je suis libre aujourd'hui.",,"No, I'm free today."
+fr,9,sentence,Il est quelle heure,,What time is it?
+fr,9,sentence,Demain je rentre à la maison,,I'm going home tomorrow
+fr,9,sentence,Hier j'étais ici,,I was here yesterday
+fr,9,pattern,Il est deux heures,,It's two o'clock.
+fr,9,pattern,Il est cinq heures,,It's five o'clock.
+fr,9,pattern,Il est neuf heures,,It's nine o'clock.
+fr,10,word,où,,where
+fr,10,word,ici,,here
+fr,10,word,là,,there
+fr,10,word,les toilettes,,toilet
+fr,10,word,l'hôtel,,hotel
+fr,10,word,près,,near
+fr,10,dialog,Où sont les toilettes ?,,Where's the toilet?
+fr,10,dialog,"Là-bas, près du magasin.",,"It's there, near the shop."
+fr,10,dialog,Il y a un hôtel près d'ici ?,,Is there a hotel near here?
+fr,10,dialog,"Oui, il y a deux hôtels.",,"Yes, there are two hotels."
+fr,10,sentence,Vous êtes où,,Where are you?
+fr,10,sentence,L'hôtel est près d'ici,,The hotel is near here
+fr,10,sentence,Les toilettes sont là,,The toilet is there
+fr,10,pattern,Où est le magasin,,Where is the shop?
+fr,10,pattern,Où est l'hôtel,,Where is the hotel?
+fr,10,pattern,Où est mon café,,Where is my coffee?
+fr,11,word,magasin,,shop
+fr,11,word,argent,,money
+fr,11,word,ouvert,,open
+fr,11,word,fermé,,closed
+fr,11,word,bouteille,,bottle
+fr,11,word,j'ai besoin,,I need
+fr,11,dialog,Le magasin est ouvert ?,,Is the shop open?
+fr,11,dialog,"Non, il est fermé maintenant.",,"No, it's closed now."
+fr,11,dialog,J'ai besoin d'une bouteille d'eau.,,I need a bottle of water.
+fr,11,dialog,Il y a de l'eau à l'hôtel.,,The hotel has water.
+fr,11,sentence,J'ai besoin d'argent,,I need money
+fr,11,sentence,Le magasin est ouvert aujourd'hui,,The shop is open today
+fr,11,sentence,Je voudrais deux bouteilles d'eau,,I want two bottles of water
+fr,11,pattern,J'ai besoin d'eau,,I need water.
+fr,11,pattern,J'ai besoin d'argent,,I need money.
+fr,11,pattern,J'ai besoin d'un taxi,,I need a taxi.
+fr,12,word,mère,,mother
+fr,12,word,père,,father
+fr,12,word,frère,,brother
+fr,12,word,sœur,,sister
+fr,12,word,famille,,family
+fr,12,word,ans,,"years old, age"
+fr,12,dialog,C'est votre famille ?,,Is this your family?
+fr,12,dialog,"Oui, c'est ma mère et ma sœur.",,"Yes, this is my mother and my sister."
+fr,12,dialog,Votre sœur a quel âge ?,,How old is your sister?
+fr,12,dialog,Elle a dix ans.,,She's ten years old.
+fr,12,sentence,J'ai deux frères,,I have two brothers
+fr,12,sentence,Vous avez quel âge,,How old are you?
+fr,12,sentence,J'aime ma famille,,I love my family
+fr,12,pattern,C'est ma mère,,This is my mother.
+fr,12,pattern,C'est mon père,,This is my father.
+fr,12,pattern,C'est mon frère,,This is my brother.
+fr,13,word,aller,,to go
+fr,13,word,bus,,bus
+fr,13,word,taxi,,taxi
+fr,13,word,train,,train
+fr,13,word,à gauche,,turn left
+fr,13,word,à droite,,turn right
+fr,13,dialog,Comment aller à l'hôtel ?,,How do I go to the hotel?
+fr,13,dialog,"Tournez à gauche, puis à droite.",,"Turn left, then turn right."
+fr,13,dialog,C'est loin ?,,Is it far?
+fr,13,dialog,Oui. Prenez un taxi.,,Yes. Take a taxi.
+fr,13,sentence,Je voudrais aller au magasin,,I want to go to the shop
+fr,13,sentence,Tournez à gauche ici,,Turn left here
+fr,13,sentence,Je rentre en train,,I take the train home
+fr,13,pattern,J'y vais en bus,,I go by bus.
+fr,13,pattern,J'y vais en taxi,,I go by taxi.
+fr,13,pattern,J'y vais en train,,I go by train.
+fr,14,word,déjà,,"ever, already (in a question)"
+fr,14,word,je suis allé,,went
+fr,14,word,j'ai mangé,,ate
+fr,14,word,c'est fait,,it is done
+fr,14,word,pas encore,,not yet
+fr,14,word,jamais,,never
+fr,14,dialog,Vous avez mangé ?,,Did you eat?
+fr,14,dialog,"Oui, j'ai déjà mangé.",,"Yes, I already ate."
+fr,14,dialog,Vous êtes allé au magasin ?,,Did you go to the shop?
+fr,14,dialog,"Non, pas encore.",,"No, not yet."
+fr,14,sentence,Hier je suis rentré,,I went home yesterday
+fr,14,sentence,Nous avons déjà mangé,,We already ate
+fr,14,sentence,Je ne bois jamais de café,,I never drink coffee
+fr,14,pattern,Hier je suis allé chez moi,,Yesterday I went home.
+fr,14,pattern,Hier je suis allé là-bas,,Yesterday I went there.
+fr,14,pattern,Hier je suis allé au magasin,,Yesterday I went to the shop.
+fr,15,word,pouvoir,,"can, to be able"
+fr,15,word,parler,,to speak
+fr,15,word,essayer,,to try
+fr,15,word,s'il vous plaît,,please
+fr,15,word,j'aimerais,,I would like to
+fr,15,word,un peu,,a little
+fr,15,dialog,Vous parlez français ?,,Do you speak French?
+fr,15,dialog,"Oui, un peu.",,"Yes, a little."
+fr,15,dialog,Je peux m'asseoir ici ?,,Can I sit here?
+fr,15,dialog,"Oui, je vous en prie !",,"Yes, please!"
+fr,15,sentence,Je voudrais un café s'il vous plaît,,"I would like a coffee, please"
+fr,15,sentence,Je peux essayer ça,,Can I try this?
+fr,15,sentence,Je parle un peu français,,I speak a little French
+fr,15,pattern,Je peux m'asseoir ici,,Can I sit here?
+fr,15,pattern,Je peux manger ici,,Can I eat here?
+fr,15,pattern,Je peux attendre ici,,Can I wait here?
+fr,16,word,chaud,,hot
+fr,16,word,froid,,cold
+fr,16,word,pluie,,rain
+fr,16,word,faim,,"hunger, hungry"
+fr,16,word,fatigué,,tired
+fr,16,word,très,,very
+fr,16,dialog,Il fait très chaud aujourd'hui.,,It's very hot today.
+fr,16,dialog,Oui. Vous êtes fatigué ?,,Yes. Are you tired?
+fr,16,dialog,Un peu. J'ai faim aussi.,,A little. I'm hungry too.
+fr,16,dialog,"D'accord, allons manger !",,"OK, let's eat!"
+fr,16,sentence,Je suis très fatigué,,I'm very tired
+fr,16,sentence,Il fait froid aujourd'hui,,It is cold today
+fr,16,sentence,Je n'aime pas la pluie,,I don't like the rain
+fr,16,pattern,J'ai très faim,,I'm very hungry.
+fr,16,pattern,J'ai très chaud,,I'm very hot.
+fr,16,pattern,J'ai très froid,,I'm very cold.
+fr,17,word,habiter,,to live (somewhere)
+fr,17,word,travailler,,to work
+fr,17,word,de,,from
+fr,17,word,étudiant,,student
+fr,17,word,travail,,job
+fr,17,word,école,,school
+fr,17,dialog,Vous venez d'où ?,,Where are you from?
+fr,17,dialog,Je viens de France.,,I'm from France.
+fr,17,dialog,Qu'est-ce que vous faites comme travail ?,,What's your job?
+fr,17,dialog,Je suis professeur. Je travaille dans une école.,,I'm a teacher. I work at a school.
+fr,17,sentence,J'habite en France,,I live in France
+fr,17,sentence,Vous travaillez où,,Where do you work?
+fr,17,sentence,Ma sœur est étudiante,,My sister is a student
+fr,17,pattern,Je suis étudiant,,I'm a student.
+fr,17,pattern,Je suis professeur,,I'm a teacher.
+fr,17,pattern,Je suis médecin,,I'm a doctor.
+fr,18,word,comprendre,,to understand
+fr,18,word,lentement,,slowly
+fr,18,word,encore une fois,,"one more time, again"
+fr,18,word,sens,,meaning
+fr,18,word,écrire,,to write
+fr,18,word,anglais,,English (language)
+fr,18,dialog,Vous comprenez ?,,Do you understand?
+fr,18,dialog,Je ne comprends pas. Vous pouvez parler lentement ?,,I do not understand. Can you speak slowly?
+fr,18,dialog,"D'accord, encore une fois.",,"OK, one more time."
+fr,18,dialog,Merci. Ça veut dire quoi ?,,Thank you. What does this mean?
+fr,18,sentence,Je ne comprends pas,,I do not understand
+fr,18,sentence,Vous pouvez l'écrire,,Can you write it?
+fr,18,sentence,Vous pouvez le dire encore une fois,,Can you say it one more time?
+fr,18,pattern,Je ne comprends pas ça,,I do not understand this.
+fr,18,pattern,Je ne comprends pas l'anglais,,I do not understand English.
+fr,18,pattern,Je ne comprends pas cet homme,,I do not understand him.
+fr,19,word,menu,,menu
+fr,19,word,délicieux,,delicious
+fr,19,word,épicé,,spicy
+fr,19,word,viande,,meat
+fr,19,word,légumes,,vegetables
+fr,19,word,payer,,"to pay, the bill"
+fr,19,dialog,Qu'est-ce que vous voulez manger ?,,What would you like to eat?
+fr,19,dialog,"Je voudrais des légumes, pas de viande.",,"I want vegetables, no meat."
+fr,19,dialog,C'est délicieux ?,,Is it delicious?
+fr,19,dialog,Très délicieux ! Je voudrais payer.,,Very delicious! I want to pay.
+fr,19,sentence,Je ne mange pas de viande,,I do not eat meat
+fr,19,sentence,Je peux voir le menu,,May I see the menu?
+fr,19,sentence,C'est vraiment délicieux,,This is very delicious
+fr,19,mixed,Je ne comprends pas le menu,,I do not understand the menu
+fr,19,mixed,Vous avez un menu en anglais,,Do you have a menu in English?
+fr,19,pattern,Trop épicé,,Too spicy!
+fr,19,pattern,Trop cher,,Too expensive!
+fr,19,pattern,Trop chaud,,Too hot!
+fr,20,word,chambre,,room
+fr,20,word,dormir,,to sleep
+fr,20,word,se réveiller,,to wake up
+fr,20,word,prendre une douche,,to shower
+fr,20,word,mot de passe,,password
+fr,20,word,cassé,,broken
+fr,20,dialog,"Bonjour, vous avez une chambre ?",,"Hello, do you have a room?"
+fr,20,dialog,Oui. Combien de personnes ?,,Yes. How many people?
+fr,20,dialog,Deux personnes. Quel est le mot de passe du WiFi ?,,Two people. What is the WiFi password?
+fr,20,dialog,Il est ici.,,It is here.
+fr,20,sentence,Je voudrais dormir,,I want to sleep
+fr,20,sentence,Je me réveille à sept heures,,I wake up at seven
+fr,20,sentence,Les toilettes sont cassées,,The toilet is broken
+fr,20,mixed,Vous pouvez écrire le mot de passe,,Can you write the password?
+fr,20,mixed,Les légumes ne sont pas épicés,,The vegetables are not spicy
+fr,20,pattern,Je voudrais dormir,,I want to sleep.
+fr,20,pattern,Je voudrais prendre une douche,,I want to shower.
+fr,20,pattern,Je voudrais manger,,I want to eat.
+fr,21,word,médecin,,doctor
+fr,21,word,avoir mal,,to hurt
+fr,21,word,tête,,head
+fr,21,word,ventre,,stomach
+fr,21,word,fièvre,,fever
+fr,21,word,médicament,,medicine
+fr,21,dialog,Qu'est-ce qui ne va pas ?,,What is wrong?
+fr,21,dialog,J'ai mal à la tête.,,My head hurts.
+fr,21,dialog,Vous avez de la fièvre ?,,Do you have a fever?
+fr,21,dialog,Un peu. Je voudrais acheter des médicaments.,,A little. I want to buy medicine.
+fr,21,sentence,J'ai mal au ventre,,My stomach hurts
+fr,21,sentence,Je voudrais voir un médecin,,I want to see a doctor
+fr,21,sentence,C'est combien les médicaments,,How much is the medicine?
+fr,21,mixed,Le médecin parle lentement,,The doctor speaks slowly
+fr,21,mixed,J'ai mal au ventre je ne veux pas de viande,,"My stomach hurts, I do not want meat"
+fr,21,pattern,J'ai mal à la tête,,My head hurts.
+fr,21,pattern,J'ai mal au ventre,,My stomach hurts.
+fr,21,pattern,J'ai mal au pied,,My foot hurts.
+fr,22,word,ensemble,,together
+fr,22,word,la semaine prochaine,,next week
+fr,22,word,voyager,,to travel
+fr,22,word,d'abord,,first
+fr,22,word,puis,,then
+fr,22,word,billet,,ticket
+fr,22,dialog,Qu'est-ce que vous faites la semaine prochaine ?,,What are you doing next week?
+fr,22,dialog,Je vais voyager.,,I am going travelling.
+fr,22,dialog,On y va ensemble ?,,Shall we go together?
+fr,22,dialog,"D'accord ! D'abord, on achète les billets.",,OK! First we buy tickets.
+fr,22,sentence,Demain on y va ensemble,,Tomorrow we go together
+fr,22,sentence,D'abord manger puis dormir,,"First eat, then sleep"
+fr,22,sentence,Je voudrais acheter deux billets,,I want to buy two tickets
+fr,22,mixed,D'abord payer puis manger,,"First pay, then eat"
+fr,22,mixed,La semaine prochaine je vais voir le médecin,,Next week I am going to see the doctor
+fr,22,pattern,La semaine prochaine je vais voyager,,Next week I am going travelling.
+fr,22,pattern,La semaine prochaine je rentre,,Next week I am going home.
+fr,22,pattern,La semaine prochaine je travaille,,Next week I am working.
+fr,23,word,occupé,,busy
+fr,23,word,attendre,,to wait
+fr,23,word,étudier,,to study
+fr,23,word,aider,,to help
+fr,23,word,chercher,,to look for
+fr,23,word,lire,,to read
+fr,23,dialog,Qu'est-ce que vous faites ?,,What are you doing?
+fr,23,dialog,J'étudie.,,I am studying.
+fr,23,dialog,Vous êtes occupé ? Vous pouvez m'aider ?,,Are you busy? Can you help me?
+fr,23,dialog,Je ne suis pas occupé. Attendez un moment.,,I am not busy. Wait a moment.
+fr,23,sentence,Je vous attends,,I am waiting for you
+fr,23,sentence,Je cherche l'hôtel,,I am looking for the hotel
+fr,23,sentence,Vous pouvez m'aider,,Can you help me?
+fr,23,mixed,Vous pouvez m'aider à l'écrire,,Can you help me write it?
+fr,23,mixed,Je cherche des médicaments,,I am looking for medicine
+fr,23,pattern,Je suis en train d'étudier,,I am studying.
+fr,23,pattern,Je suis en train de lire,,I am reading.
+fr,23,pattern,Je suis en train de manger,,I am eating.
+fr,24,word,pourquoi,,why
+fr,24,word,parce que,,because
+fr,24,word,et,,and
+fr,24,word,mais,,but
+fr,24,word,si,,if
+fr,24,word,peut-être,,maybe
+fr,24,dialog,Pourquoi vous ne mangez pas ?,,Why are you not eating?
+fr,24,dialog,Parce que j'ai mal au ventre.,,Because my stomach hurts.
+fr,24,dialog,Mais vous buvez de l'eau.,,But you are drinking water.
+fr,24,dialog,Je vais peut-être manger demain.,,Maybe I will eat tomorrow.
+fr,24,sentence,Je suis fatigué mais je n'ai pas faim,,I am tired but not hungry
+fr,24,sentence,Je voudrais de l'eau et du riz,,I want water and rice
+fr,24,sentence,Si vous y allez j'y vais aussi,,"If you go, I go too"
+fr,24,mixed,Je voudrais dormir parce que j'ai de la fièvre,,I want to sleep because I have a fever
+fr,24,mixed,Si vous êtes occupé je peux attendre,,"If you are busy, I can wait"
+fr,24,pattern,Parce que je suis fatigué,,Because I am tired.
+fr,24,pattern,Parce que c'est cher,,Because it is expensive.
+fr,24,pattern,Parce que c'est loin,,Because it is far.
+fr,25,word,grand,,big
+fr,25,word,haut,,"high, tall"
+fr,25,word,plus que,,more ... than
+fr,25,word,le plus,,the most
+fr,25,word,pareil,,the same
+fr,25,word,rapide,,fast
+fr,25,dialog,Celui-ci est grand ?,,Is this one big?
+fr,25,dialog,"Oui, mais celui-là est plus grand.",,"Yes, but that one is bigger."
+fr,25,dialog,Je voudrais le plus grand.,,I want the biggest one.
+fr,25,dialog,D'accord. Le plus grand est aussi le plus cher.,,OK. The biggest is also the most expensive.
+fr,25,sentence,C'est plus cher que ça,,This is more expensive than that
+fr,25,sentence,Elle est plus grande que moi,,She is taller than me
+fr,25,sentence,Les deux sont pareils,,The two are the same
+fr,25,mixed,Cette chambre est plus grande que l'autre,,This room is bigger than that one
+fr,25,mixed,Le taxi est rapide mais cher,,"The taxi is fast, but expensive"
+fr,25,mixed,Le sens est pareil,,The meaning is the same
+fr,25,pattern,C'est le plus grand,,This one is the biggest.
+fr,25,pattern,C'est le plus cher,,This one is the most expensive.
+fr,25,pattern,C'est le plus loin,,This one is the farthest.
+fr,26,word,vêtements,,clothes
+fr,26,word,porter,,"to wear, to put on"
+fr,26,word,couleur,,colour
+fr,26,word,rouge,,red
+fr,26,word,noir,,black
+fr,26,word,blanc,,white
+fr,26,dialog,Ces vêtements sont beaux !,,These clothes are beautiful!
+fr,26,dialog,Quelle couleur voulez-vous ?,,What colour would you like?
+fr,26,dialog,Vous avez du rouge ?,,Do you have red?
+fr,26,dialog,Non. Nous avons du noir et du blanc.,,No. We have black and white.
+fr,26,sentence,J'aime le rouge,,I like red
+fr,26,sentence,Je peux l'essayer,,May I try it on?
+fr,26,sentence,Je n'ai pas de vêtements noirs,,I have no black clothes
+fr,26,mixed,Les vêtements blancs sont les plus chers,,The white clothes are the most expensive
+fr,26,mixed,Pourquoi vous portez du noir,,Why are you wearing black?
+fr,26,pattern,Je voudrais le rouge,,I want the red one.
+fr,26,pattern,Je voudrais le noir,,I want the black one.
+fr,26,pattern,Je voudrais le blanc,,I want the white one.
+fr,27,word,téléphone,,phone
+fr,27,word,appeler,,to call (phone)
+fr,27,word,photo,,photo
+fr,27,word,envoyer,,to send
+fr,27,word,numéro,,number
+fr,27,word,donner,,to give
+fr,27,dialog,Quel est votre numéro de téléphone ?,,What is your phone number?
+fr,27,dialog,Je vous le donne.,,I will give it to you.
+fr,27,dialog,Vous pouvez m'envoyer la photo ?,,Can you send me the photo?
+fr,27,dialog,"D'accord, je l'envoie maintenant.",,"OK, I am sending it now."
+fr,27,sentence,Je vous appelle demain,,I will call you tomorrow
+fr,27,sentence,Mon téléphone est cassé,,My phone is broken
+fr,27,sentence,Je peux prendre une photo,,May I take a photo?
+fr,27,mixed,Je vous donne le billet,,I will give you the ticket
+fr,27,mixed,Vous pouvez dire le numéro encore une fois,,Can you say the number one more time?
+fr,27,pattern,Vous pouvez m'envoyer la photo,,Can you send me the photo?
+fr,27,pattern,Vous pouvez m'envoyer l'adresse,,Can you send me the address?
+fr,27,pattern,Vous pouvez m'envoyer le numéro,,Can you send me the number?
+fr,28,word,penser,,"to think, in my opinion"
+fr,28,word,intéressant,,interesting
+fr,28,word,difficile,,difficult
+fr,28,word,facile,,easy
+fr,28,word,juste,,"right, correct"
+fr,28,word,faux,,wrong
+fr,28,dialog,Vous pensez que cette langue est difficile ?,,Do you think this language is difficult?
+fr,28,dialog,"Je pense que c'est un peu difficile, mais intéressant.",,"I think it is a bit difficult, but interesting."
+fr,28,dialog,C'est juste ?,,Is this right?
+fr,28,dialog,C'est juste ! Très bien.,,Right! Very good.
+fr,28,sentence,Je pense que c'est facile,,I think this is easy
+fr,28,sentence,Ce n'est pas juste,,This is not right
+fr,28,sentence,C'est difficile mais intéressant,,It is difficult but interesting
+fr,28,mixed,Je pense que cette photo est belle,,I think this photo is beautiful
+fr,28,mixed,Lire c'est difficile mais intéressant,,"Reading is difficult, but interesting"
+fr,28,mixed,Ce numéro est faux,,This number is wrong
+fr,28,pattern,Je pense que c'est cher,,I think this is expensive.
+fr,28,pattern,Je pense que c'est délicieux,,I think this is delicious.
+fr,28,pattern,Je pense que c'est difficile,,I think this is difficult.
+fr,29,word,après,,after
+fr,29,word,quand,,when (at the time)
+fr,29,word,heureux,,happy
+fr,29,word,rencontrer,,to meet
+fr,29,word,oublier,,to forget
+fr,29,word,peur,,"fear, afraid"
+fr,29,dialog,"Hier, j'ai rencontré un ami.",,Yesterday I met a friend.
+fr,29,dialog,Vous étiez heureux ?,,Were you happy?
+fr,29,dialog,Très heureux ! Mais j'ai oublié mon téléphone.,,Very happy! But I forgot my phone.
+fr,29,dialog,Où est votre téléphone ?,,Where is your phone?
+fr,29,sentence,Quand j'étais ici j'étais très heureux,,"When I was here, I was very happy"
+fr,29,sentence,Après manger on rentre,,"After eating, we go home"
+fr,29,sentence,J'ai oublié le mot de passe,,I forgot the password
+fr,29,mixed,J'avais mal à la tête quand je me suis réveillé,,My head hurt when I woke up
+fr,29,mixed,Après manger je vous appelle,,"After eating, I will call you"
+fr,29,mixed,J'ai peur du médecin,,I am afraid of the doctor
+fr,29,pattern,J'ai oublié mon téléphone,,I forgot my phone.
+fr,29,pattern,J'ai oublié mon billet,,I forgot my ticket.
+fr,29,pattern,J'ai oublié mon argent,,I forgot my money.
+fr,30,word,la prochaine fois,,next time
+fr,30,word,revenir,,to come back
+fr,30,word,cadeau,,gift
+fr,30,word,j'espère,,I hope
+fr,30,word,triste,,sad
+fr,30,word,bon voyage,,have a safe trip
+fr,30,dialog,Je rentre demain.,,I am going home tomorrow.
+fr,30,dialog,Je suis un peu triste.,,I am a bit sad.
+fr,30,dialog,J'espère revenir.,,I hope to come back.
+fr,30,dialog,Bon voyage ! Ce cadeau est pour vous.,,Have a safe trip! This gift is for you.
+fr,30,sentence,À la prochaine fois,,See you next time
+fr,30,sentence,Ce cadeau est pour vous,,This gift is for you
+fr,30,sentence,J'espère que vous allez bien,,I hope you are well
+fr,30,mixed,La prochaine fois on voyage ensemble,,Next time we travel together
+fr,30,mixed,Je suis triste parce que vous rentrez,,I am sad because you are going home
+fr,30,mixed,C'est la bonne chambre,,Is this the right room?
+fr,30,pattern,J'espère que vous venez,,I hope you come.
+fr,30,pattern,J'espère qu'il ne fait pas froid demain,,I hope it is not cold tomorrow.
+fr,30,pattern,J'espère que ce n'est pas cher,,I hope it is not expensive.
+fr,31,word,tous les jours,,every day
+fr,31,word,minute,,minute
+fr,31,word,mois,,month
+fr,31,word,combien de temps,,how long
+fr,31,word,longtemps,,a long time
+fr,31,word,la semaine dernière,,last week
+fr,31,dialog,Vous êtes ici depuis combien de temps ?,,How long have you been here?
+fr,31,dialog,Un mois. J'étudie tous les jours.,,One month. I study every day.
+fr,31,dialog,Combien de minutes par jour ?,,How many minutes a day?
+fr,31,dialog,Trente minutes.,,Thirty minutes.
+fr,31,sentence,J'étudie tous les jours,,I study every day
+fr,31,sentence,Attendez dix minutes,,Wait ten minutes
+fr,31,sentence,Je suis venu la semaine dernière,,I came last week
+fr,31,mixed,Je me réveille à six heures tous les jours,,I wake up at six every day
+fr,31,mixed,On ne s'est pas vus depuis longtemps,,We have not met for a long time
+fr,31,mixed,On attend combien de temps,,How long do we wait?
+fr,31,mixed,Bon voyage au mois prochain,,"Have a safe trip, see you next month"
+fr,31,pattern,Je suis ici depuis un mois,,I have been here for one month.
+fr,31,pattern,Je suis ici depuis longtemps,,I have been here for a long time.
+fr,31,pattern,Je suis ici depuis deux semaines,,I have been here for two weeks.
+fr,32,word,perdre,,"to lose, lost"
+fr,32,word,sac,,bag
+fr,32,word,passeport,,passport
+fr,32,word,clé,,key
+fr,32,word,trouver,,to find
+fr,32,word,s'inquiéter,,to worry
+fr,32,dialog,J'ai perdu mon sac !,,I lost my bag!
+fr,32,dialog,Ne vous inquiétez pas. Où l'avez-vous perdu ?,,Do not worry. Where did you lose it?
+fr,32,dialog,Peut-être dans le taxi. Mon passeport est dans le sac.,,Maybe in the taxi. My passport is in the bag.
+fr,32,dialog,Je l'ai trouvé ! Il est ici.,,I found it! It is here.
+fr,32,sentence,J'ai perdu ma clé,,I lost my key
+fr,32,sentence,J'ai trouvé votre téléphone,,I found your phone
+fr,32,sentence,Ne vous inquiétez pas,,Do not worry
+fr,32,mixed,N'oubliez pas votre clé,,Do not forget your key
+fr,32,mixed,J'aime la couleur de ce sac,,I like the colour of this bag
+fr,32,mixed,Ne vous inquiétez pas c'est facile,,"Do not worry, it is easy"
+fr,32,pattern,Je ne trouve pas mon sac,,I cannot find my bag.
+fr,32,pattern,Je ne trouve pas mon passeport,,I cannot find my passport.
+fr,32,pattern,Je ne trouve pas ma clé,,I cannot find my key.
+fr,33,word,montagne,,mountain
+fr,33,word,rivière,,river
+fr,33,word,chemin,,"road, path"
+fr,33,word,monter,,"to climb, to hike up"
+fr,33,word,descendre,,to go down
+fr,33,word,faire attention,,to be careful
+fr,33,dialog,La montagne est haute ?,,Is the mountain high?
+fr,33,dialog,"Oui. C'est loin, mais c'est beau.",,"Yes. It is far, but beautiful."
+fr,33,dialog,On peut monter aujourd'hui ?,,Can we climb it today?
+fr,33,dialog,"Oui, mais faites attention en descendant.",,"Yes, but be careful when you go down."
+fr,33,sentence,La rivière est très belle,,The river is very beautiful
+fr,33,sentence,Demain on monte au sommet,,Tomorrow we go up to the top
+fr,33,sentence,Faites attention en descendant,,Be careful when you go down
+fr,33,mixed,J'ai mal au pied parce que le chemin est long,,"My foot hurts, because the road is long"
+fr,33,mixed,On est montés au sommet la semaine dernière,,We climbed the mountain last week
+fr,33,mixed,J'ai perdu mon passeport en chemin,,I lost my passport on the road
+fr,33,mixed,Vous pouvez m'envoyer la photo de la montagne,,Can you send me the photo of the mountain?
+fr,33,pattern,La montagne est loin,,Is the mountain far?
+fr,33,pattern,La rivière est loin,,Is the river far?
+fr,33,pattern,L'hôtel est loin,,Is the hotel far?
+fr,34,word,entrer,,to come in
+fr,34,word,cuisiner,,to cook
+fr,34,word,je n'ai plus faim,,I am full
+fr,34,word,encore,,more
+fr,34,word,enfant,,child
+fr,34,word,faites comme chez vous,,do not be shy
+fr,34,dialog,"Bonjour, entrez !",,"Hello, come in!"
+fr,34,dialog,Merci ! Votre maison est belle.,,Thank you! Your home is beautiful.
+fr,34,dialog,J'ai cuisiné. Prenez-en encore !,,I cooked. Eat more!
+fr,34,dialog,"C'est délicieux, mais je n'ai plus faim.",,"It is delicious, but I am full."
+fr,34,sentence,Je n'ai plus faim merci,,I am already full
+fr,34,sentence,Votre enfant a quel âge,,How old is your child?
+fr,34,sentence,Faites comme chez vous mangez encore,,"Do not be shy, eat more"
+fr,34,mixed,Mon enfant a peur de la rivière,,My child is afraid of the river
+fr,34,mixed,Après avoir cuisiné on mange ensemble,,"After cooking, we eat together"
+fr,34,mixed,Ce cadeau est pour votre enfant,,This gift is for your child
+fr,34,pattern,Je peux cuisiner du riz,,I can cook rice.
+fr,34,pattern,Je peux cuisiner de la viande,,I can cook meat.
+fr,34,pattern,Je peux cuisiner des légumes,,I can cook vegetables.
+fr,35,word,commencer,,to start
+fr,35,word,pratiquer,,to practise
+fr,35,word,important,,important
+fr,35,word,vie,,life
+fr,35,word,rêve,,dream
+fr,35,word,l'avenir,,the future
+fr,35,dialog,Quel est votre rêve ?,,What is your dream?
+fr,35,dialog,Voyager et apprendre cette langue.,,To travel and to learn this language.
+fr,35,dialog,Vous commencez quand ?,,When do you start?
+fr,35,dialog,J'ai déjà commencé. Je pratique tous les jours !,,I already started. I practise every day!
+fr,35,sentence,C'est important pour moi,,This is important to me
+fr,35,sentence,Dans l'avenir je voudrais vivre ici,,In the future I want to live here
+fr,35,sentence,J'aime la vie ici,,I like life here
+fr,35,mixed,Je commence le travail le mois prochain,,I start work next month
+fr,35,mixed,Je pratique avec mon enfant tous les jours,,I practise with my child every day
+fr,35,pattern,Je voudrais commencer à étudier,,I want to start studying.
+fr,35,pattern,Je voudrais commencer à pratiquer,,I want to start practising.
+fr,35,pattern,Je voudrais commencer à travailler,,I want to start working.
+fr,36,word,vraiment,,really
+fr,36,word,bien sûr,,of course
+fr,36,word,par exemple,,for example
+fr,36,word,en fait,,actually
+fr,36,word,au fait,,by the way
+fr,36,word,être d'accord,,to agree
+fr,36,dialog,Vous aimez vraiment être ici ?,,Do you really like it here?
+fr,36,dialog,"Bien sûr ! En fait, je voudrais vivre ici.",,"Of course! Actually, I want to live here."
+fr,36,dialog,Vraiment ? Pourquoi ?,,Really? Why?
+fr,36,dialog,"Par exemple, la nourriture, les montagnes et les gens.",,"For example, the food, the mountains and the people."
+fr,36,sentence,Au fait comment vous appelez-vous,,"By the way, what is your name?"
+fr,36,sentence,Je ne suis pas d'accord,,I do not agree
+fr,36,sentence,Bien sûr je voudrais revenir,,Of course I want to come back
+fr,36,mixed,En fait mon rêve est de voyager,,"Actually, my dream is to travel"
+fr,36,mixed,Bien sûr je peux vous aider,,Of course I can help you
+fr,36,mixed,Je pense que la vie ici est intéressante,,I think life here is interesting
+fr,36,mixed,Dans l'avenir j'espère revenir,,"In the future, I hope to come back"
+fr,36,mixed,Au fait vous avez trouvé votre sac,,"By the way, did you find your bag?"
+fr,36,mixed,Si vous êtes d'accord on commence,,"If you agree, we start"
+fr,36,mixed,C'est vraiment important,,This is really important
+fr,36,mixed,Par exemple je lis tous les jours,,"For example, I read every day"
+fr,36,pattern,En fait je suis un peu fatigué,,"Actually, I am a bit tired."
+fr,36,pattern,En fait je ne mange pas de viande,,"Actually, I do not eat meat."
+fr,36,pattern,En fait je ne comprends pas,,"Actually, I do not understand."
+fr,8,conversation,Bonjour ! Comment allez-vous ?,,Hello! How are you?
+fr,8,reply,Je vais bien merci,,"I'm good, thank you."
+fr,8,conversation,Qu'est-ce que vous voulez boire ?,,What do you want to drink?
+fr,8,reply,Je voudrais deux cafés,,I want two coffees.
+fr,8,conversation,Vous voulez de l'eau ?,,Do you want water?
+fr,8,reply,Non merci,,"No, thank you."
+fr,8,conversation,C'est neuf euros.,,It's nine euros.
+fr,8,reply,Celui-ci c'est combien,,How much is this one?
+fr,8,conversation,Bonjour ! Comment vous appelez-vous ?,,Hello! What's your name?
+fr,8,reply,Je m'appelle Anna,,My name is Anna.
+fr,8,conversation,Enchanté !,,Nice to meet you!
+fr,8,reply,Enchantée moi aussi,,Nice to meet you too.
+fr,8,conversation,Vous êtes professeure ?,,Are you a teacher?
+fr,8,reply,Non je ne suis pas professeure,,"No, I'm not a teacher."
+fr,8,conversation,Vous aimez cette nourriture ?,,Do you like this food?
+fr,8,reply,Oui j'aime beaucoup,,"Yes, I like it a lot."
+fr,16,conversation,Bonjour ! Vous voulez aller où ?,,Hello! Where do you want to go?
+fr,16,reply,Je voudrais aller à l'hôtel,,I want to go to the hotel.
+fr,16,conversation,C'est près d'ici ?,,Is it near here?
+fr,16,reply,Oui tournez à gauche ici,,Yes. Turn left here.
+fr,16,conversation,Vous êtes fatigué ?,,Are you tired?
+fr,16,reply,Oui je suis très fatigué,,"Yes, I'm very tired."
+fr,16,conversation,C'est dix euros.,,It's ten euros.
+fr,16,reply,Ce n'est pas cher merci,,"That's cheap, thank you!"
+fr,16,conversation,Vous avez mangé ?,,Did you eat?
+fr,16,reply,Pas encore j'ai faim,,Not yet. I'm hungry.
+fr,16,conversation,Qu'est-ce que vous voulez ?,,What would you like?
+fr,16,reply,Je voudrais du riz s'il vous plaît,,"I would like rice, please."
+fr,16,conversation,Vous êtes libre demain ?,,Are you free tomorrow?
+fr,16,reply,Oui je suis libre demain,,"Yes, I'm free tomorrow."
+fr,16,conversation,Il est quelle heure maintenant ?,,What time is it now?
+fr,16,reply,Il est neuf heures,,It's nine o'clock.
+fr,8,story,J'aime beaucoup le café.,,I like coffee a lot.
+fr,8,story,Mon ami aime le thé.,,My friend likes tea.
+fr,8,story,Nous voulons acheter un café et un thé.,,We want to buy one coffee and one tea.
+fr,8,story,C'est dix euros. C'est trop cher !,,It's ten euros. That's too expensive!
+fr,8,story,"D'accord, nous buvons de l'eau.",,"OK, we drink water."
+fr,16,story,"Hier, je suis allé à l'hôtel en bus.",,Yesterday I went to the hotel by bus.
+fr,16,story,Il faisait très chaud.,,It was very hot.
+fr,16,story,J'étais fatigué et j'avais faim.,,I was tired and hungry.
+fr,16,story,Le magasin était fermé.,,The shop was closed.
+fr,16,story,Mon ami cuisine bien. Nous avons beaucoup mangé !,,My friend is a good cook. We ate a lot!
+fr,24,conversation,Bonjour ! Combien de personnes ?,,Hello! How many people?
+fr,24,reply,Deux personnes,,Two people.
+fr,24,conversation,Voici le menu. Vous mangez de la viande ?,,Here is the menu. Do you eat meat?
+fr,24,reply,Je ne mange pas de viande,,I do not eat meat.
+fr,24,conversation,Vous le voulez épicé ?,,Do you want it spicy?
+fr,24,reply,Non pas trop épicé,,"No, not too spicy."
+fr,24,conversation,C'est délicieux ?,,Is it delicious?
+fr,24,reply,Très délicieux je voudrais payer,,Very delicious! I want to pay.
+fr,24,conversation,Qu'est-ce que vous faites ?,,What are you doing?
+fr,24,reply,Je vous attends,,I am waiting for you.
+fr,24,conversation,Vous êtes occupé demain ?,,Are you busy tomorrow?
+fr,24,reply,Je ne suis pas occupé pourquoi,,I am not busy. Why?
+fr,24,conversation,Vous voulez y aller ensemble ?,,Do you want to go together?
+fr,24,reply,D'accord on y va ensemble,,"OK, we go together."
+fr,24,conversation,À quelle heure ?,,What time?
+fr,24,reply,À neuf heures,,Nine o'clock.
+fr,30,conversation,Bonjour ! Qu'est-ce que vous cherchez ?,,Hello! What are you looking for?
+fr,30,reply,Je cherche des vêtements,,I am looking for clothes.
+fr,30,conversation,Vous aimez quelle couleur ?,,What colour do you like?
+fr,30,reply,J'aime le noir,,I like black.
+fr,30,conversation,Le noir est le plus cher.,,Black is the most expensive.
+fr,30,reply,D'accord je voudrais le rouge,,"OK, I want the red one."
+fr,30,conversation,Ça va ?,,Is it good?
+fr,30,reply,C'est un peu grand,,It is a bit big.
+fr,30,conversation,Vous rentrez demain ?,,Are you going home tomorrow?
+fr,30,reply,Oui je suis un peu triste,,Yes. I am a bit sad.
+fr,30,conversation,Vous aimez être ici ?,,Do you like it here?
+fr,30,reply,J'aime beaucoup être ici,,I like it here a lot.
+fr,30,conversation,Vous allez revenir ?,,Will you come back?
+fr,30,reply,J'espère revenir,,I hope to come back.
+fr,30,conversation,Ce cadeau est pour vous !,,This gift is for you!
+fr,30,reply,Merci à la prochaine fois,,Thank you! See you next time.
+fr,24,story,Je suis fatigué et j'ai faim.,,I am tired and hungry.
+fr,24,story,Je cherche l'hôtel.,,I am looking for the hotel.
+fr,24,story,"L'hôtel a une chambre, mais les toilettes sont cassées !",,"The hotel has a room, but the toilet is broken!"
+fr,24,story,"D'abord je prends une douche, puis je dors.",,"First I shower, then I sleep."
+fr,24,story,Je me réveille à neuf heures.,,I wake up at nine.
+fr,24,story,"Aujourd'hui, j'ai mal à la tête.",,Today my head hurts.
+fr,24,story,J'ai peut-être de la fièvre.,,Maybe I have a fever.
+fr,24,story,Je vais voir le médecin.,,I go to see the doctor.
+fr,24,story,Le médecin dit : buvez de l'eau et dormez.,,The doctor says: drink water and sleep.
+fr,24,story,Les médicaments ne sont pas chers.,,The medicine is not expensive.
+fr,24,story,"Si je ne suis pas malade demain, je vais voyager.",,"If I am not sick tomorrow, I will go travelling."
+fr,30,story,"La semaine prochaine, je retrouve un ami.",,Next week I am meeting a friend.
+fr,30,story,Je voudrais acheter des vêtements.,,I want to buy clothes.
+fr,30,story,"Les rouges sont les plus beaux, mais les plus chers.",,"The red ones are the most beautiful, but the most expensive."
+fr,30,story,Mon ami dit : j'aime le noir.,,My friend says: I like black.
+fr,30,story,"D'accord, je vais acheter les noirs.",,"OK, I will buy the black ones."
+fr,30,story,"Hier, j'ai rencontré un ami.",,Yesterday I met a friend.
+fr,30,story,Nous avons mangé ensemble.,,We ate together.
+fr,30,story,"La nourriture était délicieuse, mais très épicée.",,"The food was delicious, but very spicy."
+fr,30,story,"Après manger, j'ai oublié mon téléphone.",,"After eating, I forgot my phone."
+fr,30,story,Le téléphone était à l'hôtel.,,The phone was at the hotel.
+fr,30,story,Je suis très heureux maintenant !,,I am very happy now!
+fr,36,conversation,"Bonjour, entrez !",,"Hello, come in!"
+fr,36,reply,Merci votre maison est belle,,Thank you! Your home is beautiful.
+fr,36,conversation,Prenez-en encore ! Faites comme chez vous.,,Eat more! Do not be shy.
+fr,36,reply,C'est délicieux mais je n'ai plus faim,,"It is delicious, but I am full."
+fr,36,conversation,Vous êtes ici depuis combien de temps ?,,How long have you been here?
+fr,36,reply,Je suis ici depuis deux semaines,,I have been here for two weeks.
+fr,36,conversation,Vous aimez être ici ?,,Do you like it here?
+fr,36,reply,Bien sûr je voudrais revenir,,Of course! I want to come back.
+fr,36,conversation,Bonjour ! Vous montez au sommet ?,,Hello! Are you going up to the top?
+fr,36,reply,Oui c'est loin,,Yes. Is it far?
+fr,36,conversation,Pas loin. Mais faites attention en descendant.,,Not far. But be careful when you go down.
+fr,36,reply,Merci combien de minutes,,Thank you. How many minutes?
+fr,36,conversation,Quarante minutes. Vous avez de l'eau ?,,Forty minutes. Do you have water?
+fr,36,reply,J'ai deux bouteilles d'eau,,I have two bottles of water.
+fr,36,conversation,Bien. Vous parlez très bien !,,Good. You speak very well!
+fr,36,reply,Vraiment je pratique tous les jours,,Really? I practise every day.
+fr,36,story,"Hier, nous sommes montés au sommet.",,Yesterday we went up to the top.
+fr,36,story,Le chemin était long et j'étais très fatigué.,,"The road was long, and I was very tired."
+fr,36,story,"À l'hôtel, je ne trouvais pas ma clé.",,"At the hotel, I could not find my key."
+fr,36,story,Mon ami a dit : ne vous inquiétez pas.,,My friend said: do not worry.
+fr,36,story,Nous avons cherché trente minutes.,,We looked for thirty minutes.
+fr,36,story,La clé était dans mon sac !,,The key was in my bag!
+fr,36,story,Je suis ici depuis un mois.,,I have been here for one month.
+fr,36,story,"J'étudie tous les jours, parce que c'est important pour moi.",,"I study every day, because it is important to me."
+fr,36,story,"C'est difficile, mais mes amis m'aident.",,"It is difficult, but my friends help me."
+fr,36,story,"Hier, un ami a cuisiné pour moi.",,Yesterday a friend cooked for me.
+fr,36,story,J'ai dit : je n'ai plus faim ! Il a dit : encore !,,I said: I am full! He said: eat more!
+fr,36,story,"En fait, je ne veux pas rentrer.",,"Actually, I do not want to go home."

@@ -1,4 +1,4 @@
-// ================= app language: menus and instructions in the learner's own language (data/ui.txt: English | id | vi | zh | tl | ceb) =================
+// ================= app language: menus and instructions in the learner's own language (data/ui.txt: English | id | vi | zh | tl | ceb | ko | ja | es | fr) =================
 // The screens are written in English. In an English course each interface text is swapped right after it is drawn, before the phone paints it.
 // {} in a row stands for anything (a number, a word); {1}, {2} in a translation pick them in another order. Lesson content (SKIP) is never touched.
 const UID = {}, UIN = new WeakMap(), SKIP = '.word,.wd,.tl,.sr,.bub,.slw,.slen,.bigw,.tx,.gl,.wseg,.hook,.postcard,.pat,.rkey,.hk0,.hk1,.hk2,#who,#smsg b,#ansr b,[data-lang]';

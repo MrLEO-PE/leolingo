@@ -5,7 +5,7 @@ const FCX = { '过': 'I have been to China', '了': 'I ate (already)', '吗': 'D
 function fcPool() { // lesson words plus one-word phrasebook entries
   const seen = new Set(), out = [], add = (w, en, py) => { if (w && !seen.has(w) && !seen.has('e' + en)) { seen.add(w); seen.add('e' + en); out.push({ w, en, py: py || '', x: X.han ? FCX[w] || '' : '' }); } };
   Object.values(IT).forEach(o => add(o.w, o.en, o.py));
-  TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, tMean(r), X.han ? r[4] : ''); }));
+  TRAVEL.forEach(c => c[1].forEach(r => { const w = r[TCOL[lang]]; if (/^[A-Za-z']+( [A-Za-z']+)?$/.test(r[0]) && !/\s/.test(w.trim()) && w.length <= 12) add(w, tMean(r), rdg(w, r[4])); }));
   return out;
 }
 function fcDeal() { // five words: due or new first
@@ -13,7 +13,7 @@ function fcDeal() { // five words: due or new first
   const first = shuffle(pool.filter(c => !box[c.w] || isDue(box[c.w], t))), rest = shuffle(pool.filter(c => box[c.w] && !isDue(box[c.w], t)));
   return [...first, ...rest].slice(0, 5);
 }
-const fcL = c => X.han ? `<span class="hz">${esc(c.w)}</span><small class="muted">${esc(c.py)}</small>` : `<span class="wd">${esc(c.w)}</span>`;
+const fcL = c => X.rd ? `<span class="hz">${esc(c.w)}</span><small class="muted">${esc(c.py)}</small>` : `<span class="wd">${esc(c.w)}</span>`;
 function cards() {
   view = 'cards'; clearInterval(timer); fb.hidden = true; document.body.classList.add('focus');
   FC.sel = null; const set = fcDeal();

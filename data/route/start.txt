@@ -1,0 +1,139 @@
+// English plan for stops 1 to 17 of Korean, Japanese, Spanish and French (the first five languages have their own, in src/base.html). Same format as shared.txt.
+# 01 Hello and thank you
+w hello~👋 / thank you~🙏 / I, me~🙋 / you~👉 / good, well~👍 / yes~✅ / no~❌
+d A~Hello! / B~Hello! How are you? / A~I'm good, thank you. And you? / B~I'm good too!
+q How are A and B?~Both are good~Both are tired~Both are hungry
+b How are you? / Yes, I'm good / No, thank you
+p I'm good. / I'm here. / I'm ready.
+# 02 Who is this?
+w he~👨 / she~👩 / we~👥 / they~👨‍👩‍👧 / friend~🤝 / teacher~🧑‍🏫
+d A~Who is he? / B~He's my friend. / A~Is she a teacher? / B~Yes, she's my teacher.
+q Who is the woman?~A teacher~A doctor~A student
+b She is my friend / We are friends / They are good teachers
+p He is my friend. / He is my teacher. / He is my brother.
+# 03 Names and saying not
+w name~📛 / my~🙋‍♂️ / your~🫵 / not~🚫 / what~❓ / nice to meet you~😊
+d A~What's your name? / B~My name is Anna. / A~Nice to meet you! / B~Nice to meet you too!
+q What do they do?~They meet for the first time~They say goodbye~They order food
+b What is your name? / I'm not a teacher / She is not my friend
+p I'm not a teacher. / I'm not ready. / I'm not from here.
+# 04 Eating and drinking
+w to eat~🍽️ / to drink~🥤 / water~💧 / coffee~☕ / tea~🍵 / to want~🙏
+d A~What do you want? / B~I want coffee. / A~Do you want water? / B~No, thank you.
+q What does B want?~Coffee~Tea~Water
+b I want to eat / Do you want tea? / I drink coffee
+p I want coffee. / I want tea. / I want water.
+# 05 Likes and dislikes
+w to like~😋 / food~🍲 / rice~🍚 / fruit~🍉 / to love~❤️ / a lot, very much~💯
+d A~Do you like rice? / B~Yes, I like it a lot. / A~Do you like coffee? / B~No, I don't like coffee.
+q What does B not like?~Coffee~Rice~Fruit
+b I love this food / She likes fruit / I don't drink tea
+p I don't like coffee. / I don't like tea. / I don't like fruit.
+# 06 One to five
+w one~1️⃣ / two~2️⃣ / three~3️⃣ / four~4️⃣ / five~5️⃣ / people, person~🧑‍🤝‍🧑
+d A~How many people? / B~Three people, please. / A~How many coffees? / B~Two coffees and one tea.
+q How many coffees?~Two~Three~Five
+b Five people, please / I want three coffees / I have one friend here
+p I want two coffees. / I want four coffees. / I want five coffees.
+# 07 Six to a hundred
+w six~6️⃣ / seven~7️⃣ / eight~8️⃣ / nine~9️⃣ / ten~🔟 / a hundred~💯
+d A~Is it six dollars? / B~No, it's nine dollars. / A~Two, please. / B~OK, eighteen dollars.
+q How many does A buy?~Two~Six~Nine
+b It is a hundred dollars / Seven people, please / I have ten dollars
+p It's seven dollars. / It's eight dollars. / It's ten dollars.
+# 08 How much is it?
+w to buy~🛍️ / this~👇 / that~👉 / how much~💵 / expensive~💎 / cheap~🏷️
+d A~How much is this? / B~It's twenty dollars. / A~That's too expensive! / B~OK, this one is cheap.
+q What is the problem?~It is too expensive~It is closed~It is too small
+b How much is that? / This is very cheap / I want to buy this
+p I want to buy water. / I want to buy fruit. / I want to buy coffee.
+# 09 Time and days
+w now~⏰ / today~📅 / tomorrow~🌅 / yesterday~⬅️ / o'clock~🕒 / free, not busy~🆓
+d A~What time is it now? / B~It's three o'clock. / A~Are you free tomorrow? / B~No, I'm free today.
+q When is B free?~Today~Tomorrow~Yesterday
+b What time is it? / I'm going home tomorrow / I was here yesterday
+p It's two o'clock. / It's five o'clock. / It's nine o'clock.
+# 10 Where is it?
+w where~🗺️ / here~📍 / there~👈 / toilet~🚻 / hotel~🏨 / near~🤏
+d A~Where's the toilet? / B~It's there, near the shop. / A~Is there a hotel near here? / B~Yes, there are two hotels.
+q How many hotels are there?~Two~One~None
+b Where are you? / The hotel is near here / The toilet is there
+p Where is the toilet? / Where is the hotel? / Where is my coffee?
+# 11 Buying things
+w shop~🏪 / money~💰 / open~🔓 / closed~🔒 / bottle~🍾 / to need~🆘
+d A~Is the shop open? / B~No, it's closed now. / A~I need a bottle of water. / B~The hotel has water.
+q Where can A get water?~At the hotel~At the shop~Nowhere
+b I need money / The shop is open today / I want two bottles of water
+p I need water. / I need money. / I need a taxi.
+# 12 Family and age
+w mother~👩‍🦱 / father~👨‍🦳 / older brother~👦 / younger sister~👧 / family~👪 / years old, age~🎂
+d A~Is this your family? / B~Yes, this is my mother and my sister. / A~How old is your sister? / B~She's ten years old.
+q How old is the sister?~Ten~Twelve~Twenty
+b I have two brothers / How old are you? / I love my family
+p This is my mother. / This is my father. / This is my brother.
+# 13 Getting around
+w to go~🚶 / bus~🚌 / taxi~🚕 / train~🚆 / turn left~⬅️ / turn right~➡️
+d A~How do I go to the hotel? / B~Turn left, then turn right. / A~Is it far? / B~Yes. Take a taxi.
+q How should A go?~By taxi~By bus~On foot
+b I want to go to the shop / Turn left here / I take the train home
+p I go by bus. / I go by taxi. / I go by train.
+# 14 Done, not yet, ever
+w ever, once in your life~🌍 / went~👣 / ate~🍛 / already~✔️ / not yet~⏳ / never~🙅
+d A~Did you eat? / B~Yes, I already ate. / A~Did you go to the shop? / B~No, not yet.
+q What has B not done yet?~Gone to the shop~Eaten~Slept
+b I went home yesterday / We already ate / I never drink coffee
+p Yesterday I went home. / Yesterday I went there. / Yesterday I went to the shop.
+# 15 Can, may, would like
+w can, to be able~💪 / to speak~🗣️ / to try~🧪 / please~🥺 / would like~🤲 / a little~🤏
+d A~Can you speak English? / B~Yes, a little. / A~Can I sit here? / B~Yes, please!
+q What does A want to do?~Sit down~Eat~Go home
+b I would like a coffee, please / Can I try this? / I can speak a little English
+p Can I sit here? / Can I eat here? / Can I wait here?
+# 16 Weather and feelings
+w hot~🔥 / cold~🥶 / rain~🌧️ / hungry~🍴 / tired~😩 / very~‼️
+d A~It's very hot today. / B~Yes. Are you tired? / A~A little. I'm hungry too. / B~OK, let's eat!
+q What do they do next?~They eat~They sleep~They go home
+b I'm very tired / It is cold today / I don't like the rain
+p I'm very hungry. / I'm very tired. / I'm very cold.
+# 17 About me
+w to live (somewhere)~🏡 / to work~💼 / from~🌏 / student~🎒 / job~🧰 / school~🏫
+d A~Where are you from? / B~I'm from France. / A~What's your job? / B~I'm a teacher. I work at a school.
+q What is B's job?~Teacher~Doctor~Student
+b I live in France / Where do you work? / My sister is a student
+p I'm a student. / I'm a teacher. / I'm a doctor.
+= conv 8 In a café
+Hello! How are you?~I'm good, thank you.
+What do you want to drink?~I want two coffees.
+Do you want water?~No, thank you.
+It's nine dollars.~How much is this one?
+= conv 8 A new friend
+Hello! What's your name?~My name is Anna.
+Nice to meet you!~Nice to meet you too.
+Are you a teacher?~No, I'm not a teacher.
+Do you like this food?~Yes, I like it a lot.
+= conv 16 In a taxi
+Hello! Where do you want to go?~I want to go to the hotel.
+Is it near here?~Yes. Turn left here.
+Are you tired?~Yes, I'm very tired.
+It's ten dollars.~That's cheap, thank you!
+= conv 16 Dinner with a friend
+Did you eat?~Not yet. I'm hungry.
+What would you like?~I would like rice, please.
+Are you free tomorrow?~Yes, I'm free tomorrow.
+What time is it now?~It's nine o'clock.
+= story 8 Two coffees
+I like coffee a lot.
+My friend likes tea.
+We want to buy one coffee and one tea.
+It's ten dollars. That's too expensive!
+OK, we drink water.
+q What does the friend like?~Tea~Coffee~Water
+q What do they drink in the end?~Water~Coffee~Tea
+= story 16 A long day
+Yesterday I went to the hotel by bus.
+It was very hot.
+I was tired and hungry.
+The shop was closed.
+My friend is a good cook. We ate a lot!
+q How did the writer get to the hotel?~By bus~By taxi~By train
+q What was closed?~The shop~The hotel~The school

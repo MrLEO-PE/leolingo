@@ -1,22 +1,24 @@
 
 // ================= translate mode (works offline: everything is searched on the phone) =================
+const gapless = (k, s) => k === 'ja' ? s.replace(/([^\x00-\x7f]) (?=[^\x00-\x7f])/g, '$1') : s; // Japanese as the reader's own language has no spaces
+const rdg = (w, py) => X.han ? py : X.rom ? X.rom(w) : ''; // the sound of a line in Latin letters
 const TQ = { q: '', cat: 0 };
 const hanPy = n => { const D = ['líng', 'yī', 'èr', 'sān', 'sì', 'wǔ', 'liù', 'qī', 'bā', 'jiǔ'], t = Math.floor(n / 10), o = n % 10;
   return [t > 1 ? D[t] : '', t ? 'shí' : '', o ? D[o] : ''].filter(Boolean).join(' '); };
 // English courses: English is the word, the learner's language is the meaning; the phrasebook and dictionary tables just swap columns
-const tMean = r => X.nat ? r[TCOL[X.nat]] : r[0], cMean = c => X.nat ? c[CCOL[X.nat]].replace(/\//g, ', ') : c[0], cWord = c => X.nat ? c[0].replace(/ \(.*?\)/g, '') : c[CCOL[lang]];
+const tMean = r => X.nat ? gapless(X.nat, r[TCOL[X.nat]]) : r[0], cMean = c => X.nat ? c[CCOL[X.nat]].replace(/\//g, ', ') : c[0], cWord = c => X.nat ? c[0].replace(/ \(.*?\)/g, '') : c[CCOL[lang]];
 const HOME = () => X.nat || lang, ME = () => X.nat || 'en', YOU = () => X.nat ? 'en' : lang; // HOME: the language that is not English; ME: what you speak; YOU: what you learn
 function tIndex() { // travel phrases first, then every survival line, then every learned word of this language
   const out = [], seen = new Set(), add = (w, en, py, cat) => { const k = w + '|' + en; if (w && en && !seen.has(k)) { seen.add(k); out.push({ w, en, py: py || '', cat }); } };
-  TRAVEL.forEach(([cat, rows]) => rows.forEach(r => add(r[TCOL[lang]], tMean(r), X.han ? r[4] : '', cat)));
-  coreRows().forEach(c => { const ps = c[4].split('/'); cWord(c).split('/').forEach((w, i) => add(w, cMean(c), X.han ? ps[i] || '' : '', 'Dictionary')); });
-  X.tabs.forEach(t => t[1].forEach(sec => sec[1].forEach(r => add(r[0].replace(/^(Leo|Her):\s*/, ''), r[1], X.han ? r[2] : '', t[0] + ': ' + sec[0]))));
+  TRAVEL.forEach(([cat, rows]) => rows.forEach(r => add(r[TCOL[lang]], tMean(r), rdg(r[TCOL[lang]], r[4]), cat)));
+  coreRows().forEach(c => { const ps = c[4].split('/'); cWord(c).split('/').forEach((w, i) => add(w, cMean(c), rdg(w, ps[i] || ''), 'Dictionary')); });
+  X.tabs.forEach(t => t[1].forEach(sec => sec[1].forEach(r => add(r[0].replace(/^(Leo|Her):\s*/, ''), r[1], X.rd ? r[2] : '', t[0] + ': ' + sec[0]))));
   Object.values(IT).forEach(it => add(it.w, it.en, it.py, 'Learn'));
   return out;
 }
 const fold = s => plain(norm(s || ''));
-// core dictionary (data/core.tsv, injected by the build as CORE): en|id|vi|zh|pinyin|tl|ceb, alternatives split by /
-const CCOL = { id: 1, vi: 2, zh: 3, tl: 5, ceb: 6 }; ENK.forEach(k => { TCOL[k] = CCOL[k] = 0; });
+// core dictionary (data/core.tsv, injected by the build as CORE): en|id|vi|zh|pinyin|tl|ceb|ko|ja|es|fr, alternatives split by /
+const CCOL = { id: 1, vi: 2, zh: 3, tl: 5, ceb: 6, ko: 7, ja: 8, es: 9, fr: 10 }; ENK.forEach(k => { TCOL[k] = CCOL[k] = 0; });
 let CORE_R; const coreRows = () => CORE_R || (CORE_R = CORE.trim().split('\n').map(l => l.split('|')));
 const hasTok = (h, t) => /^[a-z0-9]+$/.test(t) ? (' ' + h).includes(' ' + t) || (t.length > 3 && /s$/.test(t) && (' ' + h).includes(' ' + t.replace(/e?s$/, ''))) : h.includes(t);
 const tScore = (r, p) => { // 0 = the meaning is exactly what was typed, 1 = starts with it, 2 = contains it
@@ -43,6 +45,10 @@ const AFX = { // shortcut: strip one common affix to find the root word; real mo
   id: [/^(memper|meng|meny|mem|men|me|ber|ter|di|se|ke)(.+)$/, /^(.+?)(kan|nya|lah|kah|pun|ku|mu|an|i)$/],
   tl: [/^(nag|mag|ma|na|ka|pag|i)(.+)$/, /^(.+?)(han|hin|an|in)$/],
   ceb: [/^(mo|ni|mag|nag|ma|na|ka|gi|i)(.+)$/, /^(.+?)(han|hon|an|on|a)$/],
+  ko: [/^(제)(.+)$/, /^(.+?)(이에요|입니다|에서|으로|하고|은|는|이|가|을|를|에|로|도|의)$/],
+  ja: [/^(お|ご)(.+)$/, /^(.+?)(ですか|です|から|まで|には|では|は|が|を|に|で|と|も|の|へ|か)$/],
+  es: [/^(re)(.+)$/, /^(.+?)(es|as|os|s|a|o)$/],
+  fr: [/^(l'|d'|j'|n'|m'|t'|s'|c'|qu')(.+)$/, /^(.+?)(es|e|s|x|nt)$/],
 }; ENK.forEach(k => { AFX[k] = [/^(un|re)(.+)$/, /^(.+?)('s|n't|'m|'re|s|es|ed|ing|er|est|ly)$/]; });
 function glossOf(text) { // split into the longest known pieces, each with its meaning
   const m = rIndex(), out = [];
@@ -56,25 +62,25 @@ function glossOf(text) { // split into the longest known pieces, each with its m
     }
     return out;
   }
-  const t = text.split(/\s+/).map(x => x.replace(/^[^\p{L}\d]+|[^\p{L}\d'-]+$/gu, '')).filter(Boolean);
+  const t = (lang === 'ja' && !/\s/.test(text.trim()) ? jaCut(text.replace(JA_P, '')) : text.split(/\s+/)).map(x => x.replace(/^[^\p{L}\d]+|[^\p{L}\d'-]+$/gu, '')).filter(Boolean);
   for (let i = 0; i < t.length;) {
     let n = Math.min(4, t.length - i, Math.max(1, t.length - 1));
     for (; n > 1 && !m.has(norm(t.slice(i, i + n).join(' '))); n--);
     const w = t.slice(i, i + n).join(' ');
     let en = m.get(norm(w));
     if (!en && n === 1) for (const re of AFX[lang] || []) { const g = norm(w).match(re); if (g && m.has(g[re === AFX[lang][0] ? 2 : 1])) { en = '~' + m.get(g[re === AFX[lang][0] ? 2 : 1]); break; } }
-    out.push({ w, py: '', en: en || '' }); i += n;
+    out.push({ w, py: rdg(w, ''), en: en || '' }); i += n;
   }
   return out;
 }
 const glossHtml = text => `<div class="gl">${glossOf(text).map(g => `<span><b${X.han ? ' class="han"' : ''}>${esc(g.w)}</b>${g.py ? `<i>${esc(g.py)}</i>` : ''}<small>${esc(g.en || '?')}</small></span>`).join('')}</div>`;
 const multi = w => X.han ? [...w].filter(isHan).length > 2 : /\S\s+\S/.test(w);
 function examples(words, max = 3) { // real lines from the phrasebook, Survival and lessons that use the word (Pleco-style)
-  const ks = words.map(w => X.han ? w : ' ' + norm(w) + ' '), own = new Set(words.map(norm)), out = []; // tone marks kept: bàn is not bạn
+  const ks = words.map(w => X.rd ? w : ' ' + norm(w) + ' '), own = new Set(words.map(norm)), out = []; // tone marks kept: bàn is not bạn
   for (const r of tIndex()) {
     if (out.length >= max) break;
     if (r.cat === 'Dictionary' || !multi(r.w) || own.has(norm(r.w)) || out.some(o => o.w === r.w)) continue;
-    const h = X.han ? r.w : ' ' + norm(r.w) + ' ';
+    const h = X.rd ? r.w : ' ' + norm(r.w) + ' ';
     if (ks.some(k => h.includes(k))) out.push(r);
   }
   return out;
@@ -87,11 +93,12 @@ function bestCard(best, p) { // the answer first: picture, the word(s) big, what
     <p class="say">${esc(row ? cMean(row) : key)}</p>${note ? `<p class="note">${esc(note)}</p>` : ''}
     ${ex.length ? `<p class="say"><b>In a sentence</b></p>` + ex.map(r => `<button class="sr ex" data-say="${esc(r.w)}"><b${X.han ? ' class="han"' : ''}>${esc(r.w)}</b><span>${esc(r.en)}</span></button>`).join('') : ''}</div>`;
 }
-const MM = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'ceb' }, tonC = new Map(); let tonT;
+const MM = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'ceb', ko: 'ko', ja: 'ja', es: 'es', fr: 'fr' }, tonC = new Map(); let tonT;
 const unent = t => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 // MyMemory's top answer can come from a wrong human entry in its translation memory (seen: Chinese "translated" into Chinese),
 // so check the answer is in the target language and differs from the input, else take the next good match, machine translation first
-const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (to === 'zh-CN' ? /[一-鿿]/.test(t) : to === 'en' ? !/[一-鿿]/.test(t) : true);
+const SCRIPT = { 'zh-CN': /[一-鿿]/, zh: /[一-鿿]/, ko: /[가-힣]/, ja: /[ぁ-ヿ一-鿿]/ }; // languages with their own letters
+const mmOk = (t, q, to) => !!t && fold(t) !== fold(q) && (SCRIPT[to] ? SCRIPT[to].test(t) : to === 'en' ? !/[一-鿿ぁ-ヿ가-힣]/.test(t) : true);
 // every web request has a time limit, so a hanging service cannot freeze the chat
 const tfetch = (u, ms = 4500, init = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
   return fetch(u, { ...init, signal: c.signal }).then(r => r.ok ? r.json() : r.text().then(t => { let m = ''; try { m = JSON.parse(t).error || ''; } catch (e) {} throw new Error('HTTP ' + r.status + (m ? ' ' + String(m).slice(0, 90) : '')); }))
@@ -104,7 +111,7 @@ const mmGet = (q, pair) => tfetch('https://api.mymemory.translated.net/get?q=' +
   if (alt) return alt; throw 0;
 });
 // shortcut: Google Translate's free web endpoint (client=gtx, unofficial: Google may change or stop it; blocked in mainland China), MyMemory if it fails
-const GT = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'ceb' };
+const GT = MM;
 const gtGet = (q, sl, tl) => tfetch('https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&dt=rm&sl=' + sl + '&tl=' + tl + '&q=' + encodeURIComponent(q)).then(d => {
   const segs = (d && d[0]) || [], t = segs.filter(x => x && typeof x[0] === 'string').map(x => x[0]).join('').trim(), rm = segs.find(x => x && x[0] == null && (x[2] || x[3]));
   if (!t) throw new Error('empty answer');
@@ -131,7 +138,7 @@ function tOnline(q) { // shortcut: free MyMemory API (about 5,000 characters a d
     const fromEn = X.nat ? dtGuess(q) !== 'en' : /^[\x00-\x7f]*$/.test(q), me = X.nat ? MM[X.nat] : 'en', you = X.nat ? 'en' : MM[lang], pair = fromEn ? me + '|' + you : you + '|' + me; // fromEn: typed in the language you already speak
     webGet(q, pair).then(t => {
       if (fold(t) === fold(q)) throw 0;
-      const row = fromEn ? { w: t, en: q, py: X.han && ZH ? [...t].map(zPy).filter(Boolean).join(' ') : '' } : { w: q, en: t, py: '' };
+      const row = fromEn ? { w: t, en: q, py: X.han && ZH ? [...t].map(zPy).filter(Boolean).join(' ') : rdg(t, '') } : { w: q, en: t, py: rdg(q, '') };
       const h = '<p class="say"><b>Online translation</b> (machine translation, may be wrong)</p>' + trRow(row) + (fromEn ? '<p class="say" id="tback"></p>' : '');
       tonC.set(k, h); show(h);
       if (fromEn) webGet(t, you + '|' + me).then(b => { // back-translation: raises confidence more than accuracy, so it is labelled as a quick check
@@ -150,7 +157,7 @@ function fillTr() {
   if (!toks.length && TQ.cat === 'mine') { box.innerHTML = myCardsHtml(); return; }
   if (!toks.length) {
     const [name, rows] = TRAVEL[TQ.cat];
-    box.innerHTML = rows.map(r => trRow({ w: r[TCOL[lang]], en: tMean(r), py: X.han ? r[4] : '' })).join('');
+    box.innerHTML = rows.map(r => trRow({ w: r[TCOL[lang]], en: tMean(r), py: rdg(r[TCOL[lang]], r[4]) })).join('');
     return;
   }
   const p = toks.join(' ');
@@ -172,7 +179,7 @@ function fillTr() {
 function fillNum() {
   const n = parseInt($('#n').value.replace(/\D/g, ''), 10), out = $('#nout');
   if (!(n >= 1 && n <= 999999)) { out.innerHTML = ''; return; }
-  const w = BIG[lang](n), py = X.han ? hanPyStr(w) : '';
+  const w = BIG[lang](n), py = X.han ? hanPyStr(w) : rdg(w, '');
   out.innerHTML = trRow({ w, en: n.toLocaleString('en'), py });
 }
 // ---- direct translator (from Leo's DIRECT TRANSLATOR project): a two-person chat, one mic button per language ----
@@ -181,7 +188,7 @@ function fillNum() {
 // inside the artifact the frame blocks the mic, so the dictation capability is used (Chromium tabs, desktop app only).
 const DT = { sample: null, dict: null, on: false, from: 'en', buf: '', dir: 'auto', stop: null };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const DTN = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)' };
+const DTN = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)', ko: 'Korean (polite 해요 style)', ja: 'Japanese (polite です/ます style)', es: 'Spanish (Spain, easy to understand everywhere)', fr: 'French (France)' };
 if (window.claude && claude.use) {
   claude.use('sample').then(s => { DT.sample = s; }).catch(() => {});
   claude.use('dictation').then(d => { if (!d) return; DT.dict = d; dtBtns();
@@ -194,14 +201,15 @@ if (window.claude && claude.use) {
 const dtKey = () => 'leolingo-direct-' + lang;
 const dtHist = () => { try { return JSON.parse(localStorage.getItem(dtKey())) || []; } catch (e) { return []; } };
 const dtSave = h => { try { localStorage.setItem(dtKey(), JSON.stringify(h.slice(-50))); } catch (e) {} };
+const ES_LET = /[ñ¿¡áíóú]/i, FR_LET = /[çœàâèêëîïôùû]/i;
 const VI_LET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 // typed text: 'en', lang, or '' (let Claude or Google detect it: Indonesian, Tagalog and Bisaya look like English to a simple test)
-const dtFrom = s => DT.dir !== 'auto' ? DT.dir : HOME() === 'zh' ? ([...s].some(isHan) ? 'zh' : 'en') : HOME() === 'vi' && VI_LET.test(s) ? 'vi' : '';
+const dtFrom = s => DT.dir !== 'auto' ? DT.dir : SCRIPT[HOME()] ? (SCRIPT[HOME()].test(s) ? HOME() : 'en') : ({ vi: VI_LET, es: ES_LET, fr: FR_LET }[HOME()] || /$^/).test(s) ? HOME() : '';
 const dtLabel = () => DT.dir === 'auto' ? 'Typing: auto' : DT.dir === 'en' ? 'Typing: English' : 'Typing: ' + LANGS[HOME()].short;
 const sayEn = t => { if (!hasSynth) return; if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t); u.lang = X.nat ? LANGS[X.nat].lang : 'en-US'; speechSynthesis.speak(u); }; // the language you already speak
 // mic button labels in the speaker's own language: [tap to speak, stop]; need a native check
-const TAP = { en: ['Tap to speak', 'Stop'], id: ['Ketuk untuk bicara', 'Berhenti'], vi: ['Chạm để nói', 'Dừng'], zh: ['点击说话', '停止'], tl: ['Pindutin para magsalita', 'Ihinto'], ceb: ['Pinduta aron mosulti', 'Hunong'] };
+const TAP = { en: ['Tap to speak', 'Stop'], id: ['Ketuk untuk bicara', 'Berhenti'], vi: ['Chạm để nói', 'Dừng'], zh: ['点击说话', '停止'], tl: ['Pindutin para magsalita', 'Ihinto'], ceb: ['Pinduta aron mosulti', 'Hunong'], ko: ['눌러서 말하기', '그만'], ja: ['タップして話す', '停止'], es: ['Toca para hablar', 'Parar'], fr: ['Touchez pour parler', 'Arrêter'] };
 const dtMic = () => !!(DT.dict || SR);
 async function dtAsk(src, from) {
   if (DT.sample) {
@@ -215,7 +223,7 @@ Reply as JSON only: {"from": "en" or "${HOME()}" (the language of the new text),
 ${ctx ? 'Conversation so far, for context only:\n' + ctx + '\n' : ''}New text:
 ${src}`, { modelTier: 'quick', cache: false });
     const r = await ask().catch(e => { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e; return ask(); }); // one retry
-    return { from: r.from === 'en' ? 'en' : HOME(), out: String(r.translation || '').trim(), py: X.han ? String(r.pinyin || '') : '', by: 'Claude' };
+    return { from: r.from === 'en' ? 'en' : HOME(), out: String(r.translation || '').trim(), py: X.han ? String(r.pinyin || '') : rdg(r.from === 'en' ? String(r.translation || '') : src, ''), by: 'Claude' };
   }
   const job = dtJob(src, from), r = await job.first;
   return { ...r, best: r.ai ? null : job.best };
@@ -231,7 +239,7 @@ async function dtClaude(src, from) {
   if (!mmOk(r.translation, src, f === 'en' ? GT[HOME()] : 'en')) throw new Error('AI: wrong language');
   let py = r.pinyin || '';
   if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.translation : src)].map(zPy).filter(Boolean).join(' '); }
-  return { from: f, out: r.translation, py: X.han ? py : '', by: r.by || 'AI' };
+  return { from: f, out: r.translation, py: X.han ? py : rdg(f === 'en' ? r.translation : src, ''), by: r.by || 'AI' };
 }
 async function dtGoogle(src, from) { // Google (with retries and its second address); the caller falls back to MyMemory
   const why = []; let f = from, det = null;
@@ -243,7 +251,7 @@ async function dtGoogle(src, from) { // Google (with retries and its second addr
   const to = f === 'en' ? GT[HOME()] : 'en';
   {
     const r = det || await googleGet(src, f === 'en' ? 'en' : GT[HOME()], to, why);
-    let py = X.han ? (f === 'en' ? r.rmT : r.rmS) : '';
+    let py = X.rd ? (f === 'en' ? r.rmT : r.rmS) || rdg(f === 'en' ? r.t : src, '') : '';
     if (X.han && !py) { if (!ZH) await loadZH().catch(() => {}); if (ZH) py = [...(f === 'en' ? r.t : src)].map(zPy).filter(Boolean).join(' '); }
     return { from: f, out: r.t, py, by: 'Google Translate' };
   }
@@ -251,7 +259,7 @@ async function dtGoogle(src, from) { // Google (with retries and its second addr
 async function dtMemory(src, from, why) {
   const f = from || dtGuess(src), out = await mmGet(src, f === 'en' ? 'en|' + MM[HOME()] : MM[HOME()] + '|en');
   if (X.han && !ZH) await loadZH().catch(() => {});
-  return { from: f, out, py: X.han && ZH ? [...(f === 'en' ? out : src)].map(zPy).filter(Boolean).join(' ') : '', by: 'MyMemory', why };
+  return { from: f, out, py: X.han && ZH ? [...(f === 'en' ? out : src)].map(zPy).filter(Boolean).join(' ') : rdg(f === 'en' ? out : src, ''), by: 'MyMemory', why };
 }
 // Speed: phrases the app knows answer at once; otherwise Google and the AI start together, the first answer is shown and read aloud,
 // and the AI's version replaces it when it arrives (it knows the conversation). Same sentence twice = the saved answer.
@@ -373,7 +381,7 @@ function dtGo() { const q = $('#dtq'), src = q.value.trim(); if (!src) return; q
 function dtWire() {
   const q = $('#dtq'), dir = $('#dtdir');
   if (DT.dir !== 'auto' && DT.dir !== 'en') DT.dir = HOME(); // after a language switch
-  dir.textContent = dtLabel(); dir.hidden = HOME() === 'zh'; // Chinese and English are told apart by their letters
+  dir.textContent = dtLabel(); dir.hidden = !!SCRIPT[HOME()]; // Chinese and English are told apart by their letters
   dir.onclick = () => { DT.dir = DT.dir === 'auto' ? 'en' : DT.dir === 'en' ? HOME() : 'auto'; dir.textContent = dtLabel(); };
   $('#dtgo').onclick = dtGo;
   q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); dtGo(); } };
@@ -400,7 +408,7 @@ function translate() { // two halves: talk with someone, or look a word up
       <div class="dthead"><button class="btn quiet play" id="dtclr" type="button" hidden>Clear</button><span></span><button class="btn quiet play" id="dtsm" type="button" aria-label="Smaller text">A−</button><button class="btn quiet play" id="dtbg" type="button" aria-label="Larger text">A+</button><button class="btn primary play" id="dtfull" type="button">Full screen</button></div>
       <div id="dth"></div>
       <div class="dtbar">
-        <div class="dtmics"><button class="mic them" data-dtmic="${YOU()}" type="button" hidden${X.han ? ' lang="zh"' : ''}><span>&#127908;</span><span></span></button><span class="mlab"><b>${esc(X.short)}</b> left, <b>${X.nat ? LANGS[X.nat].short : 'English'}</b> right</span><button class="mic me" data-dtmic="${ME()}" type="button" hidden><span>&#127908;</span><span></span></button></div>
+        <div class="dtmics"><button class="mic them" data-dtmic="${YOU()}" type="button" hidden${X.rd ? ` lang="${lang}"` : ''}><span>&#127908;</span><span></span></button><span class="mlab"><b>${esc(X.short)}</b> left, <b>${X.nat ? LANGS[X.nat].short : 'English'}</b> right</span><button class="mic me" data-dtmic="${ME()}" type="button" hidden><span>&#127908;</span><span></span></button></div>
         <p class="say" id="dttip" hidden>No microphone here: type, or use the keyboard mic. The website copy of Leolingo has the mic buttons.</p>
         <div class="row dtrow"><textarea id="dtq" rows="1" placeholder="Or type here" aria-label="Sentence to translate"></textarea><button class="btn primary" id="dtgo" type="button">Send</button></div>
         <div class="row"><button class="btn quiet play" id="dtdir" type="button"></button><p class="say" id="dtmsg" aria-live="polite"></p></div>
@@ -437,7 +445,7 @@ const SLEEP_COL = CCOL;
 function sleepWord(key) {
   const r = coreRows().find(x => x[0] === key); if (!r) return null;
   if (X.nat) return { k: key, w: cWord(r).replace(/^I, me$/, 'I'), py: '', en: cMean(r).split(', ')[0] };
-  return { k: key, w: r[SLEEP_COL[lang]].split('/')[0].trim(), py: lang === 'zh' ? (r[4] || '').split('/')[0].trim() : '', en: key.replace(/ \(.*\)/, '') };
+  return { k: key, w: r[SLEEP_COL[lang]].split('/')[0].trim(), py: rdg(r[SLEEP_COL[lang]].split('/')[0].trim(), (r[4] || '').split('/')[0].trim()), en: key.replace(/ \(.*\)/, '') };
 }
 // sung pitch for a word: tonal languages follow the first syllable's tone so the melody never fights it; others follow the tune
 const TONE_P = { zh: [[/[āēīōūǖ]/, 1.25], [/[áéíóúǘ]/, 1.05], [/[ǎěǐǒǔǚ]/, 0.85], [/[àèìòùǜ]/, 1.15]],
@@ -619,7 +627,7 @@ function sleepMode() {
 }
 // Voice: on hike/jog (and whenever the phone voice fails) Google Translate's free voice plays as normal audio,
 // which needs no voice installed on the phone and keeps playing better than the phone voice. Phone voice is the backup.
-const GT_TL = { id: 'id', vi: 'vi', zh: 'zh-CN', tl: 'tl', ceb: 'tl' }; ENK.forEach(k => { GT_TL[k] = 'en'; }); // Google has no Cebuano voice
+const GT_TL = { ...GT, ceb: 'tl' }; ENK.forEach(k => { GT_TL[k] = 'en'; }); // Google has no Cebuano voice
 const GT_ME = () => X.nat ? GT_TL[X.nat] : 'en';
 const TTS_CACHE = 'leolingo-voice';
 const ttsUrl = (tl, t) => { const q = encodeURIComponent(t.slice(0, 100)); return SL.viaWorker !== false && typeof WORKER === 'string' && WORKER ? WORKER + '?tts=1&tl=' + tl + '&q=' + q : 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + q; };
@@ -632,11 +640,12 @@ async function ttsClip(tl, t) { // blob URL from the phone's cache, else downloa
 }
 function ttsPrefetch(list) { // download the next clips in the background (2 at a time) while signal is good
   if (!('caches' in window) || navigator.onLine === false || !WORKER) return; const tl = GT_TL[lang] || 'en', q = [];
-  list.forEach(x => { if (x && x.w) q.push([tl, x.w]); if (x && x.en) q.push([GT_ME(), x.en]); });
+  list.forEach(x => { if (x && x.w) q.push([tl, noGap(x.w)]); if (x && x.en) q.push([GT_ME(), x.en]); });
   const run = async () => { while (q.length && SL.on) { const [a, b] = q.shift(); try { const c = await caches.open(TTS_CACHE), k = ttsKey(a, b); if (!(await c.match(k))) { const f = await fetch(ttsUrl(a, b)); if (f.ok) await c.put(k, f); } } catch (e) {} } };
   run(); run();
 }
 function gtSay(t, en, o) {
+  if (!en) t = noGap(t);
   return new Promise(res => {
     const a = SL.au || (SL.au = new Audio()); let done = false;
     const t1 = slClock(); const fin = ok => { if (done) return; done = true; SL.talk = false; SL.dur = slClock() - t1; cap.end(); a.onended = a.onerror = null; musDuck(false); res(ok); };
@@ -651,6 +660,7 @@ function gtSay(t, en, o) {
   });
 }
 function synthSay(t, en, o) { // phone voice; resolves false when it fails or ends at once (no voice for this language)
+  if (!en) t = noGap(t);
   return new Promise(res => {
     if (!hasSynth) return res(false);
     const u = new SpeechSynthesisUtterance(t); SL.u = u; SL.syn = true; const t1 = slClock(); // keep a reference: Chrome drops unreferenced utterances
@@ -659,7 +669,7 @@ function synthSay(t, en, o) { // phone voice; resolves false when it fails or en
     u.rate = o.rate || 0.7; u.pitch = o.pitch || 1; u.volume = o.vol == null ? 1 : o.vol;
     musDuck(true);
     const fin = ok => { cap.end(); SL.syn = false; SL.dur = slClock() - t1; musDuck(false); res(ok && SL.dur > 250); };
-    const cap = slTimer(2500 + t.length * (en ? 120 : 450) / (o.rate || 0.7), () => fin(true)); u.onend = () => fin(true); u.onerror = () => fin(false);
+    const cap = slTimer(2500 + t.length * (en ? 120 : X.lang.length && /^(es|fr)$/.test(lang) ? 180 : 450) / (o.rate || 0.7), () => fin(true)); u.onend = () => fin(true); u.onerror = () => fin(false);
     speechSynthesis.cancel(); speechSynthesis.speak(u); // cancel first: Android sometimes gets stuck with a queued line
   });
 }
@@ -712,7 +722,7 @@ async function sleepRun(st, minutes, md = 'bed') {
   const hardNow = () => (P.alvl || 3) >= 4 && hardW.length > 0;
   const live = () => SL.on && view === 'sleep' && slClock() < end;
   const learning = () => live() && slClock() < learnEnd;
-  const syl = x => X.han ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
+  const syl = x => X.rd ? [...x.w].length : x.w.split(/[\s-]+/).length * 1.6;
   const turn = async x => { if (!live()) return; $('#slturn').textContent = '🗣 Your turn'; musPing(); await sleepWait(Math.max(1000, SL.dur ? 1.8 * SL.dur + 600 : 1400 + 650 * syl(x)) * M.gap * LV().p); await pauseGate(); if (view === 'sleep') $('#slturn').textContent = ''; };
   const shadow = async x => { await sleepSay(x.w, false, { rate: M.slow }); await turn(x); if (!live()) return;
     await sleepSay(x.w, false, { rate: M.norm }); await turn(x); if (!live() || md === 'bed') return;
@@ -743,7 +753,7 @@ async function sleepRun(st, minutes, md = 'bed') {
       await say(x, M.norm); await turn(x); if (!live()) return; await say(x, M.norm); await turn(x); };
     const build = async x => { // long sentence: backward build-up, last chunk first, then add the ones before it
       const t = x.tiles || []; if (t.length < 3) return; const j = X.han ? '' : ' ';
-      for (let k = t.length - 1; k >= 1 && live(); k -= (t.length > 4 ? 2 : 1)) { const part = { ...x, w: t.slice(k).join(j), py: '' }; show('Build it up', part, true); await say(part, M.slow); await turn(part); } };
+      for (let k = t.length - 1; k >= 1 && live(); k -= (t.length > 4 ? 2 : 1)) { const w = t.slice(k).join(j), part = { ...x, w, py: rdg(w, '') }; show('Build it up', part, true); await say(part, M.slow); await turn(part); } };
     const ask = async it => { SL.last = it; it.fbd = false; const x = it.x, rec = it.step < LV().rec && !it.sent; // first recalls: hear it, say the meaning; later: hear English, say it
       SL.recN++;
       if (rec) { show('What does it mean?', { ...x, en: '' }); await say(x, M.norm); await sleepWait(3500 * M.gap * LV().p); await pauseGate(); if (!live()) return; show('', x); await sleepSay(x.en, true, { rate: 0.95 }); await sleepWait(400); await say(x, M.norm); await turn(x); }

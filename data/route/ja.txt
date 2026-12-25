@@ -1,0 +1,354 @@
+01 Tokyo|東京
+k Shibuya crossing, where hundreds of people cross at once / Sushi for breakfast near the Toyosu fish market
+t Polite sentences end in です or ます. The u is almost silent: "dess", "mass".
+w こんにちは|Hello, from late morning to evening. The last letter は is said "wa". / ありがとう|Thank you, to friends. Add ございます for everyone else. / 私|I. Often left out: when it is clear who, Japanese says nothing. / あなた|"You" sounds cold in Japanese. Use the name + さん instead. / 元気|Well, full of energy. お元気ですか? is for people you have not seen for a while.|良い、元気 / はい|Yes, and also "I am listening". / いいえ|No. To refuse something, いいえ、大丈夫です is softer.
+d こんにちは！ / こんにちは！ お元気 ですか？ / はい、 元気 です。 ゆうさんは？::Yes, I'm good. And you, Yu?=>元気 です、 ありがとう。 あなたは？ / 私も 元気 です！
+b お元気+ですか / はい+元気+です / いいえ+大丈夫+です=>いいえ、結構です
+p 私は+{}|元気 です / ここに います / 準備 できました
+02 Yokohama|横浜
+k The biggest Chinatown in Japan / A cup noodle museum where you design your own cup
+t A は B です: A is B. は shows the topic and is said "wa". か at the end makes a question.
+w 彼|He. It also means boyfriend. For most people, use the name + さん. / 彼女|She. It also means girlfriend. / 私たち|We: 私 (I) + たち (and the others). / 彼ら|They. 皆さん, everyone, is more common in speech. / 友達|Friend, of any age. / 先生|Teacher. Also for doctors. Never call yourself 先生 in a greeting: say 教師.
+d 彼は 誰 ですか？ / 彼は 私の 友達 です。 / 彼女は 先生 ですか？ / はい、 私の 先生 です。
+b 彼女は+私の+友達+です / 私たちは+友達+です / 彼らは+いい+先生+です
+p 彼は+私の+{}+です|友達 / 先生 / 兄
+03 Kamakura|鎌倉
+k The Great Buddha, in bronze, outdoors since a wave took its hall / A small green train along the sea
+t A is not B: A は B じゃないです. More formal: ではありません.
+w 名前|Name. Politely: お名前は?, "your name is …?". / 私の|My. の links two things, like 's in English. / さん|Put it after every name but your own: Anna さん. It replaces "you" and "your".|あなたの|Mr, Ms (after a name)~🫵 / じゃない|"Is not". じゃないです is polite.|ではない、～ない / 何|What. なに on its own, なん before です. / 初めまして|Nice to meet you, only the first time you meet. Literally "it is the first time".|初めまして
+d お名前は 何 ですか？ / 私は アンナ です。::I'm Anna.=>私の 名前は アンナ です。 / 初めまして！ / こちらこそ、 初めまして！
+b お名前は+何+ですか / 私は+先生+じゃない+です / 彼女は+私の+友達+じゃない+です
+p 私は+{}+じゃない+です|先生 / 学生::I'm not a student.=>まだ準備ができていません / ここの 人
+04 Osaka|大阪
+k Takoyaki, hot balls of batter with octopus / A city that jokes "eat until you drop": 食い倒れ
+t を marks the thing you eat, drink or buy: 水を 飲みます. The verb always comes last.
+w 食べます|To eat. Before a meal everyone says いただきます. / 飲みます|To drink, and also to take medicine. / 水|Water. In a restaurant, お水. It is free, with ice. / コーヒー|From English. The long line ー makes the sound longer. / お茶|Tea, normally green tea. / 欲しい|To want a thing. To ask politely, add ください, please give me.
+d 何が 欲しい ですか？ / コーヒーが 欲しい です。 / 水が 欲しい ですか？ / いいえ、 大丈夫 です。=>いいえ、 結構 です。
+b 私は+食べたい+です / お茶が+欲しい+ですか / 私は+コーヒーを+飲みます
+p {}+ください|コーヒー::Coffee, please.=>コーヒーが欲しいです / お茶::Tea, please.=>お茶が欲しいです / お水::Water, please.=>水が欲しいです
+05 Kyoto|京都
+k The capital for more than a thousand years / Thousands of orange gates at Fushimi Inari
+t With 好き the thing takes が: お茶が 好きです. Not to like: 好きじゃないです.
+w 好き|To like. Also a soft way to say "I love you". / 食べ物|Food: eat + thing. 飲み物 is a drink. / ご飯|Cooked rice, and also a meal: 朝ご飯, breakfast. / 果物|Fruit. It is expensive and often a gift. / 大好き|"Big like": to love something. 愛してる is for films and weddings.|愛する、大好き / とても|Very. In speech people say すごく.|とても、たくさん
+d ご飯が 好き ですか？ / はい、 とても 好き です。 / コーヒーが 好き ですか？ / いいえ、 コーヒーは 好きじゃない です。
+b この+食べ物が+大好き+です / 彼女は+果物が+好き+です / 私は+お茶を+飲みません
+p {}+好きじゃない+です|コーヒーは / お茶は / 果物は
+06 Nara|奈良
+k Free deer that bow for a cracker / A giant Buddha in one of the largest wooden buildings in the world
+t To order things use ひとつ, ふたつ, みっつ: コーヒーを ふたつ. For people: 一人 (hitori), 二人 (futari), 三人 (san nin).
+w 一|One, "ichi". A single line. / 二|Two, "ni". Two lines. / 三|Three, "san". Three lines. / 四|Four, "yon". The other reading "shi" also sounds like death, so people avoid it. / 五|Five, "go". / 人|Person. After a number it is にん: 五人, five people.|人々、人
+d 何人 ですか？ / 三人 です。 / コーヒーは いくつ ですか？ / コーヒーを ふたつと、 お茶を ひとつ ください。
+b 五人+です / コーヒーを+みっつ+ください / ここに+友達が+一人+います
+p コーヒーを+{}+ください|ふたつ / よっつ / いつつ
+07 Kobe|神戸
+k Kobe beef, from a few herds only / A port with old Western houses on the hill
+t Prices: 百 is 100, 千 is 1,000, 一万 is 10,000. 円 is said "en": 九百円, 900 yen.
+w 六|Six, "roku". Before 百 it changes: 六百, roppyaku. / 七|Seven, "nana". You also hear "shichi", mostly in dates and time. / 八|Eight, "hachi". 八百 is happyaku. / 九|Nine, "kyū". For nine o'clock say "ku". / 十|Ten, "jū". Twenty is 二十, two-ten. / 百|A hundred, "hyaku".
+d 六百円 ですか？::Is it six hundred yen?=>六ドルですか？ / いいえ、 九百円 です。::No, it's nine hundred yen.=>いいえ、九ドルです。 / ふたつ ください。 / はい、 千八百円 です。::OK, eighteen hundred yen.=>はい、十八ドルです。
+b これは+一万円+です::This is ten thousand yen=>これは百ドルです / 七人+です / 千円+あります::I have a thousand yen=>十ドルあります
+p {}+です|七百円::It's seven hundred yen.=>七ドルです / 八百円::It's eight hundred yen.=>八ドルです / 千円::It's a thousand yen.=>十ドルです
+08 Hiroshima|広島
+k The Peace Memorial Park / Okonomiyaki, a thick pancake with noodles, cooked in front of you
+t これ this one, それ that one near you, あれ that one over there. Point and add ください.
+w 買います|To buy. Want to buy: 買いたい. / これ|This one, near me. / あれ|That one, far from both of us. That one near you is それ. / いくら|How much is it? Add ですか. / 高い|Expensive, and also high or tall. / 安い|Cheap. 安いですね! sounds like praise.
+d これは いくら ですか？ / 二千円 です。::It's two thousand yen.=>二十ドルです。 / 高すぎます！ / じゃあ、 これは 安い です。
+b あれは+いくら+ですか / これは+とても+安い+です / これを+買いたい+です
+p {}+買いたい+です|水を / 果物を / コーヒーを
+09 Nagoya|名古屋
+k A castle with two golden dolphins on the roof / Miso katsu, fried pork with dark miso sauce
+t Time has two parts: 三時 san ji (three o'clock), 半 han (half past). Four o'clock is 四時, "yo ji".
+w 今|Now. 今、行きます: I am coming now. / 今日|Today. / 明日|Tomorrow. / 昨日|Yesterday. The verb then ends in ました. / 何時|"What time": 何時ですか? Answer with a number and 時: 三時, three o'clock.|～時|what time~🕒 / 暇|Free, with nothing to do. For a polite invitation say お時間ありますか?
+d 今、 何時 ですか？ / 三時 です。 / 明日は 暇 ですか？ / いいえ、 今日は 暇 です。
+b 今+何時+ですか=>何時ですか / 明日+家に+帰ります / 昨日+ここに+いました
+p 今+{}+です|二時::It's two o'clock now.=>二時です / 五時::It's five o'clock now.=>五時です / 九時::It's nine o'clock now.=>九時です
+10 Kanazawa|金沢
+k Kenroku-en, one of the three great gardens of Japan / Gold leaf on everything, even ice cream
+t Two verbs for "there is": あります for things, います for people and animals.
+w どこ|Where. どこですか? works for anything. / ここ|Here, near me. / あそこ|Over there, far from both of us. / トイレ|From English toilet. More polite: お手洗い, hand washing. / ホテル|From English hotel. A traditional inn is a 旅館. / 近く|Near: この近く, near here.
+d トイレは どこ ですか？ / あそこ です。 店の 近く です。 / この 近くに ホテルが ありますか？ / はい、 ふたつ あります。
+b 今+どこ+ですか::Where are you now?=>どこにいますか / ホテルは+この+近く+です / トイレは+あそこ+です
+p {}+どこ+ですか|トイレは / ホテルは / 私の コーヒーは
+11 Takayama|高山
+k Streets of dark wooden houses and sake breweries / Two festivals a year with tall painted floats
+t Order: thing を + number + ください. Bottles are counted with 本: 二本, two bottles.
+w 店|Shop. In speech, お店. Convenience stores, コンビニ, never close. / お金|Money. Many small shops only take cash. / 開いています|Open: "is in the state of open".|開いている、営業中 / 閉まっています|Closed.|閉まっている / 本|The counter for bottles, pens, umbrellas, trains: long things. 一本 ippon, 二本 nihon.|瓶、ボトル / 必要|Needed: 水が 必要です, I need water.
+d 店は 開いていますか？ / いいえ、 今は 閉まっています。 / 水が 一本 必要 です。 / ホテルに 水が あります。
+b お金が+必要+です / 店は+今日+開いています / 水を+二本+ください
+p {}+必要+です|水が / お金が / タクシーが
+12 Matsumoto|松本
+k A black castle from the 1590s, still original inside / Cold buckwheat noodles, soba, with fresh wasabi
+t Your own family and another's have different names: 母 my mother, お母さん your mother, or "mum!".
+w お母さん|Mother, someone else's, or how you call yours. My mother, to others: 母. / お父さん|Father. My father, to others: 父. / お兄さん|Older brother. My own: 兄.|兄、弟 / 妹|My younger sister. Older sister: お姉さん.|姉、妹 / 家族|Family. / 歳|Years old: 十歳. Twenty is special, はたち.|年をとった、～歳
+d ご家族 ですか？ / はい、 母と 妹 です。 / 妹さんは 何歳 ですか？ / 十歳 です。
+b 兄が+二人+います::I have two older brothers=>兄弟が二人います / 何歳+ですか / 家族が+大好き+です
+p これは+{}+です|母 / 父 / 兄
+13 Nagano|長野
+k Snow monkeys bathing in hot springs / Zenko-ji temple, with a dark tunnel under the altar
+t に means "to" a place. で means "by": 電車で, by train.
+w 行きます|To go. 行きましょう! Let's go! / バス|From English. You often get in at the back and pay when you get off. / タクシー|From English. The door opens by itself. / 電車|Train, commuter or local. The fast one is the 新幹線. / 左|Left. 左に 曲がってください, turn left.|左に曲がる / 右|Right. 右に 曲がってください, turn right.|右に曲がる
+d ホテルには どう 行きますか？ / 左に 曲がって、 それから 右に 曲がって ください。 / 遠い ですか？ / はい。 タクシーで 行って ください。
+b 店に+行きたい+です / ここで+左に+曲がって+ください / 電車で+家に+帰ります
+p {}+行きます|バスで / タクシーで / 電車で
+14 Nikko|日光
+k The three wise monkeys: see, hear and speak no evil / A shrine covered in gold and carved animals
+t Past: ます becomes ました, ません becomes ませんでした. "Have ever done" is ことがあります: 行ったことがあります.
+w ことがあります|"There is the experience of": 食べたことがあります, I have eaten it before.|（過去の質問）|have ever, once in your life~🌍 / 行きました|Went. / 食べました|Ate. もう 食べましたか? Have you eaten yet? / もう|Already. もう 食べました, I already ate. / まだ|Not yet, still. まだです is a complete answer: not yet. / ことがありません|"There is no experience of": never.|決して～ない、一度も～ない
+d もう 食べましたか？ / はい、 もう 食べました。 / 店に 行きましたか？ / いいえ、 まだ です。
+b 昨日+家に+帰りました / 私たちは+もう+食べました / コーヒーを+飲んだ+ことがありません::I have never drunk coffee=>コーヒーは決して飲みません
+p 昨日+{}+行きました|友達の 家に::Yesterday I went to a friend's home.=>昨日、家に帰りました / あそこに / 店に
+15 Sendai|仙台
+k Grilled beef tongue, with barley rice / Tanabata, big paper streamers in the streets every August
+t May I?: verb in て + もいいですか. 座ってもいいですか? May I sit?
+w できます|Can do. 日本語が できます, I can speak Japanese. / 話します|To speak, to talk. / 試します|To try. For food: 食べてみます, eat and see. / お願いします|Please. It works after anything: コーヒー、お願いします.|お願いします、～ください / したい|Would like to do. 食べたい, would like to eat; 飲みたい, would like to drink.|～したいのですが / 少し|A little. In speech: ちょっと.
+d 日本語が できますか？::Can you speak Japanese?=>英語が できますか？ / はい、 少し できます。::Yes, a little.=>はい、 少し。 / ここに 座っても いい ですか？ / はい、 どうぞ！
+b コーヒーを+ひとつ+お願いします / これを+試しても+いい+ですか / 日本語が+少し+できます::I can speak a little Japanese=>英語が少し話せます
+p ここで+{}+いい+ですか|座っても / 食べても / 待っても
+16 Sapporo|札幌
+k Giant snow sculptures every February / Miso ramen with butter and corn
+t 暑い is hot weather, 熱い is a hot thing. Same sound, different writing: atsui.
+w 暑い|Hot, for the weather. / 寒い|Cold, for the weather. A cold thing is 冷たい. / 雨|Rain. 雨が 降っています, it is raining. / お腹がすきました|"My belly has become empty": I am hungry.|お腹がすいた / 疲れました|"I got tired". After work: お疲れ様です!|疲れた / すごく|Very, in everyday speech. とても is a bit more polite.|とても
+d 今日は すごく 暑い ですね。 / はい。 疲れましたか？ / 少し。 お腹も すきました。 / じゃあ、 食べましょう！
+b すごく+疲れました / 今日は+寒い+です / 雨は+好きじゃない+です
+p すごく+{}|お腹がすきました / 疲れました / 寒い です
+17 Fukuoka|福岡
+k Food stalls along the river, open at night / Tonkotsu ramen, in a white pork broth
+t Three sentences about you: …から来ました (I come from), …に住んでいます (I live in), …です (I am).
+w 住んでいます|To live in a place, which takes に.|住む / 働いています|To work. The place takes で: 学校で 働いています.|働く / から|From, for places and time. It comes after the word: 日本から. / 学生|University student. A school pupil is 生徒. / 仕事|Work, job. / 学校|School. University is 大学.
+d どこから 来ましたか？ / フランスから 来ました。=>日本から 来ました。 / お仕事は 何 ですか？ / 教師 です。 学校で 働いています。
+b フランスに+住んでいます=>日本に住んでいます / どこで+働いていますか / 妹は+学生+です
+p 私は+{}+です|学生 / 教師 / 医者
+18 Nagasaki|長崎
+k For two centuries, the only port open to Europe / Castella, a sponge cake that came with the Portuguese
+t Not understood? わかりません. Then: もう一度お願いします, one more time, please.
+w わかります|To understand, to know. わかりました! Got it! / ゆっくり|Slowly, without hurry. / もう一度|One more time: もう (more) + 一度 (once). / 意味|Meaning. どういう意味ですか? What does it mean? / 書きます|To write. / 英語|English. Add 語 to a country for its language: 日本語.
+d わかりますか？ / わかりません。 ゆっくり 話して ください。 / はい、 もう一度 言います。 / ありがとう ございます。 これは どういう 意味 ですか？
+b 私は+わかりません / 書いて+もらえますか / もう一度+言って+もらえますか
+p {}+わかりません|これは / 英語は / 彼のことは
+19 Takamatsu|高松
+k Udon, thick noodles, for breakfast, lunch and dinner / Ritsurin, a garden with 300-year-old pines
+t Call the staff with すみません! There is no tip in Japan; leaving one causes confusion.
+w メニュー|From English. / 美味しい|Delicious. After the meal say ごちそうさまでした. / 辛い|Spicy, sharp. 辛くない, not spicy. / 肉|Meat. 牛肉 beef, 豚肉 pork, 鶏肉 chicken. / 野菜|Vegetables. / 会計|The bill. お会計お願いします, may I pay?|会計、支払う
+d 何が いい ですか？ / 肉は いりません。 野菜を ください。 / 美味しい ですか？ / とても 美味しい です！ お会計 お願いします。
+b 肉は+食べません / メニューを+見せて+ください / これは+とても+美味しい+です
+p これは+{}|辛すぎます / 高すぎます / 熱すぎます
+20 Hakone|箱根
+k Hot spring baths with a view of Mount Fuji / A pirate ship across the lake
+t In a 旅館 you sleep on a futon on the floor and wear a yukata, left side over right.
+w 部屋|Room. 部屋は ありますか? Do you have a room? / 寝ます|To sleep, to go to bed. Good night: おやすみなさい. / 起きます|To get up, to wake up. / シャワーを浴びます|To take a shower. In a hot spring, wash before you get in. / パスワード|From English. / 壊れています|Broken, for things and machines.
+d こんにちは、 部屋は ありますか？ / はい。 何人 ですか？ / 二人 です。 WiFiの パスワードは 何 ですか？ / こちら です。
+b 私は+寝たい+です / 七時に+起きます / トイレが+壊れています
+p 私は+{}+です|寝たい / シャワーを 浴びたい / 食べたい
+21 Kusatsu|草津
+k A steaming field of hot water in the middle of town / Women cooling the bath with long wooden boards, singing
+t Body part + が 痛いです: 頭が 痛いです, my head hurts. Just the body part, no "my".
+w 医者|Doctor. To their face: 先生. / 痛い|It hurts. いたい! is also "ouch!". / 頭|Head. 頭がいい, "good head", is clever. / お腹|Stomach, belly. / 熱|Fever. 熱が あります, I have a fever. / 薬|Medicine. You "drink" it: 薬を 飲みます. A pharmacy is 薬局.
+d どう しましたか？ / 頭が 痛い です。 / 熱が ありますか？ / 少し。 薬を 買いたい です。
+b お腹が+痛い+です / 医者に+行きたい+です / 薬は+いくら+ですか
+p {}+痛い+です|頭が / お腹が / 足が
+22 Naoshima|直島
+k An island of museums built into the hills / A giant yellow pumpkin at the end of a pier
+t ましょう means "let's": 行きましょう. ませんか invites politely: 行きませんか? Won't you come?
+w 一緒に|Together. / 来週|Next week: come + week. / 旅行します|To travel. 旅行 is a trip. / まず|First, to begin with. / それから|And then, after that. / 切符|Ticket for a train or bus. For a show it is チケット.
+d 来週、 何を しますか？ / 旅行 します。 / 一緒に 行きませんか？ / いい ですね！ まず 切符を 買いましょう。
+b 明日+一緒に+行きましょう / まず+食べて+それから+寝ます / 切符を+二枚+ください
+p 来週+{}|旅行 します / 家に 帰ります / 働きます
+23 Kumamoto|熊本
+k A great black castle, under repair since the 2016 earthquake / Kumamon, the bear that sells everything
+t Happening now: verb in て + います. 食べています, I am eating.
+w 忙しい|Busy. / 待ちます|To wait. ちょっと待ってください, wait a moment, please. / 勉強します|To study. / 手伝います|To help with something. For danger, shout 助けて! / 探します|To look for. / 読みます|To read.
+d 何を して いますか？ / 勉強して います。 / 忙しい ですか？ 手伝って もらえますか？ / 忙しくない です。 ちょっと 待って ください。
+b あなたを+待って+います / ホテルを+探して+います / 手伝って+もらえますか
+p {}+います|勉強して / 読んで / 食べて
+24 Kagoshima|鹿児島
+k An active volcano across the bay, with ash on the cars / Hot sand baths at Ibusuki
+t から after a sentence gives the reason: 疲れたから, because I am tired.
+w なぜ|Why. In speech: どうして. / からです|"It is because". It comes after the reason, not before.|なぜなら、～から / と|And, between two things: 水とご飯. To join sentences use そして. / でも|But, at the start of the sentence. / もし|If. The verb then ends in たら: 行ったら, if you go. / たぶん|Maybe, probably.
+d なぜ 食べない んですか？ / お腹が 痛い からです。 / でも、 水を 飲んで いますね。 / たぶん 明日 食べます。
+b 疲れました+でも+お腹は+すいていません / 水と+ご飯を+ください / もし+あなたが+行ったら+私も+行きます
+p {}+からです|疲れた / 高い / 遠い
+25 Himeji|姫路
+k The White Heron, Japan's finest original castle / Paths that turn and turn to confuse an attacker
+t A は B より 高い: A is more expensive than B. 一番 is number one, the most.
+w 大きい|Big. Small is 小さい. / 背が高い|Tall: "the back is high". For a mountain, a building or a price, 高い is enough.|高い、背が高い / より|More than. It comes after the smaller one: これより, more than this.|～より、もっと|more than~⬆️ / 一番|Number one, so "the most": 一番安い, the cheapest. / 同じ|The same. / 速い|Fast. Written 早い it means early.
+d これは 大きい ですか？ / はい。 でも、 あれは もっと 大きい です。 / 一番 大きいのを ください。 / はい。 一番 大きいのは 一番 高い です。
+b これは+あれより+高い+です / 彼女は+私より+背が+高い+です / ふたつは+同じ+です
+p これが+一番+{}+です|大きい / 高い / 遠い
+26 Kurashiki|倉敷
+k White warehouses along a canal / Kojima, the town where Japanese jeans began
+t Two verbs for wearing: 着ます above the waist, はきます for trousers and shoes.
+w 服|Clothes. Traditional ones are 着物: "thing to wear". / 着ます|To wear, to put on, for a shirt or a coat. 着てみます, to try on. / 色|Colour. / 赤|Red. As an adjective: 赤い. / 黒|Black. As an adjective: 黒い. / 白|White. As an adjective: 白い.
+d この 服、 きれい ですね！ / 何色が いい ですか？ / 赤は ありますか？ / いいえ。 黒と 白が あります。
+b 赤が+好き+です / 着て+みても+いい+ですか / 黒い+服は+ありません
+p {}+ください|赤いのを / 黒いのを / 白いのを
+27 Akihabara|秋葉原
+k Electronics, anime and video games on every floor / Cafés with themes, from maids to robots
+t On a train nobody talks on the phone. Set yours to silent, called マナーモード, "manner mode".
+w 携帯|"Carry": short for mobile phone. A smartphone is スマホ. / 電話します|To call. もしもし is hello, only on the phone. / 写真|Photo: "copy the truth". / 送ります|To send. / 番号|Number, for phones, rooms and seats. / あげます|To give to someone. When someone gives to you: くれます.
+d 電話番号は 何番 ですか？ / 今 あげます。 / 写真を 送って もらえますか？ / はい、 今 送ります。
+b 明日+電話します / 携帯が+壊れています / 写真を+撮っても+いい+ですか
+p {}+送って+もらえますか|写真を / 住所を / 番号を
+28 Matsuyama|松山
+k Dogo Onsen, one of the oldest hot springs in Japan / A city of haiku, with boxes in the street to post yours
+t Opinion: sentence + と思います. 簡単だと思います, I think it is easy.
+w 思います|To think, for an opinion. / 面白い|Interesting, and also funny. / 難しい|Difficult. People also say it to refuse politely. / 簡単|Easy, simple. / 正しい|Right, correct. For answers: 正解!|正しい / 間違い|A mistake, wrong.|間違い、間違った
+d この 言葉は 難しい と 思いますか？ / 少し 難しい です。 でも、 面白い です。 / これは 正しい ですか？ / 正しい です！ とても いい です。
+b これは+簡単だと+思います / これは+正しくない+です / 難しい+です+でも+面白い+です
+p {}+思います|高いと / 美味しいと / 難しいと
+29 Tono|遠野
+k Folk tales of kappa, river spirits with a dish of water on the head / Farmhouses where the family and the horse shared one roof
+t In a story, link actions with て: 食べて、帰って、寝ました. I ate, went home and slept.
+w 後で|After, later. 食べた後で, after eating. / 時|When, the time that: 忙しい時, when I am busy.|～の時 / 嬉しい|Happy about something. A happy life is 幸せ. / 会います|To meet. The person takes に: 友達に 会います. / 忘れます|To forget. Often 忘れました, I forgot. / 怖い|Scary, or afraid. One word for both.
+d 昨日、 友達に 会いました。 / 嬉しかった ですか？ / とても 嬉しかった です！ でも、 携帯を 忘れました。 / 携帯は どこ ですか？
+b ここに+いた+時+とても+嬉しかった+です / 食べた+後で+家に+帰ります / パスワードを+忘れました
+p {}+忘れました|携帯を / 切符を / お金を
+30 Hakodate|函館
+k A night view shaped like an hourglass / A morning market where you fish your own squid
+t さようなら is for a long goodbye. For tomorrow or next week say またね or じゃあ、また.
+w 今度|Next time, or this time soon. / 戻ります|To come back, to return. / お土産|A gift you bring back from a trip, often food. Everyone at work expects one.|贈り物、お土産 / 願います|To hope, to wish. In speech people use the ending といいですね, "it would be nice if". / 悲しい|Sad. / お気をつけて|"Take care". Said to someone who leaves on a trip.
+d 明日、 家に 帰ります。 / 少し 悲しい です。 / また 戻りたい です。=>また戻って来られるといいです。 / お気をつけて！ この お土産を どうぞ。
+b また+今度 / この+お土産を+どうぞ / お元気で+いると+いい+ですね
+p {}+いい+ですね|来ると::I hope you come.=>来てくれるといいですね / 明日 寒くないと / 高くないと
+31 Ise|伊勢
+k The most sacred shrine in Japan, rebuilt every 20 years / Ama, women who dive for shellfish and seaweed
+t How long: どのくらい. Length of time needs no small word: 一か月 います, I have been here one month.
+w 毎日|Every day. / 分|Minute. It changes with the number: 十分 juppun, 五分 go fun. / 月|Month, and also moon. One month long is 一か月.|月、か月 / どのくらい|How long, how much, about how many. / 長い間|A long time.|長い間 / 先週|Last week.
+d ここに どのくらい いますか？ / 一か月 です。 毎日 勉強して います。 / 一日に 何分 ですか？ / 三十分 です。
+b 毎日+勉強します / 十分+待って+ください / 先週+来ました
+p ここに+{}+います|一か月 / 長い間 / 二週間
+32 Izumo|出雲
+k A great shrine where all the gods meet once a year / A love shrine: people clap four times, not two
+t Lost it: なくしました. Found it: 見つけました. Lost property offices in Japan really do find things.
+w なくします|To lose a thing. なくしました, I lost it. / 鞄|Bag, usually written かばん. / パスポート|From English. Always carry it: it is the law for tourists. / 鍵|Key, and lock. / 見つけます|To find. / 心配します|To worry. 心配しないで ください, do not worry.
+d 鞄を なくしました！ / 心配 しないで ください。 どこで なくしましたか？ / たぶん タクシーで。 パスポートは 鞄の 中 です。 / 見つけました！ ここに あります。
+b 鍵を+なくしました / あなたの+携帯を+見つけました / 心配+しないで+ください
+p {}+見つかりません|鞄が / パスポートが / 鍵が
+33 Kumano|熊野
+k Old pilgrim trails through cedar forest / Nachi, a waterfall of 133 metres worshipped as a god
+t People on a trail say こんにちは to everyone. Almost at the top: もう少しです!
+w 山|Mountain. After a name it is often さん: 富士山. The sign looks like three peaks. / 川|River. The sign shows flowing water. / 道|Road, path, way. The same sign is the dō of judo. / 登ります|To climb, to go up a mountain. / 下ります|To go down, and also to get off a train. / 気をつけます|To be careful. 気をつけて! Be careful!
+d 山は 高い ですか？ / はい。 遠い です。 でも、 きれい です。 / 今日 登れますか？ / はい。 でも、 下りる 時は 気をつけて ください。
+b 川は+とても+きれい+です / 明日+山に+登ります / 下りる+時は+気をつけて+ください
+p {}+遠い+ですか|山は / 川は / ホテルは
+34 Shirakawa-go|白川郷
+k Farmhouses with steep roofs like praying hands / Snow up to two metres deep
+t Shoes off at the door, toes pointing out. When you go in, say お邪魔します, "I will disturb you".
+w 入ってください|Please come in. To a guest also どうぞ. / 料理します|To cook. 料理 is a dish or cooking. / お腹がいっぱい|"Belly full": I am full. / もっと|More. もっと 食べて ください, eat more. / 子供|Child. / 遠慮しないで|"Do not hold back": do not be shy.
+d こんにちは、 どうぞ 入ってください！ / ありがとう ございます！ きれいな 家 ですね。 / 料理 しました。 もっと 食べて ください！ / 美味しい です。 でも、 お腹が いっぱい です。
+b もう+お腹がいっぱい+です / お子さんは+何歳+ですか / 遠慮しないで+もっと+食べて+ください
+p {}+料理+できます|ご飯を / 肉を / 野菜を
+35 Yakushima|屋久島
+k Cedar trees more than a thousand years old / Forests of moss, and rain on most days of the year
+t つもりです means "I intend to": 行くつもりです, I am going to go.
+w 始めます|To start something. / 練習します|To practise. / 大切|Important, precious. / 人生|Life, the whole of it. Daily life is 生活. / 夢|Dream, at night and for the future. / 将来|The future, your own.
+d 夢は 何 ですか？ / 旅行して、 この 言葉を 学ぶ こと です。 / いつ 始めますか？ / もう 始めました。 毎日 練習 して います！
+b これは+私に+大切+です / 将来+ここに+住みたい+です / ここの+生活が+好き+です
+p {}+始めたい+です|勉強を / 練習を / 仕事を
+36 Naha|那覇
+k The Ryukyu kingdom, with its own language and music / Shisa, a pair of lion dogs on every roof
+t Keep nodding with your voice: そうですか, へえ, なるほど. Silence feels like you stopped listening.
+w 本当に|Really. 本当? on its own: really? / もちろん|Of course. / 例えば|For example. / 実は|Actually, to tell the truth. / ところで|By the way. / 賛成します|To agree. Many people agree with そうですね instead.
+d 本当に ここが 好き ですか？ / もちろん！ 実は、 ここに 住みたい です。 / 本当？ なぜ ですか？ / 例えば、 食べ物と 山と 人 です。
+b ところで+お名前は+何+ですか / 私は+賛成+しません / もちろん+また+来たい+です
+p 実は+{}|少し 疲れました / 肉は 食べません / わかりません
+= conv
+こんにちは！ お元気 ですか？~はい+元気+です
+何を 飲みたい ですか？~コーヒーを+ふたつ+ください::Two coffees, please.
+お水は いかが ですか？~いいえ+大丈夫+です
+九百円 です。::It's nine hundred yen.=>九ドルです。~これは+いくら+ですか
+= conv
+こんにちは！ お名前は 何 ですか？~私は+アンナ+です
+初めまして！~こちらこそ+初めまして
+先生 ですか？~いいえ+先生+じゃない+です
+この 食べ物は 好き ですか？~はい+とても+好き+です
+= conv
+こんにちは！ どこに 行きたい ですか？~ホテルに+行きたい+です
+この 近く ですか？~はい+ここで+左に+曲がって+ください
+疲れましたか？~はい+すごく+疲れました
+千円 です。::It's a thousand yen.=>十ドルです。~安い+ですね+ありがとう
+= conv
+もう 食べましたか？~まだ+です+お腹が+すきました
+何が いい ですか？~ご飯を+お願いします
+明日は 暇 ですか？~はい+明日は+暇+です
+今、 何時 ですか？~九時+です
+= story
+私は コーヒーが とても 好き です。
+友達は お茶が 好き です。
+私たちは コーヒーと お茶を ひとつずつ 買いたい です。
+千円 です。 高すぎます！::It's a thousand yen. That's too expensive!=>十ドルです。高すぎます！
+じゃあ、 水を 飲みます。
+= story
+昨日、 バスで ホテルに 行きました。
+とても 暑かった です。
+疲れました。 お腹も すきました。
+店は 閉まっていました。
+友達は 料理が 上手 です。 たくさん 食べました！
+= conv
+こんにちは！ 何人 ですか？~二人+です
+メニュー です。 肉は 食べますか？~肉は+食べません
+辛いのは いかが ですか？~辛くないのを+ください
+美味しい ですか？~とても+美味しい+です+お会計+お願いします
+= conv
+何を して いますか？~あなたを+待って+います
+明日は 忙しい ですか？~忙しくない+です+なぜ+ですか
+一緒に 行きませんか？~はい+一緒に+行きましょう
+何時に しますか？~九時+です
+= conv
+こんにちは！ 何を お探し ですか？~服を+探して+います
+何色が 好き ですか？~黒が+好き+です
+黒は 一番 高い です。~じゃあ+赤いのを+ください
+どう ですか？~少し+大きい+です
+= conv
+明日、 家に 帰りますか？~はい+少し+悲しい+です
+ここが 好き ですか？~ここが+大好き+です
+また 来ますか？~また+戻りたい+です
+この お土産を どうぞ！~ありがとう+また+今度
+= story
+疲れました。 お腹も すきました。
+ホテルを 探して います。
+ホテルに 部屋が あります。 でも、 トイレが 壊れています！
+まず シャワーを 浴びて、 それから 寝ます。
+九時に 起きます。
+= story
+今日は 頭が 痛い です。
+たぶん 熱が あります。
+医者に 行きます。
+医者は 言います。 水を 飲んで、 寝て ください。
+薬は 高くない です。
+明日 痛くなかったら、 旅行 します。
+= story
+来週、 友達に 会います。
+服を 買いたい です。
+赤いのが 一番 きれい です。 でも、 一番 高い です。
+友達は 言います。 黒が 好き です。
+じゃあ、 黒いのを 買います。
+= story
+昨日、 友達に 会いました。
+一緒に 食べました。
+食べ物は 美味しかった です。 でも、 とても 辛かった です。
+食べた 後で、 携帯を 忘れました。
+携帯は ホテルに ありました。
+今、 とても 嬉しい です！
+= conv
+こんにちは、 どうぞ 入ってください！~ありがとう+きれいな+家+ですね
+もっと 食べて ください！ 遠慮しないで。~美味しい+です+でも+お腹が+いっぱい+です
+ここに どのくらい いますか？~ここに+二週間+います
+ここが 好き ですか？~もちろん+また+来たい+です
+= conv
+こんにちは！ 山に 登りますか？~はい+遠い+ですか
+遠くない です。 でも、 下りる 時は 気をつけて ください。~ありがとう+何分+ですか
+四十分 です。 水は ありますか？~水が+二本+あります
+いい ですね。 日本語が 上手 ですね！~本当+毎日+練習+して+います
+= story
+昨日、 私たちは 山に 登りました。
+道は 長かった です。 とても 疲れました。
+ホテルで、 鍵が 見つかりませんでした。
+友達は 言いました。 心配 しないで ください。
+三十分 探しました。
+鍵は 私の 鞄の 中に ありました！
+= story
+ここに 一か月 います。
+毎日 勉強します。 私に 大切 だからです。
+難しい です。 でも、 友達が 手伝って くれます。
+昨日、 友達が 料理 して くれました。
+私は 言いました。 お腹が いっぱい です！ 友達は 言いました。 もっと 食べて！
+実は、 家に 帰りたくない です。

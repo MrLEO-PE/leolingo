@@ -39,6 +39,44 @@ const BRIEF = {
   vi: { 'Quy Nhơn': BR_VI },
   tl: { Batangas: BR_TL, Coron: BR_TL },
   ceb: { Camiguin: BR_CEB, Malapascua: BR_CEB },
+  ko: { Suwon: ['은/는, 이/가, 을/를, 에/에서: the small endings', [
+    ['은 / 는', 'eun / neun', 'the topic, "as for ..."', '저는 학생이에요. As for me, I am a student.'],
+    ['이 / 가', 'i / ga', 'who or what does it, or is there', '친구가 있어요. I have a friend.'],
+    ['을 / 를', 'eul / reul', 'the thing you act on', '커피를 마셔요. I drink coffee.'],
+    ['에 / 에서', 'e / eseo', 'to a place / at a place where you do something', '집에 가요. I go home. 집에서 먹어요. I eat at home.']],
+    'The first form comes after a consonant, the second after a vowel (에 and 에서 never change). In fast speech people often drop them, and they still understand you.'],
+    Gyeongju: ['하나 or 일? Two sets of numbers', [
+    ['하나, 둘, 셋, 넷, 다섯', 'hana, dul, set, net, daseot', 'things, people, hours, age', '커피 두 잔, 세 명, 네 시'],
+    ['일, 이, 삼, 사, 오', 'il, i, sam, sa, o', 'money, dates, minutes, phone numbers', '삼천 원, 오 분']],
+    'Counting something you can touch? 하나, 둘. Reading digits? 일, 이.'] },
+  ja: { Osaka: ['は, が, を, に, で: the small words after a word', [
+    ['は', 'wa', 'the topic, "as for ..."', '私は 学生です。 I am a student.'],
+    ['が', 'ga', 'who or what; always with 好き, 欲しい, あります', 'お茶が 好きです。 I like tea.'],
+    ['を', 'o', 'the thing you act on', '水を 飲みます。 I drink water.'],
+    ['に', 'ni', 'to a place, at a time', '家に 帰ります。 I go home.'],
+    ['で', 'de', 'at a place where you do something, or by what means', 'バスで 行きます。 I go by bus.']],
+    'They come after the word, not before. If you forget one, people still understand you.'] },
+  es: { Barcelona: ['ser or estar: two ways to say "to be"', [
+    ['soy, eres, es', '', 'who, what, from where: it does not change today', 'Soy profesor. Soy de Francia.'],
+    ['estoy, estás, está', '', 'how you feel, where things are: today, now', 'Estoy cansado. El hotel está aquí.'],
+    ['hay', '', 'there is, there are', 'Hay un hotel cerca.']],
+    'Quick test: can it change in an hour? estar. Is it who you are? ser.'],
+    'San Juan': ['por or para: two ways to say "for"', [
+    ['para', '', 'for someone, in order to, towards', 'Este regalo es para ti.'],
+    ['por', '', 'because of, through, in exchange for', 'Gracias por la comida.']],
+    'Para looks forward to a goal. Por looks back at a reason. And learn por favor, por ejemplo, por qué as whole pieces.'] },
+  fr: { Bordeaux: ['du, de la, des, de: how French says "some"', [
+    ['du', '', 'some, before a masculine word', 'du café, du riz'],
+    ['de la', '', 'some, before a feminine word', 'de la viande'],
+    ["de l'", '', 'some, before a vowel', "de l'eau"],
+    ['des', '', 'some, several things', 'des fruits'],
+    ['pas de', '', 'after a "not", always de', 'Je ne bois pas de café.']],
+    'English can leave "some" out. French cannot: say du café, never just café.'],
+    Marseille: ['ne ... pas: a "not" in two pieces', [
+    ['ne + verb + pas', '', 'not', 'Je ne comprends pas.'],
+    ["n' + vowel", '', 'before a vowel', "Je n'aime pas le café."],
+    ['ne + verb + jamais', '', 'never', 'Je ne bois jamais de café.']],
+    'When people talk, the ne disappears: je comprends pas. The pas is the part to listen for.'] },
 };
 const briefOf = L => (BRIEF[lang] || {})[L.city];
 const briefHtml = b => `<div class="card brief"><h3>Quick brief: ${b[0]}</h3><div class="bl">${b[1].map(r => `<div class="br"><b${X.han ? ' class="han"' : ''}>${r[0]}${r[1] ? `<small>${r[1]}</small>` : ''}</b><div><span>${r[2]}</span><i${X.han ? ' class="han"' : ''}>${r[3]}</i></div></div>`).join('')}</div><p class="tip">${b[2]}</p></div>`;
@@ -156,6 +194,7 @@ function pyMaps() {
   try { coreRows().forEach(r => { const z = (r[3] || '').split('/'), y = (r[4] || '').split('/'); z.forEach((w, i) => put(w.trim(), (y[i] || y[0] || '').trim())); }); } catch (e) { PYW = null; }
 }
 function pyOf(t) {
+  if (X.rom) return t ? X.rom(t) : '';
   if (!t) return ''; if (IT[t] && IT[t].py) return IT[t].py;
   pyMaps(); if (PYW && PYW.has(t)) return PYW.get(t);
   const hz = [...t].filter(c => /[\u4e00-\u9fff]/.test(c)); if (!hz.length) return '';
@@ -174,7 +213,7 @@ const PT = () => X.pats || ({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS
 const CV = () => X.conv || ({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV })[lang] || [];
 const ST = () => X.stories || ({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES })[lang] || [];
 ORDER.forEach(k => { // stops 18 and up, from data/route.json
-  const R = ROUTE[k], add = (a, b) => a.push(...b);
+  const R = ROUTE[k], add = (a, b) => a.push(...b); if (FULL.includes(k)) return void (KNOWN[k] = R.K);
   add({ zh: ZH_PATS, id: ID_PATS, vi: VI_PATS, tl: TL_PATS, ceb: CEB_PATS }[k], R.P); add({ zh: ZH_CONV, id: ID_CONV, vi: VI_CONV, tl: TL_CONV, ceb: CEB_CONV }[k], R.C);
   add({ zh: ZH_STORIES, id: ID_STORIES, vi: VI_STORIES, tl: TL_STORIES, ceb: CEB_STORIES }[k], R.S); add(KNOWN[k], R.K);
 });
@@ -272,7 +311,7 @@ function pairMark(w, ok) {
 }
 
 // ---- sentences on the spaced schedule: sentence-building lines, patterns and conversation replies ----
-const tilePy = t => X.han ? pyOf(t) : '';
+const tilePy = t => X.rd ? pyOf(t) : '';
 const mkSent = (en, tiles) => ({ sid: tiles.join('|'), en, tiles, hz: tiles.join(X.han ? '' : ' '), py: tiles.map(tilePy).filter(Boolean).join(' ') });
 function lessonSents(li) {
   const L = X.lessons[li], out = L.builds.concat(L.mix || []).map(b => mkSent(b[0], b[1]));
@@ -337,7 +376,16 @@ function near(a, b) { // one letter off in a longer word is the recogniser's spe
   if (Math.min(a.length, b.length) < 4 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0; while (i < a.length && a[i] === b[i]) i++; const s = a.length === b.length ? [1, 1] : a.length > b.length ? [1, 0] : [0, 1]; return a.slice(i + s[0]) === b.slice(i + s[1]);
 }
+function gradeRom(alts, hz) { // Korean, Japanese: recognisers put spaces where they like and choose their own signs, so each word is looked for, by sign or by sound
+  const flat = s => s.replace(/[^\p{L}\p{N}ー]/gu, ''), face = spoken(hz).split(/\s+/).filter(w => flat(w)); let best = null;
+  for (const a of alts) { let h = flat(a.replace(/\d+/g, n => +n > 0 && +n < 1e6 ? X.num(+n) : n)), r = ROMKEY(X.rom(h)).replace(/shi(?=chi)/, 'shi');
+    const k = face.map(w => { const x = flat(w), y = ROMKEY(X.rom(w)); let i = h.indexOf(x); if (i >= 0) h = h.slice(i + x.length); const j = r.indexOf(y); if (j >= 0) r = r.slice(j + y.length); return i >= 0 || (j >= 0 && y.length > 1) ? 2 : 0; });
+    const s = k.reduce((p, q) => p + q, 0) / (2 * face.length); if (!best || s > best.s) best = { k, s, heard: a }; }
+  const lost = face.some((w, i) => !best.k[i] && /^(안|못|아니요)$|(아니에요|없어요|마세요|ません|ない|ないで)$/.test(flat(w))); // without this word the sentence says the opposite
+  return { ok: best.s >= 0.75 && !lost, heard: best.heard, tone: false, off: '', html: `<span class="ruby">${face.map((w, i) => `<span class="rb hk${best.k[i]}"><i>${esc(X.rom(w))}</i><b>${esc(w)}</b></span>`).join(' ')}</span>` };
+}
 function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 understood, 1 right sound but wrong tone, 0 missed; best guess of the recogniser counts
+  if (X.rom) return gradeRom(alts, hz);
   const digits = s => s.replace(/\d+/g, n => +n > 0 && +n < 1000000 ? ' ' + BIG[lang](+n) + ' ' : n), words = s => (X.nat ? norm(digits(s)).replace(/can't|cannot/g, 'can not').replace(/won't/g, 'will not').replace(/n't\b/g, ' not').replace(/'(m|re|s|ll|ve|d)\b/g, '') : norm(digits(s))).replace(/-/g, ' ').replace(/terima kasih/g, 'makasih').split(' ').filter(Boolean).map(w => (SAME[lang] || {})[w] || w);
   const face = X.han ? [...hz].filter(isHan) : spoken(hz).split(/[\s-]+/).filter(w => /[\p{L}\d]/u.test(w)), want = X.han ? (cutPy(hz, py || '').split(' ').length === face.length ? cutPy(hz, py) : pyOf(hz)).split(' ') : face.map(w => words(w)[X.nat && /n['’]t$/.test(w) ? 1 : 0] || w);
   const cmp = X.han ? (a, b) => { const p = parseSyl(a), q = parseSyl(b); return p.base !== q.base ? 0 : p.tone === q.tone || !p.tone || !q.tone || p.base === 'bu' || p.base === 'yi' ? 2 : 1; }
@@ -347,7 +395,7 @@ function gradeSpeech(alts, hz, py) { // every syllable (Chinese) or word: 2 unde
     const out = new Array(n).fill(0); for (let i = 0, j = 0; i < n && j < m;) { const c = cmp(want[i], got[j]); if (c && D[i][j] === c + D[i + 1][j + 1]) { out[i] = c; i++; j++; } else if (D[i][j] === D[i + 1][j]) i++; else j++; }
     return out; };
   let best = null; for (const a of alts) { const k = mark(X.han ? pyOf([...digits(a)].filter(isHan).join('')).split(' ') : words(a)), s = k.reduce((x, y) => x + y, 0) / (2 * want.length); if (!best || s > best.s) best = { k, s, heard: a }; }
-  const flip = /^(not|no|never|he|she|nggak|bukan|không|chưa|不|没|hindi|dili|wala)$/, lost = face.some((c, i) => !best.k[i] && (flip.test(want[i]) || flip.test(c.toLowerCase().replace(/[.,!?]/g, '')))); // without this word the sentence says the opposite
+  const flip = /^(not|no|never|he|she|nggak|bukan|không|chưa|不|没|hindi|dili|wala|nunca|él|ella|ne|pas|jamais|il|elle)$/, lost = face.some((c, i) => !best.k[i] && (flip.test(want[i]) || flip.test(c.toLowerCase().replace(/[.,!?]/g, '')))); // without this word the sentence says the opposite
   return { ok: best.s >= 0.75 && !lost, heard: best.heard, tone: best.k.includes(1), off: face.filter((c, i) => best.k[i] === 1).join(', '),
     html: X.han ? `<span class="ruby">${face.map((c, i) => `<span class="rb hk${best.k[i] || 0}"><i>${want[i] || ''}</i><b>${c}</b></span>`).join('')}</span>` : face.map((w, i) => `<span class="hk${best.k[i]}">${esc(w)}</span>`).join(' ') };
 }
@@ -362,7 +410,7 @@ const storiesOpen = () => ST().map((x, i) => i).filter(i => allDone(ST()[i].afte
 // split a line into known words (longest match) so each can be tapped for its meaning
 function segLine(hz, py) {
   if (!X.han) { // whole words, longest known phrase first (up to 3 words), case and punctuation ignored
-    const tok = hz.split(/\s+/), key = t => t.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, ''), find = w => IT[w] ? w : Object.keys(IT).find(k => k.toLowerCase() === w);
+    const tok = hz.split(/\s+/), key = t => t.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, ''), find = w => IT[w] ? w : Object.keys(IT).find(k => k.toLowerCase() === w) || (X.rom && Object.keys(IT).filter(k => w.startsWith(k)).sort((a, b) => b.length - a.length)[0]); // Korean and Japanese glue small words to the end: 커피를 is 커피
     let out = '', i = 0;
     while (i < tok.length) {
       let n = Math.min(3, tok.length - i), hit = null;
@@ -438,7 +486,7 @@ async function drawPitch(hz, py) {
     msg.textContent = 'Dark line: your pitch. Light bands: the tone shapes, one per syllable. Aim for the same ups and downs; your own pitch level does not matter.';
   } catch (e) { msg.textContent = 'This browser cannot read the recording to show your pitch.'; }
 }
-// ---- English sounds: hear one word, choose between two that sound close (ship, sheep). Many words, changing voices and speeds, the answer at once:
+// ---- sounds (English for everyone; Korean, Japanese, Spanish and French in src/more.js): hear one word, choose between two that sound close (ship, sheep). Many words, changing voices and speeds, the answer at once:
 // high variability training, helpful in a meta-analysis of 79 studies (Uchihara, Karas & Thomson, high variability phonetic training). Pairs: "= sound" in data/english.txt, only those that are hard for this language.
 function sounds() {
   view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
@@ -447,7 +495,7 @@ function sounds() {
     if (n === 20) {
       bumpStreak(S, today()); st.n += 20; st.ok += ok; planMark('t');
       const worst = G.find(g => g.id === Object.keys(miss).sort((a, b) => miss[b] - miss[a])[0]);
-      app.innerHTML = `<div class="stack"><h1>English sounds done</h1><p class="score">${ok} / 20</p>
+      app.innerHTML = `<div class="stack"><h1>${soundName()} done</h1><p class="score">${ok} / 20</p>
         ${worst ? `<div class="card"><h3>Most mixed up today:</h3><p class="bigw">${worst.pairs[0].map(o => o.w).join(' / ')}</p><p class="hook">${worst.tip}</p></div>` : '<p>A clean round.</p>'}
         ${nextHtml('<button class="btn" data-act="sounds">Another 20</button>')}</div>`;
       return;
@@ -456,7 +504,7 @@ function sounds() {
     app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="progress"><i style="width:${5 * (n - 1)}%"></i></div></div>
       <div class="stack" id="st"><p class="prompt">Which word do you hear?</p><div class="row"><button class="btn" data-say="${esc(it.w)}" data-vary="1">Listen again</button></div></div>`;
     say(it.w, true);
-    choices($('#st'), pair.map(o => `<span class="pic">${o.pic}</span><span class="wd">${o.w}</span><span class="muted">${esc(o.en)}</span>`), k => pair[k] === it, good => {
+    choices($('#st'), pair.map(o => `<span class="pic">${o.pic}</span><span class="wd">${o.w}${X.rom ? `<small class="hzpy"> ${esc(X.rom(o.w))}</small>` : ''}</span><span class="muted">${esc(o.en)}</span>`), k => pair[k] === it, good => {
       if (good) { ok++; if (st.miss[g.id]) st.miss[g.id]--; } else { miss[g.id] = (miss[g.id] || 0) + 1; st.miss[g.id] = (st.miss[g.id] || 0) + 1; }
       save();
       $('#st').insertAdjacentHTML('beforeend', `${good ? '' : `<p class="hook">${g.tip}</p>`}<div class="row">${pair.map(o => `<button class="btn quiet" data-say="${esc(o.w)}">🔊 <span class="word">${o.w}</span></button>`).join('')}<button class="btn primary" id="go">Next</button></div>`);

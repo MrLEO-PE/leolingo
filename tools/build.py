@@ -73,6 +73,7 @@ s = sub(s, '@media (prefers-reduced-motion:reduce){*{', CSS + '@media (prefers-r
 s = sub(s, '<div class="fb" id="fb" hidden', '<div id="show" hidden></div>\n<div class="fb" id="fb" hidden')
 s = sub(s, '/*ROUTE*/null', rd('data/route.json'))
 s = sub(s, '/*CHARS*/null', rd('data/chars.json'))
+s = sub(s, '/*MORE*/', J('JA_R', 'data/ja-read.txt') + rd('src/more.js'))
 s = sub(s, '/*ENGLISH*/', J('ENSRC', 'data/english.txt') + rd('src/english.js'))
 def inject(base, zdata_inline):
     pre = ('const ZH_INLINE = true;\nconst ZHDATA = "' + b64 + '";\n') if zdata_inline else 'const ZH_INLINE = false;\n'
@@ -88,7 +89,7 @@ reg = "\nP.t ? render() : langPage();\ninApp();\nif ('serviceWorker' in navigato
 o = sub(o, '\nP.t ? render() : langPage();\n</script>', reg)
 (R / 'dist/Leolingo-offline-single.html').write_text(inject(o, True))
 # the website only: the picture and text people see when someone sends them the link
-SITE, TXT = 'https://mrleo-pe.github.io/leolingo/', 'Free app, no sign-up. Learn Mandarin, Indonesian, Vietnamese, Tagalog, Bisaya or English.'
+SITE, TXT = 'https://mrleo-pe.github.io/leolingo/', 'Free app, no sign-up. Learn Mandarin, Korean, Japanese, Spanish, French, Indonesian, Vietnamese, Tagalog, Bisaya or English.'
 og = f'<meta name="description" content="{TXT}">\n' + ''.join(f'<meta property="og:{k}" content="{v}">\n' for k, v in [('type', 'website'), ('site_name', 'Leolingo'), ('title', 'Leolingo: talk to people, not to horses'), ('description', TXT), ('url', SITE), ('image', SITE + 'share.jpg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Leo and his horse')]) + '<meta name="twitter:card" content="summary_large_image">\n'
 o = sub(o, '<link rel="manifest" href="manifest.webmanifest">', og + '<link rel="manifest" href="manifest.webmanifest">')
 (R / 'index.html').write_text(inject(o, False))

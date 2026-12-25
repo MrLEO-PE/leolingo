@@ -1,510 +1,518 @@
-// English course, meaning in: Indonesian | Vietnamese | Mandarin | Tagalog | Bisaya. {C} = the learner's own country.
+// English course, meaning in: Indonesian | Vietnamese | Mandarin | Tagalog | Bisaya | Korean | Japanese | Spanish | French. {C} = the learner's own country.
 // # stop, topic; w word~picture; d who~line; b sentence to build; p three sentences with one slot; t tip; n = number questions.
 // Stops 18 to 36: only topic, clean words (e) and tip. Sentences come from data/route.json, turned around by src/english.js.
 // Written by Claude, not checked by native speakers.
-# 1 | Halo dan terima kasih | Xin chào và cảm ơn | 你好，谢谢 | Kumusta at salamat | Kumusta ug salamat
-w hello~👋 | halo | xin chào | 你好 | kumusta | kumusta
-w thank you~🙏 | terima kasih | cảm ơn | 谢谢 | salamat | salamat
-w I~🙋 | aku, saya | tôi | 我 | ako | ako
-w you~👉 | kamu | bạn | 你 | ikaw | ikaw
-w good~👍 | baik, bagus | tốt | 好 | mabuti, maganda | maayo
-w yes~✅ | ya | vâng, có | 是的 | oo | oo
-w no~❌ | tidak | không | 不，不是 | hindi | dili
-d A~Hello! | Halo! | Xin chào! | 你好！ | Kumusta! | Kumusta!
-d B~Hello! How are you? | Halo! Apa kabar? | Chào bạn! Bạn khoẻ không? | 你好！你好吗？ | Hello! Kumusta ka? | Hello! Kumusta ka?
-d A~I'm good, thank you. And you? | Aku baik, terima kasih. Kamu? | Tôi khoẻ, cảm ơn. Còn bạn? | 我很好，谢谢。你呢？ | Mabuti ako, salamat. Ikaw? | Maayo ko, salamat. Ikaw?
-d B~I'm good too! | Aku juga baik! | Tôi cũng khoẻ! | 我也很好！ | Mabuti rin ako! | Maayo pud ko!
-b How are you? | Apa kabar? | Bạn khoẻ không? | 你好吗？ | Kumusta ka? | Kumusta ka?
-b Yes, I'm good | Ya, aku baik | Vâng, tôi khoẻ | 是的，我很好 | Oo, mabuti ako | Oo, maayo ko
-b No, thank you | Tidak, terima kasih | Không, cảm ơn | 不用了，谢谢 | Hindi, salamat | Dili, salamat
-p I'm good. | Aku baik. | Tôi khoẻ. | 我很好。 | Mabuti ako. | Maayo ko.
-p I'm here. | Aku di sini. | Tôi ở đây. | 我在这里。 | Nandito ako. | Naa ko diri.
-p I'm ready. | Aku siap. | Tôi sẵn sàng. | 我准备好了。 | Handa na ako. | Andam na ko.
-t I'm = I am. Bahasa Inggris selalu perlu am, is atau are: "I am good", bukan "I good". | I'm = I am. Tiếng Anh luôn cần am, is hoặc are: "I am good", không nói "I good". | I'm 就是 I am。英语里形容词前一定要有 am、is 或 are：说 "I am good"，不说 "I good"。 | I'm = I am. Sa Ingles, laging may am, is o are: "I am good", hindi "I good". | I'm = I am. Sa Iningles, kanunay naay am, is o are: "I am good", dili "I good".
-# 2 | Siapa ini? | Đây là ai? | 这是谁？ | Sino ito? | Kinsa ni?
-w he~👨 | dia (laki-laki) | anh ấy, ông ấy | 他 | siya (lalaki) | siya (lalaki)
-w she~👩 | dia (perempuan) | cô ấy, bà ấy | 她 | siya (babae) | siya (babaye)
-w we~👥 | kami, kita | chúng tôi, chúng ta | 我们 | kami, tayo | kami, kita
-w they~👨‍👩‍👧 | mereka | họ | 他们 | sila | sila
-w friend~🤝 | teman | bạn bè | 朋友 | kaibigan | higala
-w teacher~🧑‍🏫 | guru | giáo viên | 老师 | guro | magtutudlo
-d A~Who is he? | Siapa dia? | Anh ấy là ai? | 他是谁？ | Sino siya? | Kinsa siya?
-d B~He's my friend. | Dia temanku. | Anh ấy là bạn tôi. | 他是我的朋友。 | Kaibigan ko siya. | Higala nako siya.
-d A~Is she a teacher? | Apakah dia guru? | Cô ấy là giáo viên à? | 她是老师吗？ | Guro ba siya? | Magtutudlo ba siya?
-d B~Yes, she's my teacher. | Ya, dia guruku. | Vâng, cô ấy là giáo viên của tôi. | 是的，她是我的老师。 | Oo, guro ko siya. | Oo, magtutudlo nako siya.
-b She is my friend | Dia (perempuan) temanku | Cô ấy là bạn tôi | 她是我的朋友 | Kaibigan ko siya (babae) | Higala nako siya (babaye)
-b We are friends | Kami berteman | Chúng tôi là bạn | 我们是朋友 | Magkaibigan kami | Managhigala mi
-b They are good teachers | Mereka guru yang baik | Họ là những giáo viên tốt | 他们是好老师 | Mabubuting guro sila | Maayo sila nga mga magtutudlo
-p He is my friend. | Dia temanku. | Anh ấy là bạn tôi. | 他是我的朋友。 | Kaibigan ko siya. | Higala nako siya.
-p He is my teacher. | Dia guruku. | Anh ấy là giáo viên của tôi. | 他是我的老师。 | Guro ko siya. | Magtutudlo nako siya.
-p He is my brother. | Dia saudaraku. | Anh ấy là anh trai tôi. | 他是我的哥哥。 | Kapatid ko siya. | Igsoon nako siya.
-t He untuk laki-laki, she untuk perempuan. Dalam bahasa Indonesia keduanya "dia", jadi ini kesalahan yang paling sering. | He là nam, she là nữ. I am, you are, he is, she is, we are, they are. | he 是男的，she 是女的。说话时听起来不一样，这是说中文的人最常犯的错。 | He para sa lalaki, she para sa babae. Sa Tagalog pareho itong "siya", kaya dito madalas magkamali. | He para sa lalaki, she para sa babaye. Sa Bisaya pareho ni nga "siya", mao nga diri kasagaran masayop.
-# 3 | Nama dan bilang tidak | Tên và cách nói không | 名字和说"不" | Pangalan at pagsabi ng hindi | Ngalan ug pagsulti og dili
-w name~📛 | nama | tên | 名字 | pangalan | ngalan
-w my~🙋‍♂️ | punyaku, -ku | của tôi | 我的 | ko, akin | nako, akong
-w your~🫵 | punyamu, -mu | của bạn | 你的 | mo, iyo | nimo, imong
-w not~🚫 | bukan, tidak | không, không phải | 不 | hindi | dili
-w what~❓ | apa | cái gì | 什么 | ano | unsa
-w nice to meet you~😊 | senang bertemu denganmu | rất vui được gặp bạn | 很高兴认识你 | ikinagagalak kitang makilala | nalipay ko nga nakaila nimo
-d A~What's your name? | Siapa namamu? | Bạn tên là gì? | 你叫什么名字？ | Ano ang pangalan mo? | Unsa imong ngalan?
-d B~My name is Anna. | Namaku Anna. | Tôi tên là Anna. | 我叫安娜。 | Anna ang pangalan ko. | Anna akong ngalan.
-d A~Nice to meet you! | Senang bertemu denganmu! | Rất vui được gặp bạn! | 很高兴认识你！ | Ikinagagalak kitang makilala! | Nalipay ko nga nakaila nimo!
-d B~Nice to meet you too! | Senang bertemu denganmu juga! | Tôi cũng rất vui được gặp bạn! | 我也很高兴认识你！ | Ikinagagalak din kitang makilala! | Nalipay pud ko nga nakaila nimo!
-b What is your name? | Siapa namamu? | Bạn tên là gì? | 你叫什么名字？ | Ano ang pangalan mo? | Unsa imong ngalan?
-b I'm not a teacher | Aku bukan guru | Tôi không phải là giáo viên | 我不是老师 | Hindi ako guro | Dili ko magtutudlo
-b She is not my friend | Dia bukan temanku | Cô ấy không phải là bạn tôi | 她不是我的朋友 | Hindi ko siya kaibigan | Dili nako siya higala
-p I'm not a teacher. | Aku bukan guru. | Tôi không phải là giáo viên. | 我不是老师。 | Hindi ako guro. | Dili ko magtutudlo.
-p I'm not ready. | Aku belum siap. | Tôi chưa sẵn sàng. | 我还没准备好。 | Hindi pa ako handa. | Dili pa ko andam.
-p I'm not from here. | Aku bukan dari sini. | Tôi không phải người ở đây. | 我不是这里人。 | Hindi ako taga-rito. | Dili ko taga-diri.
-t Untuk satu orang atau benda, pakai a: "a teacher". Sebelum a, e, i, o, u pakai an: "an egg". | Với một người hoặc một vật, dùng a: "a teacher". Trước a, e, i, o, u dùng an: "an egg". | 说一个人或一个东西时前面加 a："a teacher"。后面是 a、e、i、o、u 音时用 an："an egg"。 | Para sa isang tao o bagay, gamitin ang a: "a teacher". Bago ang a, e, i, o, u, gamitin ang an: "an egg". | Para sa usa ka tawo o butang, gamita ang a: "a teacher". Sa wala pa ang a, e, i, o, u, gamita ang an: "an egg".
-# 4 | Makan dan minum | Ăn và uống | 吃和喝 | Pagkain at inumin | Pagkaon ug ilimnon
-w eat~🍽️ | makan | ăn | 吃 | kumain | mokaon
-w drink~🥤 | minum | uống | 喝 | uminom | moinom
-w water~💧 | air | nước | 水 | tubig | tubig
-w coffee~☕ | kopi | cà phê | 咖啡 | kape | kape
-w tea~🍵 | teh | trà | 茶 | tsaa | tsa
-w want~🙏 | mau | muốn | 想要 | gusto, nais | gusto
-d A~What do you want? | Kamu mau apa? | Bạn muốn gì? | 你想要什么？ | Ano ang gusto mo? | Unsa imong gusto?
-d B~I want coffee. | Aku mau kopi. | Tôi muốn cà phê. | 我想要咖啡。 | Gusto ko ng kape. | Gusto ko og kape.
-d A~Do you want water? | Kamu mau air? | Bạn muốn nước không? | 你想要水吗？ | Gusto mo ba ng tubig? | Gusto ka og tubig?
-d B~No, thank you. | Tidak, terima kasih. | Không, cảm ơn. | 不用了，谢谢。 | Hindi, salamat. | Dili, salamat.
-b I want to eat | Aku mau makan | Tôi muốn ăn | 我想吃东西 | Gusto kong kumain | Gusto ko mokaon
-b Do you want tea? | Kamu mau teh? | Bạn muốn trà không? | 你想要茶吗？ | Gusto mo ba ng tsaa? | Gusto ka og tsa?
-b I drink coffee | Aku minum kopi | Tôi uống cà phê | 我喝咖啡 | Umiinom ako ng kape | Moinom ko og kape
-p I want coffee. | Aku mau kopi. | Tôi muốn cà phê. | 我想要咖啡。 | Gusto ko ng kape. | Gusto ko og kape.
-p I want tea. | Aku mau teh. | Tôi muốn trà. | 我想要茶。 | Gusto ko ng tsaa. | Gusto ko og tsa.
-p I want water. | Aku mau air. | Tôi muốn nước. | 我想要水。 | Gusto ko ng tubig. | Gusto ko og tubig.
-t Pertanyaan mulai dengan do: "Do you want tea?" Sebelum kata kerja kedua pakai to: "I want to eat". | Câu hỏi bắt đầu bằng do: "Do you want tea?" Trước động từ thứ hai thêm to: "I want to eat". | 提问时句子前面加 do："Do you want tea?" 第二个动词前加 to："I want to eat"。 | Nagsisimula ang tanong sa do: "Do you want tea?" Bago ang ikalawang pandiwa, may to: "I want to eat". | Magsugod ang pangutana sa do: "Do you want tea?" Sa wala pa ang ikaduhang lihok, naay to: "I want to eat".
-# 5 | Suka dan tidak suka | Thích và không thích | 喜欢和不喜欢 | Gusto at ayaw | Ganahan ug dili
-w like~😋 | suka | thích | 喜欢 | hilig, nagugustuhan | ganahan
-w food~🍲 | makanan | đồ ăn | 食物 | pagkain | pagkaon
-w rice~🍚 | nasi | cơm | 米饭 | kanin | kan-on
-w fruit~🍉 | buah | trái cây | 水果 | prutas | prutas
-w love~❤️ | cinta, suka sekali | yêu | 爱 | mahal, mahilig | gihigugma, ganahan kaayo
-w a lot~💯 | banyak, sekali | nhiều, rất | 很多，非常 | marami, talaga | daghan, kaayo
-d A~Do you like rice? | Kamu suka nasi? | Bạn thích cơm không? | 你喜欢米饭吗？ | Gusto mo ba ng kanin? | Ganahan ka og kan-on?
-d B~Yes, I like it a lot. | Ya, aku suka sekali. | Có, tôi rất thích. | 喜欢，我非常喜欢。 | Oo, gustong-gusto ko. | Oo, ganahan kaayo ko.
-d A~Do you like coffee? | Kamu suka kopi? | Bạn thích cà phê không? | 你喜欢咖啡吗？ | Gusto mo ba ng kape? | Ganahan ka og kape?
-d B~No, I don't like coffee. | Tidak, aku tidak suka kopi. | Không, tôi không thích cà phê. | 不，我不喜欢咖啡。 | Hindi, ayaw ko ng kape. | Dili, dili ko ganahan og kape.
-b I love this food | Aku suka sekali makanan ini | Tôi rất thích món này | 我很爱吃这个 | Gustong-gusto ko ang pagkaing ito | Ganahan kaayo ko ani nga pagkaon
-b She likes fruit | Dia (perempuan) suka buah | Cô ấy thích trái cây | 她喜欢水果 | Gusto niya ng prutas (babae) | Ganahan siya og prutas (babaye)
-b I don't drink tea | Aku tidak minum teh | Tôi không uống trà | 我不喝茶 | Hindi ako umiinom ng tsaa | Dili ko moinom og tsa
-p I don't like coffee. | Aku tidak suka kopi. | Tôi không thích cà phê. | 我不喜欢咖啡。 | Ayaw ko ng kape. | Dili ko ganahan og kape.
-p I don't like tea. | Aku tidak suka teh. | Tôi không thích trà. | 我不喜欢茶。 | Ayaw ko ng tsaa. | Dili ko ganahan og tsa.
-p I don't like fruit. | Aku tidak suka buah. | Tôi không thích trái cây. | 我不喜欢水果。 | Ayaw ko ng prutas. | Dili ko ganahan og prutas.
-t Setelah he, she, it, kata kerja dapat -s: I like, she likes. Untuk "tidak": don't, dan doesn't untuk he, she, it. | Sau he, she, it, động từ thêm -s: I like, she likes. Phủ định: don't, và doesn't với he, she, it. | he、she、it 后面的动词要加 s：I like，she likes。否定用 don't，he、she、it 用 doesn't。 | Pagkatapos ng he, she, it, may -s ang pandiwa: I like, she likes. Sa hindi: don't, at doesn't para sa he, she, it. | Human sa he, she, it, naay -s ang lihok: I like, she likes. Sa dili: don't, ug doesn't para sa he, she, it.
-# 6 | Angka 1 sampai 5 | Số 1 đến 5 | 数字 1 到 5 | Bilang 1 hanggang 5 | Numero 1 hangtod 5
+# 1 | Halo dan terima kasih | Xin chào và cảm ơn | 你好，谢谢 | Kumusta at salamat | Kumusta ug salamat | 인사와 감사 | あいさつとお礼 | Saludos y gracias | Bonjour et merci
+w hello~👋 | halo | xin chào | 你好 | kumusta | kumusta | 안녕하세요 | こんにちは | hola | bonjour
+w thank you~🙏 | terima kasih | cảm ơn | 谢谢 | salamat | salamat | 감사합니다 | ありがとう | gracias | merci
+w I~🙋 | aku, saya | tôi | 我 | ako | ako | 저 | 私 | yo | je
+w you~👉 | kamu | bạn | 你 | ikaw | ikaw | 당신 | あなた | tú | tu, vous
+w good~👍 | baik, bagus | tốt | 好 | mabuti, maganda | maayo | 좋은, 잘 | 良い、元気 | bueno, bien | bon, bien
+w yes~✅ | ya | vâng, có | 是的 | oo | oo | 네 | はい | sí | oui
+w no~❌ | tidak | không | 不，不是 | hindi | dili | 아니요 | いいえ | no | non
+d A~Hello! | Halo! | Xin chào! | 你好！ | Kumusta! | Kumusta! | 안녕하세요! | こんにちは！ | ¡Hola! | Bonjour !
+d B~Hello! How are you? | Halo! Apa kabar? | Chào bạn! Bạn khoẻ không? | 你好！你好吗？ | Hello! Kumusta ka? | Hello! Kumusta ka? | 안녕하세요! 잘 지내요? | こんにちは！お元気ですか？ | ¡Hola! ¿Cómo estás? | Bonjour ! Comment allez-vous ?
+d A~I'm good, thank you. And you? | Aku baik, terima kasih. Kamu? | Tôi khoẻ, cảm ơn. Còn bạn? | 我很好，谢谢。你呢？ | Mabuti ako, salamat. Ikaw? | Maayo ko, salamat. Ikaw? | 잘 지내요, 고마워요. 당신은요? | 元気です、ありがとう。あなたは？ | Estoy bien, gracias. ¿Y tú? | Je vais bien, merci. Et vous ?
+d B~I'm good too! | Aku juga baik! | Tôi cũng khoẻ! | 我也很好！ | Mabuti rin ako! | Maayo pud ko! | 저도 잘 지내요! | 私も元気です！ | ¡Yo también estoy bien! | Moi aussi, je vais bien !
+b How are you? | Apa kabar? | Bạn khoẻ không? | 你好吗？ | Kumusta ka? | Kumusta ka? | 잘 지내요? | お元気ですか？ | ¿Cómo estás? | Comment allez-vous ?
+b Yes, I'm good | Ya, aku baik | Vâng, tôi khoẻ | 是的，我很好 | Oo, mabuti ako | Oo, maayo ko | 네, 잘 지내요 | はい、元気です | Sí, estoy bien | Oui, je vais bien
+b No, thank you | Tidak, terima kasih | Không, cảm ơn | 不用了，谢谢 | Hindi, salamat | Dili, salamat | 아니요, 괜찮아요 | いいえ、結構です | No, gracias | Non, merci
+p I'm good. | Aku baik. | Tôi khoẻ. | 我很好。 | Mabuti ako. | Maayo ko. | 저는 잘 지내요. | 私は元気です。 | Estoy bien. | Je vais bien.
+p I'm here. | Aku di sini. | Tôi ở đây. | 我在这里。 | Nandito ako. | Naa ko diri. | 저는 여기 있어요. | 私はここにいます。 | Estoy aquí. | Je suis ici.
+p I'm ready. | Aku siap. | Tôi sẵn sàng. | 我准备好了。 | Handa na ako. | Andam na ko. | 저는 준비됐어요. | 私は準備できました。 | Estoy listo. | Je suis prêt.
+t I'm = I am. Bahasa Inggris selalu perlu am, is atau are: "I am good", bukan "I good". | I'm = I am. Tiếng Anh luôn cần am, is hoặc are: "I am good", không nói "I good". | I'm 就是 I am。英语里形容词前一定要有 am、is 或 are：说 "I am good"，不说 "I good"。 | I'm = I am. Sa Ingles, laging may am, is o are: "I am good", hindi "I good". | I'm = I am. Sa Iningles, kanunay naay am, is o are: "I am good", dili "I good". | I'm = I am. 영어는 형용사 앞에 항상 am, is, are가 필요해요. "I am good"이라고 하고 "I good"이라고 하지 않아요. | I'm = I am。英語では形容詞の前に必ずam、is、areが必要です。"I am good" と言い、"I good" とは言いません。 | I'm = I am. En inglés siempre hace falta decir quién: "I am good", nunca solo "am good". | I'm = I am. En anglais on dit "I am good", avec le verbe être, là où le français dit « je vais bien ».
+# 2 | Siapa ini? | Đây là ai? | 这是谁？ | Sino ito? | Kinsa ni? | 이 사람은 누구예요? | この人は誰？ | ¿Quién es? | Qui est-ce ?
+w he~👨 | dia (laki-laki) | anh ấy, ông ấy | 他 | siya (lalaki) | siya (lalaki) | 그, 그 남자 | 彼 | él | il
+w she~👩 | dia (perempuan) | cô ấy, bà ấy | 她 | siya (babae) | siya (babaye) | 그녀, 그 여자 | 彼女 | ella | elle
+w we~👥 | kami, kita | chúng tôi, chúng ta | 我们 | kami, tayo | kami, kita | 우리 | 私たち | nosotros | nous
+w they~👨‍👩‍👧 | mereka | họ | 他们 | sila | sila | 그들, 그 사람들 | 彼ら | ellos | ils
+w friend~🤝 | teman | bạn bè | 朋友 | kaibigan | higala | 친구 | 友達 | amigo | ami
+w teacher~🧑‍🏫 | guru | giáo viên | 老师 | guro | magtutudlo | 선생님 | 先生 | profesor, profesora | professeur, professeure
+d A~Who is he? | Siapa dia? | Anh ấy là ai? | 他是谁？ | Sino siya? | Kinsa siya? | 그 사람은 누구예요? | 彼は誰ですか？ | ¿Quién es él? | Qui est-ce ?
+d B~He's my friend. | Dia temanku. | Anh ấy là bạn tôi. | 他是我的朋友。 | Kaibigan ko siya. | Higala nako siya. | 제 친구예요. | 彼は私の友達です。 | Es mi amigo. | C'est mon ami.
+d A~Is she a teacher? | Apakah dia guru? | Cô ấy là giáo viên à? | 她是老师吗？ | Guro ba siya? | Magtutudlo ba siya? | 그 여자분은 선생님이에요? | 彼女は先生ですか？ | ¿Ella es profesora? | Elle est professeure ?
+d B~Yes, she's my teacher. | Ya, dia guruku. | Vâng, cô ấy là giáo viên của tôi. | 是的，她是我的老师。 | Oo, guro ko siya. | Oo, magtutudlo nako siya. | 네, 제 선생님이에요. | はい、私の先生です。 | Sí, es mi profesora. | Oui, c'est ma professeure.
+b She is my friend | Dia (perempuan) temanku | Cô ấy là bạn tôi | 她是我的朋友 | Kaibigan ko siya (babae) | Higala nako siya (babaye) | 그 여자는 제 친구예요 | 彼女は私の友達です | Ella es mi amiga | C'est mon amie (elle)
+b We are friends | Kami berteman | Chúng tôi là bạn | 我们是朋友 | Magkaibigan kami | Managhigala mi | 우리는 친구예요 | 私たちは友達です | Nosotros somos amigos | Nous sommes amis
+b They are good teachers | Mereka guru yang baik | Họ là những giáo viên tốt | 他们是好老师 | Mabubuting guro sila | Maayo sila nga mga magtutudlo | 그들은 좋은 선생님들이에요 | 彼らはいい先生です | Ellos son buenos profesores | Ce sont de bons professeurs
+p He is my friend. | Dia temanku. | Anh ấy là bạn tôi. | 他是我的朋友。 | Kaibigan ko siya. | Higala nako siya. | 제 친구예요. | 彼は私の友達です。 | Él es mi amigo. | C'est mon ami.
+p He is my teacher. | Dia guruku. | Anh ấy là giáo viên của tôi. | 他是我的老师。 | Guro ko siya. | Magtutudlo nako siya. | 제 선생님이에요. | 彼は私の先生です。 | Él es mi profesor. | C'est mon professeur.
+p He is my brother. | Dia saudaraku. | Anh ấy là anh trai tôi. | 他是我的哥哥。 | Kapatid ko siya. | Igsoon nako siya. | 제 형이에요. | 彼は私の兄です。 | Él es mi hermano. | C'est mon frère.
+t He untuk laki-laki, she untuk perempuan. Dalam bahasa Indonesia keduanya "dia", jadi ini kesalahan yang paling sering. | He là nam, she là nữ. I am, you are, he is, she is, we are, they are. | he 是男的，she 是女的。说话时听起来不一样，这是说中文的人最常犯的错。 | He para sa lalaki, she para sa babae. Sa Tagalog pareho itong "siya", kaya dito madalas magkamali. | He para sa lalaki, she para sa babaye. Sa Bisaya pareho ni nga "siya", mao nga diri kasagaran masayop. | he는 남자, she는 여자예요. 한국어는 "그 사람" 하나로 말할 수 있어서 자주 틀려요. | heは男性、sheは女性です。日本語では名前で言うことが多いので、よく間違えます。 | He es él, she es ella. En español se puede quitar el pronombre, en inglés nunca: "She is my friend". | He = il, she = elle. Le verbe être : I am, you are, he is, she is, we are, they are.
+# 3 | Nama dan bilang tidak | Tên và cách nói không | 名字和说"不" | Pangalan at pagsabi ng hindi | Ngalan ug pagsulti og dili | 이름과 "아니에요" | 名前と「ではない」 | Nombres y decir no | Les noms et dire non
+w name~📛 | nama | tên | 名字 | pangalan | ngalan | 이름 | 名前 | nombre | nom
+w my~🙋‍♂️ | punyaku, -ku | của tôi | 我的 | ko, akin | nako, akong | 제 | 私の | mi | mon
+w your~🫵 | punyamu, -mu | của bạn | 你的 | mo, iyo | nimo, imong | 당신의 | あなたの | tu | ton, ta, votre
+w not~🚫 | bukan, tidak | không, không phải | 不 | hindi | dili | 아니에요, 안 | ではない、～ない | no | ne … pas
+w what~❓ | apa | cái gì | 什么 | ano | unsa | 뭐 | 何 | qué | quoi, quel
+w nice to meet you~😊 | senang bertemu denganmu | rất vui được gặp bạn | 很高兴认识你 | ikinagagalak kitang makilala | nalipay ko nga nakaila nimo | 만나서 반가워요 | 初めまして | mucho gusto | enchanté
+d A~What's your name? | Siapa namamu? | Bạn tên là gì? | 你叫什么名字？ | Ano ang pangalan mo? | Unsa imong ngalan? | 이름이 뭐예요? | お名前は何ですか？ | ¿Cómo te llamas? | Comment vous appelez-vous ?
+d B~My name is Anna. | Namaku Anna. | Tôi tên là Anna. | 我叫安娜。 | Anna ang pangalan ko. | Anna akong ngalan. | 제 이름은 안나예요. | 私の名前はアンナです。 | Me llamo Anna. | Je m'appelle Anna.
+d A~Nice to meet you! | Senang bertemu denganmu! | Rất vui được gặp bạn! | 很高兴认识你！ | Ikinagagalak kitang makilala! | Nalipay ko nga nakaila nimo! | 만나서 반가워요! | 初めまして！ | ¡Mucho gusto! | Enchanté !
+d B~Nice to meet you too! | Senang bertemu denganmu juga! | Tôi cũng rất vui được gặp bạn! | 我也很高兴认识你！ | Ikinagagalak din kitang makilala! | Nalipay pud ko nga nakaila nimo! | 저도 반가워요! | こちらこそ、初めまして！ | ¡Mucho gusto también! | Enchantée, moi aussi !
+b What is your name? | Siapa namamu? | Bạn tên là gì? | 你叫什么名字？ | Ano ang pangalan mo? | Unsa imong ngalan? | 이름이 뭐예요? | お名前は何ですか？ | ¿Cómo te llamas? | Comment vous appelez-vous ?
+b I'm not a teacher | Aku bukan guru | Tôi không phải là giáo viên | 我不是老师 | Hindi ako guro | Dili ko magtutudlo | 저는 선생님이 아니에요 | 私は先生じゃないです | No soy profesor | Je ne suis pas professeur
+b She is not my friend | Dia bukan temanku | Cô ấy không phải là bạn tôi | 她不是我的朋友 | Hindi ko siya kaibigan | Dili nako siya higala | 그녀는 제 친구가 아니에요 | 彼女は私の友達じゃないです | Ella no es mi amiga | Ce n'est pas mon amie
+p I'm not a teacher. | Aku bukan guru. | Tôi không phải là giáo viên. | 我不是老师。 | Hindi ako guro. | Dili ko magtutudlo. | 저는 선생님이 아니에요. | 私は先生じゃないです。 | No soy profesor. | Je ne suis pas professeur.
+p I'm not ready. | Aku belum siap. | Tôi chưa sẵn sàng. | 我还没准备好。 | Hindi pa ako handa. | Dili pa ko andam. | 저는 아직 준비가 안 됐어요. | まだ準備ができていません。 | No estoy listo. | Je ne suis pas prêt.
+p I'm not from here. | Aku bukan dari sini. | Tôi không phải người ở đây. | 我不是这里人。 | Hindi ako taga-rito. | Dili ko taga-diri. | 저는 여기 사람이 아니에요. | 私はここの人じゃないです。 | No soy de aquí. | Je ne suis pas d'ici.
+t Untuk satu orang atau benda, pakai a: "a teacher". Sebelum a, e, i, o, u pakai an: "an egg". | Với một người hoặc một vật, dùng a: "a teacher". Trước a, e, i, o, u dùng an: "an egg". | 说一个人或一个东西时前面加 a："a teacher"。后面是 a、e、i、o、u 音时用 an："an egg"。 | Para sa isang tao o bagay, gamitin ang a: "a teacher". Bago ang a, e, i, o, u, gamitin ang an: "an egg". | Para sa usa ka tawo o butang, gamita ang a: "a teacher". Sa wala pa ang a, e, i, o, u, gamita ang an: "an egg". | 한 사람이나 하나의 물건 앞에는 a를 써요: "a teacher". a, e, i, o, u 소리 앞에는 an: "an egg". | 一人、一つの物の前にはaをつけます："a teacher"。a、e、i、o、uの音の前ではan："an egg"。 | Con las profesiones se pone a: "I'm a teacher". Antes de vocal es an: "an egg". | Avec un métier, il faut a : "I'm a teacher". Devant une voyelle, an : "an egg".
+# 4 | Makan dan minum | Ăn và uống | 吃和喝 | Pagkain at inumin | Pagkaon ug ilimnon | 먹고 마시기 | 食べる・飲む | Comer y beber | Manger et boire
+w eat~🍽️ | makan | ăn | 吃 | kumain | mokaon | 먹어요 | 食べます | comer | manger
+w drink~🥤 | minum | uống | 喝 | uminom | moinom | 마셔요 | 飲みます | beber | boire
+w water~💧 | air | nước | 水 | tubig | tubig | 물 | 水 | agua | eau
+w coffee~☕ | kopi | cà phê | 咖啡 | kape | kape | 커피 | コーヒー | café | café
+w tea~🍵 | teh | trà | 茶 | tsaa | tsa | 차 | お茶 | té | thé
+w want~🙏 | mau | muốn | 想要 | gusto, nais | gusto | 원해요, 원하다 | 欲しい | querer | vouloir
+d A~What do you want? | Kamu mau apa? | Bạn muốn gì? | 你想要什么？ | Ano ang gusto mo? | Unsa imong gusto? | 뭐를 원해요? | 何が欲しいですか？ | ¿Qué quieres? | Qu'est-ce que vous voulez ?
+d B~I want coffee. | Aku mau kopi. | Tôi muốn cà phê. | 我想要咖啡。 | Gusto ko ng kape. | Gusto ko og kape. | 커피를 원해요. | コーヒーが欲しいです。 | Quiero un café. | Je voudrais un café.
+d A~Do you want water? | Kamu mau air? | Bạn muốn nước không? | 你想要水吗？ | Gusto mo ba ng tubig? | Gusto ka og tubig? | 물을 원해요? | 水が欲しいですか？ | ¿Quieres agua? | Vous voulez de l'eau ?
+d B~No, thank you. | Tidak, terima kasih. | Không, cảm ơn. | 不用了，谢谢。 | Hindi, salamat. | Dili, salamat. | 아니요, 괜찮아요. | いいえ、結構です。 | No, gracias. | Non, merci.
+b I want to eat | Aku mau makan | Tôi muốn ăn | 我想吃东西 | Gusto kong kumain | Gusto ko mokaon | 저는 먹고 싶어요 | 私は食べたいです | Quiero comer | Je voudrais manger
+b Do you want tea? | Kamu mau teh? | Bạn muốn trà không? | 你想要茶吗？ | Gusto mo ba ng tsaa? | Gusto ka og tsa? | 차를 원해요? | お茶が欲しいですか？ | ¿Quieres té? | Vous voulez du thé ?
+b I drink coffee | Aku minum kopi | Tôi uống cà phê | 我喝咖啡 | Umiinom ako ng kape | Moinom ko og kape | 저는 커피를 마셔요 | 私はコーヒーを飲みます | Bebo café | Je bois du café
+p I want coffee. | Aku mau kopi. | Tôi muốn cà phê. | 我想要咖啡。 | Gusto ko ng kape. | Gusto ko og kape. | 커피를 원해요. | コーヒーが欲しいです。 | Quiero café. | Je veux du café.
+p I want tea. | Aku mau teh. | Tôi muốn trà. | 我想要茶。 | Gusto ko ng tsaa. | Gusto ko og tsa. | 차를 원해요. | お茶が欲しいです。 | Quiero té. | Je veux du thé.
+p I want water. | Aku mau air. | Tôi muốn nước. | 我想要水。 | Gusto ko ng tubig. | Gusto ko og tubig. | 물을 원해요. | 水が欲しいです。 | Quiero agua. | Je veux de l'eau.
+t Pertanyaan mulai dengan do: "Do you want tea?" Sebelum kata kerja kedua pakai to: "I want to eat". | Câu hỏi bắt đầu bằng do: "Do you want tea?" Trước động từ thứ hai thêm to: "I want to eat". | 提问时句子前面加 do："Do you want tea?" 第二个动词前加 to："I want to eat"。 | Nagsisimula ang tanong sa do: "Do you want tea?" Bago ang ikalawang pandiwa, may to: "I want to eat". | Magsugod ang pangutana sa do: "Do you want tea?" Sa wala pa ang ikaduhang lihok, naay to: "I want to eat". | 질문은 do로 시작해요: "Do you want tea?" 두 번째 동사 앞에는 to: "I want to eat". | 質問はdoで始めます："Do you want tea?" 二つ目の動詞の前にはto："I want to eat"。 | Las preguntas empiezan con do: "Do you want tea?" Antes del segundo verbo va to: "I want to eat". | Les questions commencent par do : "Do you want tea?" Devant le deuxième verbe, to : "I want to eat".
+# 5 | Suka dan tidak suka | Thích và không thích | 喜欢和不喜欢 | Gusto at ayaw | Ganahan ug dili | 좋아하는 것, 싫어하는 것 | 好きなもの、嫌いなもの | Gustos | Ce qu'on aime
+w like~😋 | suka | thích | 喜欢 | hilig, nagugustuhan | ganahan | 좋아해요 | 好き | gustar | aimer bien
+w food~🍲 | makanan | đồ ăn | 食物 | pagkain | pagkaon | 음식 | 食べ物 | comida | nourriture
+w rice~🍚 | nasi | cơm | 米饭 | kanin | kan-on | 밥 | ご飯 | arroz | riz
+w fruit~🍉 | buah | trái cây | 水果 | prutas | prutas | 과일 | 果物 | fruta | fruits
+w love~❤️ | cinta, suka sekali | yêu | 爱 | mahal, mahilig | gihigugma, ganahan kaayo | 사랑해요 | 愛する、大好き | amar, encantar | aimer, adorer
+w a lot~💯 | banyak, sekali | nhiều, rất | 很多，非常 | marami, talaga | daghan, kaayo | 많이, 아주 | とても、たくさん | mucho | beaucoup
+d A~Do you like rice? | Kamu suka nasi? | Bạn thích cơm không? | 你喜欢米饭吗？ | Gusto mo ba ng kanin? | Ganahan ka og kan-on? | 밥 좋아해요? | ご飯が好きですか？ | ¿Te gusta el arroz? | Vous aimez le riz ?
+d B~Yes, I like it a lot. | Ya, aku suka sekali. | Có, tôi rất thích. | 喜欢，我非常喜欢。 | Oo, gustong-gusto ko. | Oo, ganahan kaayo ko. | 네, 정말 좋아해요. | はい、とても好きです。 | Sí, me gusta mucho. | Oui, j'aime beaucoup.
+d A~Do you like coffee? | Kamu suka kopi? | Bạn thích cà phê không? | 你喜欢咖啡吗？ | Gusto mo ba ng kape? | Ganahan ka og kape? | 커피 좋아해요? | コーヒーが好きですか？ | ¿Te gusta el café? | Vous aimez le café ?
+d B~No, I don't like coffee. | Tidak, aku tidak suka kopi. | Không, tôi không thích cà phê. | 不，我不喜欢咖啡。 | Hindi, ayaw ko ng kape. | Dili, dili ko ganahan og kape. | 아니요, 커피는 안 좋아해요. | いいえ、コーヒーは好きじゃないです。 | No, no me gusta el café. | Non, je n'aime pas le café.
+b I love this food | Aku suka sekali makanan ini | Tôi rất thích món này | 我很爱吃这个 | Gustong-gusto ko ang pagkaing ito | Ganahan kaayo ko ani nga pagkaon | 이 음식을 정말 좋아해요 | この食べ物が大好きです | Me encanta esta comida | J'adore cette nourriture
+b She likes fruit | Dia (perempuan) suka buah | Cô ấy thích trái cây | 她喜欢水果 | Gusto niya ng prutas (babae) | Ganahan siya og prutas (babaye) | 그녀는 과일을 좋아해요 | 彼女は果物が好きです | A ella le gusta la fruta | Elle aime les fruits
+b I don't drink tea | Aku tidak minum teh | Tôi không uống trà | 我不喝茶 | Hindi ako umiinom ng tsaa | Dili ko moinom og tsa | 저는 차를 안 마셔요 | 私はお茶を飲みません | No bebo té | Je ne bois pas de thé
+p I don't like coffee. | Aku tidak suka kopi. | Tôi không thích cà phê. | 我不喜欢咖啡。 | Ayaw ko ng kape. | Dili ko ganahan og kape. | 저는 커피를 안 좋아해요. | コーヒーは好きじゃないです。 | No me gusta el café. | Je n'aime pas le café.
+p I don't like tea. | Aku tidak suka teh. | Tôi không thích trà. | 我不喜欢茶。 | Ayaw ko ng tsaa. | Dili ko ganahan og tsa. | 저는 차를 안 좋아해요. | お茶は好きじゃないです。 | No me gusta el té. | Je n'aime pas le thé.
+p I don't like fruit. | Aku tidak suka buah. | Tôi không thích trái cây. | 我不喜欢水果。 | Ayaw ko ng prutas. | Dili ko ganahan og prutas. | 저는 과일을 안 좋아해요. | 果物は好きじゃないです。 | No me gusta la fruta. | Je n'aime pas les fruits.
+t Setelah he, she, it, kata kerja dapat -s: I like, she likes. Untuk "tidak": don't, dan doesn't untuk he, she, it. | Sau he, she, it, động từ thêm -s: I like, she likes. Phủ định: don't, và doesn't với he, she, it. | he、she、it 后面的动词要加 s：I like，she likes。否定用 don't，he、she、it 用 doesn't。 | Pagkatapos ng he, she, it, may -s ang pandiwa: I like, she likes. Sa hindi: don't, at doesn't para sa he, she, it. | Human sa he, she, it, naay -s ang lihok: I like, she likes. Sa dili: don't, ug doesn't para sa he, she, it. | he, she, it 다음에는 동사에 -s를 붙여요: I like, she likes. 부정은 don't, he/she/it은 doesn't. | he、she、itの後の動詞には-sをつけます：I like、she likes。否定はdon't、he/she/itはdoesn't。 | En inglés, quien siente es el sujeto: "I like coffee", no "me likes". Con he, she, it: she likes, she doesn't like. | Avec he, she, it, le verbe prend -s : I like, she likes. La négation : don't, et doesn't avec he, she, it.
+# 6 | Angka 1 sampai 5 | Số 1 đến 5 | 数字 1 到 5 | Bilang 1 hanggang 5 | Numero 1 hangtod 5 | 숫자 1부터 5 | 数字1から5 | Números del 1 al 5 | Les nombres de 1 à 5
 n 1
-w one~1️⃣ | satu | một | 一 | isa | usa
-w two~2️⃣ | dua | hai | 二 | dalawa | duha
-w three~3️⃣ | tiga | ba | 三 | tatlo | tulo
-w four~4️⃣ | empat | bốn | 四 | apat | upat
-w five~5️⃣ | lima | năm | 五 | lima | lima
-w people~🧑‍🤝‍🧑 | orang (banyak) | người (nhiều) | 人（多个） | mga tao | mga tawo
-d A~How many people? | Berapa orang? | Bao nhiêu người? | 几个人？ | Ilang tao? | Pila ka tawo?
-d B~Three people, please. | Tiga orang, ya. | Ba người. | 三个人，谢谢。 | Tatlong tao po. | Tulo ka tawo, palihug.
-d A~How many coffees? | Berapa kopi? | Mấy ly cà phê? | 要几杯咖啡？ | Ilang kape? | Pila ka kape?
-d B~Two coffees and one tea. | Dua kopi dan satu teh. | Hai cà phê và một trà. | 两杯咖啡和一杯茶。 | Dalawang kape at isang tsaa. | Duha ka kape ug usa ka tsa.
-b Five people, please | Lima orang, ya | Năm người | 五个人，谢谢 | Limang tao po | Lima ka tawo, palihug
-b I want three coffees | Aku mau tiga kopi | Tôi muốn ba ly cà phê | 我要三杯咖啡 | Gusto ko ng tatlong kape | Gusto ko og tulo ka kape
-b I have one friend here | Aku punya satu teman di sini | Tôi có một người bạn ở đây | 我在这里有一个朋友 | May isa akong kaibigan dito | Naa koy usa ka higala diri
-p I want two coffees. | Aku mau dua kopi. | Tôi muốn hai ly cà phê. | 我要两杯咖啡。 | Gusto ko ng dalawang kape. | Gusto ko og duha ka kape.
-p I want four coffees. | Aku mau empat kopi. | Tôi muốn bốn ly cà phê. | 我要四杯咖啡。 | Gusto ko ng apat na kape. | Gusto ko og upat ka kape.
-p I want five coffees. | Aku mau lima kopi. | Tôi muốn năm ly cà phê. | 我要五杯咖啡。 | Gusto ko ng limang kape. | Gusto ko og lima ka kape.
-t Lebih dari satu? Tambahkan -s: one coffee, two coffees. People istimewa: one person, two people. | Nhiều hơn một thì thêm -s: one coffee, two coffees. People đặc biệt: one person, two people. | 超过一个就加 s：one coffee，two coffees。people 很特别：one person，two people。 | Higit sa isa? Dagdagan ng -s: one coffee, two coffees. Iba ang people: one person, two people. | Sobra sa usa? Dugangi og -s: one coffee, two coffees. Lahi ang people: one person, two people.
-# 7 | Angka 6 sampai 100 | Số 6 đến 100 | 数字 6 到 100 | Bilang 6 hanggang 100 | Numero 6 hangtod 100
+w one~1️⃣ | satu | một | 一 | isa | usa | 하나 | 一 | uno | un
+w two~2️⃣ | dua | hai | 二 | dalawa | duha | 둘 | 二 | dos | deux
+w three~3️⃣ | tiga | ba | 三 | tatlo | tulo | 셋 | 三 | tres | trois
+w four~4️⃣ | empat | bốn | 四 | apat | upat | 넷 | 四 | cuatro | quatre
+w five~5️⃣ | lima | năm | 五 | lima | lima | 다섯 | 五 | cinco | cinq
+w people~🧑‍🤝‍🧑 | orang (banyak) | người (nhiều) | 人（多个） | mga tao | mga tawo | 사람들, 명 | 人々、人 | personas | personnes, gens
+d A~How many people? | Berapa orang? | Bao nhiêu người? | 几个人？ | Ilang tao? | Pila ka tawo? | 몇 명이에요? | 何人ですか？ | ¿Cuántas personas? | Combien de personnes ?
+d B~Three people, please. | Tiga orang, ya. | Ba người. | 三个人，谢谢。 | Tatlong tao po. | Tulo ka tawo, palihug. | 세 명이에요. | 三人です。 | Tres personas, por favor. | Trois personnes, s'il vous plaît.
+d A~How many coffees? | Berapa kopi? | Mấy ly cà phê? | 要几杯咖啡？ | Ilang kape? | Pila ka kape? | 커피 몇 잔이에요? | コーヒーはいくつですか？ | ¿Cuántos cafés? | Combien de cafés ?
+d B~Two coffees and one tea. | Dua kopi dan satu teh. | Hai cà phê và một trà. | 两杯咖啡和一杯茶。 | Dalawang kape at isang tsaa. | Duha ka kape ug usa ka tsa. | 커피 두 잔하고 차 한 잔 주세요. | コーヒーをふたつと、お茶をひとつください。 | Dos cafés y un té. | Deux cafés et un thé.
+b Five people, please | Lima orang, ya | Năm người | 五个人，谢谢 | Limang tao po | Lima ka tawo, palihug | 다섯 명이에요 | 五人です | Cinco personas, por favor | Cinq personnes, s'il vous plaît
+b I want three coffees | Aku mau tiga kopi | Tôi muốn ba ly cà phê | 我要三杯咖啡 | Gusto ko ng tatlong kape | Gusto ko og tulo ka kape | 커피 세 잔 주세요 | コーヒーをみっつください | Quiero tres cafés | Je voudrais trois cafés
+b I have one friend here | Aku punya satu teman di sini | Tôi có một người bạn ở đây | 我在这里有一个朋友 | May isa akong kaibigan dito | Naa koy usa ka higala diri | 여기 친구가 한 명 있어요 | ここに友達が一人います | Tengo un amigo aquí | J'ai un ami ici
+p I want two coffees. | Aku mau dua kopi. | Tôi muốn hai ly cà phê. | 我要两杯咖啡。 | Gusto ko ng dalawang kape. | Gusto ko og duha ka kape. | 커피 두 잔 주세요. | コーヒーをふたつください。 | Quiero dos cafés. | Je voudrais deux cafés.
+p I want four coffees. | Aku mau empat kopi. | Tôi muốn bốn ly cà phê. | 我要四杯咖啡。 | Gusto ko ng apat na kape. | Gusto ko og upat ka kape. | 커피 네 잔 주세요. | コーヒーをよっつください。 | Quiero cuatro cafés. | Je voudrais quatre cafés.
+p I want five coffees. | Aku mau lima kopi. | Tôi muốn năm ly cà phê. | 我要五杯咖啡。 | Gusto ko ng limang kape. | Gusto ko og lima ka kape. | 커피 다섯 잔 주세요. | コーヒーをいつつください。 | Quiero cinco cafés. | Je voudrais cinq cafés.
+t Lebih dari satu? Tambahkan -s: one coffee, two coffees. People istimewa: one person, two people. | Nhiều hơn một thì thêm -s: one coffee, two coffees. People đặc biệt: one person, two people. | 超过一个就加 s：one coffee，two coffees。people 很特别：one person，two people。 | Higit sa isa? Dagdagan ng -s: one coffee, two coffees. Iba ang people: one person, two people. | Sobra sa usa? Dugangi og -s: one coffee, two coffees. Lahi ang people: one person, two people. | 둘 이상이면 -s를 붙여요: one coffee, two coffees. people은 특별해요: one person, two people. | 二つ以上なら-sをつけます：one coffee、two coffees。peopleは特別です：one person、two people。 | Más de uno: se añade -s, y se pronuncia: two coffees. Especial: one person, two people. | Au pluriel, le -s s'entend : one coffee, two coffees. Cas spécial : one person, two people.
+# 7 | Angka 6 sampai 100 | Số 6 đến 100 | 数字 6 到 100 | Bilang 6 hanggang 100 | Numero 6 hangtod 100 | 숫자 6부터 100 | 数字6から100 | Números del 6 al 100 | Les nombres de 6 à 100
 n 3
-w six~6️⃣ | enam | sáu | 六 | anim | unom
-w seven~7️⃣ | tujuh | bảy | 七 | pito | pito
-w eight~8️⃣ | delapan | tám | 八 | walo | walo
-w nine~9️⃣ | sembilan | chín | 九 | siyam | siyam
-w ten~🔟 | sepuluh | mười | 十 | sampu | napulo
-w a hundred~💯 | seratus | một trăm | 一百 | isang daan | usa ka gatos
-d A~Is it six dollars? | Apakah enam dolar? | Sáu đô la à? | 是六美元吗？ | Anim na dolyar ba? | Unom ka dolyar ba?
-d B~No, it's nine dollars. | Bukan, sembilan dolar. | Không, chín đô la. | 不是，九美元。 | Hindi, siyam na dolyar. | Dili, siyam ka dolyar.
-d A~Two, please. | Dua, ya. | Cho tôi hai cái. | 请给我两个。 | Dalawa po. | Duha palihug.
-d B~OK, eighteen dollars. | Oke, delapan belas dolar. | Được, mười tám đô la. | 好的，十八美元。 | Sige, labingwalong dolyar. | Sige, napulo'g walo ka dolyar.
-b It is a hundred dollars | Ini seratus dolar | Cái này một trăm đô la | 这个一百美元 | Isang daang dolyar ito | Usa ka gatos ka dolyar ni
-b Seven people, please | Tujuh orang, ya | Bảy người | 七个人，谢谢 | Pitong tao po | Pito ka tawo, palihug
-b I have ten dollars | Aku punya sepuluh dolar | Tôi có mười đô la | 我有十美元 | May sampung dolyar ako | Naa koy napulo ka dolyar
-p It's seven dollars. | Harganya tujuh dolar. | Bảy đô la. | 七美元。 | Pitong dolyar ito. | Pito ka dolyar ni.
-p It's eight dollars. | Harganya delapan dolar. | Tám đô la. | 八美元。 | Walong dolyar ito. | Walo ka dolyar ni.
-p It's ten dollars. | Harganya sepuluh dolar. | Mười đô la. | 十美元。 | Sampung dolyar ito. | Napulo ka dolyar ni.
-t Dengarkan akhirnya: thirTEEN (13) panjang dan kuat di akhir, THIRty (30) pendek. 14/40, 15/50 sama. | Nghe phần cuối: thirTEEN (13) dài và mạnh ở cuối, THIRty (30) thì ngắn. 14/40, 15/50 cũng vậy. | 注意听结尾：thirTEEN（13）后面长而重，THIRty（30）后面短。14/40、15/50 也一样。 | Pakinggan ang dulo: thirTEEN (13) ay mahaba at madiin sa dulo, THIRty (30) ay maikli. Ganoon din ang 14/40, 15/50. | Paminawa ang tumoy: thirTEEN (13) taas ug kusog sa tumoy, THIRty (30) mubo. Pareho sa 14/40, 15/50.
-# 8 | Ini berapa? | Cái này bao nhiêu? | 这个多少钱？ | Magkano ito? | Tagpila ni?
+w six~6️⃣ | enam | sáu | 六 | anim | unom | 육 | 六 | seis | six
+w seven~7️⃣ | tujuh | bảy | 七 | pito | pito | 칠 | 七 | siete | sept
+w eight~8️⃣ | delapan | tám | 八 | walo | walo | 팔 | 八 | ocho | huit
+w nine~9️⃣ | sembilan | chín | 九 | siyam | siyam | 구 | 九 | nueve | neuf
+w ten~🔟 | sepuluh | mười | 十 | sampu | napulo | 십 | 十 | diez | dix
+w a hundred~💯 | seratus | một trăm | 一百 | isang daan | usa ka gatos | 백 | 百 | cien | cent
+d A~Is it six dollars? | Apakah enam dolar? | Sáu đô la à? | 是六美元吗？ | Anim na dolyar ba? | Unom ka dolyar ba? | 육 달러예요? | 六ドルですか？ | ¿Son seis dólares? | C'est six dollars ?
+d B~No, it's nine dollars. | Bukan, sembilan dolar. | Không, chín đô la. | 不是，九美元。 | Hindi, siyam na dolyar. | Dili, siyam ka dolyar. | 아니요, 구 달러예요. | いいえ、九ドルです。 | No, son nueve dólares. | Non, c'est neuf dollars.
+d A~Two, please. | Dua, ya. | Cho tôi hai cái. | 请给我两个。 | Dalawa po. | Duha palihug. | 두 개 주세요. | ふたつください。 | Dos, por favor. | Deux, s'il vous plaît.
+d B~OK, eighteen dollars. | Oke, delapan belas dolar. | Được, mười tám đô la. | 好的，十八美元。 | Sige, labingwalong dolyar. | Sige, napulo'g walo ka dolyar. | 네, 십팔 달러예요. | はい、十八ドルです。 | Vale, dieciocho dólares. | D'accord, dix-huit dollars.
+b It is a hundred dollars | Ini seratus dolar | Cái này một trăm đô la | 这个一百美元 | Isang daang dolyar ito | Usa ka gatos ka dolyar ni | 이거 백 달러예요 | これは百ドルです | Son cien dólares | C'est cent dollars
+b Seven people, please | Tujuh orang, ya | Bảy người | 七个人，谢谢 | Pitong tao po | Pito ka tawo, palihug | 일곱 명이에요 | 七人です | Siete personas, por favor | Sept personnes, s'il vous plaît
+b I have ten dollars | Aku punya sepuluh dolar | Tôi có mười đô la | 我有十美元 | May sampung dolyar ako | Naa koy napulo ka dolyar | 저는 십 달러 있어요 | 十ドルあります | Tengo diez dólares | J'ai dix dollars
+p It's seven dollars. | Harganya tujuh dolar. | Bảy đô la. | 七美元。 | Pitong dolyar ito. | Pito ka dolyar ni. | 칠 달러예요. | 七ドルです。 | Son siete dólares. | C'est sept dollars.
+p It's eight dollars. | Harganya delapan dolar. | Tám đô la. | 八美元。 | Walong dolyar ito. | Walo ka dolyar ni. | 팔 달러예요. | 八ドルです。 | Son ocho dólares. | C'est huit dollars.
+p It's ten dollars. | Harganya sepuluh dolar. | Mười đô la. | 十美元。 | Sampung dolyar ito. | Napulo ka dolyar ni. | 십 달러예요. | 十ドルです。 | Son diez dólares. | C'est dix dollars.
+t Dengarkan akhirnya: thirTEEN (13) panjang dan kuat di akhir, THIRty (30) pendek. 14/40, 15/50 sama. | Nghe phần cuối: thirTEEN (13) dài và mạnh ở cuối, THIRty (30) thì ngắn. 14/40, 15/50 cũng vậy. | 注意听结尾：thirTEEN（13）后面长而重，THIRty（30）后面短。14/40、15/50 也一样。 | Pakinggan ang dulo: thirTEEN (13) ay mahaba at madiin sa dulo, THIRty (30) ay maikli. Ganoon din ang 14/40, 15/50. | Paminawa ang tumoy: thirTEEN (13) taas ug kusog sa tumoy, THIRty (30) mubo. Pareho sa 14/40, 15/50. | 끝을 잘 들어 보세요. thirTEEN(13)은 뒤가 길고 강하고, THIRty(30)는 짧아요. 14/40, 15/50도 같아요. | 終わりをよく聞きましょう。thirTEEN（13）は後ろが長く強く、THIRty（30）は短いです。14/40、15/50も同じです。 | Escucha el final: thirTEEN (13) es largo y fuerte al final, THIRty (30) es corto. Igual con 14/40 y 15/50. | Écoutez la fin : thirTEEN (13) est long et fort à la fin, THIRty (30) est court. Pareil pour 14/40 et 15/50.
+# 8 | Ini berapa? | Cái này bao nhiêu? | 这个多少钱？ | Magkano ito? | Tagpila ni? | 얼마예요? | いくらですか？ | ¿Cuánto cuesta? | C'est combien ?
 n 2
-w buy~🛍️ | membeli | mua | 买 | bumili | mopalit
-w this~👇 | ini | cái này | 这个 | ito | kini, ni
-w that~👉 | itu | cái kia | 那个 | iyon | kana, na
-w how much~💵 | berapa (harga) | bao nhiêu tiền | 多少钱 | magkano | tagpila
-w expensive~💎 | mahal | đắt | 贵 | mahal (presyo) | mahal
-w cheap~🏷️ | murah | rẻ | 便宜 | mura | barato
-d A~How much is this? | Ini berapa? | Cái này bao nhiêu tiền? | 这个多少钱？ | Magkano ito? | Tagpila ni?
-d B~It's twenty dollars. | Dua puluh dolar. | Hai mươi đô la. | 二十美元。 | Dalawampung dolyar. | Kawhaan ka dolyar.
-d A~That's too expensive! | Itu terlalu mahal! | Đắt quá! | 太贵了！ | Masyadong mahal iyan! | Mahal ra kaayo na!
-d B~OK, this one is cheap. | Oke, yang ini murah. | Được, cái này rẻ. | 好吧，这个便宜。 | Sige, mura ang isang ito. | Sige, barato ni usa.
-b How much is that? | Itu berapa? | Cái kia bao nhiêu tiền? | 那个多少钱？ | Magkano iyon? | Tagpila na?
-b This is very cheap | Ini murah sekali | Cái này rất rẻ | 这个很便宜 | Murang-mura ito | Barato kaayo ni
-b I want to buy this | Aku mau beli ini | Tôi muốn mua cái này | 我想买这个 | Gusto kong bilhin ito | Gusto ko mopalit ani
-p I want to buy water. | Aku mau beli air. | Tôi muốn mua nước. | 我想买水。 | Gusto kong bumili ng tubig. | Gusto ko mopalit og tubig.
-p I want to buy fruit. | Aku mau beli buah. | Tôi muốn mua trái cây. | 我想买水果。 | Gusto kong bumili ng prutas. | Gusto ko mopalit og prutas.
-p I want to buy coffee. | Aku mau beli kopi. | Tôi muốn mua cà phê. | 我想买咖啡。 | Gusto kong bumili ng kape. | Gusto ko mopalit og kape.
-t This untuk yang dekat, that untuk yang jauh. Kalau banyak: these (dekat) dan those (jauh). | This là gần, that là xa. Nhiều cái: these (gần) và those (xa). | this 指近的，that 指远的。多个东西用 these（近）和 those（远）。 | This para sa malapit, that para sa malayo. Kapag marami: these (malapit) at those (malayo). | This para sa duol, that para sa layo. Kung daghan: these (duol) ug those (layo).
-# 9 | Jam dan hari | Giờ và ngày | 时间和日子 | Oras at araw | Oras ug adlaw
-w now~⏰ | sekarang | bây giờ | 现在 | ngayon (sa oras na ito) | karon
-w today~📅 | hari ini | hôm nay | 今天 | ngayong araw | karong adlawa
-w tomorrow~🌅 | besok | ngày mai | 明天 | bukas | ugma
-w yesterday~⬅️ | kemarin | hôm qua | 昨天 | kahapon | gahapon
-w o'clock~🕒 | jam, pukul | giờ (đúng) | 点（整点） | ika- (oras) | alas (oras)
-w free~🆓 | luang, tidak sibuk | rảnh | 有空 | libre, walang ginagawa | libre, walay buhat
-d A~What time is it now? | Sekarang jam berapa? | Bây giờ là mấy giờ? | 现在几点？ | Anong oras na? | Unsa nang orasa karon?
-d B~It's three o'clock. | Jam tiga. | Ba giờ. | 三点。 | Alas tres na. | Alas tres na.
-d A~Are you free tomorrow? | Besok kamu luang? | Ngày mai bạn rảnh không? | 你明天有空吗？ | Libre ka ba bukas? | Libre ka ugma?
-d B~No, I'm free today. | Tidak, aku luang hari ini. | Không, hôm nay tôi rảnh. | 没有，我今天有空。 | Hindi, libre ako ngayong araw. | Dili, libre ko karong adlawa.
-b What time is it? | Jam berapa? | Mấy giờ rồi? | 几点了？ | Anong oras na? | Unsa nang orasa?
-b I'm going home tomorrow | Besok aku pulang | Ngày mai tôi về nhà | 我明天回家 | Uuwi ako bukas | Mouli ko ugma
-b I was here yesterday | Kemarin aku di sini | Hôm qua tôi ở đây | 我昨天在这里 | Nandito ako kahapon | Naa ko diri gahapon
-p It's two o'clock. | Jam dua. | Hai giờ. | 两点。 | Alas dos na. | Alas dos na.
-p It's five o'clock. | Jam lima. | Năm giờ. | 五点。 | Alas singko na. | Alas singko na.
-p It's nine o'clock. | Jam sembilan. | Chín giờ. | 九点。 | Alas nuwebe na. | Alas nuwebe na.
-t Kalimat selalu perlu subjek, jadi pakai it: "It's three o'clock", "It's hot". | Câu luôn cần chủ ngữ, nên dùng it: "It's three o'clock", "It's hot". | 英语句子一定要有主语，没有就用 it："It's three o'clock"、"It's hot"。 | Laging may simuno ang pangungusap, kaya gamitin ang it: "It's three o'clock", "It's hot". | Kanunay naay simuno ang sentence, mao nga gamita ang it: "It's three o'clock", "It's hot".
-# 10 | Di mana? | Ở đâu? | 在哪里？ | Nasaan? | Asa?
-w where~🗺️ | di mana | ở đâu | 哪里 | saan, nasaan | asa
-w here~📍 | di sini | ở đây | 这里 | dito | diri
-w there~👈 | di sana | ở kia | 那里 | doon | didto
-w toilet~🚻 | toilet, kamar kecil | nhà vệ sinh | 厕所 | banyo, CR | CR, kasilyas
-w hotel~🏨 | hotel | khách sạn | 酒店 | hotel | hotel
-w near~🤏 | dekat | gần | 近，附近 | malapit | duol
-d A~Where's the toilet? | Toiletnya di mana? | Nhà vệ sinh ở đâu? | 厕所在哪里？ | Nasaan ang banyo? | Asa ang CR?
-d B~It's there, near the shop. | Di sana, dekat toko. | Ở kia, gần cửa hàng. | 在那里，商店附近。 | Nandoon, malapit sa tindahan. | Naa didto, duol sa tindahan.
-d A~Is there a hotel near here? | Ada hotel dekat sini? | Gần đây có khách sạn không? | 这附近有酒店吗？ | May hotel ba na malapit dito? | Naa bay hotel nga duol diri?
-d B~Yes, there are two hotels. | Ya, ada dua hotel. | Có, có hai khách sạn. | 有，有两家酒店。 | Oo, may dalawang hotel. | Oo, naay duha ka hotel.
-b Where are you? | Kamu di mana? | Bạn ở đâu? | 你在哪里？ | Nasaan ka? | Asa ka?
-b The hotel is near here | Hotelnya dekat sini | Khách sạn ở gần đây | 酒店在这附近 | Malapit dito ang hotel | Duol diri ang hotel
-b The toilet is there | Toiletnya di sana | Nhà vệ sinh ở kia | 厕所在那里 | Nandoon ang banyo | Naa didto ang CR
-p Where is the toilet? | Toiletnya di mana? | Nhà vệ sinh ở đâu? | 厕所在哪里？ | Nasaan ang banyo? | Asa ang CR?
-p Where is the hotel? | Hotelnya di mana? | Khách sạn ở đâu? | 酒店在哪里？ | Nasaan ang hotel? | Asa ang hotel?
-p Where is my coffee? | Kopiku di mana? | Cà phê của tôi ở đâu? | 我的咖啡在哪里？ | Nasaan ang kape ko? | Asa akong kape?
-t "Ada" = there is (satu) atau there are (banyak). Pakai the untuk benda yang kita berdua tahu: "the toilet". | "Có" = there is (một) hoặc there are (nhiều). Dùng the cho vật mà cả hai đều biết: "the toilet". | 表示"有"：一个用 there is，多个用 there are。两个人都知道的东西前面加 the："the toilet"。 | "Mayroon" = there is (isa) o there are (marami). Gamitin ang the kapag alam na ng dalawa: "the toilet". | "Naa" = there is (usa) o there are (daghan). Gamita ang the kung nahibaloan na sa duha: "the toilet".
-# 11 | Di toko | Ở cửa hàng | 在商店 | Sa tindahan | Sa tindahan
-w shop~🏪 | toko | cửa hàng | 商店 | tindahan | tindahan
-w money~💰 | uang | tiền | 钱 | pera | kwarta
-w open~🔓 | buka | mở cửa | 开着，打开 | bukas (hindi sarado) | abli
-w closed~🔒 | tutup | đóng cửa | 关门了 | sarado | sirado
-w bottle~🍾 | botol | chai | 瓶子 | bote | botelya
-w need~🆘 | butuh, perlu | cần | 需要 | kailangan | kinahanglan
-d A~Is the shop open? | Tokonya buka? | Cửa hàng có mở không? | 商店开门了吗？ | Bukas ba ang tindahan? | Abli ba ang tindahan?
-d B~No, it's closed now. | Tidak, sekarang tutup. | Không, bây giờ đóng cửa rồi. | 没有，现在关门了。 | Hindi, sarado na ngayon. | Dili, sirado karon.
-d A~I need a bottle of water. | Aku butuh sebotol air. | Tôi cần một chai nước. | 我需要一瓶水。 | Kailangan ko ng isang boteng tubig. | Nanginahanglan ko og usa ka botelya nga tubig.
-d B~The hotel has water. | Di hotel ada air. | Khách sạn có nước. | 酒店有水。 | May tubig sa hotel. | Naay tubig sa hotel.
-b I need money | Aku butuh uang | Tôi cần tiền | 我需要钱 | Kailangan ko ng pera | Nanginahanglan ko og kwarta
-b The shop is open today | Tokonya buka hari ini | Hôm nay cửa hàng mở | 商店今天开门 | Bukas ang tindahan ngayong araw | Abli ang tindahan karong adlawa
-b I want two bottles of water | Aku mau dua botol air | Tôi muốn hai chai nước | 我要两瓶水 | Gusto ko ng dalawang boteng tubig | Gusto ko og duha ka botelya nga tubig
-p I need water. | Aku butuh air. | Tôi cần nước. | 我需要水。 | Kailangan ko ng tubig. | Nanginahanglan ko og tubig.
-p I need money. | Aku butuh uang. | Tôi cần tiền. | 我需要钱。 | Kailangan ko ng pera. | Nanginahanglan ko og kwarta.
-p I need a taxi. | Aku butuh taksi. | Tôi cần taxi. | 我需要一辆出租车。 | Kailangan ko ng taxi. | Nanginahanglan ko og taxi.
-t Water, rice, money tidak bisa dihitung: tanpa a dan tanpa -s. Pakai a bottle of water, a cup of tea. | Water, rice, money không đếm được: không có a, không thêm -s. Nói a bottle of water, a cup of tea. | water、rice、money 不可数：不加 a，也不加 s。要说 a bottle of water、a cup of tea。 | Hindi nabibilang ang water, rice, money: walang a at walang -s. Sabihin: a bottle of water, a cup of tea. | Dili maihap ang water, rice, money: walay a ug walay -s. Ingna: a bottle of water, a cup of tea.
-# 12 | Keluarga dan umur | Gia đình và tuổi | 家人和年龄 | Pamilya at edad | Pamilya ug edad
-w mother~👩‍🦱 | ibu | mẹ | 妈妈 | nanay, ina | nanay, inahan
-w father~👨‍🦳 | ayah | bố | 爸爸 | tatay, ama | tatay, amahan
-w brother~👦 | saudara laki-laki | anh trai, em trai | 哥哥，弟弟 | kapatid na lalaki | igsoon nga lalaki
-w sister~👧 | saudara perempuan | chị gái, em gái | 姐姐，妹妹 | kapatid na babae | igsoon nga babaye
-w family~👪 | keluarga | gia đình | 家人 | pamilya | pamilya
-w old~👴 | tua, berumur | già, tuổi | 老，年龄 | matanda, edad | tigulang, edad
-d A~Is this your family? | Ini keluargamu? | Đây là gia đình bạn à? | 这是你的家人吗？ | Pamilya mo ba ito? | Pamilya nimo ni?
-d B~Yes, this is my mother and my sister. | Ya, ini ibuku dan saudara perempuanku. | Vâng, đây là mẹ và em gái tôi. | 是的，这是我妈妈和我妹妹。 | Oo, ito ang nanay at kapatid kong babae. | Oo, kini akong nanay ug akong igsoon nga babaye.
-d A~How old is your sister? | Saudaramu umur berapa? | Em gái bạn bao nhiêu tuổi? | 你妹妹多大了？ | Ilang taon na ang kapatid mo? | Pila na ang edad sa imong igsoon?
-d B~She's ten years old. | Dia sepuluh tahun. | Em ấy mười tuổi. | 她十岁。 | Sampung taon na siya. | Napulo na siya ka tuig.
-b I have two brothers | Aku punya dua saudara laki-laki | Tôi có hai anh em trai | 我有两个兄弟 | May dalawa akong kapatid na lalaki | Naa koy duha ka igsoon nga lalaki
-b How old are you? | Umurmu berapa? | Bạn bao nhiêu tuổi? | 你多大了？ | Ilang taon ka na? | Pila na imong edad?
-b I love my family | Aku sayang keluargaku | Tôi yêu gia đình tôi | 我爱我的家人 | Mahal ko ang pamilya ko | Gihigugma nako akong pamilya
-p This is my mother. | Ini ibuku. | Đây là mẹ tôi. | 这是我妈妈。 | Ito ang nanay ko. | Kini akong nanay.
-p This is my father. | Ini ayahku. | Đây là bố tôi. | 这是我爸爸。 | Ito ang tatay ko. | Kini akong tatay.
-p This is my brother. | Ini saudara laki-lakiku. | Đây là anh trai tôi. | 这是我哥哥。 | Ito ang kapatid kong lalaki. | Kini akong igsoon nga lalaki.
-t Umur pakai am, is, are, bukan have: "I am twenty years old". Older brother = kakak, younger brother = adik. | Tuổi dùng am, is, are, không dùng have: "I am twenty years old". Older brother = anh trai, younger brother = em trai. | 说年龄用 am、is、are，不用 have："I am twenty years old"。older brother 是哥哥，younger brother 是弟弟。 | Sa edad, gamitin ang am, is, are, hindi have: "I am twenty years old". Older brother = kuya, younger brother = nakababatang kapatid. | Sa edad, gamita ang am, is, are, dili have: "I am twenty years old". Older brother = magulang, younger brother = manghod.
-# 13 | Naik apa? | Đi bằng gì? | 怎么去？ | Paano pumunta? | Unsaon pag-adto?
-w go~🚶 | pergi | đi | 去 | pumunta | moadto
-w bus~🚌 | bus | xe buýt | 公交车 | bus | bus
-w taxi~🚕 | taksi | taxi | 出租车 | taxi | taxi
-w train~🚆 | kereta | tàu hoả | 火车 | tren | tren
-w turn left~⬅️ | belok kiri | rẽ trái | 左转 | kumaliwa | liko sa wala
-w turn right~➡️ | belok kanan | rẽ phải | 右转 | kumanan | liko sa tuo
-d A~How do I go to the hotel? | Bagaimana cara ke hotel? | Đi đến khách sạn thế nào? | 去酒店怎么走？ | Paano pumunta sa hotel? | Unsaon pag-adto sa hotel?
-d B~Turn left, then turn right. | Belok kiri, lalu belok kanan. | Rẽ trái, rồi rẽ phải. | 左转，然后右转。 | Kumaliwa ka, tapos kumanan. | Liko sa wala, dayon liko sa tuo.
-d A~Is it far? | Jauh? | Có xa không? | 远吗？ | Malayo ba? | Layo ba?
-d B~Yes. Take a taxi. | Ya. Naik taksi saja. | Xa. Bạn đi taxi đi. | 远。坐出租车吧。 | Oo. Mag-taxi ka na lang. | Oo. Pag-taxi na lang.
-b I want to go to the shop | Aku mau ke toko | Tôi muốn đi đến cửa hàng | 我想去商店 | Gusto kong pumunta sa tindahan | Gusto ko moadto sa tindahan
-b Turn left here | Belok kiri di sini | Rẽ trái ở đây | 在这里左转 | Kumaliwa rito | Liko sa wala diri
-b I take the train home | Aku pulang naik kereta | Tôi đi tàu hoả về nhà | 我坐火车回家 | Sumasakay ako ng tren pauwi | Mosakay ko og tren pauli
-p I go by bus. | Aku naik bus. | Tôi đi bằng xe buýt. | 我坐公交车去。 | Nagbu-bus ako. | Mag-bus ko.
-p I go by taxi. | Aku naik taksi. | Tôi đi bằng taxi. | 我坐出租车去。 | Nagta-taxi ako. | Mag-taxi ko.
-p I go by train. | Aku naik kereta. | Tôi đi bằng tàu hoả. | 我坐火车去。 | Nagte-tren ako. | Mag-tren ko.
-t Pakai to sebelum tempat: "go to the hotel". Tapi tanpa to: go home, go here, go there. | Dùng to trước nơi chốn: "go to the hotel". Nhưng không có to: go home, go there. | 去某个地方要加 to："go to the hotel"。但是 go home、go there 不加 to。 | Gamitin ang to bago ang lugar: "go to the hotel". Pero walang to sa: go home, go there. | Gamita ang to sa wala pa ang lugar: "go to the hotel". Pero walay to sa: go home, go there.
-# 14 | Sudah, belum, pernah | Rồi, chưa, đã từng | 已经、还没、去过 | Tapos na, hindi pa | Human na, wala pa
-w did~⏮️ | (tanya masa lalu) | (hỏi về quá khứ) | （问过去的事） | (tanong sa nakaraan) | (pangutana sa nangagi)
-w went~👣 | pergi (dulu) | đã đi | 去了 | pumunta (na) | niadto
-w ate~🍛 | makan (tadi, dulu) | đã ăn | 吃了 | kumain (na) | nikaon
-w already~✔️ | sudah | rồi | 已经 | na, tapos na | na, human na
-w not yet~⏳ | belum | chưa | 还没 | hindi pa | wala pa
-w never~🙅 | tidak pernah | không bao giờ, chưa từng | 从不，从来没 | hindi kailanman | wala gyud, dili gyud
-d A~Did you eat? | Kamu sudah makan? | Bạn ăn chưa? | 你吃了吗？ | Kumain ka na ba? | Nikaon na ka?
-d B~Yes, I already ate. | Ya, aku sudah makan. | Rồi, tôi ăn rồi. | 吃了，我已经吃了。 | Oo, kumain na ako. | Oo, nikaon na ko.
-d A~Did you go to the shop? | Kamu pergi ke toko? | Bạn đi cửa hàng chưa? | 你去商店了吗？ | Pumunta ka ba sa tindahan? | Niadto ka sa tindahan?
-d B~No, not yet. | Belum. | Chưa. | 还没有。 | Hindi pa. | Wala pa.
-b I went home yesterday | Kemarin aku pulang | Hôm qua tôi về nhà | 我昨天回家了 | Umuwi ako kahapon | Niuli ko gahapon
-b We already ate | Kami sudah makan | Chúng tôi ăn rồi | 我们已经吃了 | Kumain na kami | Nikaon na mi
-b I never drink coffee | Aku tidak pernah minum kopi | Tôi không bao giờ uống cà phê | 我从来不喝咖啡 | Hindi ako umiinom ng kape kailanman | Dili gyud ko moinom og kape
-p Yesterday I went home. | Kemarin aku pulang. | Hôm qua tôi về nhà. | 昨天我回家了。 | Umuwi ako kahapon. | Niuli ko gahapon.
-p Yesterday I went there. | Kemarin aku ke sana. | Hôm qua tôi đến đó. | 昨天我去了那里。 | Pumunta ako roon kahapon. | Niadto ko didto gahapon.
-p Yesterday I went to the shop. | Kemarin aku ke toko. | Hôm qua tôi đi cửa hàng. | 昨天我去了商店。 | Pumunta ako sa tindahan kahapon. | Niadto ko sa tindahan gahapon.
-t Untuk masa lalu, kata kerja berubah: go → went, eat → ate, want → wanted. Setelah did, kembali ke bentuk biasa: "Did you eat?" | Nói về quá khứ, động từ thay đổi: go → went, eat → ate, want → wanted. Sau did dùng dạng gốc: "Did you eat?" | 说过去的事，动词要变：go → went，eat → ate，want → wanted。did 后面用原形："Did you eat?" | Sa nakaraan, nagbabago ang pandiwa: go → went, eat → ate, want → wanted. Pagkatapos ng did, balik sa dati: "Did you eat?" | Sa nangagi, mausab ang lihok: go → went, eat → ate, want → wanted. Human sa did, balik sa orihinal: "Did you eat?"
-# 15 | Bisa, boleh, ingin | Có thể, xin phép, muốn | 能、可以、想要 | Kaya, pwede, nais | Makahimo, pwede, gusto
-w can~💪 | bisa, boleh | có thể | 能，可以 | kaya, pwede | makahimo, pwede
-w speak~🗣️ | berbicara | nói | 说，讲 | magsalita | mosulti
-w try~🧪 | mencoba | thử | 试一试 | subukan | sulayan
-w please~🥺 | tolong, ya | làm ơn, xin | 请 | pakiusap, please | palihug
-w would like~🤲 | ingin (sopan) | muốn (lịch sự) | 想要（礼貌） | nais (magalang) | gusto (matinahuron)
-w a little~🤏 | sedikit | một chút | 一点 | kaunti | gamay
-d A~Can you speak English? | Kamu bisa bahasa Inggris? | Bạn nói được tiếng Anh không? | 你会说英语吗？ | Marunong ka bang mag-Ingles? | Kamao ka mo-Iningles?
-d B~Yes, a little. | Bisa, sedikit. | Được, một chút. | 会一点。 | Oo, kaunti. | Oo, gamay.
-d A~Can I sit here? | Boleh aku duduk di sini? | Tôi ngồi đây được không? | 我可以坐这里吗？ | Pwede ba akong umupo rito? | Pwede ko molingkod diri?
-d B~Yes, please! | Silakan! | Vâng, mời bạn! | 可以，请坐！ | Oo, sige! | Oo, sige!
-b I would like a coffee, please | Aku ingin satu kopi, ya | Cho tôi một ly cà phê | 我想要一杯咖啡，谢谢 | Isang kape po, please | Usa ka kape, palihug
-b Can I try this? | Boleh aku coba ini? | Tôi thử cái này được không? | 我可以试试这个吗？ | Pwede ko bang subukan ito? | Pwede nako sulayan ni?
-b I can speak a little English | Aku bisa sedikit bahasa Inggris | Tôi nói được một chút tiếng Anh | 我会说一点英语 | Marunong ako ng kaunting Ingles | Kamao ko mo-Iningles og gamay
-p Can I sit here? | Boleh aku duduk di sini? | Tôi ngồi đây được không? | 我可以坐这里吗？ | Pwede ba akong umupo rito? | Pwede ko molingkod diri?
-p Can I eat here? | Boleh aku makan di sini? | Tôi ăn ở đây được không? | 我可以在这里吃吗？ | Pwede ba akong kumain dito? | Pwede ko mokaon diri?
-p Can I wait here? | Boleh aku tunggu di sini? | Tôi đợi ở đây được không? | 我可以在这里等吗？ | Pwede ba akong maghintay rito? | Pwede ko maghulat diri?
-t Setelah can: tanpa to dan tanpa -s: "she can speak". Would like lebih sopan daripada want: "I'd like a coffee". | Sau can: không có to, không thêm -s: "she can speak". Would like lịch sự hơn want: "I'd like a coffee". | can 后面不加 to，动词也不加 s："she can speak"。would like 比 want 更礼貌："I'd like a coffee"。 | Pagkatapos ng can: walang to at walang -s: "she can speak". Mas magalang ang would like kaysa want: "I'd like a coffee". | Human sa can: walay to ug walay -s: "she can speak". Mas matinahuron ang would like kaysa want: "I'd like a coffee".
-# 16 | Cuaca dan perasaan | Thời tiết và cảm giác | 天气和感觉 | Panahon at pakiramdam | Panahon ug pagbati
-w hot~🔥 | panas | nóng | 热 | mainit | init
-w cold~🥶 | dingin | lạnh | 冷 | malamig | bugnaw
-w rain~🌧️ | hujan | mưa | 雨 | ulan | ulan
-w hungry~🍴 | lapar | đói | 饿 | gutom | gigutom
-w tired~😩 | capek | mệt | 累 | pagod | gikapoy
-w very~‼️ | sangat, sekali | rất | 很，非常 | napaka-, sobra | kaayo
-d A~It's very hot today. | Hari ini panas sekali. | Hôm nay nóng quá. | 今天很热。 | Ang init ngayong araw. | Init kaayo karong adlawa.
-d B~Yes. Are you tired? | Ya. Kamu capek? | Ừ. Bạn mệt không? | 是啊。你累吗？ | Oo nga. Pagod ka na ba? | Lagi. Gikapoy ka?
-d A~A little. I'm hungry too. | Sedikit. Aku juga lapar. | Một chút. Tôi cũng đói. | 有一点。我也饿了。 | Kaunti. Gutom na rin ako. | Gamay. Gigutom pud ko.
-d B~OK, let's eat! | Oke, ayo makan! | Được, đi ăn thôi! | 好，去吃饭吧！ | Sige, kain tayo! | Sige, mangaon ta!
-b I'm very tired | Aku capek sekali | Tôi rất mệt | 我很累 | Pagod na pagod ako | Gikapoy kaayo ko
-b It is cold today | Hari ini dingin | Hôm nay lạnh | 今天很冷 | Malamig ngayong araw | Bugnaw karong adlawa
-b I don't like the rain | Aku tidak suka hujan | Tôi không thích mưa | 我不喜欢下雨 | Ayaw ko ng ulan | Dili ko ganahan og ulan
-p I'm very hungry. | Aku lapar sekali. | Tôi rất đói. | 我很饿。 | Gutom na gutom ako. | Gigutom kaayo ko.
-p I'm very tired. | Aku capek sekali. | Tôi rất mệt. | 我很累。 | Pagod na pagod ako. | Gikapoy kaayo ko.
-p I'm very cold. | Aku kedinginan sekali. | Tôi rất lạnh. | 我很冷。 | Lamig na lamig ako. | Gitugnaw kaayo ko.
-t Perasaan pakai am, is, are: "I am hungry". Very = sangat, too = terlalu: "It's too hot". | Cảm giác dùng am, is, are: "I am hungry". Very = rất, too = quá: "It's too hot". | 说感觉用 am、is、are："I am hungry"。very 是"很"，too 是"太"："It's too hot"。 | Sa pakiramdam, gamitin ang am, is, are: "I am hungry". Very = napaka-, too = masyado: "It's too hot". | Sa pagbati, gamita ang am, is, are: "I am hungry". Very = kaayo, too = sobra ra: "It's too hot".
-# 17 | Tentang aku | Về tôi | 关于我 | Tungkol sa akin | Mahitungod nako
-w live~🏡 | tinggal | sống, ở | 住 | nakatira | nagpuyo
-w work~💼 | bekerja | làm việc | 工作 | magtrabaho | motrabaho
-w from~🌏 | dari | từ, đến từ | 来自，从 | mula sa, taga- | gikan sa, taga-
-w student~🎒 | pelajar, mahasiswa | học sinh, sinh viên | 学生 | estudyante | estudyante
-w job~🧰 | pekerjaan | công việc | 工作，职业 | trabaho | trabaho
-w school~🏫 | sekolah | trường học | 学校 | paaralan | eskwelahan
-d A~Where are you from? | Kamu dari mana? | Bạn đến từ đâu? | 你是哪里人？ | Taga-saan ka? | Taga-asa ka?
-d B~I'm from {C}. | Aku dari Indonesia. | Tôi đến từ Việt Nam. | 我来自中国。 | Taga-Pilipinas ako. | Taga-Pilipinas ko.
-d A~What's your job? | Pekerjaanmu apa? | Bạn làm nghề gì? | 你做什么工作？ | Ano ang trabaho mo? | Unsa imong trabaho?
-d B~I'm a teacher. I work at a school. | Aku guru. Aku bekerja di sekolah. | Tôi là giáo viên. Tôi làm việc ở trường học. | 我是老师。我在学校工作。 | Guro ako. Nagtatrabaho ako sa paaralan. | Magtutudlo ko. Nagtrabaho ko sa eskwelahan.
-b I live in {C} | Aku tinggal di Indonesia | Tôi sống ở Việt Nam | 我住在中国 | Nakatira ako sa Pilipinas | Nagpuyo ko sa Pilipinas
-b Where do you work? | Kamu kerja di mana? | Bạn làm việc ở đâu? | 你在哪里工作？ | Saan ka nagtatrabaho? | Asa ka nagtrabaho?
-b My sister is a student | Saudara perempuanku pelajar | Em gái tôi là học sinh | 我妹妹是学生 | Estudyante ang kapatid kong babae | Estudyante akong igsoon nga babaye
-p I'm a student. | Aku pelajar. | Tôi là học sinh. | 我是学生。 | Estudyante ako. | Estudyante ko.
-p I'm a teacher. | Aku guru. | Tôi là giáo viên. | 我是老师。 | Guro ako. | Magtutudlo ko.
-p I'm a doctor. | Aku dokter. | Tôi là bác sĩ. | 我是医生。 | Doktor ako. | Doktor ko.
-t Tiga kalimat untuk kenalan: I'm from ... (asal), I live in ... (tinggal), I'm a ... (pekerjaan). Jangan lupa a. | Ba câu để giới thiệu: I'm from ... (đến từ), I live in ... (sống ở), I'm a ... (nghề). Đừng quên a. | 自我介绍三句话：I'm from ...（来自）、I live in ...（住在）、I'm a ...（职业）。别忘了 a。 | Tatlong pangungusap sa pagpapakilala: I'm from ... (pinagmulan), I live in ... (tirahan), I'm a ... (trabaho). Huwag kalimutan ang a. | Tulo ka sentence sa pagpaila: I'm from ... (gikan), I live in ... (gipuy-an), I'm a ... (trabaho). Ayaw kalimti ang a.
-# 18 | Saat kamu tidak mengerti | Khi bạn không hiểu | 听不懂的时候 | Kapag hindi mo naiintindihan | Kung dili ka kasabot
+w buy~🛍️ | membeli | mua | 买 | bumili | mopalit | 사다, 사요 | 買います | comprar | acheter
+w this~👇 | ini | cái này | 这个 | ito | kini, ni | 이거 | これ | esto | ceci, ça
+w that~👉 | itu | cái kia | 那个 | iyon | kana, na | 저거 | あれ | eso | cela, là-bas
+w how much~💵 | berapa (harga) | bao nhiêu tiền | 多少钱 | magkano | tagpila | 얼마 | いくら | cuánto cuesta | combien
+w expensive~💎 | mahal | đắt | 贵 | mahal (presyo) | mahal | 비싸요 | 高い | caro | cher
+w cheap~🏷️ | murah | rẻ | 便宜 | mura | barato | 싸요 | 安い | barato | pas cher
+d A~How much is this? | Ini berapa? | Cái này bao nhiêu tiền? | 这个多少钱？ | Magkano ito? | Tagpila ni? | 이거 얼마예요? | これはいくらですか？ | ¿Cuánto cuesta esto? | C'est combien, ça ?
+d B~It's twenty dollars. | Dua puluh dolar. | Hai mươi đô la. | 二十美元。 | Dalawampung dolyar. | Kawhaan ka dolyar. | 이십 달러예요. | 二十ドルです。 | Son veinte dólares. | C'est vingt dollars.
+d A~That's too expensive! | Itu terlalu mahal! | Đắt quá! | 太贵了！ | Masyadong mahal iyan! | Mahal ra kaayo na! | 너무 비싸요! | 高すぎます！ | ¡Es demasiado caro! | C'est trop cher !
+d B~OK, this one is cheap. | Oke, yang ini murah. | Được, cái này rẻ. | 好吧，这个便宜。 | Sige, mura ang isang ito. | Sige, barato ni usa. | 네, 이거는 싸요. | じゃあ、これは安いです。 | Vale, este es barato. | D'accord, celui-ci n'est pas cher.
+b How much is that? | Itu berapa? | Cái kia bao nhiêu tiền? | 那个多少钱？ | Magkano iyon? | Tagpila na? | 저거 얼마예요? | あれはいくらですか？ | ¿Cuánto cuesta eso? | C'est combien ?
+b This is very cheap | Ini murah sekali | Cái này rất rẻ | 这个很便宜 | Murang-mura ito | Barato kaayo ni | 이거 정말 싸요 | これはとても安いです | Esto es muy barato | C'est très bon marché
+b I want to buy this | Aku mau beli ini | Tôi muốn mua cái này | 我想买这个 | Gusto kong bilhin ito | Gusto ko mopalit ani | 이거 사고 싶어요 | これを買いたいです | Quiero comprar esto | Je voudrais acheter ça
+p I want to buy water. | Aku mau beli air. | Tôi muốn mua nước. | 我想买水。 | Gusto kong bumili ng tubig. | Gusto ko mopalit og tubig. | 물 사고 싶어요. | 水を買いたいです。 | Quiero comprar agua. | Je voudrais acheter de l'eau.
+p I want to buy fruit. | Aku mau beli buah. | Tôi muốn mua trái cây. | 我想买水果。 | Gusto kong bumili ng prutas. | Gusto ko mopalit og prutas. | 과일 사고 싶어요. | 果物を買いたいです。 | Quiero comprar fruta. | Je voudrais acheter des fruits.
+p I want to buy coffee. | Aku mau beli kopi. | Tôi muốn mua cà phê. | 我想买咖啡。 | Gusto kong bumili ng kape. | Gusto ko mopalit og kape. | 커피 사고 싶어요. | コーヒーを買いたいです。 | Quiero comprar café. | Je voudrais acheter du café.
+t This untuk yang dekat, that untuk yang jauh. Kalau banyak: these (dekat) dan those (jauh). | This là gần, that là xa. Nhiều cái: these (gần) và those (xa). | this 指近的，that 指远的。多个东西用 these（近）和 those（远）。 | This para sa malapit, that para sa malayo. Kapag marami: these (malapit) at those (malayo). | This para sa duol, that para sa layo. Kung daghan: these (duol) ug those (layo). | this는 가까운 것, that은 먼 것. 여러 개면 these(가까이)와 those(멀리). | thisは近いもの、thatは遠いもの。複数ならthese（近い）とthose（遠い）。 | This es este o esto, that es ese o eso. Varios: these (estos) y those (esos). | This = ici, that = là-bas. Au pluriel : these (près) et those (loin).
+# 9 | Jam dan hari | Giờ và ngày | 时间和日子 | Oras at araw | Oras ug adlaw | 시간과 날짜 | 時間と日 | La hora y los días | L'heure et les jours
+w now~⏰ | sekarang | bây giờ | 现在 | ngayon (sa oras na ito) | karon | 지금 | 今 | ahora | maintenant
+w today~📅 | hari ini | hôm nay | 今天 | ngayong araw | karong adlawa | 오늘 | 今日 | hoy | aujourd'hui
+w tomorrow~🌅 | besok | ngày mai | 明天 | bukas | ugma | 내일 | 明日 | mañana | demain
+w yesterday~⬅️ | kemarin | hôm qua | 昨天 | kahapon | gahapon | 어제 | 昨日 | ayer | hier
+w o'clock~🕒 | jam, pukul | giờ (đúng) | 点（整点） | ika- (oras) | alas (oras) | 시 | ～時 | en punto (hora) | heures
+w free~🆓 | luang, tidak sibuk | rảnh | 有空 | libre, walang ginagawa | libre, walay buhat | 시간이 있는, 한가한 | 暇 | libre | libre
+d A~What time is it now? | Sekarang jam berapa? | Bây giờ là mấy giờ? | 现在几点？ | Anong oras na? | Unsa nang orasa karon? | 지금 몇 시예요? | 今、何時ですか？ | ¿Qué hora es ahora? | Il est quelle heure maintenant ?
+d B~It's three o'clock. | Jam tiga. | Ba giờ. | 三点。 | Alas tres na. | Alas tres na. | 세 시예요. | 三時です。 | Son las tres. | Il est trois heures.
+d A~Are you free tomorrow? | Besok kamu luang? | Ngày mai bạn rảnh không? | 你明天有空吗？ | Libre ka ba bukas? | Libre ka ugma? | 내일 시간 있어요? | 明日は暇ですか？ | ¿Estás libre mañana? | Vous êtes libre demain ?
+d B~No, I'm free today. | Tidak, aku luang hari ini. | Không, hôm nay tôi rảnh. | 没有，我今天有空。 | Hindi, libre ako ngayong araw. | Dili, libre ko karong adlawa. | 아니요, 오늘 시간 있어요. | いいえ、今日は暇です。 | No, estoy libre hoy. | Non, je suis libre aujourd'hui.
+b What time is it? | Jam berapa? | Mấy giờ rồi? | 几点了？ | Anong oras na? | Unsa nang orasa? | 몇 시예요? | 何時ですか？ | ¿Qué hora es? | Il est quelle heure ?
+b I'm going home tomorrow | Besok aku pulang | Ngày mai tôi về nhà | 我明天回家 | Uuwi ako bukas | Mouli ko ugma | 저는 내일 집에 가요 | 明日家に帰ります | Mañana voy a casa | Demain je rentre à la maison
+b I was here yesterday | Kemarin aku di sini | Hôm qua tôi ở đây | 我昨天在这里 | Nandito ako kahapon | Naa ko diri gahapon | 어제 여기 있었어요 | 昨日ここにいました | Ayer estuve aquí | Hier j'étais ici
+p It's two o'clock. | Jam dua. | Hai giờ. | 两点。 | Alas dos na. | Alas dos na. | 두 시예요. | 二時です。 | Son las dos. | Il est deux heures.
+p It's five o'clock. | Jam lima. | Năm giờ. | 五点。 | Alas singko na. | Alas singko na. | 다섯 시예요. | 五時です。 | Son las cinco. | Il est cinq heures.
+p It's nine o'clock. | Jam sembilan. | Chín giờ. | 九点。 | Alas nuwebe na. | Alas nuwebe na. | 아홉 시예요. | 九時です。 | Son las nueve. | Il est neuf heures.
+t Kalimat selalu perlu subjek, jadi pakai it: "It's three o'clock", "It's hot". | Câu luôn cần chủ ngữ, nên dùng it: "It's three o'clock", "It's hot". | 英语句子一定要有主语，没有就用 it："It's three o'clock"、"It's hot"。 | Laging may simuno ang pangungusap, kaya gamitin ang it: "It's three o'clock", "It's hot". | Kanunay naay simuno ang sentence, mao nga gamita ang it: "It's three o'clock", "It's hot". | 영어 문장에는 항상 주어가 있어요. 없으면 it을 써요: "It's three o'clock", "It's hot". | 英語の文には必ず主語が必要です。ない時はitを使います："It's three o'clock"、"It's hot"。 | Siempre hace falta un sujeto. Si no hay, usa it: "It's three o'clock", "It's hot". | L'heure et le temps se disent avec it's : "It's three o'clock", "It's hot".
+# 10 | Di mana? | Ở đâu? | 在哪里？ | Nasaan? | Asa? | 어디예요? | どこですか？ | ¿Dónde está? | Où est-ce ?
+w where~🗺️ | di mana | ở đâu | 哪里 | saan, nasaan | asa | 어디 | どこ | dónde | où
+w here~📍 | di sini | ở đây | 这里 | dito | diri | 여기 | ここ | aquí | ici
+w there~👈 | di sana | ở kia | 那里 | doon | didto | 저기 | あそこ | allí | là
+w toilet~🚻 | toilet, kamar kecil | nhà vệ sinh | 厕所 | banyo, CR | CR, kasilyas | 화장실 | トイレ | el baño | les toilettes
+w hotel~🏨 | hotel | khách sạn | 酒店 | hotel | hotel | 호텔 | ホテル | el hotel | l'hôtel
+w near~🤏 | dekat | gần | 近，附近 | malapit | duol | 근처 | 近く | cerca | près
+d A~Where's the toilet? | Toiletnya di mana? | Nhà vệ sinh ở đâu? | 厕所在哪里？ | Nasaan ang banyo? | Asa ang CR? | 화장실이 어디예요? | トイレはどこですか？ | ¿Dónde está el baño? | Où sont les toilettes ?
+d B~It's there, near the shop. | Di sana, dekat toko. | Ở kia, gần cửa hàng. | 在那里，商店附近。 | Nandoon, malapit sa tindahan. | Naa didto, duol sa tindahan. | 저기, 가게 근처에 있어요. | あそこです。店の近くです。 | Está allí, cerca de la tienda. | Là-bas, près du magasin.
+d A~Is there a hotel near here? | Ada hotel dekat sini? | Gần đây có khách sạn không? | 这附近有酒店吗？ | May hotel ba na malapit dito? | Naa bay hotel nga duol diri? | 이 근처에 호텔 있어요? | この近くにホテルがありますか？ | ¿Hay un hotel cerca de aquí? | Il y a un hôtel près d'ici ?
+d B~Yes, there are two hotels. | Ya, ada dua hotel. | Có, có hai khách sạn. | 有，有两家酒店。 | Oo, may dalawang hotel. | Oo, naay duha ka hotel. | 네, 호텔이 두 개 있어요. | はい、ふたつあります。 | Sí, hay dos hoteles. | Oui, il y a deux hôtels.
+b Where are you? | Kamu di mana? | Bạn ở đâu? | 你在哪里？ | Nasaan ka? | Asa ka? | 어디에 있어요? | どこにいますか？ | ¿Dónde estás? | Vous êtes où ?
+b The hotel is near here | Hotelnya dekat sini | Khách sạn ở gần đây | 酒店在这附近 | Malapit dito ang hotel | Duol diri ang hotel | 호텔이 이 근처에 있어요 | ホテルはこの近くです | El hotel está cerca de aquí | L'hôtel est près d'ici
+b The toilet is there | Toiletnya di sana | Nhà vệ sinh ở kia | 厕所在那里 | Nandoon ang banyo | Naa didto ang CR | 화장실이 저기 있어요 | トイレはあそこです | El baño está allí | Les toilettes sont là
+p Where is the toilet? | Toiletnya di mana? | Nhà vệ sinh ở đâu? | 厕所在哪里？ | Nasaan ang banyo? | Asa ang CR? | 화장실이 어디예요? | トイレはどこですか？ | ¿Dónde está el baño? | Où sont les toilettes ?
+p Where is the hotel? | Hotelnya di mana? | Khách sạn ở đâu? | 酒店在哪里？ | Nasaan ang hotel? | Asa ang hotel? | 호텔이 어디예요? | ホテルはどこですか？ | ¿Dónde está el hotel? | Où est l'hôtel ?
+p Where is my coffee? | Kopiku di mana? | Cà phê của tôi ở đâu? | 我的咖啡在哪里？ | Nasaan ang kape ko? | Asa akong kape? | 제 커피가 어디예요? | 私のコーヒーはどこですか？ | ¿Dónde está mi café? | Où est mon café ?
+t "Ada" = there is (satu) atau there are (banyak). Pakai the untuk benda yang kita berdua tahu: "the toilet". | "Có" = there is (một) hoặc there are (nhiều). Dùng the cho vật mà cả hai đều biết: "the toilet". | 表示"有"：一个用 there is，多个用 there are。两个人都知道的东西前面加 the："the toilet"。 | "Mayroon" = there is (isa) o there are (marami). Gamitin ang the kapag alam na ng dalawa: "the toilet". | "Naa" = there is (usa) o there are (daghan). Gamita ang the kung nahibaloan na sa duha: "the toilet". | "있어요" = there is(하나) 또는 there are(여러 개). 둘 다 아는 것 앞에는 the: "the toilet". | 「あります」= there is（一つ）、there are（複数）。お互いに分かっている物の前にはthe："the toilet"。 | Hay = there is (uno) o there are (varios). Cuidado: en español "hay" no cambia, en inglés sí. | Il y a = there is (un seul) ou there are (plusieurs). En français ça ne change pas, en anglais si.
+# 11 | Di toko | Ở cửa hàng | 在商店 | Sa tindahan | Sa tindahan | 가게에서 | お店で | En la tienda | Au magasin
+w shop~🏪 | toko | cửa hàng | 商店 | tindahan | tindahan | 가게 | 店 | tienda | magasin
+w money~💰 | uang | tiền | 钱 | pera | kwarta | 돈 | お金 | dinero | argent
+w open~🔓 | buka | mở cửa | 开着，打开 | bukas (hindi sarado) | abli | 열린, 문 연 | 開いている、営業中 | abierto | ouvert
+w closed~🔒 | tutup | đóng cửa | 关门了 | sarado | sirado | 닫힌, 문 닫은 | 閉まっている | cerrado | fermé
+w bottle~🍾 | botol | chai | 瓶子 | bote | botelya | 병 | 瓶、ボトル | botella | bouteille
+w need~🆘 | butuh, perlu | cần | 需要 | kailangan | kinahanglan | 필요해요 | 必要 | necesitar | avoir besoin de
+d A~Is the shop open? | Tokonya buka? | Cửa hàng có mở không? | 商店开门了吗？ | Bukas ba ang tindahan? | Abli ba ang tindahan? | 가게 열었어요? | 店は開いていますか？ | ¿Está abierta la tienda? | Le magasin est ouvert ?
+d B~No, it's closed now. | Tidak, sekarang tutup. | Không, bây giờ đóng cửa rồi. | 没有，现在关门了。 | Hindi, sarado na ngayon. | Dili, sirado karon. | 아니요, 지금 닫았어요. | いいえ、今は閉まっています。 | No, ahora está cerrada. | Non, il est fermé maintenant.
+d A~I need a bottle of water. | Aku butuh sebotol air. | Tôi cần một chai nước. | 我需要一瓶水。 | Kailangan ko ng isang boteng tubig. | Nanginahanglan ko og usa ka botelya nga tubig. | 물 한 병 필요해요. | 水が一本必要です。 | Necesito una botella de agua. | J'ai besoin d'une bouteille d'eau.
+d B~The hotel has water. | Di hotel ada air. | Khách sạn có nước. | 酒店有水。 | May tubig sa hotel. | Naay tubig sa hotel. | 호텔에 물이 있어요. | ホテルに水があります。 | El hotel tiene agua. | Il y a de l'eau à l'hôtel.
+b I need money | Aku butuh uang | Tôi cần tiền | 我需要钱 | Kailangan ko ng pera | Nanginahanglan ko og kwarta | 저는 돈이 필요해요 | お金が必要です | Necesito dinero | J'ai besoin d'argent
+b The shop is open today | Tokonya buka hari ini | Hôm nay cửa hàng mở | 商店今天开门 | Bukas ang tindahan ngayong araw | Abli ang tindahan karong adlawa | 오늘 가게 열었어요 | 店は今日開いています | La tienda está abierta hoy | Le magasin est ouvert aujourd'hui
+b I want two bottles of water | Aku mau dua botol air | Tôi muốn hai chai nước | 我要两瓶水 | Gusto ko ng dalawang boteng tubig | Gusto ko og duha ka botelya nga tubig | 물 두 병 주세요 | 水を二本ください | Quiero dos botellas de agua | Je voudrais deux bouteilles d'eau
+p I need water. | Aku butuh air. | Tôi cần nước. | 我需要水。 | Kailangan ko ng tubig. | Nanginahanglan ko og tubig. | 물이 필요해요. | 水が必要です。 | Necesito agua. | J'ai besoin d'eau.
+p I need money. | Aku butuh uang. | Tôi cần tiền. | 我需要钱。 | Kailangan ko ng pera. | Nanginahanglan ko og kwarta. | 돈이 필요해요. | お金が必要です。 | Necesito dinero. | J'ai besoin d'argent.
+p I need a taxi. | Aku butuh taksi. | Tôi cần taxi. | 我需要一辆出租车。 | Kailangan ko ng taxi. | Nanginahanglan ko og taxi. | 택시가 필요해요. | タクシーが必要です。 | Necesito un taxi. | J'ai besoin d'un taxi.
+t Water, rice, money tidak bisa dihitung: tanpa a dan tanpa -s. Pakai a bottle of water, a cup of tea. | Water, rice, money không đếm được: không có a, không thêm -s. Nói a bottle of water, a cup of tea. | water、rice、money 不可数：不加 a，也不加 s。要说 a bottle of water、a cup of tea。 | Hindi nabibilang ang water, rice, money: walang a at walang -s. Sabihin: a bottle of water, a cup of tea. | Dili maihap ang water, rice, money: walay a ug walay -s. Ingna: a bottle of water, a cup of tea. | water, rice, money는 셀 수 없어요. a도 -s도 붙이지 않아요. a bottle of water, a cup of tea라고 해요. | water、rice、moneyは数えられません。aも-sもつけず、a bottle of water、a cup of teaと言います。 | Water, rice, money no se cuentan: sin a y sin -s. Se dice a bottle of water, a cup of tea. | Water, rice, money ne se comptent pas : ni a, ni -s. On dit a bottle of water, a cup of tea.
+# 12 | Keluarga dan umur | Gia đình và tuổi | 家人和年龄 | Pamilya at edad | Pamilya ug edad | 가족과 나이 | 家族と年齢 | Familia y edad | La famille et l'âge
+w mother~👩‍🦱 | ibu | mẹ | 妈妈 | nanay, ina | nanay, inahan | 어머니 | お母さん | madre | mère
+w father~👨‍🦳 | ayah | bố | 爸爸 | tatay, ama | tatay, amahan | 아버지 | お父さん | padre | père
+w brother~👦 | saudara laki-laki | anh trai, em trai | 哥哥，弟弟 | kapatid na lalaki | igsoon nga lalaki | 형, 오빠, 남동생 | 兄、弟 | hermano | frère
+w sister~👧 | saudara perempuan | chị gái, em gái | 姐姐，妹妹 | kapatid na babae | igsoon nga babaye | 언니, 누나, 여동생 | 姉、妹 | hermana | sœur
+w family~👪 | keluarga | gia đình | 家人 | pamilya | pamilya | 가족 | 家族 | familia | famille
+w old~👴 | tua, berumur | già, tuổi | 老，年龄 | matanda, edad | tigulang, edad | 나이가 많은, 살 | 年をとった、～歳 | viejo, mayor; años | vieux, âgé ; ans
+d A~Is this your family? | Ini keluargamu? | Đây là gia đình bạn à? | 这是你的家人吗？ | Pamilya mo ba ito? | Pamilya nimo ni? | 가족이에요? | ご家族ですか？ | ¿Es tu familia? | C'est votre famille ?
+d B~Yes, this is my mother and my sister. | Ya, ini ibuku dan saudara perempuanku. | Vâng, đây là mẹ và em gái tôi. | 是的，这是我妈妈和我妹妹。 | Oo, ito ang nanay at kapatid kong babae. | Oo, kini akong nanay ug akong igsoon nga babaye. | 네, 제 어머니하고 여동생이에요. | はい、母と妹です。 | Sí, son mi madre y mi hermana. | Oui, c'est ma mère et ma sœur.
+d A~How old is your sister? | Saudaramu umur berapa? | Em gái bạn bao nhiêu tuổi? | 你妹妹多大了？ | Ilang taon na ang kapatid mo? | Pila na ang edad sa imong igsoon? | 여동생은 몇 살이에요? | 妹さんは何歳ですか？ | ¿Cuántos años tiene tu hermana? | Votre sœur a quel âge ?
+d B~She's ten years old. | Dia sepuluh tahun. | Em ấy mười tuổi. | 她十岁。 | Sampung taon na siya. | Napulo na siya ka tuig. | 열 살이에요. | 十歳です。 | Tiene diez años. | Elle a dix ans.
+b I have two brothers | Aku punya dua saudara laki-laki | Tôi có hai anh em trai | 我有两个兄弟 | May dalawa akong kapatid na lalaki | Naa koy duha ka igsoon nga lalaki | 저는 형제가 두 명 있어요 | 兄弟が二人います | Tengo dos hermanos | J'ai deux frères
+b How old are you? | Umurmu berapa? | Bạn bao nhiêu tuổi? | 你多大了？ | Ilang taon ka na? | Pila na imong edad? | 몇 살이에요? | 何歳ですか？ | ¿Cuántos años tienes? | Vous avez quel âge ?
+b I love my family | Aku sayang keluargaku | Tôi yêu gia đình tôi | 我爱我的家人 | Mahal ko ang pamilya ko | Gihigugma nako akong pamilya | 저는 가족을 사랑해요 | 家族が大好きです | Quiero a mi familia | J'aime ma famille
+p This is my mother. | Ini ibuku. | Đây là mẹ tôi. | 这是我妈妈。 | Ito ang nanay ko. | Kini akong nanay. | 제 어머니예요. | これは母です。 | Es mi madre. | C'est ma mère.
+p This is my father. | Ini ayahku. | Đây là bố tôi. | 这是我爸爸。 | Ito ang tatay ko. | Kini akong tatay. | 제 아버지예요. | これは父です。 | Es mi padre. | C'est mon père.
+p This is my brother. | Ini saudara laki-lakiku. | Đây là anh trai tôi. | 这是我哥哥。 | Ito ang kapatid kong lalaki. | Kini akong igsoon nga lalaki. | 제 형이에요. | これは兄です。 | Es mi hermano. | C'est mon frère.
+t Umur pakai am, is, are, bukan have: "I am twenty years old". Older brother = kakak, younger brother = adik. | Tuổi dùng am, is, are, không dùng have: "I am twenty years old". Older brother = anh trai, younger brother = em trai. | 说年龄用 am、is、are，不用 have："I am twenty years old"。older brother 是哥哥，younger brother 是弟弟。 | Sa edad, gamitin ang am, is, are, hindi have: "I am twenty years old". Older brother = kuya, younger brother = nakababatang kapatid. | Sa edad, gamita ang am, is, are, dili have: "I am twenty years old". Older brother = magulang, younger brother = manghod. | 나이는 am, is, are로 말해요: "I am twenty years old". 형, 오빠 = older brother, 남동생 = younger brother. | 年齢はam、is、areで言います："I am twenty years old"。兄 = older brother、弟 = younger brother。 | ¡La edad va con ser, no con tener! "I am twenty years old", nunca "I have twenty years". | L'âge se dit avec être, pas avec avoir : "I am twenty years old", jamais "I have twenty years".
+# 13 | Naik apa? | Đi bằng gì? | 怎么去？ | Paano pumunta? | Unsaon pag-adto? | 뭐 타고 가요? | どうやって行く？ | Cómo llegar | Se déplacer
+w go~🚶 | pergi | đi | 去 | pumunta | moadto | 가요 | 行きます | ir | aller
+w bus~🚌 | bus | xe buýt | 公交车 | bus | bus | 버스 | バス | autobús | bus
+w taxi~🚕 | taksi | taxi | 出租车 | taxi | taxi | 택시 | タクシー | taxi | taxi
+w train~🚆 | kereta | tàu hoả | 火车 | tren | tren | 기차 | 電車 | tren | train
+w turn left~⬅️ | belok kiri | rẽ trái | 左转 | kumaliwa | liko sa wala | 왼쪽으로 돌다 | 左に曲がる | girar a la izquierda | tourner à gauche
+w turn right~➡️ | belok kanan | rẽ phải | 右转 | kumanan | liko sa tuo | 오른쪽으로 돌다 | 右に曲がる | girar a la derecha | tourner à droite
+d A~How do I go to the hotel? | Bagaimana cara ke hotel? | Đi đến khách sạn thế nào? | 去酒店怎么走？ | Paano pumunta sa hotel? | Unsaon pag-adto sa hotel? | 호텔에 어떻게 가요? | ホテルにはどう行きますか？ | ¿Cómo voy al hotel? | Comment aller à l'hôtel ?
+d B~Turn left, then turn right. | Belok kiri, lalu belok kanan. | Rẽ trái, rồi rẽ phải. | 左转，然后右转。 | Kumaliwa ka, tapos kumanan. | Liko sa wala, dayon liko sa tuo. | 왼쪽으로 가세요. 그리고 오른쪽으로 가세요. | 左に曲がって、それから右に曲がってください。 | Gira a la izquierda y luego a la derecha. | Tournez à gauche, puis à droite.
+d A~Is it far? | Jauh? | Có xa không? | 远吗？ | Malayo ba? | Layo ba? | 멀어요? | 遠いですか？ | ¿Está lejos? | C'est loin ?
+d B~Yes. Take a taxi. | Ya. Naik taksi saja. | Xa. Bạn đi taxi đi. | 远。坐出租车吧。 | Oo. Mag-taxi ka na lang. | Oo. Pag-taxi na lang. | 네. 택시를 타세요. | はい。タクシーで行ってください。 | Sí. Toma un taxi. | Oui. Prenez un taxi.
+b I want to go to the shop | Aku mau ke toko | Tôi muốn đi đến cửa hàng | 我想去商店 | Gusto kong pumunta sa tindahan | Gusto ko moadto sa tindahan | 저는 가게에 가고 싶어요 | 店に行きたいです | Quiero ir a la tienda | Je voudrais aller au magasin
+b Turn left here | Belok kiri di sini | Rẽ trái ở đây | 在这里左转 | Kumaliwa rito | Liko sa wala diri | 여기에서 왼쪽으로 가세요 | ここで左に曲がってください | Gira a la izquierda aquí | Tournez à gauche ici
+b I take the train home | Aku pulang naik kereta | Tôi đi tàu hoả về nhà | 我坐火车回家 | Sumasakay ako ng tren pauwi | Mosakay ko og tren pauli | 저는 기차로 집에 가요 | 電車で家に帰ります | Voy a casa en tren | Je rentre en train
+p I go by bus. | Aku naik bus. | Tôi đi bằng xe buýt. | 我坐公交车去。 | Nagbu-bus ako. | Mag-bus ko. | 저는 버스로 가요. | バスで行きます。 | Voy en autobús. | J'y vais en bus.
+p I go by taxi. | Aku naik taksi. | Tôi đi bằng taxi. | 我坐出租车去。 | Nagta-taxi ako. | Mag-taxi ko. | 저는 택시로 가요. | タクシーで行きます。 | Voy en taxi. | J'y vais en taxi.
+p I go by train. | Aku naik kereta. | Tôi đi bằng tàu hoả. | 我坐火车去。 | Nagte-tren ako. | Mag-tren ko. | 저는 기차로 가요. | 電車で行きます。 | Voy en tren. | J'y vais en train.
+t Pakai to sebelum tempat: "go to the hotel". Tapi tanpa to: go home, go here, go there. | Dùng to trước nơi chốn: "go to the hotel". Nhưng không có to: go home, go there. | 去某个地方要加 to："go to the hotel"。但是 go home、go there 不加 to。 | Gamitin ang to bago ang lugar: "go to the hotel". Pero walang to sa: go home, go there. | Gamita ang to sa wala pa ang lugar: "go to the hotel". Pero walay to sa: go home, go there. | 장소 앞에는 to: "go to the hotel". 하지만 go home, go here, go there에는 to가 없어요. | 場所の前にはto："go to the hotel"。でもgo home、go here、go thereにはtoがありません。 | Antes de un lugar va to: "go to the hotel". Pero sin to: go home, go here, go there. | Devant un lieu, to : "go to the hotel". Mais sans to : go home, go here, go there.
+# 14 | Sudah, belum, pernah | Rồi, chưa, đã từng | 已经、还没、去过 | Tapos na, hindi pa | Human na, wala pa | 했어요, 아직, 한 번도 | もう、まだ、一度も | Ya, todavía no, nunca | Déjà, pas encore, jamais
+w did~⏮️ | (tanya masa lalu) | (hỏi về quá khứ) | （问过去的事） | (tanong sa nakaraan) | (pangutana sa nangagi) | (과거를 물을 때) | （過去の質問） | (pregunta en pasado) | (question au passé)
+w went~👣 | pergi (dulu) | đã đi | 去了 | pumunta (na) | niadto | 갔어요 | 行きました | fui, fue (ir) | allé (aller)
+w ate~🍛 | makan (tadi, dulu) | đã ăn | 吃了 | kumain (na) | nikaon | 먹었어요 | 食べました | comí, comió (comer) | mangé (manger)
+w already~✔️ | sudah | rồi | 已经 | na, tapos na | na, human na | 벌써, 이미 | もう | ya | déjà
+w not yet~⏳ | belum | chưa | 还没 | hindi pa | wala pa | 아직 (안) | まだ | todavía no | pas encore
+w never~🙅 | tidak pernah | không bao giờ, chưa từng | 从不，从来没 | hindi kailanman | wala gyud, dili gyud | 절대, 한 번도 (안) | 決して～ない、一度も～ない | nunca | jamais
+d A~Did you eat? | Kamu sudah makan? | Bạn ăn chưa? | 你吃了吗？ | Kumain ka na ba? | Nikaon na ka? | 밥 먹었어요? | もう食べましたか？ | ¿Comiste? | Vous avez mangé ?
+d B~Yes, I already ate. | Ya, aku sudah makan. | Rồi, tôi ăn rồi. | 吃了，我已经吃了。 | Oo, kumain na ako. | Oo, nikaon na ko. | 네, 벌써 먹었어요. | はい、もう食べました。 | Sí, ya he comido. | Oui, j'ai déjà mangé.
+d A~Did you go to the shop? | Kamu pergi ke toko? | Bạn đi cửa hàng chưa? | 你去商店了吗？ | Pumunta ka ba sa tindahan? | Niadto ka sa tindahan? | 가게에 갔어요? | 店に行きましたか？ | ¿Fuiste a la tienda? | Vous êtes allé au magasin ?
+d B~No, not yet. | Belum. | Chưa. | 还没有。 | Hindi pa. | Wala pa. | 아니요, 아직 안 갔어요. | いいえ、まだです。 | No, todavía no. | Non, pas encore.
+b I went home yesterday | Kemarin aku pulang | Hôm qua tôi về nhà | 我昨天回家了 | Umuwi ako kahapon | Niuli ko gahapon | 어제 집에 갔어요 | 昨日家に帰りました | Ayer fui a casa | Hier je suis rentré
+b We already ate | Kami sudah makan | Chúng tôi ăn rồi | 我们已经吃了 | Kumain na kami | Nikaon na mi | 우리는 벌써 먹었어요 | 私たちはもう食べました | Ya hemos comido | Nous avons déjà mangé
+b I never drink coffee | Aku tidak pernah minum kopi | Tôi không bao giờ uống cà phê | 我从来不喝咖啡 | Hindi ako umiinom ng kape kailanman | Dili gyud ko moinom og kape | 저는 커피를 절대 안 마셔요 | コーヒーは決して飲みません | Nunca bebo café | Je ne bois jamais de café
+p Yesterday I went home. | Kemarin aku pulang. | Hôm qua tôi về nhà. | 昨天我回家了。 | Umuwi ako kahapon. | Niuli ko gahapon. | 어제 집에 갔어요. | 昨日、家に帰りました。 | Ayer fui a casa. | Hier je suis allé chez moi.
+p Yesterday I went there. | Kemarin aku ke sana. | Hôm qua tôi đến đó. | 昨天我去了那里。 | Pumunta ako roon kahapon. | Niadto ko didto gahapon. | 어제 거기에 갔어요. | 昨日あそこに行きました。 | Ayer fui allí. | Hier je suis allé là-bas.
+p Yesterday I went to the shop. | Kemarin aku ke toko. | Hôm qua tôi đi cửa hàng. | 昨天我去了商店。 | Pumunta ako sa tindahan kahapon. | Niadto ko sa tindahan gahapon. | 어제 가게에 갔어요. | 昨日店に行きました。 | Ayer fui a la tienda. | Hier je suis allé au magasin.
+t Untuk masa lalu, kata kerja berubah: go → went, eat → ate, want → wanted. Setelah did, kembali ke bentuk biasa: "Did you eat?" | Nói về quá khứ, động từ thay đổi: go → went, eat → ate, want → wanted. Sau did dùng dạng gốc: "Did you eat?" | 说过去的事，动词要变：go → went，eat → ate，want → wanted。did 后面用原形："Did you eat?" | Sa nakaraan, nagbabago ang pandiwa: go → went, eat → ate, want → wanted. Pagkatapos ng did, balik sa dati: "Did you eat?" | Sa nangagi, mausab ang lihok: go → went, eat → ate, want → wanted. Human sa did, balik sa orihinal: "Did you eat?" | 과거에는 동사가 바뀌어요: go → went, eat → ate, want → wanted. did 다음에는 원래 모양: "Did you eat?" | 過去形では動詞が変わります：go → went、eat → ate、want → wanted。didの後は元の形："Did you eat?" | En pasado el verbo cambia: go → went, eat → ate, want → wanted. Después de did, vuelve la forma normal: "Did you eat?" | Au passé, le verbe change : go → went, eat → ate, want → wanted. Après did, la forme normale : "Did you eat?"
+# 15 | Bisa, boleh, ingin | Có thể, xin phép, muốn | 能、可以、想要 | Kaya, pwede, nais | Makahimo, pwede, gusto | 할 수 있어요, 하고 싶어요 | できる、したい | Poder y querer | Pouvoir et vouloir
+w can~💪 | bisa, boleh | có thể | 能，可以 | kaya, pwede | makahimo, pwede | 할 수 있다 | できます | poder | pouvoir
+w speak~🗣️ | berbicara | nói | 说，讲 | magsalita | mosulti | 말해요 | 話します | hablar | parler
+w try~🧪 | mencoba | thử | 试一试 | subukan | sulayan | 해 보다, 시도하다 | 試します | probar | essayer
+w please~🥺 | tolong, ya | làm ơn, xin | 请 | pakiusap, please | palihug | 제발, 주세요 | お願いします、～ください | por favor | s'il vous plaît
+w would like~🤲 | ingin (sopan) | muốn (lịch sự) | 想要（礼貌） | nais (magalang) | gusto (matinahuron) | 원하다 (공손하게) | ～したいのですが | querer (con cortesía) | vouloir (poli)
+w a little~🤏 | sedikit | một chút | 一点 | kaunti | gamay | 조금 | 少し | un poco | un peu
+d A~Can you speak English? | Kamu bisa bahasa Inggris? | Bạn nói được tiếng Anh không? | 你会说英语吗？ | Marunong ka bang mag-Ingles? | Kamao ka mo-Iningles? | 영어 할 수 있어요? | 英語ができますか？ | ¿Hablas inglés? | Vous parlez anglais ?
+d B~Yes, a little. | Bisa, sedikit. | Được, một chút. | 会一点。 | Oo, kaunti. | Oo, gamay. | 네, 조금요. | はい、少し。 | Sí, un poco. | Oui, un peu.
+d A~Can I sit here? | Boleh aku duduk di sini? | Tôi ngồi đây được không? | 我可以坐这里吗？ | Pwede ba akong umupo rito? | Pwede ko molingkod diri? | 여기 앉아도 돼요? | ここに座ってもいいですか？ | ¿Puedo sentarme aquí? | Je peux m'asseoir ici ?
+d B~Yes, please! | Silakan! | Vâng, mời bạn! | 可以，请坐！ | Oo, sige! | Oo, sige! | 네, 앉으세요! | はい、どうぞ！ | ¡Sí, por favor! | Oui, je vous en prie !
+b I would like a coffee, please | Aku ingin satu kopi, ya | Cho tôi một ly cà phê | 我想要一杯咖啡，谢谢 | Isang kape po, please | Usa ka kape, palihug | 커피 한 잔 주세요 | コーヒーをひとつお願いします | Quisiera un café, por favor | Je voudrais un café, s'il vous plaît
+b Can I try this? | Boleh aku coba ini? | Tôi thử cái này được không? | 我可以试试这个吗？ | Pwede ko bang subukan ito? | Pwede nako sulayan ni? | 이거 해 봐도 돼요? | これを試してもいいですか？ | ¿Puedo probar esto? | Je peux essayer ça ?
+b I can speak a little English | Aku bisa sedikit bahasa Inggris | Tôi nói được một chút tiếng Anh | 我会说一点英语 | Marunong ako ng kaunting Ingles | Kamao ko mo-Iningles og gamay | 영어를 조금 할 수 있어요 | 英語が少し話せます | Hablo un poco de inglés | Je parle un peu anglais
+p Can I sit here? | Boleh aku duduk di sini? | Tôi ngồi đây được không? | 我可以坐这里吗？ | Pwede ba akong umupo rito? | Pwede ko molingkod diri? | 여기에서 앉아도 돼요? | ここで座ってもいいですか？ | ¿Puedo sentarme aquí? | Je peux m'asseoir ici ?
+p Can I eat here? | Boleh aku makan di sini? | Tôi ăn ở đây được không? | 我可以在这里吃吗？ | Pwede ba akong kumain dito? | Pwede ko mokaon diri? | 여기에서 먹어도 돼요? | ここで食べてもいいですか？ | ¿Puedo comer aquí? | Je peux manger ici ?
+p Can I wait here? | Boleh aku tunggu di sini? | Tôi đợi ở đây được không? | 我可以在这里等吗？ | Pwede ba akong maghintay rito? | Pwede ko maghulat diri? | 여기에서 기다려도 돼요? | ここで待ってもいいですか？ | ¿Puedo esperar aquí? | Je peux attendre ici ?
+t Setelah can: tanpa to dan tanpa -s: "she can speak". Would like lebih sopan daripada want: "I'd like a coffee". | Sau can: không có to, không thêm -s: "she can speak". Would like lịch sự hơn want: "I'd like a coffee". | can 后面不加 to，动词也不加 s："she can speak"。would like 比 want 更礼貌："I'd like a coffee"。 | Pagkatapos ng can: walang to at walang -s: "she can speak". Mas magalang ang would like kaysa want: "I'd like a coffee". | Human sa can: walay to ug walay -s: "she can speak". Mas matinahuron ang would like kaysa want: "I'd like a coffee". | can 다음에는 to도 -s도 없어요: "she can speak". would like는 want보다 공손해요: "I'd like a coffee". | canの後にはtoも-sもつきません："she can speak"。would likeはwantより丁寧です："I'd like a coffee"。 | Después de can: sin to y sin -s: "she can speak". Would like es más cortés que want: "I'd like a coffee". | Après can : ni to, ni -s : "she can speak". Would like est plus poli que want : "I'd like a coffee".
+# 16 | Cuaca dan perasaan | Thời tiết và cảm giác | 天气和感觉 | Panahon at pakiramdam | Panahon ug pagbati | 날씨와 기분 | 天気と気分 | El tiempo y cómo te sientes | La météo et les sensations
+w hot~🔥 | panas | nóng | 热 | mainit | init | 더워요 | 暑い | caliente, calor | chaud
+w cold~🥶 | dingin | lạnh | 冷 | malamig | bugnaw | 추워요 | 寒い | frío | froid
+w rain~🌧️ | hujan | mưa | 雨 | ulan | ulan | 비 | 雨 | lluvia | pluie
+w hungry~🍴 | lapar | đói | 饿 | gutom | gigutom | 배고파요 | お腹がすいた | con hambre | avoir faim
+w tired~😩 | capek | mệt | 累 | pagod | gikapoy | 피곤해요 | 疲れた | cansado | fatigué
+w very~‼️ | sangat, sekali | rất | 很，非常 | napaka-, sobra | kaayo | 매우, 아주 | とても | muy | très
+d A~It's very hot today. | Hari ini panas sekali. | Hôm nay nóng quá. | 今天很热。 | Ang init ngayong araw. | Init kaayo karong adlawa. | 오늘 너무 더워요. | 今日はすごく暑いですね。 | Hoy hace mucho calor. | Il fait très chaud aujourd'hui.
+d B~Yes. Are you tired? | Ya. Kamu capek? | Ừ. Bạn mệt không? | 是啊。你累吗？ | Oo nga. Pagod ka na ba? | Lagi. Gikapoy ka? | 네. 피곤해요? | はい。疲れましたか？ | Sí. ¿Estás cansado? | Oui. Vous êtes fatigué ?
+d A~A little. I'm hungry too. | Sedikit. Aku juga lapar. | Một chút. Tôi cũng đói. | 有一点。我也饿了。 | Kaunti. Gutom na rin ako. | Gamay. Gigutom pud ko. | 조금요. 배도 고파요. | 少し。お腹もすきました。 | Un poco. También tengo hambre. | Un peu. J'ai faim aussi.
+d B~OK, let's eat! | Oke, ayo makan! | Được, đi ăn thôi! | 好，去吃饭吧！ | Sige, kain tayo! | Sige, mangaon ta! | 네, 먹으러 가요! | じゃあ、食べましょう！ | ¡Vale, vamos a comer! | D'accord, allons manger !
+b I'm very tired | Aku capek sekali | Tôi rất mệt | 我很累 | Pagod na pagod ako | Gikapoy kaayo ko | 저는 너무 피곤해요 | すごく疲れました | Estoy muy cansado | Je suis très fatigué
+b It is cold today | Hari ini dingin | Hôm nay lạnh | 今天很冷 | Malamig ngayong araw | Bugnaw karong adlawa | 오늘 추워요 | 今日は寒いです | Hoy hace frío | Il fait froid aujourd'hui
+b I don't like the rain | Aku tidak suka hujan | Tôi không thích mưa | 我不喜欢下雨 | Ayaw ko ng ulan | Dili ko ganahan og ulan | 저는 비를 안 좋아해요 | 雨は好きじゃないです | No me gusta la lluvia | Je n'aime pas la pluie
+p I'm very hungry. | Aku lapar sekali. | Tôi rất đói. | 我很饿。 | Gutom na gutom ako. | Gigutom kaayo ko. | 저는 너무 배고파요. | すごくお腹がすきました。 | Tengo mucha hambre. | J'ai très faim.
+p I'm very tired. | Aku capek sekali. | Tôi rất mệt. | 我很累。 | Pagod na pagod ako. | Gikapoy kaayo ko. | 저는 너무 피곤해요. | すごく疲れました。 | Estoy muy cansado. | Je suis très fatigué.
+p I'm very cold. | Aku kedinginan sekali. | Tôi rất lạnh. | 我很冷。 | Lamig na lamig ako. | Gitugnaw kaayo ko. | 저는 너무 추워요. | すごく寒いです。 | Tengo mucho frío. | J'ai très froid.
+t Perasaan pakai am, is, are: "I am hungry". Very = sangat, too = terlalu: "It's too hot". | Cảm giác dùng am, is, are: "I am hungry". Very = rất, too = quá: "It's too hot". | 说感觉用 am、is、are："I am hungry"。very 是"很"，too 是"太"："It's too hot"。 | Sa pakiramdam, gamitin ang am, is, are: "I am hungry". Very = napaka-, too = masyado: "It's too hot". | Sa pagbati, gamita ang am, is, are: "I am hungry". Very = kaayo, too = sobra ra: "It's too hot". | 기분은 am, is, are로 말해요: "I am hungry". very = 아주, too = 너무(문제가 있을 때): "It's too hot". | 気分はam、is、areで言います："I am hungry"。very = とても、too = 〜すぎる："It's too hot"。 | Hambre, frío, calor van con ser: "I am hungry", "I am cold", no "I have hunger". | Faim, froid, chaud : avec être ! "I am hungry", "I am cold", jamais "I have hunger".
+# 17 | Tentang aku | Về tôi | 关于我 | Tungkol sa akin | Mahitungod nako | 나에 대해 | 自分のこと | Sobre mí | Parler de soi
+w live~🏡 | tinggal | sống, ở | 住 | nakatira | nagpuyo | 살아요 | 住む | vivir | habiter
+w work~💼 | bekerja | làm việc | 工作 | magtrabaho | motrabaho | 일해요 | 働く | trabajar | travailler
+w from~🌏 | dari | từ, đến từ | 来自，从 | mula sa, taga- | gikan sa, taga- | 에서 온, 부터 | から | de | de
+w student~🎒 | pelajar, mahasiswa | học sinh, sinh viên | 学生 | estudyante | estudyante | 학생 | 学生 | estudiante | étudiant
+w job~🧰 | pekerjaan | công việc | 工作，职业 | trabaho | trabaho | 직업 | 仕事 | trabajo | travail
+w school~🏫 | sekolah | trường học | 学校 | paaralan | eskwelahan | 학교 | 学校 | escuela, colegio | école
+d A~Where are you from? | Kamu dari mana? | Bạn đến từ đâu? | 你是哪里人？ | Taga-saan ka? | Taga-asa ka? | 어디에서 왔어요? | どこから来ましたか？ | ¿De dónde eres? | Vous venez d'où ?
+d B~I'm from {C}. | Aku dari Indonesia. | Tôi đến từ Việt Nam. | 我来自中国。 | Taga-Pilipinas ako. | Taga-Pilipinas ko. | 저는 한국에서 왔어요. | 日本から来ました。 | Soy de España. | Je viens de France.
+d A~What's your job? | Pekerjaanmu apa? | Bạn làm nghề gì? | 你做什么工作？ | Ano ang trabaho mo? | Unsa imong trabaho? | 직업이 뭐예요? | お仕事は何ですか？ | ¿Cuál es tu trabajo? | Qu'est-ce que vous faites comme travail ?
+d B~I'm a teacher. I work at a school. | Aku guru. Aku bekerja di sekolah. | Tôi là giáo viên. Tôi làm việc ở trường học. | 我是老师。我在学校工作。 | Guro ako. Nagtatrabaho ako sa paaralan. | Magtutudlo ko. Nagtrabaho ko sa eskwelahan. | 선생님이에요. 학교에서 일해요. | 教師です。学校で働いています。 | Soy profesor. Trabajo en una escuela. | Je suis professeur. Je travaille dans une école.
+b I live in {C} | Aku tinggal di Indonesia | Tôi sống ở Việt Nam | 我住在中国 | Nakatira ako sa Pilipinas | Nagpuyo ko sa Pilipinas | 저는 한국에 살아요 | 日本に住んでいます | Vivo en España | J'habite en France
+b Where do you work? | Kamu kerja di mana? | Bạn làm việc ở đâu? | 你在哪里工作？ | Saan ka nagtatrabaho? | Asa ka nagtrabaho? | 어디에서 일해요? | どこで働いていますか？ | ¿Dónde trabajas? | Vous travaillez où ?
+b My sister is a student | Saudara perempuanku pelajar | Em gái tôi là học sinh | 我妹妹是学生 | Estudyante ang kapatid kong babae | Estudyante akong igsoon nga babaye | 제 여동생은 학생이에요 | 妹は学生です | Mi hermana es estudiante | Ma sœur est étudiante
+p I'm a student. | Aku pelajar. | Tôi là học sinh. | 我是学生。 | Estudyante ako. | Estudyante ko. | 저는 학생이에요. | 私は学生です。 | Soy estudiante. | Je suis étudiant.
+p I'm a teacher. | Aku guru. | Tôi là giáo viên. | 我是老师。 | Guro ako. | Magtutudlo ko. | 저는 선생님이에요. | 私は教師です。 | Soy profesor. | Je suis professeur.
+p I'm a doctor. | Aku dokter. | Tôi là bác sĩ. | 我是医生。 | Doktor ako. | Doktor ko. | 저는 의사예요. | 私は医者です。 | Soy médico. | Je suis médecin.
+t Tiga kalimat untuk kenalan: I'm from ... (asal), I live in ... (tinggal), I'm a ... (pekerjaan). Jangan lupa a. | Ba câu để giới thiệu: I'm from ... (đến từ), I live in ... (sống ở), I'm a ... (nghề). Đừng quên a. | 自我介绍三句话：I'm from ...（来自）、I live in ...（住在）、I'm a ...（职业）。别忘了 a。 | Tatlong pangungusap sa pagpapakilala: I'm from ... (pinagmulan), I live in ... (tirahan), I'm a ... (trabaho). Huwag kalimutan ang a. | Tulo ka sentence sa pagpaila: I'm from ... (gikan), I live in ... (gipuy-an), I'm a ... (trabaho). Ayaw kalimti ang a. | 자기소개 세 문장: I'm from ...(출신), I live in ...(사는 곳), I'm a ...(직업). a를 잊지 마세요. | 自己紹介の三つの文：I'm from ...（出身）、I live in ...（住まい）、I'm a ...（仕事）。aを忘れずに。 | Tres frases para presentarte: I'm from ... (origen), I live in ... (casa), I'm a ... (trabajo). No olvides la a. | Trois phrases pour se présenter : I'm from ... (origine), I live in ... (où on habite), I'm a ... (métier). N'oubliez pas le a.
+# 18 | Saat kamu tidak mengerti | Khi bạn không hiểu | 听不懂的时候 | Kapag hindi mo naiintindihan | Kung dili ka kasabot | 이해 못 했을 때 | わからない時 | Cuando no entiendes | Quand on ne comprend pas
 e understand / slowly / one more time / meaning / write / English
-t Kalimat penyelamat: "Sorry, can you say it again slowly?" Orang akan senang membantu. | Câu cứu nguy: "Sorry, can you say it again slowly?" Mọi người sẽ vui vẻ giúp bạn. | 救命句："Sorry, can you say it again slowly?" 对方会很乐意帮你。 | Pangsagip na linya: "Sorry, can you say it again slowly?" Matutuwa silang tumulong. | Linya nga makatabang: "Sorry, can you say it again slowly?" Malipay sila nga motabang.
-# 19 | Di restoran | Ở nhà hàng | 在餐厅 | Sa restawran | Sa restawran
+t Kalimat penyelamat: "Sorry, can you say it again slowly?" Orang akan senang membantu. | Câu cứu nguy: "Sorry, can you say it again slowly?" Mọi người sẽ vui vẻ giúp bạn. | 救命句："Sorry, can you say it again slowly?" 对方会很乐意帮你。 | Pangsagip na linya: "Sorry, can you say it again slowly?" Matutuwa silang tumulong. | Linya nga makatabang: "Sorry, can you say it again slowly?" Malipay sila nga motabang. | 비상 문장: "Sorry, can you say it again slowly?" 다들 기꺼이 도와줘요. | 困った時の一文："Sorry, can you say it again slowly?" みんな喜んで助けてくれます。 | La frase salvavidas: "Sorry, can you say it again slowly?" La gente te ayudará con gusto. | La phrase de secours : "Sorry, can you say it again slowly?" Les gens aident volontiers.
+# 19 | Di restoran | Ở nhà hàng | 在餐厅 | Sa restawran | Sa restawran | 식당에서 | レストランで | En el restaurante | Au restaurant
 e menu / delicious / spicy / meat / vegetables / pay
-t Minta tagihan: "Can we pay, please?" atau "The bill, please." | Gọi tính tiền: "Can we pay, please?" hoặc "The bill, please." | 结账时说："Can we pay, please?" 或 "The bill, please."。 | Para magbayad: "Can we pay, please?" o "The bill, please." | Para mobayad: "Can we pay, please?" o "The bill, please."
-# 20 | Di hotel | Ở khách sạn | 在酒店 | Sa hotel | Sa hotel
+t Minta tagihan: "Can we pay, please?" atau "The bill, please." | Gọi tính tiền: "Can we pay, please?" hoặc "The bill, please." | 结账时说："Can we pay, please?" 或 "The bill, please."。 | Para magbayad: "Can we pay, please?" o "The bill, please." | Para mobayad: "Can we pay, please?" o "The bill, please." | 계산할 때: "Can we pay, please?" 또는 "The bill, please." | お会計は："Can we pay, please?" または "The bill, please." | Para pagar: "Can we pay, please?" o "The bill, please." | Pour payer : "Can we pay, please?" ou "The bill, please."
+# 20 | Di hotel | Ở khách sạn | 在酒店 | Sa hotel | Sa hotel | 호텔에서 | ホテルで | En el hotel | À l'hôtel
 e room / sleep / wake up / shower / password / broken
-t Wake up = bangun dari tidur, get up = turun dari ranjang. Banyak kata kerja Inggris terdiri dari dua kata. | Wake up = thức giấc, get up = ra khỏi giường. Nhiều động từ tiếng Anh gồm hai từ. | wake up 是醒来，get up 是起床。英语很多动词由两个词组成。 | Wake up = magising, get up = bumangon. Maraming pandiwa sa Ingles ang may dalawang salita. | Wake up = makamata, get up = mobangon. Daghang lihok sa Iningles ang duha ka pulong.
-# 21 | Di dokter | Ở phòng khám | 看医生 | Sa doktor | Sa doktor
+t Wake up = bangun dari tidur, get up = turun dari ranjang. Banyak kata kerja Inggris terdiri dari dua kata. | Wake up = thức giấc, get up = ra khỏi giường. Nhiều động từ tiếng Anh gồm hai từ. | wake up 是醒来，get up 是起床。英语很多动词由两个词组成。 | Wake up = magising, get up = bumangon. Maraming pandiwa sa Ingles ang may dalawang salita. | Wake up = makamata, get up = mobangon. Daghang lihok sa Iningles ang duha ka pulong. | wake up = 잠에서 깨다, get up = 침대에서 일어나다. 영어 동사는 두 단어인 경우가 많아요. | wake up = 目が覚める、get up = ベッドから出る。英語の動詞は二語のものが多いです。 | Wake up = despertarse, get up = levantarse. Muchos verbos ingleses tienen dos palabras. | Wake up = se réveiller, get up = se lever. Beaucoup de verbes anglais ont deux mots.
+# 21 | Di dokter | Ở phòng khám | 看医生 | Sa doktor | Sa doktor | 병원에서 | 病院で | En el médico | Chez le médecin
 e doctor / hurt / head / stomach / fever / medicine
-t Sakit di mana? "My head hurts" atau "I have a headache". Dengan sakit dan demam pakai have: "I have a fever". | Đau ở đâu? "My head hurts" hoặc "I have a headache". Bị sốt thì dùng have: "I have a fever". | 哪里疼："My head hurts" 或 "I have a headache"。发烧用 have："I have a fever"。 | Saan masakit? "My head hurts" o "I have a headache". Sa lagnat, gamitin ang have: "I have a fever". | Asa ang sakit? "My head hurts" o "I have a headache". Sa hilanat, gamita ang have: "I have a fever".
-# 22 | Membuat rencana | Lên kế hoạch | 做计划 | Pagpaplano | Pagplano
+t Sakit di mana? "My head hurts" atau "I have a headache". Dengan sakit dan demam pakai have: "I have a fever". | Đau ở đâu? "My head hurts" hoặc "I have a headache". Bị sốt thì dùng have: "I have a fever". | 哪里疼："My head hurts" 或 "I have a headache"。发烧用 have："I have a fever"。 | Saan masakit? "My head hurts" o "I have a headache". Sa lagnat, gamitin ang have: "I have a fever". | Asa ang sakit? "My head hurts" o "I have a headache". Sa hilanat, gamita ang have: "I have a fever". | 어디가 아파요? "My head hurts" 또는 "I have a headache". 두통과 열은 have로 말해요: "I have a fever". | どこが痛いですか？"My head hurts" または "I have a headache"。熱はhaveで："I have a fever"。 | "My head hurts" o "I have a headache". Aquí sí se usa have: "I have a fever". | "My head hurts" ou "I have a headache". Ici on garde avoir : "I have a fever".
+# 22 | Membuat rencana | Lên kế hoạch | 做计划 | Pagpaplano | Pagplano | 계획 세우기 | 予定を立てる | Hacer planes | Faire des projets
 e together / next week / travel / first / then / ticket
-t Rencana: "I'm going to travel next week." Going to berarti kamu sudah memutuskan. | Kế hoạch: "I'm going to travel next week." Going to nghĩa là bạn đã quyết định rồi. | 说计划："I'm going to travel next week."。going to 表示已经决定了。 | Plano: "I'm going to travel next week." Ang going to ay ibig sabihin nakapagpasya ka na. | Plano: "I'm going to travel next week." Ang going to nagpasabot nga nakadesisyon na ka.
-# 23 | Kamu lagi apa? | Bạn đang làm gì? | 你在做什么？ | Ano ang ginagawa mo? | Unsa imong gibuhat?
+t Rencana: "I'm going to travel next week." Going to berarti kamu sudah memutuskan. | Kế hoạch: "I'm going to travel next week." Going to nghĩa là bạn đã quyết định rồi. | 说计划："I'm going to travel next week."。going to 表示已经决定了。 | Plano: "I'm going to travel next week." Ang going to ay ibig sabihin nakapagpasya ka na. | Plano: "I'm going to travel next week." Ang going to nagpasabot nga nakadesisyon na ka. | 계획: "I'm going to travel next week." going to는 이미 결정했다는 뜻이에요. | 予定："I'm going to travel next week." going toはもう決めたことに使います。 | Planes: "I'm going to travel next week." Going to es como "voy a": ya lo has decidido. | Les projets : "I'm going to travel next week." Going to = « je vais + verbe » : c'est décidé.
+# 23 | Kamu lagi apa? | Bạn đang làm gì? | 你在做什么？ | Ano ang ginagawa mo? | Unsa imong gibuhat? | 지금 뭐 해요? | 今、何してる？ | ¿Qué estás haciendo? | Qu'est-ce que tu fais ?
 e busy / wait / study / help / look for / read
-t Sedang terjadi: am, is, are + -ing: "I'm reading". Kebiasaan: tanpa -ing: "I read every day". | Đang xảy ra: am, is, are + -ing: "I'm reading". Thói quen: không có -ing: "I read every day". | 正在做：am、is、are 加 -ing："I'm reading"。习惯：不加 -ing："I read every day"。 | Nangyayari ngayon: am, is, are + -ing: "I'm reading". Ugali: walang -ing: "I read every day". | Nahitabo karon: am, is, are + -ing: "I'm reading". Naandan: walay -ing: "I read every day".
-# 24 | Kenapa, karena, tapi | Tại sao, vì, nhưng | 为什么、因为、但是 | Bakit, dahil, pero | Ngano, kay, pero
+t Sedang terjadi: am, is, are + -ing: "I'm reading". Kebiasaan: tanpa -ing: "I read every day". | Đang xảy ra: am, is, are + -ing: "I'm reading". Thói quen: không có -ing: "I read every day". | 正在做：am、is、are 加 -ing："I'm reading"。习惯：不加 -ing："I read every day"。 | Nangyayari ngayon: am, is, are + -ing: "I'm reading". Ugali: walang -ing: "I read every day". | Nahitabo karon: am, is, are + -ing: "I'm reading". Naandan: walay -ing: "I read every day". | 지금 하는 일: am, is, are + -ing: "I'm reading". 습관: -ing 없이: "I read every day". | 今していること：am、is、are + -ing："I'm reading"。習慣は-ingなし："I read every day"。 | Ahora mismo: am, is, are + -ing: "I'm reading" (estoy leyendo). Costumbre: "I read every day". | En ce moment : am, is, are + -ing : "I'm reading". Habitude : sans -ing : "I read every day".
+# 24 | Kenapa, karena, tapi | Tại sao, vì, nhưng | 为什么、因为、但是 | Bakit, dahil, pero | Ngano, kay, pero | 왜, 왜냐하면, 하지만 | なぜ、だから、でも | Por qué, porque, pero | Pourquoi, parce que, mais
 e why / because / and / but / if / maybe
-t Pakai satu saja: because atau so. "Because I'm tired, I sleep", bukan "Because ..., so ...". | Chỉ dùng một từ: because hoặc so. "Because I'm tired, I sleep", không nói "Because ..., so ...". | because 和 so 只用一个："Because I'm tired, I sleep"，不说 "Because ..., so ..."。but 也一样，不和 although 一起用。 | Isa lang ang gamitin: because o so. "Because I'm tired, I sleep", hindi "Because ..., so ...". | Usa lang ang gamita: because o so. "Because I'm tired, I sleep", dili "Because ..., so ...".
-# 25 | Membandingkan | So sánh | 比较 | Paghahambing | Pagtandi
+t Pakai satu saja: because atau so. "Because I'm tired, I sleep", bukan "Because ..., so ...". | Chỉ dùng một từ: because hoặc so. "Because I'm tired, I sleep", không nói "Because ..., so ...". | because 和 so 只用一个："Because I'm tired, I sleep"，不说 "Because ..., so ..."。but 也一样，不和 although 一起用。 | Isa lang ang gamitin: because o so. "Because I'm tired, I sleep", hindi "Because ..., so ...". | Usa lang ang gamita: because o so. "Because I'm tired, I sleep", dili "Because ..., so ...". | 하나만 쓰세요: because 또는 so. "Because I'm tired, I sleep"이고, "Because ..., so ..."가 아니에요. | becauseかso、どちらか一つだけ使います。"Because I'm tired, I sleep" で、"Because ..., so ..." とは言いません。 | Why pregunta (¿por qué?), because responde (porque). Dos palabras muy distintas, así es más fácil. | Why pose la question, because donne la raison. If = si, sans futur après : "If you go, I go too".
+# 25 | Membandingkan | So sánh | 比较 | Paghahambing | Pagtandi | 비교하기 | 比べる | Comparar | Comparer
 e big / tall / more than / the most / the same / fast
-t Kata pendek: big, bigger, the biggest. Kata panjang: expensive, more expensive, the most expensive. | Từ ngắn: big, bigger, the biggest. Từ dài: expensive, more expensive, the most expensive. | 短词：big，bigger，the biggest。长词：expensive，more expensive，the most expensive。 | Maikling salita: big, bigger, the biggest. Mahabang salita: expensive, more expensive, the most expensive. | Mubo nga pulong: big, bigger, the biggest. Taas nga pulong: expensive, more expensive, the most expensive.
-# 26 | Baju dan warna | Quần áo và màu sắc | 衣服和颜色 | Damit at kulay | Sinina ug kolor
+t Kata pendek: big, bigger, the biggest. Kata panjang: expensive, more expensive, the most expensive. | Từ ngắn: big, bigger, the biggest. Từ dài: expensive, more expensive, the most expensive. | 短词：big，bigger，the biggest。长词：expensive，more expensive，the most expensive。 | Maikling salita: big, bigger, the biggest. Mahabang salita: expensive, more expensive, the most expensive. | Mubo nga pulong: big, bigger, the biggest. Taas nga pulong: expensive, more expensive, the most expensive. | 짧은 단어: big, bigger, the biggest. 긴 단어: expensive, more expensive, the most expensive. | 短い単語：big、bigger、the biggest。長い単語：expensive、more expensive、the most expensive。 | Palabras cortas: big, bigger, the biggest. Largas: expensive, more expensive, the most expensive. | Mots courts : big, bigger, the biggest. Mots longs : expensive, more expensive, the most expensive.
+# 26 | Baju dan warna | Quần áo và màu sắc | 衣服和颜色 | Damit at kulay | Sinina ug kolor | 옷과 색 | 服と色 | Ropa y colores | Vêtements et couleurs
 e clothes / wear / colour / red / black / white
-t Warna di depan benda: "a red bag", bukan "a bag red". Clothes selalu jamak. | Màu đứng trước đồ vật: "a red bag", không phải "a bag red". Clothes luôn là số nhiều. | 颜色放在东西前面："a red bag"。clothes 永远是复数。 | Nasa unahan ang kulay: "a red bag", hindi "a bag red". Laging maramihan ang clothes. | Naa sa una ang kolor: "a red bag", dili "a bag red". Kanunay daghan ang clothes.
-# 27 | Telepon dan internet | Điện thoại và internet | 手机和网络 | Telepono at internet | Telepono ug internet
+t Warna di depan benda: "a red bag", bukan "a bag red". Clothes selalu jamak. | Màu đứng trước đồ vật: "a red bag", không phải "a bag red". Clothes luôn là số nhiều. | 颜色放在东西前面："a red bag"。clothes 永远是复数。 | Nasa unahan ang kulay: "a red bag", hindi "a bag red". Laging maramihan ang clothes. | Naa sa una ang kolor: "a red bag", dili "a bag red". Kanunay daghan ang clothes. | clothes는 항상 여러 개로 말해요. "The one"은 "~ 거"예요: the red one, 빨간 거. | clothesはいつも複数形です。the red one =「赤いの」。 | El color va delante y no cambia: "a red bag", "two red bags". Clothes siempre es plural. | La couleur se met devant et ne s'accorde pas : "a red bag", "two red bags". Clothes est toujours pluriel.
+# 27 | Telepon dan internet | Điện thoại và internet | 手机和网络 | Telepono at internet | Telepono ug internet | 전화와 인터넷 | 電話とインターネット | Teléfono e internet | Téléphone et internet
 e phone / call / photo / send / number / give
-t Dua urutan yang benar: "Send me the photo" atau "Send the photo to me". | Có hai cách nói đúng: "Send me the photo" hoặc "Send the photo to me". | 两种说法都对："Send me the photo" 或 "Send the photo to me"。 | Dalawang tamang ayos: "Send me the photo" o "Send the photo to me". | Duha ka sakto nga han-ay: "Send me the photo" o "Send the photo to me".
-# 28 | Apa pendapatmu? | Bạn nghĩ sao? | 你觉得呢？ | Ano sa palagay mo? | Unsa imong hunahuna?
+t Dua urutan yang benar: "Send me the photo" atau "Send the photo to me". | Có hai cách nói đúng: "Send me the photo" hoặc "Send the photo to me". | 两种说法都对："Send me the photo" 或 "Send the photo to me"。 | Dalawang tamang ayos: "Send me the photo" o "Send the photo to me". | Duha ka sakto nga han-ay: "Send me the photo" o "Send the photo to me". | 두 가지 순서가 모두 맞아요: "Send me the photo" 또는 "Send the photo to me". | どちらの順番も正しいです："Send me the photo" または "Send the photo to me"。 | Dos órdenes correctos: "Send me the photo" o "Send the photo to me". Me va siempre después del verbo. | Deux ordres possibles : "Send me the photo" ou "Send the photo to me". Me se met après le verbe.
+# 28 | Apa pendapatmu? | Bạn nghĩ sao? | 你觉得呢？ | Ano sa palagay mo? | Unsa imong hunahuna? | 어떻게 생각해요? | どう思う？ | ¿Qué opinas? | Qu'en pensez-vous ?
 e think / interesting / difficult / easy / right / wrong
-t Pendapat: "I think it's easy". Tidak setuju: "I don't think it's easy", bukan "I think it's not easy". | Ý kiến: "I think it's easy". Không nghĩ vậy: "I don't think it's easy", ít nói "I think it's not easy". | 说看法："I think it's easy"。否定放在前面："I don't think it's easy"，少说 "I think it's not easy"。 | Opinyon: "I think it's easy". Kung hindi: "I don't think it's easy", mas natural kaysa "I think it's not easy". | Opinyon: "I think it's easy". Kung dili: "I don't think it's easy", mas natural kaysa "I think it's not easy".
-# 29 | Bercerita | Kể chuyện | 讲故事 | Pagkukuwento | Pagsugilon
+t Pendapat: "I think it's easy". Tidak setuju: "I don't think it's easy", bukan "I think it's not easy". | Ý kiến: "I think it's easy". Không nghĩ vậy: "I don't think it's easy", ít nói "I think it's not easy". | 说看法："I think it's easy"。否定放在前面："I don't think it's easy"，少说 "I think it's not easy"。 | Opinyon: "I think it's easy". Kung hindi: "I don't think it's easy", mas natural kaysa "I think it's not easy". | Opinyon: "I think it's easy". Kung dili: "I don't think it's easy", mas natural kaysa "I think it's not easy". | 의견: "I think it's easy". 아닐 때는 "I don't think it's easy"가 더 자연스러워요. | 意見："I think it's easy"。違う時は "I don't think it's easy" の方が自然です。 | Opinión: "I think it's easy". En negativo: "I don't think it's easy". Sin that también es correcto. | Un avis : "I think it's easy". Au négatif : "I don't think it's easy". Le mot that peut disparaître.
+# 29 | Bercerita | Kể chuyện | 讲故事 | Pagkukuwento | Pagsugilon | 이야기하기 | 話を語る | Contar una historia | Raconter une histoire
 e after / when / happy / meet / forget / afraid
-t Cerita pakai masa lalu: meet → met, forget → forgot, am/is → was, are → were. | Kể chuyện dùng thì quá khứ: meet → met, forget → forgot, am/is → was, are → were. | 讲故事用过去式：meet → met，forget → forgot，am/is → was，are → were。 | Sa kuwento, gamitin ang nakaraan: meet → met, forget → forgot, am/is → was, are → were. | Sa sugilanon, gamita ang nangagi: meet → met, forget → forgot, am/is → was, are → were.
-# 30 | Sampai jumpa | Hẹn gặp lại | 下次见 | Hanggang sa muli | Hangtod sa sunod
+t Cerita pakai masa lalu: meet → met, forget → forgot, am/is → was, are → were. | Kể chuyện dùng thì quá khứ: meet → met, forget → forgot, am/is → was, are → were. | 讲故事用过去式：meet → met，forget → forgot，am/is → was，are → were。 | Sa kuwento, gamitin ang nakaraan: meet → met, forget → forgot, am/is → was, are → were. | Sa sugilanon, gamita ang nangagi: meet → met, forget → forgot, am/is → was, are → were. | 이야기는 과거형으로: meet → met, forget → forgot, am/is → was, are → were. | 話は過去形で：meet → met、forget → forgot、am/is → was、are → were。 | Las historias van en pasado: meet → met, forget → forgot, am/is → was, are → were. | Une histoire se raconte au passé : meet → met, forget → forgot, am/is → was, are → were.
+# 30 | Sampai jumpa | Hẹn gặp lại | 下次见 | Hanggang sa muli | Hangtod sa sunod | 다음에 봐요 | また今度 | Hasta la próxima | À la prochaine
 e next time / come back / gift / hope / sad / have a safe trip
-t Sampai jumpa: "See you!", "See you tomorrow!", "Take care!" Semuanya santai dan ramah. | Chào tạm biệt: "See you!", "See you tomorrow!", "Take care!" Tất cả đều thân thiện. | 告别时说："See you!"、"See you tomorrow!"、"Take care!"，都很自然友好。 | Pamamaalam: "See you!", "See you tomorrow!", "Take care!" Lahat ay magiliw. | Panamilit: "See you!", "See you tomorrow!", "Take care!" Tanan mahigalaon.
-# 31 | Berapa lama, seberapa sering | Bao lâu, bao nhiêu lần | 多久、多经常 | Gaano katagal, gaano kadalas | Unsa kadugay, unsa kasubsob
+t Sampai jumpa: "See you!", "See you tomorrow!", "Take care!" Semuanya santai dan ramah. | Chào tạm biệt: "See you!", "See you tomorrow!", "Take care!" Tất cả đều thân thiện. | 告别时说："See you!"、"See you tomorrow!"、"Take care!"，都很自然友好。 | Pamamaalam: "See you!", "See you tomorrow!", "Take care!" Lahat ay magiliw. | Panamilit: "See you!", "See you tomorrow!", "Take care!" Tanan mahigalaon. | 헤어질 때: "See you!", "See you tomorrow!", "Take care!" 모두 편하고 친근해요. | 別れる時："See you!"、"See you tomorrow!"、"Take care!" どれも気軽で親しみやすいです。 | Despedidas: "See you!", "See you tomorrow!", "Take care!" Todas son amables y sencillas. | Pour se quitter : "See you!", "See you tomorrow!", "Take care!" Toutes sont simples et amicales.
+# 31 | Berapa lama, seberapa sering | Bao lâu, bao nhiêu lần | 多久、多经常 | Gaano katagal, gaano kadalas | Unsa kadugay, unsa kasubsob | 얼마나 오래, 얼마나 자주 | どのくらい、どのくらいよく | Cuánto tiempo, con qué frecuencia | Combien de temps, combien de fois
 e every day / minute / month / how long / a long time / last week
-t For + lamanya, since + titik awal: "for two weeks", "since Monday". Pakai have been: "I've been here for a month". | For + khoảng thời gian, since + mốc bắt đầu: "for two weeks", "since Monday". Dùng have been: "I've been here for a month". | for 加一段时间，since 加开始的时间："for two weeks"、"since Monday"。用 have been："I've been here for a month"。 | For + haba ng oras, since + simula: "for two weeks", "since Monday". Gamitin ang have been: "I've been here for a month". | For + gidugayon, since + sinugdanan: "for two weeks", "since Monday". Gamita ang have been: "I've been here for a month".
-# 32 | Ada yang hilang | Bị mất đồ | 东西丢了 | May nawala | Naay nawala
+t For + lamanya, since + titik awal: "for two weeks", "since Monday". Pakai have been: "I've been here for a month". | For + khoảng thời gian, since + mốc bắt đầu: "for two weeks", "since Monday". Dùng have been: "I've been here for a month". | for 加一段时间，since 加开始的时间："for two weeks"、"since Monday"。用 have been："I've been here for a month"。 | For + haba ng oras, since + simula: "for two weeks", "since Monday". Gamitin ang have been: "I've been here for a month". | For + gidugayon, since + sinugdanan: "for two weeks", "since Monday". Gamita ang have been: "I've been here for a month". | for + 기간, since + 시작한 때: "for two weeks", "since Monday". have been을 써요: "I've been here for a month". | for + 期間、since + 始まり："for two weeks"、"since Monday"。have beenを使います："I've been here for a month"。 | For + duración, since + comienzo: "for two weeks", "since Monday". "Llevo un mes aquí" = "I've been here for a month". | Depuis = for (une durée) ou since (un début) : "for two weeks", "since Monday". Avec have been : "I've been here for a month".
+# 32 | Ada yang hilang | Bị mất đồ | 东西丢了 | May nawala | Naay nawala | 잃어버렸어요 | なくしもの | Algo se ha perdido | Objets perdus
 e lose / bag / passport / key / find / worry
-t Find = menemukan, look for = mencari. "I looked for my key and I found it." | Find = tìm thấy, look for = đi tìm. "I looked for my key and I found it." | look for 是找，find 是找到："I looked for my key and I found it."。 | Look for = maghanap, find = mahanap. "I looked for my key and I found it." | Look for = mangita, find = makakita. "I looked for my key and I found it."
-# 33 | Di jalur pendakian | Trên đường leo núi | 在山路上 | Sa daan paakyat | Sa dalan sa bukid
+t Find = menemukan, look for = mencari. "I looked for my key and I found it." | Find = tìm thấy, look for = đi tìm. "I looked for my key and I found it." | look for 是找，find 是找到："I looked for my key and I found it."。 | Look for = maghanap, find = mahanap. "I looked for my key and I found it." | Look for = mangita, find = makakita. "I looked for my key and I found it." | look for = 찾는 중이에요, find = 찾았어요. "I looked for my key and I found it." | look for = 探す、find = 見つける。"I looked for my key and I found it." | Look for = buscar, find = encontrar. "I looked for my key and I found it." | Look for = chercher, find = trouver. "I looked for my key and I found it."
+# 33 | Di jalur pendakian | Trên đường leo núi | 在山路上 | Sa daan paakyat | Sa dalan sa bukid | 산길에서 | 山道で | En el sendero | Sur le sentier
 e mountain / river / road / climb / go down / be careful
-t Perintah = kata kerja saja: "Turn left", "Wait here". Hati-hati: "Be careful!" Larangan: "Don't go there!" | Câu lệnh = chỉ động từ: "Turn left", "Wait here". Cẩn thận: "Be careful!" Đừng: "Don't go there!" | 祈使句直接用动词："Turn left"、"Wait here"。小心："Be careful!" 不要："Don't go there!" | Utos = pandiwa lang: "Turn left", "Wait here". Mag-ingat: "Be careful!" Huwag: "Don't go there!" | Sugo = lihok lang: "Turn left", "Wait here". Pag-amping: "Be careful!" Ayaw: "Don't go there!"
-# 34 | Di rumah orang | Ở nhà người khác | 在别人家 | Sa bahay ng iba | Sa balay sa uban
+t Perintah = kata kerja saja: "Turn left", "Wait here". Hati-hati: "Be careful!" Larangan: "Don't go there!" | Câu lệnh = chỉ động từ: "Turn left", "Wait here". Cẩn thận: "Be careful!" Đừng: "Don't go there!" | 祈使句直接用动词："Turn left"、"Wait here"。小心："Be careful!" 不要："Don't go there!" | Utos = pandiwa lang: "Turn left", "Wait here". Mag-ingat: "Be careful!" Huwag: "Don't go there!" | Sugo = lihok lang: "Turn left", "Wait here". Pag-amping: "Be careful!" Ayaw: "Don't go there!" | 명령은 동사만: "Turn left", "Wait here". 조심하세요: "Be careful!" 하지 마세요: "Don't go there!" | 命令は動詞だけ："Turn left"、"Wait here"。気をつけて："Be careful!" だめ："Don't go there!" | Las órdenes: solo el verbo: "Turn left", "Wait here". ¡Cuidado!: "Be careful!" No: "Don't go there!" | Un ordre = le verbe seul : "Turn left", "Wait here". Attention : "Be careful!" Interdiction : "Don't go there!"
+# 34 | Di rumah orang | Ở nhà người khác | 在别人家 | Sa bahay ng iba | Sa balay sa uban | 누군가의 집에서 | 人の家で | En casa de alguien | Chez quelqu'un
 e come in / cook / full / more / child / don't be shy
-t Satu child, dua children. Begitu juga: man → men, woman → women, person → people. | Một child, hai children. Tương tự: man → men, woman → women, person → people. | 一个 child，两个 children。还有：man → men，woman → women，person → people。 | Isang child, dalawang children. Ganoon din: man → men, woman → women, person → people. | Usa ka child, duha ka children. Pareho pud: man → men, woman → women, person → people.
-# 35 | Mimpi dan rencana | Ước mơ và dự định | 梦想和计划 | Pangarap at plano | Damgo ug plano
+t Satu child, dua children. Begitu juga: man → men, woman → women, person → people. | Một child, hai children. Tương tự: man → men, woman → women, person → people. | 一个 child，两个 children。还有：man → men，woman → women，person → people。 | Isang child, dalawang children. Ganoon din: man → men, woman → women, person → people. | Usa ka child, duha ka children. Pareho pud: man → men, woman → women, person → people. | one child, two children. 이것도 같아요: man → men, woman → women, person → people. | one child、two children。同じように：man → men、woman → women、person → people。 | One child, two children. Igual: man → men, woman → women, person → people. | One child, two children. De même : man → men, woman → women, person → people.
+# 35 | Mimpi dan rencana | Ước mơ và dự định | 梦想和计划 | Pangarap at plano | Damgo ug plano | 꿈과 계획 | 夢と予定 | Sueños y planes | Rêves et projets
 e start / practise / important / life / dream / the future
-t Masa depan: "I will ..." (keputusan sekarang, janji) dan "I'm going to ..." (rencana). | Tương lai: "I will ..." (quyết định ngay, lời hứa) và "I'm going to ..." (kế hoạch). | 将来："I will ..."（马上决定、承诺）和 "I'm going to ..."（已有计划）。 | Hinaharap: "I will ..." (desisyon ngayon, pangako) at "I'm going to ..." (plano). | Umaabot: "I will ..." (desisyon karon, saad) ug "I'm going to ..." (plano).
-# 36 | Menjaga obrolan | Giữ cuộc trò chuyện | 让聊天继续 | Ituloy ang usapan | Padayon ang istorya
+t Masa depan: "I will ..." (keputusan sekarang, janji) dan "I'm going to ..." (rencana). | Tương lai: "I will ..." (quyết định ngay, lời hứa) và "I'm going to ..." (kế hoạch). | 将来："I will ..."（马上决定、承诺）和 "I'm going to ..."（已有计划）。 | Hinaharap: "I will ..." (desisyon ngayon, pangako) at "I'm going to ..." (plano). | Umaabot: "I will ..." (desisyon karon, saad) ug "I'm going to ..." (plano). | 미래: "I will ..."(지금 결정, 약속)과 "I'm going to ..."(계획). | 未来："I will ..."（今決めたこと、約束）と "I'm going to ..."（予定）。 | Futuro: "I will ..." (decisión de ahora, promesa) y "I'm going to ..." (plan). | Le futur : "I will ..." (décision immédiate, promesse) et "I'm going to ..." (projet).
+# 36 | Menjaga obrolan | Giữ cuộc trò chuyện | 让聊天继续 | Ituloy ang usapan | Padayon ang istorya | 대화 이어 가기 | 会話を続ける | Mantener la conversación | Faire durer la conversation
 e really / of course / for example / actually / by the way / agree
-t Supaya obrolan jalan terus: "Really?", "That's interesting!", lalu tanya balik: "And you?" | Để cuộc trò chuyện tiếp tục: "Really?", "That's interesting!", rồi hỏi lại: "And you?" | 想让聊天继续：说 "Really?"、"That's interesting!"，然后反问："And you?" | Para tuloy ang usapan: "Really?", "That's interesting!", tapos magtanong din: "And you?" | Aron padayon ang istorya: "Really?", "That's interesting!", dayon pangutana pud: "And you?"
+t Supaya obrolan jalan terus: "Really?", "That's interesting!", lalu tanya balik: "And you?" | Để cuộc trò chuyện tiếp tục: "Really?", "That's interesting!", rồi hỏi lại: "And you?" | 想让聊天继续：说 "Really?"、"That's interesting!"，然后反问："And you?" | Para tuloy ang usapan: "Really?", "That's interesting!", tapos magtanong din: "And you?" | Aron padayon ang istorya: "Really?", "That's interesting!", dayon pangutana pud: "And you?" | 대화를 이어 가려면: "Really?", "That's interesting!", 그리고 다시 물어보세요: "And you?" | 会話を続けるには："Really?"、"That's interesting!"、そして聞き返します："And you?" | Para seguir hablando: "Really?", "That's interesting!", y devuelve la pregunta: "And you?" | Pour continuer : "Really?", "That's interesting!", puis renvoyez la question : "And you?" Actually = en fait, pas « actuellement ».
 = conv 8 In a café
-Hello! How are you?~I'm good, thank you. | Halo! Apa kabar?~Aku baik, terima kasih. | Chào bạn! Bạn khoẻ không?~Tôi khoẻ, cảm ơn. | 你好！你好吗？~我很好，谢谢。 | Hello! Kumusta ka?~Mabuti ako, salamat. | Hello! Kumusta ka?~Maayo ko, salamat.
-What do you want to drink?~I want two coffees. | Mau minum apa?~Aku mau dua kopi. | Bạn muốn uống gì?~Tôi muốn hai ly cà phê. | 你想喝什么？~我要两杯咖啡。 | Ano ang gusto mong inumin?~Gusto ko ng dalawang kape. | Unsa imong gusto imnon?~Gusto ko og duha ka kape.
-Do you want water?~No, thank you. | Mau air?~Tidak, terima kasih. | Bạn muốn nước không?~Không, cảm ơn. | 你想要水吗？~不用了，谢谢。 | Gusto mo ba ng tubig?~Hindi, salamat. | Gusto ka og tubig?~Dili, salamat.
-It's nine dollars.~How much is this one? | Sembilan dolar.~Yang ini berapa? | Chín đô la.~Cái này bao nhiêu tiền? | 九美元。~这个多少钱？ | Siyam na dolyar.~Magkano ang isang ito? | Siyam ka dolyar.~Tagpila ni usa?
+Hello! How are you?~I'm good, thank you. | Halo! Apa kabar?~Aku baik, terima kasih. | Chào bạn! Bạn khoẻ không?~Tôi khoẻ, cảm ơn. | 你好！你好吗？~我很好，谢谢。 | Hello! Kumusta ka?~Mabuti ako, salamat. | Hello! Kumusta ka?~Maayo ko, salamat. | 안녕하세요! 잘 지내요?~네 잘 지내요. | こんにちは！お元気ですか？~はい元気です。 | ¡Hola! ¿Cómo estás?~Estoy bien, gracias. | Bonjour ! Comment allez-vous ?~Je vais bien, merci.
+What do you want to drink?~I want two coffees. | Mau minum apa?~Aku mau dua kopi. | Bạn muốn uống gì?~Tôi muốn hai ly cà phê. | 你想喝什么？~我要两杯咖啡。 | Ano ang gusto mong inumin?~Gusto ko ng dalawang kape. | Unsa imong gusto imnon?~Gusto ko og duha ka kape. | 뭐 마시고 싶어요?~커피 두 잔 주세요. | 何を飲みたいですか？~コーヒーをふたつください。 | ¿Qué quieres beber?~Quiero dos cafés. | Qu'est-ce que vous voulez boire ?~Je voudrais deux cafés.
+Do you want water?~No, thank you. | Mau air?~Tidak, terima kasih. | Bạn muốn nước không?~Không, cảm ơn. | 你想要水吗？~不用了，谢谢。 | Gusto mo ba ng tubig?~Hindi, salamat. | Gusto ka og tubig?~Dili, salamat. | 물 드릴까요?~아니요, 괜찮아요. | お水はいかがですか？~いいえ、大丈夫です。 | ¿Quieres agua?~No, gracias. | Vous voulez de l'eau ?~Non, merci.
+It's nine dollars.~How much is this one? | Sembilan dolar.~Yang ini berapa? | Chín đô la.~Cái này bao nhiêu tiền? | 九美元。~这个多少钱？ | Siyam na dolyar.~Magkano ang isang ito? | Siyam ka dolyar.~Tagpila ni usa? | 구 달러예요.~이거 얼마예요? | 九ドルです。~これはいくらですか？ | Son nueve dólares.~¿Cuánto cuesta este? | C'est neuf dollars.~Celui-ci c'est combien ?
 = conv 8 A new friend
-Hello! What's your name?~My name is Anna. | Halo! Siapa namamu?~Namaku Anna. | Xin chào! Bạn tên là gì?~Tôi tên là Anna. | 你好！你叫什么名字？~我叫安娜。 | Hello! Ano ang pangalan mo?~Anna ang pangalan ko. | Hello! Unsa imong ngalan?~Anna akong ngalan.
-Nice to meet you!~Nice to meet you too. | Senang bertemu denganmu!~Senang bertemu denganmu juga. | Rất vui được gặp bạn!~Tôi cũng rất vui được gặp bạn. | 很高兴认识你！~我也很高兴认识你。 | Ikinagagalak kitang makilala!~Ikinagagalak din kitang makilala. | Nalipay ko nga nakaila nimo!~Nalipay pud ko nga nakaila nimo.
-Are you a teacher?~No, I'm not a teacher. | Kamu guru?~Bukan, aku bukan guru. | Bạn là giáo viên à?~Không, tôi không phải là giáo viên. | 你是老师吗？~不，我不是老师。 | Guro ka ba?~Hindi, hindi ako guro. | Magtutudlo ka?~Dili, dili ko magtutudlo.
-Do you like this food?~Yes, I like it a lot. | Kamu suka makanan ini?~Ya, aku suka sekali. | Bạn thích món này không?~Có, tôi rất thích. | 你喜欢这个菜吗？~喜欢，我非常喜欢。 | Gusto mo ba ang pagkaing ito?~Oo, gustong-gusto ko. | Ganahan ka ani nga pagkaon?~Oo, ganahan kaayo ko.
+Hello! What's your name?~My name is Anna. | Halo! Siapa namamu?~Namaku Anna. | Xin chào! Bạn tên là gì?~Tôi tên là Anna. | 你好！你叫什么名字？~我叫安娜。 | Hello! Ano ang pangalan mo?~Anna ang pangalan ko. | Hello! Unsa imong ngalan?~Anna akong ngalan. | 안녕하세요! 이름이 뭐예요?~저는 안나예요. | こんにちは！お名前は何ですか？~私はアンナです。 | ¡Hola! ¿Cómo te llamas?~Me llamo Anna. | Bonjour ! Comment vous appelez-vous ?~Je m'appelle Anna.
+Nice to meet you!~Nice to meet you too. | Senang bertemu denganmu!~Senang bertemu denganmu juga. | Rất vui được gặp bạn!~Tôi cũng rất vui được gặp bạn. | 很高兴认识你！~我也很高兴认识你。 | Ikinagagalak kitang makilala!~Ikinagagalak din kitang makilala. | Nalipay ko nga nakaila nimo!~Nalipay pud ko nga nakaila nimo. | 만나서 반가워요!~저도 반가워요. | 初めまして！~こちらこそ、初めまして。 | ¡Mucho gusto!~Mucho gusto también. | Enchanté !~Enchantée, moi aussi.
+Are you a teacher?~No, I'm not a teacher. | Kamu guru?~Bukan, aku bukan guru. | Bạn là giáo viên à?~Không, tôi không phải là giáo viên. | 你是老师吗？~不，我不是老师。 | Guro ka ba?~Hindi, hindi ako guro. | Magtutudlo ka?~Dili, dili ko magtutudlo. | 선생님이에요?~아니요, 저는 선생님이 아니에요. | 先生ですか？~いいえ、先生じゃないです。 | ¿Eres profesor?~No, no soy profesor. | Vous êtes professeure ?~Non, je ne suis pas professeure.
+Do you like this food?~Yes, I like it a lot. | Kamu suka makanan ini?~Ya, aku suka sekali. | Bạn thích món này không?~Có, tôi rất thích. | 你喜欢这个菜吗？~喜欢，我非常喜欢。 | Gusto mo ba ang pagkaing ito?~Oo, gustong-gusto ko. | Ganahan ka ani nga pagkaon?~Oo, ganahan kaayo ko. | 이 음식 좋아해요?~네, 정말 좋아해요. | この食べ物は好きですか？~はい、とても好きです。 | ¿Te gusta esta comida?~Sí, me gusta mucho. | Vous aimez cette nourriture ?~Oui, j'aime beaucoup.
 = conv 16 In a taxi
-Hello! Where do you want to go?~I want to go to the hotel. | Halo! Mau ke mana?~Aku mau ke hotel. | Xin chào! Bạn muốn đi đâu?~Tôi muốn đến khách sạn. | 你好！你想去哪里？~我想去酒店。 | Hello! Saan mo gustong pumunta?~Gusto kong pumunta sa hotel. | Hello! Asa ka gusto moadto?~Gusto ko moadto sa hotel.
-Is it near here?~Yes. Turn left here. | Dekat sini?~Ya. Belok kiri di sini. | Có gần đây không?~Có. Rẽ trái ở đây. | 在这附近吗？~是的。在这里左转。 | Malapit ba rito?~Oo. Kumaliwa rito. | Duol ra diri?~Oo. Liko sa wala diri.
-Are you tired?~Yes, I'm very tired. | Kamu capek?~Ya, aku capek sekali. | Bạn mệt à?~Vâng, tôi rất mệt. | 你累吗？~是的，我很累。 | Pagod ka na ba?~Oo, pagod na pagod ako. | Gikapoy ka?~Oo, gikapoy kaayo ko.
-It's ten dollars.~That's cheap, thank you! | Sepuluh dolar.~Murah, terima kasih! | Mười đô la.~Rẻ quá, cảm ơn! | 十美元。~很便宜，谢谢！ | Sampung dolyar.~Mura iyan, salamat! | Napulo ka dolyar.~Barato na, salamat!
+Hello! Where do you want to go?~I want to go to the hotel. | Halo! Mau ke mana?~Aku mau ke hotel. | Xin chào! Bạn muốn đi đâu?~Tôi muốn đến khách sạn. | 你好！你想去哪里？~我想去酒店。 | Hello! Saan mo gustong pumunta?~Gusto kong pumunta sa hotel. | Hello! Asa ka gusto moadto?~Gusto ko moadto sa hotel. | 안녕하세요! 어디에 가고 싶어요?~호텔에 가고 싶어요. | こんにちは！どこに行きたいですか？~ホテルに行きたいです。 | ¡Hola! ¿Adónde quieres ir?~Quiero ir al hotel. | Bonjour ! Vous voulez aller où ?~Je voudrais aller à l'hôtel.
+Is it near here?~Yes. Turn left here. | Dekat sini?~Ya. Belok kiri di sini. | Có gần đây không?~Có. Rẽ trái ở đây. | 在这附近吗？~是的。在这里左转。 | Malapit ba rito?~Oo. Kumaliwa rito. | Duol ra diri?~Oo. Liko sa wala diri. | 이 근처예요?~네, 여기에서 왼쪽으로 가세요. | この近くですか？~はい、ここで左に曲がってください。 | ¿Está cerca de aquí?~Sí, gira a la izquierda aquí. | C'est près d'ici ?~Oui, tournez à gauche ici.
+Are you tired?~Yes, I'm very tired. | Kamu capek?~Ya, aku capek sekali. | Bạn mệt à?~Vâng, tôi rất mệt. | 你累吗？~是的，我很累。 | Pagod ka na ba?~Oo, pagod na pagod ako. | Gikapoy ka?~Oo, gikapoy kaayo ko. | 피곤해요?~네, 너무 피곤해요. | 疲れましたか？~はい、すごく疲れました。 | ¿Estás cansado?~Sí, estoy muy cansado. | Vous êtes fatigué ?~Oui, je suis très fatigué.
+It's ten dollars.~That's cheap, thank you! | Sepuluh dolar.~Murah, terima kasih! | Mười đô la.~Rẻ quá, cảm ơn! | 十美元。~很便宜，谢谢！ | Sampung dolyar.~Mura iyan, salamat! | Napulo ka dolyar.~Barato na, salamat! | 십 달러예요.~싸요, 감사합니다! | 十ドルです。~安いですね、ありがとう！ | Son diez dólares.~¡Es barato, gracias! | C'est dix dollars.~Ce n'est pas cher, merci !
 = conv 16 Dinner with a friend
-Did you eat?~Not yet. I'm hungry. | Kamu sudah makan?~Belum. Aku lapar. | Bạn ăn chưa?~Chưa. Tôi đói. | 你吃了吗？~还没有。我饿了。 | Kumain ka na ba?~Hindi pa. Gutom ako. | Nikaon na ka?~Wala pa. Gigutom ko.
-What would you like?~I would like rice, please. | Kamu mau apa?~Aku ingin nasi, ya. | Bạn muốn dùng gì?~Cho tôi cơm. | 你想要什么？~我想要米饭，谢谢。 | Ano ang gusto mo?~Kanin po, please. | Unsa imong gusto?~Kan-on, palihug.
-Are you free tomorrow?~Yes, I'm free tomorrow. | Besok kamu luang?~Ya, besok aku luang. | Ngày mai bạn rảnh không?~Có, ngày mai tôi rảnh. | 你明天有空吗？~有，我明天有空。 | Libre ka ba bukas?~Oo, libre ako bukas. | Libre ka ugma?~Oo, libre ko ugma.
-What time is it now?~It's nine o'clock. | Sekarang jam berapa?~Jam sembilan. | Bây giờ là mấy giờ?~Chín giờ. | 现在几点？~九点。 | Anong oras na?~Alas nuwebe na. | Unsa nang orasa karon?~Alas nuwebe na.
+Did you eat?~Not yet. I'm hungry. | Kamu sudah makan?~Belum. Aku lapar. | Bạn ăn chưa?~Chưa. Tôi đói. | 你吃了吗？~还没有。我饿了。 | Kumain ka na ba?~Hindi pa. Gutom ako. | Nikaon na ka?~Wala pa. Gigutom ko. | 밥 먹었어요?~아직요, 배고파요. | もう食べましたか？~まだです、お腹がすきました。 | ¿Comiste?~Todavía no, tengo hambre. | Vous avez mangé ?~Pas encore, j'ai faim.
+What would you like?~I would like rice, please. | Kamu mau apa?~Aku ingin nasi, ya. | Bạn muốn dùng gì?~Cho tôi cơm. | 你想要什么？~我想要米饭，谢谢。 | Ano ang gusto mo?~Kanin po, please. | Unsa imong gusto?~Kan-on, palihug. | 뭐 드시겠어요?~밥 주세요. | 何がいいですか？~ご飯をお願いします。 | ¿Qué quieres?~Quisiera arroz, por favor. | Qu'est-ce que vous voulez ?~Je voudrais du riz, s'il vous plaît.
+Are you free tomorrow?~Yes, I'm free tomorrow. | Besok kamu luang?~Ya, besok aku luang. | Ngày mai bạn rảnh không?~Có, ngày mai tôi rảnh. | 你明天有空吗？~有，我明天有空。 | Libre ka ba bukas?~Oo, libre ako bukas. | Libre ka ugma?~Oo, libre ko ugma. | 내일 시간 있어요?~네, 내일 시간 있어요. | 明日は暇ですか？~はい、明日は暇です。 | ¿Estás libre mañana?~Sí, estoy libre mañana. | Vous êtes libre demain ?~Oui, je suis libre demain.
+What time is it now?~It's nine o'clock. | Sekarang jam berapa?~Jam sembilan. | Bây giờ là mấy giờ?~Chín giờ. | 现在几点？~九点。 | Anong oras na?~Alas nuwebe na. | Unsa nang orasa karon?~Alas nuwebe na. | 지금 몇 시예요?~아홉 시예요. | 今、何時ですか？~九時です。 | ¿Qué hora es ahora?~Son las nueve. | Il est quelle heure maintenant ?~Il est neuf heures.
 = story 8 Two coffees
-I like coffee a lot. | Aku suka sekali kopi. | Tôi rất thích cà phê. | 我非常喜欢咖啡。 | Gustong-gusto ko ng kape. | Ganahan kaayo ko og kape.
-My friend likes tea. | Temanku suka teh. | Bạn tôi thích trà. | 我的朋友喜欢茶。 | Gusto ng kaibigan ko ang tsaa. | Ganahan akong higala og tsa.
-We want to buy one coffee and one tea. | Kami mau beli satu kopi dan satu teh. | Chúng tôi muốn mua một cà phê và một trà. | 我们想买一杯咖啡和一杯茶。 | Gusto naming bumili ng isang kape at isang tsaa. | Gusto mi mopalit og usa ka kape ug usa ka tsa.
-It's ten dollars. That's too expensive! | Sepuluh dolar. Itu terlalu mahal! | Mười đô la. Đắt quá! | 十美元。太贵了！ | Sampung dolyar. Masyadong mahal iyan! | Napulo ka dolyar. Mahal ra kaayo na!
-OK, we drink water. | Oke, kami minum air. | Thôi, chúng tôi uống nước. | 好吧，我们喝水。 | Sige, tubig na lang kami. | Sige, tubig na lang mi.
+I like coffee a lot. | Aku suka sekali kopi. | Tôi rất thích cà phê. | 我非常喜欢咖啡。 | Gustong-gusto ko ng kape. | Ganahan kaayo ko og kape. | 저는 커피를 정말 좋아해요. | 私はコーヒーがとても好きです。 | Me gusta mucho el café. | J'aime beaucoup le café.
+My friend likes tea. | Temanku suka teh. | Bạn tôi thích trà. | 我的朋友喜欢茶。 | Gusto ng kaibigan ko ang tsaa. | Ganahan akong higala og tsa. | 제 친구는 차를 좋아해요. | 友達はお茶が好きです。 | A mi amigo le gusta el té. | Mon ami aime le thé.
+We want to buy one coffee and one tea. | Kami mau beli satu kopi dan satu teh. | Chúng tôi muốn mua một cà phê và một trà. | 我们想买一杯咖啡和一杯茶。 | Gusto naming bumili ng isang kape at isang tsaa. | Gusto mi mopalit og usa ka kape ug usa ka tsa. | 우리는 커피 한 잔하고 차 한 잔을 사고 싶어요. | 私たちはコーヒーとお茶をひとつずつ買いたいです。 | Queremos comprar un café y un té. | Nous voulons acheter un café et un thé.
+It's ten dollars. That's too expensive! | Sepuluh dolar. Itu terlalu mahal! | Mười đô la. Đắt quá! | 十美元。太贵了！ | Sampung dolyar. Masyadong mahal iyan! | Napulo ka dolyar. Mahal ra kaayo na! | 십 달러예요. 너무 비싸요! | 十ドルです。高すぎます！ | Son diez dólares. ¡Es demasiado caro! | C'est dix dollars. C'est trop cher !
+OK, we drink water. | Oke, kami minum air. | Thôi, chúng tôi uống nước. | 好吧，我们喝水。 | Sige, tubig na lang kami. | Sige, tubig na lang mi. | 네, 우리는 물을 마셔요. | じゃあ、水を飲みます。 | Vale, bebemos agua. | D'accord, nous buvons de l'eau.
 = story 16 A long day
-Yesterday I went to the hotel by bus. | Kemarin aku ke hotel naik bus. | Hôm qua tôi đi xe buýt đến khách sạn. | 昨天我坐公交车去了酒店。 | Kahapon nag-bus ako papunta sa hotel. | Gahapon nag-bus ko padulong sa hotel.
-It was very hot. | Panas sekali. | Trời rất nóng. | 天气很热。 | Ang init-init. | Init kaayo.
-I was tired and hungry. | Aku capek dan lapar. | Tôi mệt và đói. | 我又累又饿。 | Pagod at gutom ako. | Gikapoy ug gigutom ko.
-The shop was closed. | Tokonya tutup. | Cửa hàng đóng cửa. | 商店关门了。 | Sarado ang tindahan. | Sirado ang tindahan.
-My friend is a good cook. We ate a lot! | Temanku pintar masak. Kami makan banyak! | Bạn tôi nấu ăn giỏi. Chúng tôi ăn rất nhiều! | 我的朋友很会做饭。我们吃了很多！ | Magaling magluto ang kaibigan ko. Marami kaming nakain! | Hanas moluto akong higala. Daghan mi og nakaon!
-= pair 2 he / she | He: laki-laki. She: perempuan. | He: nam. She: nữ. | he：男。she：女。 | He: lalaki. She: babae. | He: lalaki. She: babaye.
-[She] is my mother | Dia ibuku | Bà ấy là mẹ tôi | 她是我妈妈 | Siya ang nanay ko | Siya akong nanay
-[He] is my father | Dia ayahku | Ông ấy là bố tôi | 他是我爸爸 | Siya ang tatay ko | Siya akong tatay
-[She] is my sister | Dia saudara perempuanku | Cô ấy là chị gái tôi | 她是我姐姐 | Kapatid ko siyang babae | Igsoon nako siya nga babaye
-= pair 3 am / is / are | I am. He, she, it is. You, we, they are. | I am. He, she, it is. You, we, they are. | I 用 am；he、she、it 用 is；you、we、they 用 are。 | I am. He, she, it is. You, we, they are. | I am. He, she, it is. You, we, they are.
-I [am] a teacher | Aku guru | Tôi là giáo viên | 我是老师 | Guro ako | Magtutudlo ko
-She [is] my friend | Dia temanku | Cô ấy là bạn tôi | 她是我的朋友 | Kaibigan ko siya | Higala nako siya
-They [are] good friends | Mereka teman baik | Họ là bạn tốt | 他们是好朋友 | Mabuting magkaibigan sila | Suod sila nga managhigala
-Your friend [is] here | Temanmu di sini | Bạn của bạn ở đây | 你的朋友在这里 | Nandito ang kaibigan mo | Naa diri imong higala
-= pair 5 do / does | Do: I, you, we, they. Does: he, she, it. | Do: I, you, we, they. Does: he, she, it. | I、you、we、they 用 do；he、she、it 用 does。 | Do: I, you, we, they. Does: he, she, it. | Do: I, you, we, they. Does: he, she, it.
-[Do] you like tea? | Kamu suka teh? | Bạn thích trà không? | 你喜欢茶吗？ | Gusto mo ba ng tsaa? | Ganahan ka og tsa?
-[Does] she like tea? | Dia suka teh? | Cô ấy thích trà không? | 她喜欢茶吗？ | Gusto ba niya ng tsaa? | Ganahan siya og tsa?
-[Do] they drink coffee? | Mereka minum kopi? | Họ uống cà phê không? | 他们喝咖啡吗？ | Umiinom ba sila ng kape? | Moinom sila og kape?
-= pair 8 much / many | Many: yang bisa dihitung. Much: yang tidak bisa dihitung, dan harga. | Many: đếm được. Much: không đếm được, và giá tiền. | many：可数。much：不可数，还有价钱。 | Many: nabibilang. Much: hindi nabibilang, at presyo. | Many: maihap. Much: dili maihap, ug presyo.
-How [many] people? | Berapa orang? | Bao nhiêu người? | 几个人？ | Ilang tao? | Pila ka tawo?
-How [much] is this? | Ini berapa? | Cái này bao nhiêu tiền? | 这个多少钱？ | Magkano ito? | Tagpila ni?
-How [much] water do you want? | Kamu mau berapa banyak air? | Bạn muốn bao nhiêu nước? | 你要多少水？ | Gaano karaming tubig ang gusto mo? | Unsa kadaghan nga tubig imong gusto?
-= pair 10 in / on / at | In: negara, kota, bulan. On: hari. At: jam dan tempat persis. | In: nước, thành phố, tháng. On: ngày. At: giờ và địa điểm cụ thể. | in：国家、城市、月份。on：星期几、日期。at：几点、具体地点。 | In: bansa, lungsod, buwan. On: araw. At: oras at tiyak na lugar. | In: nasod, siyudad, bulan. On: adlaw. At: oras ug eksaktong lugar.
-I live [in] {C} | Aku tinggal di Indonesia | Tôi sống ở Việt Nam | 我住在中国 | Nakatira ako sa Pilipinas | Nagpuyo ko sa Pilipinas
-See you [at] nine o'clock | Sampai jumpa jam sembilan | Hẹn gặp bạn lúc chín giờ | 九点见 | Kita tayo ng alas nuwebe | Kita ta alas nuwebe
-See you [on] Monday | Sampai jumpa hari Senin | Hẹn gặp bạn thứ Hai | 星期一见 | Kita tayo sa Lunes | Kita ta sa Lunes
-= pair 14 do / did | Do: sekarang atau kebiasaan. Did: masa lalu. | Do: bây giờ hoặc thói quen. Did: quá khứ. | do：现在或习惯。did：过去。 | Do: ngayon o ugali. Did: nakaraan. | Do: karon o naandan. Did: nangagi.
-[Did] you go yesterday? | Kemarin kamu pergi? | Hôm qua bạn có đi không? | 你昨天去了吗？ | Pumunta ka ba kahapon? | Niadto ka gahapon?
-[Do] you want to go now? | Kamu mau pergi sekarang? | Bây giờ bạn muốn đi không? | 你现在想去吗？ | Gusto mo na bang umalis ngayon? | Gusto ka moadto karon?
-What [did] you eat yesterday? | Kemarin kamu makan apa? | Hôm qua bạn ăn gì? | 你昨天吃了什么？ | Ano ang kinain mo kahapon? | Unsa imong gikaon gahapon?
-= pair 16 very / too | Very: sangat. Too: terlalu, jadi ada masalah. | Very: rất. Too: quá, nên có vấn đề. | very：很。too：太，超过了，有问题。 | Very: napaka-. Too: masyado, kaya may problema. | Very: kaayo. Too: sobra ra, mao nga naay problema.
-This food is [very] good! | Makanan ini enak sekali! | Món này rất ngon! | 这个菜很好吃！ | Napakasarap ng pagkaing ito! | Lami kaayo ni nga pagkaon!
-It's [too] expensive, I can't buy it | Terlalu mahal, aku tidak bisa beli | Đắt quá, tôi không mua được | 太贵了，我买不起 | Masyadong mahal, hindi ko mabibili | Mahal ra kaayo, dili nako mapalit
-Thank you [very] much | Terima kasih banyak | Cảm ơn rất nhiều | 非常感谢 | Maraming salamat | Daghang salamat
+Yesterday I went to the hotel by bus. | Kemarin aku ke hotel naik bus. | Hôm qua tôi đi xe buýt đến khách sạn. | 昨天我坐公交车去了酒店。 | Kahapon nag-bus ako papunta sa hotel. | Gahapon nag-bus ko padulong sa hotel. | 어제 버스로 호텔에 갔어요. | 昨日、バスでホテルに行きました。 | Ayer fui al hotel en autobús. | Hier, je suis allé à l'hôtel en bus.
+It was very hot. | Panas sekali. | Trời rất nóng. | 天气很热。 | Ang init-init. | Init kaayo. | 너무 더웠어요. | とても暑かったです。 | Hacía mucho calor. | Il faisait très chaud.
+I was tired and hungry. | Aku capek dan lapar. | Tôi mệt và đói. | 我又累又饿。 | Pagod at gutom ako. | Gikapoy ug gigutom ko. | 저는 피곤하고 배고팠어요. | 疲れました。お腹もすきました。 | Yo estaba cansado y tenía hambre. | J'étais fatigué et j'avais faim.
+The shop was closed. | Tokonya tutup. | Cửa hàng đóng cửa. | 商店关门了。 | Sarado ang tindahan. | Sirado ang tindahan. | 가게는 닫았어요. | 店は閉まっていました。 | La tienda estaba cerrada. | Le magasin était fermé.
+My friend is a good cook. We ate a lot! | Temanku pintar masak. Kami makan banyak! | Bạn tôi nấu ăn giỏi. Chúng tôi ăn rất nhiều! | 我的朋友很会做饭。我们吃了很多！ | Magaling magluto ang kaibigan ko. Marami kaming nakain! | Hanas moluto akong higala. Daghan mi og nakaon! | 제 친구는 요리를 잘해요. 우리는 많이 먹었어요! | 友達は料理が上手です。たくさん食べました！ | Mi amigo cocina bien. ¡Comimos mucho! | Mon ami cuisine bien. Nous avons beaucoup mangé !
+= pair 2 he / she | He: laki-laki. She: perempuan. | He: nam. She: nữ. | he：男。she：女。 | He: lalaki. She: babae. | He: lalaki. She: babaye. | he: 남자. she: 여자. | he：男性。she：女性。 | He: hombre. She: mujer. | He : un homme. She : une femme.
+[She] is my mother | Dia ibuku | Bà ấy là mẹ tôi | 她是我妈妈 | Siya ang nanay ko | Siya akong nanay | 그녀는 제 어머니예요 | 彼女は私の母です | Ella es mi madre | C'est ma mère
+[He] is my father | Dia ayahku | Ông ấy là bố tôi | 他是我爸爸 | Siya ang tatay ko | Siya akong tatay | 그는 제 아버지예요 | 彼は私の父です | Él es mi padre | C'est mon père
+[She] is my sister | Dia saudara perempuanku | Cô ấy là chị gái tôi | 她是我姐姐 | Kapatid ko siyang babae | Igsoon nako siya nga babaye | 그녀는 제 여동생이에요 | 彼女は私の妹です | Ella es mi hermana | C'est ma sœur
+= pair 3 am / is / are | I am. He, she, it is. You, we, they are. | I am. He, she, it is. You, we, they are. | I 用 am；he、she、it 用 is；you、we、they 用 are。 | I am. He, she, it is. You, we, they are. | I am. He, she, it is. You, we, they are. | I am. he, she, it is. you, we, they are. | I am。he、she、it is。you、we、they are。 | I am. He, she, it is. You, we, they are. | I am. He, she, it is. You, we, they are.
+I [am] a teacher | Aku guru | Tôi là giáo viên | 我是老师 | Guro ako | Magtutudlo ko | 저는 선생님이에요 | 私は教師です | Soy profesor | Je suis professeur
+She [is] my friend | Dia temanku | Cô ấy là bạn tôi | 她是我的朋友 | Kaibigan ko siya | Higala nako siya | 그녀는 제 친구예요 | 彼女は私の友達です | Ella es mi amiga | C'est mon amie
+They [are] good friends | Mereka teman baik | Họ là bạn tốt | 他们是好朋友 | Mabuting magkaibigan sila | Suod sila nga managhigala | 그들은 좋은 친구예요 | 彼らはいい友達です | Son buenos amigos | Ce sont de bons amis
+Your friend [is] here | Temanmu di sini | Bạn của bạn ở đây | 你的朋友在这里 | Nandito ang kaibigan mo | Naa diri imong higala | 당신 친구가 여기 있어요 | あなたの友達はここにいます | Tu amigo está aquí | Ton ami est ici
+= pair 5 do / does | Do: I, you, we, they. Does: he, she, it. | Do: I, you, we, they. Does: he, she, it. | I、you、we、they 用 do；he、she、it 用 does。 | Do: I, you, we, they. Does: he, she, it. | Do: I, you, we, they. Does: he, she, it. | do: I, you, we, they. does: he, she, it. | do：I、you、we、they。does：he、she、it。 | Do: I, you, we, they. Does: he, she, it. | Do : I, you, we, they. Does : he, she, it.
+[Do] you like tea? | Kamu suka teh? | Bạn thích trà không? | 你喜欢茶吗？ | Gusto mo ba ng tsaa? | Ganahan ka og tsa? | 차 좋아해요? | お茶が好きですか？ | ¿Te gusta el té? | Tu aimes le thé ?
+[Does] she like tea? | Dia suka teh? | Cô ấy thích trà không? | 她喜欢茶吗？ | Gusto ba niya ng tsaa? | Ganahan siya og tsa? | 그녀는 차를 좋아해요? | 彼女はお茶が好きですか？ | ¿A ella le gusta el té? | Est-ce qu'elle aime le thé ?
+[Do] they drink coffee? | Mereka minum kopi? | Họ uống cà phê không? | 他们喝咖啡吗？ | Umiinom ba sila ng kape? | Moinom sila og kape? | 그들은 커피를 마셔요? | 彼らはコーヒーを飲みますか？ | ¿Ellos beben café? | Est-ce qu'ils boivent du café ?
+= pair 8 much / many | Many: yang bisa dihitung. Much: yang tidak bisa dihitung, dan harga. | Many: đếm được. Much: không đếm được, và giá tiền. | many：可数。much：不可数，还有价钱。 | Many: nabibilang. Much: hindi nabibilang, at presyo. | Many: maihap. Much: dili maihap, ug presyo. | many: 셀 수 있는 것. much: 셀 수 없는 것, 그리고 가격. | many：数えられるもの。much：数えられないものと値段。 | Many: lo que se cuenta. Much: lo que no se cuenta, y los precios. | Many : ce qui se compte. Much : ce qui ne se compte pas, et les prix.
+How [many] people? | Berapa orang? | Bao nhiêu người? | 几个人？ | Ilang tao? | Pila ka tawo? | 몇 명이에요? | 何人ですか？ | ¿Cuántas personas? | Combien de personnes ?
+How [much] is this? | Ini berapa? | Cái này bao nhiêu tiền? | 这个多少钱？ | Magkano ito? | Tagpila ni? | 이거 얼마예요? | これはいくらですか？ | ¿Cuánto cuesta esto? | C'est combien ?
+How [much] water do you want? | Kamu mau berapa banyak air? | Bạn muốn bao nhiêu nước? | 你要多少水？ | Gaano karaming tubig ang gusto mo? | Unsa kadaghan nga tubig imong gusto? | 물을 얼마나 원해요? | 水はどのくらい欲しいですか？ | ¿Cuánta agua quieres? | Tu veux combien d'eau ?
+= pair 10 in / on / at | In: negara, kota, bulan. On: hari. At: jam dan tempat persis. | In: nước, thành phố, tháng. On: ngày. At: giờ và địa điểm cụ thể. | in：国家、城市、月份。on：星期几、日期。at：几点、具体地点。 | In: bansa, lungsod, buwan. On: araw. At: oras at tiyak na lugar. | In: nasod, siyudad, bulan. On: adlaw. At: oras ug eksaktong lugar. | in: 나라, 도시, 달. on: 요일, 날짜. at: 시각, 정확한 장소. | in：国、町、月。on：曜日、日付。at：時刻、はっきりした場所。 | In: países, ciudades, meses. On: días. At: horas y lugares exactos. | In : pays, villes, mois. On : jours. At : heures et lieux précis.
+I live [in] {C} | Aku tinggal di Indonesia | Tôi sống ở Việt Nam | 我住在中国 | Nakatira ako sa Pilipinas | Nagpuyo ko sa Pilipinas | 저는 한국에 살아요 | 私は日本に住んでいます | Vivo en España | J'habite en France
+See you [at] nine o'clock | Sampai jumpa jam sembilan | Hẹn gặp bạn lúc chín giờ | 九点见 | Kita tayo ng alas nuwebe | Kita ta alas nuwebe | 아홉 시에 봐요 | 九時に会いましょう | Nos vemos a las nueve | À neuf heures
+See you [on] Monday | Sampai jumpa hari Senin | Hẹn gặp bạn thứ Hai | 星期一见 | Kita tayo sa Lunes | Kita ta sa Lunes | 월요일에 봐요 | 月曜日に会いましょう | Nos vemos el lunes | À lundi
+= pair 14 do / did | Do: sekarang atau kebiasaan. Did: masa lalu. | Do: bây giờ hoặc thói quen. Did: quá khứ. | do：现在或习惯。did：过去。 | Do: ngayon o ugali. Did: nakaraan. | Do: karon o naandan. Did: nangagi. | do: 지금이나 습관. did: 과거. | do：今や習慣。did：過去。 | Do: ahora o costumbre. Did: pasado. | Do : maintenant ou une habitude. Did : le passé.
+[Did] you go yesterday? | Kemarin kamu pergi? | Hôm qua bạn có đi không? | 你昨天去了吗？ | Pumunta ka ba kahapon? | Niadto ka gahapon? | 어제 갔어요? | 昨日、行きましたか？ | ¿Fuiste ayer? | Tu y es allé hier ?
+[Do] you want to go now? | Kamu mau pergi sekarang? | Bây giờ bạn muốn đi không? | 你现在想去吗？ | Gusto mo na bang umalis ngayon? | Gusto ka moadto karon? | 지금 가고 싶어요? | 今、行きたいですか？ | ¿Quieres ir ahora? | Tu veux y aller maintenant ?
+What [did] you eat yesterday? | Kemarin kamu makan apa? | Hôm qua bạn ăn gì? | 你昨天吃了什么？ | Ano ang kinain mo kahapon? | Unsa imong gikaon gahapon? | 어제 뭐 먹었어요? | 昨日、何を食べましたか？ | ¿Qué comiste ayer? | Qu'est-ce que tu as mangé hier ?
+= pair 16 very / too | Very: sangat. Too: terlalu, jadi ada masalah. | Very: rất. Too: quá, nên có vấn đề. | very：很。too：太，超过了，有问题。 | Very: napaka-. Too: masyado, kaya may problema. | Very: kaayo. Too: sobra ra, mao nga naay problema. | very: 아주. too: 너무, 그래서 문제가 있어요. | very：とても。too：〜すぎる、困ることがある。 | Very: muy. Too: demasiado, hay un problema. | Very : très. Too : trop, il y a un problème.
+This food is [very] good! | Makanan ini enak sekali! | Món này rất ngon! | 这个菜很好吃！ | Napakasarap ng pagkaing ito! | Lami kaayo ni nga pagkaon! | 이 음식 아주 맛있어요! | この食べ物はとても美味しいです！ | ¡Esta comida está muy buena! | Ce plat est très bon !
+It's [too] expensive, I can't buy it | Terlalu mahal, aku tidak bisa beli | Đắt quá, tôi không mua được | 太贵了，我买不起 | Masyadong mahal, hindi ko mabibili | Mahal ra kaayo, dili nako mapalit | 너무 비싸서 살 수 없어요 | 高すぎて買えません | Es demasiado caro, no puedo comprarlo | C'est trop cher, je ne peux pas l'acheter
+Thank you [very] much | Terima kasih banyak | Cảm ơn rất nhiều | 非常感谢 | Maraming salamat | Daghang salamat | 정말 감사합니다 | どうもありがとうございます | Muchas gracias | Merci beaucoup
 = free 0 ask
-like | Kamu suka apa? | Bạn thích gì? | 你喜欢什么？ | Ano ang gusto mo? | Unsa imong ganahan?
-eat | Kamu sering makan apa? | Bạn thường ăn gì? | 你常常吃什么？ | Ano ang madalas mong kainin? | Unsa ang kanunay nimo kaonon?
-drink | Pagi hari kamu minum apa? | Buổi sáng bạn uống gì? | 你早上喝什么？ | Ano ang iniinom mo sa umaga? | Unsa imong imnon sa buntag?
-today | Hari ini kamu ngapain? | Hôm nay bạn làm gì? | 你今天做什么？ | Ano ang ginagawa mo ngayong araw? | Unsa imong buhaton karong adlawa?
-tomorrow | Besok kamu mau apa? | Ngày mai bạn làm gì? | 你明天做什么？ | Ano ang gagawin mo bukas? | Unsa imong buhaton ugma?
-yesterday | Kemarin kamu ngapain? | Hôm qua bạn đã làm gì? | 你昨天做了什么？ | Ano ang ginawa mo kahapon? | Unsa imong gibuhat gahapon?
-mother | Ceritakan sesuatu tentang ibumu. | Kể một điều về mẹ bạn. | 说说你的妈妈。 | Magsabi ng isang bagay tungkol sa nanay mo. | Pagsulti og usa ka butang bahin sa imong nanay.
-family | Ceritakan sesuatu tentang keluargamu. | Kể một điều về gia đình bạn. | 说说你的家人。 | Magsabi ng isang bagay tungkol sa pamilya mo. | Pagsulti og usa ka butang bahin sa imong pamilya.
-hungry | Kamu lapar? Mau makan apa? | Bạn đói không? Bạn muốn ăn gì? | 你饿吗？想吃什么？ | Gutom ka ba? Ano ang gusto mong kainin? | Gigutom ka? Unsa imong gusto kaonon?
-tired | Kamu capek sekarang? | Bây giờ bạn mệt không? | 你现在累吗？ | Pagod ka ba ngayon? | Gikapoy ka karon?
-live | Kamu tinggal di mana? | Bạn sống ở đâu? | 你住在哪里？ | Saan ka nakatira? | Asa ka nagpuyo?
-work | Kamu kerja di mana? | Bạn làm việc ở đâu? | 你在哪里工作？ | Saan ka nagtatrabaho? | Asa ka nagtrabaho?
-travel | Kamu mau jalan-jalan ke mana? | Bạn muốn đi du lịch ở đâu? | 你想去哪里旅行？ | Saan mo gustong bumiyahe? | Asa ka gusto mobiyahe?
-because | Bilang perasaanmu, dan kenapa. | Nói bạn cảm thấy thế nào, và tại sao. | 说说你的感觉，还有为什么。 | Sabihin ang nararamdaman mo, at kung bakit. | Isulti imong gibati, ug ngano.
-think | Apa pendapatmu tentang tempat ini? | Bạn nghĩ gì về nơi này? | 你觉得这个地方怎么样？ | Ano ang palagay mo sa lugar na ito? | Unsa imong hunahuna ani nga lugar?
-happy | Apa yang bikin kamu senang? | Điều gì làm bạn vui? | 什么让你开心？ | Ano ang nagpapasaya sa iyo? | Unsa ang makapalipay nimo?
-afraid | Kamu takut apa? | Bạn sợ gì? | 你怕什么？ | Ano ang kinatatakutan mo? | Unsa imong gikahadlokan?
-every day | Setiap hari kamu ngapain? | Mỗi ngày bạn làm gì? | 你每天做什么？ | Ano ang ginagawa mo araw-araw? | Unsa imong buhaton kada adlaw?
-= sound 0 i / ee | sheep: panjang, bibir seperti tersenyum. ship: pendek, mulut santai. | sheep: dài, môi như đang cười. ship: ngắn, miệng thả lỏng. | sheep：长音，嘴角拉开像微笑。ship：短音，嘴巴放松。 | sheep: mahaba, parang nakangiti. ship: maikli, relaks ang bibig. | sheep: taas, murag nagpahiyom. ship: mubo, relaks ang baba.
-ship~🚢/sheep~🐑 | kapal/domba | tàu thuỷ/con cừu | 船/羊 | barko/tupa | barko/karnero
-fit~👕/feet~🦶 | pas (ukuran)/kaki | vừa (quần áo)/bàn chân | 合身/脚 | kasya/mga paa | igo (sinina)/mga tiil
-chip~🍟/cheap~🏷️ | kentang goreng/murah | khoai tây chiên/rẻ | 薯条/便宜 | piritong patatas/mura | pritong patatas/barato
-= sound 0 a / e | bad: buka mulut lebar. bed: mulut setengah terbuka. | bad: há miệng to. bed: miệng mở vừa. | bad：嘴巴张大。bed：嘴巴半开。 | bad: ibuka nang malaki ang bibig. bed: kalahating bukas lang. | bad: bukha og dako ang baba. bed: katunga ra ang abli.
-bad~👎/bed~🛏️ | buruk/tempat tidur | tệ/giường | 坏/床 | masama/kama | dili maayo/katre
-man~👨/men~👬 | satu pria/banyak pria | một người đàn ông/nhiều người đàn ông | 一个男人/几个男人 | isang lalaki/mga lalaki | usa ka lalaki/mga lalaki
-= sound 0 a / u | cap: mulut lebar, lidah di depan. cup: pendek, mulut santai. | cap: miệng rộng, lưỡi ở phía trước. cup: ngắn, miệng thả lỏng. | cap：嘴巴张大，舌头靠前。cup：短音，嘴巴放松。 | cap: malaki ang bukas, nasa harap ang dila. cup: maikli, relaks ang bibig. | cap: dako ang abli, naa sa una ang dila. cup: mubo, relaks ang baba.
-cap~🧢/cup~🥤 | topi/cangkir | mũ/cốc | 帽子/杯子 | sombrero/tasa | kalo/tasa
-bag~👜/bug~🐞 | tas/serangga | túi/con bọ | 包/虫子 | bag/insekto | bag/insekto
-cat~🐈/cut~✂️ | kucing/memotong | con mèo/cắt | 猫/剪 | pusa/gupitin | iring/putlon
-= sound 0 th / t | three: ujung lidah di antara gigi, lalu tiup. tree: lidah di belakang gigi atas. | three: đầu lưỡi giữa hai hàm răng, rồi thổi hơi. tree: lưỡi ở sau răng trên. | - | three: dulo ng dila sa pagitan ng ngipin, tapos hipan. tree: nasa likod ng ngipin ang dila. | three: tumoy sa dila taliwala sa ngipon, dayon huyop. tree: naa sa likod sa ngipon ang dila.
-three~3️⃣/tree~🌳 | tiga/pohon | ba/cây | - | tatlo/puno | tulo/kahoy
-thin~➖/tin~🥫 | tipis/kaleng | mỏng/lon | - | manipis/lata | nipis/lata
-thank~🙏/tank~🛢️ | berterima kasih/tangki | cảm ơn/bình chứa | - | magpasalamat/tangke | magpasalamat/tangke
-= sound 0 th / s | - | - | think：舌尖放在上下牙之间，吹气。sink：舌尖在牙齿后面。 | - | -
-think~🤔/sink~🚰 | - | - | 想/水槽 | - | -
-thick~📚/sick~🤒 | - | - | 厚/生病 | - | -
-mouth~👄/mouse~🐭 | - | - | 嘴/老鼠 | - | -
-= sound 0 l / r | - | - | light：舌尖顶住上牙后面。right：舌头往后收，不碰任何地方，嘴唇稍圆。 | - | -
-light~💡/right~➡️ | - | - | 灯/右边 | - | -
-lock~🔒/rock~🪨 | - | - | 锁/石头 | - | -
-long~📏/wrong~❌ | - | - | 长/错 | - | -
-= sound 0 p / f | pan: dua bibir bertemu. fan: gigi atas menyentuh bibir bawah, lalu tiup. | - | - | pan: magkadikit ang dalawang labi. fan: ngipin sa ibabang labi, tapos hipan. | pan: magtapot ang duha ka wait. fan: ngipon sa ubos nga wait, dayon huyop.
-pan~🍳/fan~🌬️ | wajan/kipas | - | - | kawali/pamaypay | kalaha/paypay
-copy~📄/coffee~☕ | menyalin/kopi | - | - | kopyahin/kape | kopyahon/kape
-past~⏮️/fast~🐆 | masa lalu/cepat | - | - | nakaraan/mabilis | nangagi/paspas
-= sound 0 b / v | - | - | - | boat: magkadikit ang dalawang labi. vote: ngipin sa ibabang labi, may ugong. | boat: magtapot ang duha ka wait. vote: ngipon sa ubos nga wait, naay dahunog.
-boat~⛵/vote~🗳️ | - | - | - | bangka/bumoto | sakayan/mobotar
-ban~🚫/van~🚐 | - | - | - | ipagbawal/van | idili/van
-berry~🫐/very~‼️ | - | - | - | berry (prutas)/napaka- | berry (prutas)/kaayo
-= sound 0 f / v | fan: hanya angin. van: gigi di bibir bawah dan tenggorokan bergetar. | - | fan：只吹气，声带不振动。van：上牙碰下唇，声带振动。 | - | -
-fan~🌬️/van~🚐 | kipas/mobil van | - | 风扇/面包车 | - | -
-leaf~🍃/leave~🚪 | daun/pergi, meninggalkan | - | 叶子/离开 | - | -
-few~🤏/view~🏞️ | sedikit/pemandangan | - | 很少/风景 | - | -
-= sound 0 v / w | - | - | vest：上牙碰下唇。west：嘴唇圆起来，牙齿不碰嘴唇。 | - | -
-vest~🦺/west~🧭 | - | - | 背心/西边 | - | -
-vet~🩺/wet~💦 | - | - | 兽医/湿 | - | -
-vine~🌿/wine~🍷 | - | - | 藤/葡萄酒 | - | -
-= sound 0 n / ng | - | - | win：舌尖顶住上牙后面。wing：舌头后面抬起，声音从鼻子出来。 | - | -
-win~🏆/wing~🕊️ | - | - | 赢/翅膀 | - | -
-thin~➖/thing~📦 | - | - | 薄/东西 | - | -
-sun~☀️/sung~🎤 | - | - | 太阳/唱过 | - | -
-= sound 0 s / sh | see: bibir tersenyum. she: bibir maju ke depan, seperti menyuruh diam "ssst". | see: môi như đang cười. she: môi tròn và đưa ra trước, như bảo ai im lặng "suỵt". | - | see: parang nakangiti. she: nakausli ang labi, parang nagpapatahimik ng "shh". | see: murag nagpahiyom. she: nagtuybo ang wait, murag nagpahilom og "shh".
-see~👀/she~👩 | melihat/dia (perempuan) | nhìn thấy/cô ấy | - | makita/siya (babae) | makakita/siya (babaye)
-sip~🧃/ship~🚢 | menyeruput/kapal | nhấp một ngụm/tàu thuỷ | - | humigop/barko | mohigop/barko
-sort~🗂️/short~📏 | memilah/pendek | phân loại/ngắn | - | pagbukud-bukurin/maikli | lainon/mubo
-= sound 0 back / bag | bag, bed, eyes: vokal lebih panjang, akhirnya bergetar. back, bet, ice: pendek. | bag, bed, eyes: nguyên âm dài hơn, âm cuối rung. back, bet, ice: ngắn. | bag、bed、eyes：元音更长，结尾声带振动。back、bet、ice：短。 | bag, bed, eyes: mas mahaba ang patinig, may ugong ang dulo. back, bet, ice: maikli. | bag, bed, eyes: mas taas ang vowel, naay dahunog ang tumoy. back, bet, ice: mubo.
-back~🔙/bag~👜 | belakang/tas | phía sau/túi | 后面/包 | likod/bag | likod/bag
-ice~🧊/eyes~👀 | es/mata | đá lạnh/mắt | 冰/眼睛 | yelo/mga mata | yelo/mga mata
-bet~🎲/bed~🛏️ | bertaruh/tempat tidur | cá cược/giường | 打赌/床 | pusta/kama | pusta/katre
-= sound 0 light / like | - | Đừng nuốt âm cuối: light có t, like có k, five có v, fine có n, white có t, wife có f. | - | - | -
-light~💡/like~👍 | - | đèn/thích | - | - | -
-five~5️⃣/fine~🙂 | - | năm (số)/ổn | - | - | -
-white~⬜/wife~👰 | - | trắng/vợ | - | - | -
-= sound 0 p / b | - | pig: bật hơi mạnh. big: không bật hơi, dây thanh rung. | - | - | -
-pig~🐷/big~🐘 | - | con lợn/to | - | - | -
-pear~🍐/bear~🐻 | - | quả lê/con gấu | - | - | -
-pay~💳/bay~🏖️ | - | trả tiền/vịnh | - | - | -
+like | Kamu suka apa? | Bạn thích gì? | 你喜欢什么？ | Ano ang gusto mo? | Unsa imong ganahan? | 뭐 좋아해요? | 何が好きですか？ | ¿Qué te gusta? | Qu'est-ce que tu aimes ?
+eat | Kamu sering makan apa? | Bạn thường ăn gì? | 你常常吃什么？ | Ano ang madalas mong kainin? | Unsa ang kanunay nimo kaonon? | 뭐 자주 먹어요? | よく何を食べますか？ | ¿Qué comes a menudo? | Qu'est-ce que tu manges souvent ?
+drink | Pagi hari kamu minum apa? | Buổi sáng bạn uống gì? | 你早上喝什么？ | Ano ang iniinom mo sa umaga? | Unsa imong imnon sa buntag? | 아침에 뭐 마셔요? | 朝、何を飲みますか？ | ¿Qué bebes por la mañana? | Qu'est-ce que tu bois le matin ?
+today | Hari ini kamu ngapain? | Hôm nay bạn làm gì? | 你今天做什么？ | Ano ang ginagawa mo ngayong araw? | Unsa imong buhaton karong adlawa? | 오늘 뭐 해요? | 今日は何をしますか？ | ¿Qué haces hoy? | Qu'est-ce que tu fais aujourd'hui ?
+tomorrow | Besok kamu mau apa? | Ngày mai bạn làm gì? | 你明天做什么？ | Ano ang gagawin mo bukas? | Unsa imong buhaton ugma? | 내일 뭐 할 거예요? | 明日は何をしますか？ | ¿Qué vas a hacer mañana? | Qu'est-ce que tu fais demain ?
+yesterday | Kemarin kamu ngapain? | Hôm qua bạn đã làm gì? | 你昨天做了什么？ | Ano ang ginawa mo kahapon? | Unsa imong gibuhat gahapon? | 어제 뭐 했어요? | 昨日は何をしましたか？ | ¿Qué hiciste ayer? | Qu'est-ce que tu as fait hier ?
+mother | Ceritakan sesuatu tentang ibumu. | Kể một điều về mẹ bạn. | 说说你的妈妈。 | Magsabi ng isang bagay tungkol sa nanay mo. | Pagsulti og usa ka butang bahin sa imong nanay. | 어머니에 대해 말해 보세요. | お母さんについて話してください。 | Di algo sobre tu madre. | Parle un peu de ta mère.
+family | Ceritakan sesuatu tentang keluargamu. | Kể một điều về gia đình bạn. | 说说你的家人。 | Magsabi ng isang bagay tungkol sa pamilya mo. | Pagsulti og usa ka butang bahin sa imong pamilya. | 가족에 대해 말해 보세요. | 家族について話してください。 | Di algo sobre tu familia. | Parle un peu de ta famille.
+hungry | Kamu lapar? Mau makan apa? | Bạn đói không? Bạn muốn ăn gì? | 你饿吗？想吃什么？ | Gutom ka ba? Ano ang gusto mong kainin? | Gigutom ka? Unsa imong gusto kaonon? | 배고파요? 뭐 먹고 싶어요? | お腹がすきましたか？何が食べたいですか？ | ¿Tienes hambre? ¿Qué quieres comer? | Tu as faim ? Tu veux manger quoi ?
+tired | Kamu capek sekarang? | Bây giờ bạn mệt không? | 你现在累吗？ | Pagod ka ba ngayon? | Gikapoy ka karon? | 지금 피곤해요? | 今、疲れていますか？ | ¿Estás cansado ahora? | Tu es fatigué ?
+live | Kamu tinggal di mana? | Bạn sống ở đâu? | 你住在哪里？ | Saan ka nakatira? | Asa ka nagpuyo? | 어디에 살아요? | どこに住んでいますか？ | ¿Dónde vives? | Tu habites où ?
+work | Kamu kerja di mana? | Bạn làm việc ở đâu? | 你在哪里工作？ | Saan ka nagtatrabaho? | Asa ka nagtrabaho? | 어디에서 일해요? | どこで働いていますか？ | ¿Dónde trabajas? | Tu travailles où ?
+travel | Kamu mau jalan-jalan ke mana? | Bạn muốn đi du lịch ở đâu? | 你想去哪里旅行？ | Saan mo gustong bumiyahe? | Asa ka gusto mobiyahe? | 어디로 여행 가고 싶어요? | どこへ旅行したいですか？ | ¿Adónde quieres viajar? | Tu veux voyager où ?
+because | Bilang perasaanmu, dan kenapa. | Nói bạn cảm thấy thế nào, và tại sao. | 说说你的感觉，还有为什么。 | Sabihin ang nararamdaman mo, at kung bakit. | Isulti imong gibati, ug ngano. | 기분이 어떤지, 왜 그런지 말해 보세요. | 今の気持ちと、その理由を話してください。 | Di cómo te sientes y por qué. | Dis comment tu te sens, et pourquoi.
+think | Apa pendapatmu tentang tempat ini? | Bạn nghĩ gì về nơi này? | 你觉得这个地方怎么样？ | Ano ang palagay mo sa lugar na ito? | Unsa imong hunahuna ani nga lugar? | 여기를 어떻게 생각해요? | この場所をどう思いますか？ | ¿Qué piensas de este lugar? | Qu'est-ce que tu penses de cet endroit ?
+happy | Apa yang bikin kamu senang? | Điều gì làm bạn vui? | 什么让你开心？ | Ano ang nagpapasaya sa iyo? | Unsa ang makapalipay nimo? | 뭐가 당신을 행복하게 해요? | 何があなたを嬉しくしますか？ | ¿Qué te hace feliz? | Qu'est-ce qui te rend heureux ?
+afraid | Kamu takut apa? | Bạn sợ gì? | 你怕什么？ | Ano ang kinatatakutan mo? | Unsa imong gikahadlokan? | 뭐가 무서워요? | 何が怖いですか？ | ¿De qué tienes miedo? | De quoi as-tu peur ?
+every day | Setiap hari kamu ngapain? | Mỗi ngày bạn làm gì? | 你每天做什么？ | Ano ang ginagawa mo araw-araw? | Unsa imong buhaton kada adlaw? | 매일 뭐 해요? | 毎日、何をしますか？ | ¿Qué haces todos los días? | Qu'est-ce que tu fais tous les jours ?
+= sound 0 i / ee | sheep: panjang, bibir seperti tersenyum. ship: pendek, mulut santai. | sheep: dài, môi như đang cười. ship: ngắn, miệng thả lỏng. | sheep：长音，嘴角拉开像微笑。ship：短音，嘴巴放松。 | sheep: mahaba, parang nakangiti. ship: maikli, relaks ang bibig. | sheep: taas, murag nagpahiyom. ship: mubo, relaks ang baba. | sheep: 길게, 입을 옆으로 당겨요. ship: 짧게, 입에 힘을 빼요. | sheep：長く、口を横に引きます。ship：短く、口の力を抜きます。 | sheep: larga, labios en sonrisa. ship: corta y relajada, entre la i y la e. | sheep : long, lèvres en sourire. ship : court, bouche détendue, entre i et é.
+ship~🚢/sheep~🐑 | kapal/domba | tàu thuỷ/con cừu | 船/羊 | barko/tupa | barko/karnero | 배/양 | 船/羊 | barco/oveja | bateau/mouton
+fit~👕/feet~🦶 | pas (ukuran)/kaki | vừa (quần áo)/bàn chân | 合身/脚 | kasya/mga paa | igo (sinina)/mga tiil | 딱 맞다/발 | 合う/足 | quedar bien/pies | aller bien/pieds
+chip~🍟/cheap~🏷️ | kentang goreng/murah | khoai tây chiên/rẻ | 薯条/便宜 | piritong patatas/mura | pritong patatas/barato | 감자튀김/싸다 | ポテトチップス/安い | patata frita/barato | frite/pas cher
+= sound 0 a / e | bad: buka mulut lebar. bed: mulut setengah terbuka. | bad: há miệng to. bed: miệng mở vừa. | bad：嘴巴张大。bed：嘴巴半开。 | bad: ibuka nang malaki ang bibig. bed: kalahating bukas lang. | bad: bukha og dako ang baba. bed: katunga ra ang abli. | bad: 입을 크게 벌려요. bed: 입을 반만 벌려요. | - | bad: boca muy abierta. bed: boca medio abierta, como la e. | bad : bouche grande ouverte. bed : bouche à moitié ouverte, comme è.
+bad~👎/bed~🛏️ | buruk/tempat tidur | tệ/giường | 坏/床 | masama/kama | dili maayo/katre | 나쁘다/침대 | - | malo/cama | mauvais/lit
+man~👨/men~👬 | satu pria/banyak pria | một người đàn ông/nhiều người đàn ông | 一个男人/几个男人 | isang lalaki/mga lalaki | usa ka lalaki/mga lalaki | 남자 한 명/남자 여러 명 | - | un hombre/varios hombres | un homme/des hommes
+= sound 0 a / u | cap: mulut lebar, lidah di depan. cup: pendek, mulut santai. | cap: miệng rộng, lưỡi ở phía trước. cup: ngắn, miệng thả lỏng. | cap：嘴巴张大，舌头靠前。cup：短音，嘴巴放松。 | cap: malaki ang bukas, nasa harap ang dila. cup: maikli, relaks ang bibig. | cap: dako ang abli, naa sa una ang dila. cup: mubo, relaks ang baba. | - | cap：口を大きく開けて、舌は前。cup：短く、口の力を抜きます。 | cap: boca abierta, lengua delante. cup: corta, boca relajada. | cap : bouche ouverte, langue devant. cup : court, bouche détendue, presque comme eu.
+cap~🧢/cup~🥤 | topi/cangkir | mũ/cốc | 帽子/杯子 | sombrero/tasa | kalo/tasa | - | 帽子/カップ | gorra/taza | casquette/tasse
+bag~👜/bug~🐞 | tas/serangga | túi/con bọ | 包/虫子 | bag/insekto | bag/insekto | - | かばん/虫 | bolso/bicho | sac/insecte
+cat~🐈/cut~✂️ | kucing/memotong | con mèo/cắt | 猫/剪 | pusa/gupitin | iring/putlon | - | 猫/切る | gato/cortar | chat/couper
+= sound 0 th / t | three: ujung lidah di antara gigi, lalu tiup. tree: lidah di belakang gigi atas. | three: đầu lưỡi giữa hai hàm răng, rồi thổi hơi. tree: lưỡi ở sau răng trên. | - | three: dulo ng dila sa pagitan ng ngipin, tapos hipan. tree: nasa likod ng ngipin ang dila. | three: tumoy sa dila taliwala sa ngipon, dayon huyop. tree: naa sa likod sa ngipon ang dila. | - | - | - | -
+three~3️⃣/tree~🌳 | tiga/pohon | ba/cây | - | tatlo/puno | tulo/kahoy | - | - | - | -
+thin~➖/tin~🥫 | tipis/kaleng | mỏng/lon | - | manipis/lata | nipis/lata | - | - | - | -
+thank~🙏/tank~🛢️ | berterima kasih/tangki | cảm ơn/bình chứa | - | magpasalamat/tangke | magpasalamat/tangke | - | - | - | -
+= sound 0 th / s | - | - | think：舌尖放在上下牙之间，吹气。sink：舌尖在牙齿后面。 | - | - | think: 혀끝을 이 사이에 두고 바람을 내요. sink: 혀끝이 이 뒤에 있어요. | think：舌の先を歯の間に置いて息を出します。sink：舌の先は歯の後ろです。 | - | think : le bout de la langue entre les dents, et on souffle. sink : la langue reste derrière les dents.
+think~🤔/sink~🚰 | - | - | 想/水槽 | - | - | 생각하다/싱크대 | 考える/流し台 | - | penser/évier
+thick~📚/sick~🤒 | - | - | 厚/生病 | - | - | 두껍다/아프다 | 厚い/病気 | - | épais/malade
+mouth~👄/mouse~🐭 | - | - | 嘴/老鼠 | - | - | 입/쥐 | 口/ネズミ | - | bouche/souris
+= sound 0 l / r | - | - | light：舌尖顶住上牙后面。right：舌头往后收，不碰任何地方，嘴唇稍圆。 | - | - | light: 혀끝을 윗니 뒤에 붙여요. right: 혀를 뒤로 당기고 아무 데도 닿지 않아요. | light：舌の先を上の歯の後ろにつけます。right：舌を後ろに引いて、どこにもつけません。 | - | -
+light~💡/right~➡️ | - | - | 灯/右边 | - | - | 불빛/오른쪽 | 明かり/右 | - | -
+lock~🔒/rock~🪨 | - | - | 锁/石头 | - | - | 자물쇠/바위 | 錠/岩 | - | -
+long~📏/wrong~❌ | - | - | 长/错 | - | - | 길다/틀리다 | 長い/間違い | - | -
+= sound 0 p / f | pan: dua bibir bertemu. fan: gigi atas menyentuh bibir bawah, lalu tiup. | - | - | pan: magkadikit ang dalawang labi. fan: ngipin sa ibabang labi, tapos hipan. | pan: magtapot ang duha ka wait. fan: ngipon sa ubos nga wait, dayon huyop. | pan: 두 입술이 붙어요. fan: 윗니를 아랫입술에 대고 바람을 내요. | - | - | -
+pan~🍳/fan~🌬️ | wajan/kipas | - | - | kawali/pamaypay | kalaha/paypay | 프라이팬/선풍기 | - | - | -
+copy~📄/coffee~☕ | menyalin/kopi | - | - | kopyahin/kape | kopyahon/kape | 복사하다/커피 | - | - | -
+past~⏮️/fast~🐆 | masa lalu/cepat | - | - | nakaraan/mabilis | nangagi/paspas | 과거/빠르다 | - | - | -
+= sound 0 b / v | - | - | - | boat: magkadikit ang dalawang labi. vote: ngipin sa ibabang labi, may ugong. | boat: magtapot ang duha ka wait. vote: ngipon sa ubos nga wait, naay dahunog. | boat: 두 입술이 붙어요. vote: 윗니를 아랫입술에 대고 목소리를 내요. | boat：両方の唇を合わせます。vote：上の歯を下唇に当てて声を出します。 | boat: los dos labios se juntan. vote: los dientes de arriba tocan el labio de abajo, y suena. | -
+boat~⛵/vote~🗳️ | - | - | - | bangka/bumoto | sakayan/mobotar | 배/투표하다 | 船/投票する | barco/votar | -
+ban~🚫/van~🚐 | - | - | - | ipagbawal/van | idili/van | 금지/밴 | 禁止/バン | prohibición/furgoneta | -
+berry~🫐/very~‼️ | - | - | - | berry (prutas)/napaka- | berry (prutas)/kaayo | 베리/아주 | ベリー/とても | baya/muy | -
+= sound 0 f / v | fan: hanya angin. van: gigi di bibir bawah dan tenggorokan bergetar. | - | fan：只吹气，声带不振动。van：上牙碰下唇，声带振动。 | - | - | - | - | - | -
+fan~🌬️/van~🚐 | kipas/mobil van | - | 风扇/面包车 | - | - | - | - | - | -
+leaf~🍃/leave~🚪 | daun/pergi, meninggalkan | - | 叶子/离开 | - | - | - | - | - | -
+few~🤏/view~🏞️ | sedikit/pemandangan | - | 很少/风景 | - | - | - | - | - | -
+= sound 0 v / w | - | - | vest：上牙碰下唇。west：嘴唇圆起来，牙齿不碰嘴唇。 | - | - | - | - | - | -
+vest~🦺/west~🧭 | - | - | 背心/西边 | - | - | - | - | - | -
+vet~🩺/wet~💦 | - | - | 兽医/湿 | - | - | - | - | - | -
+vine~🌿/wine~🍷 | - | - | 藤/葡萄酒 | - | - | - | - | - | -
+= sound 0 n / ng | - | - | win：舌尖顶住上牙后面。wing：舌头后面抬起，声音从鼻子出来。 | - | - | - | win：舌の先を上の歯の後ろにつけます。wing：舌の奥を上げて、鼻から声を出します。 | win: la punta de la lengua detrás de los dientes. wing: la parte de atrás de la lengua sube y el sonido sale por la nariz. | win : le bout de la langue derrière les dents. wing : l'arrière de la langue monte, le son passe par le nez, comme dans parking.
+win~🏆/wing~🕊️ | - | - | 赢/翅膀 | - | - | - | 勝つ/翼 | ganar/ala | gagner/aile
+thin~➖/thing~📦 | - | - | 薄/东西 | - | - | - | 薄い/物 | delgado/cosa | mince/chose
+sun~☀️/sung~🎤 | - | - | 太阳/唱过 | - | - | - | 太陽/歌った | sol/cantado | soleil/chanté
+= sound 0 s / sh | see: bibir tersenyum. she: bibir maju ke depan, seperti menyuruh diam "ssst". | see: môi như đang cười. she: môi tròn và đưa ra trước, như bảo ai im lặng "suỵt". | - | see: parang nakangiti. she: nakausli ang labi, parang nagpapatahimik ng "shh". | see: murag nagpahiyom. she: nagtuybo ang wait, murag nagpahilom og "shh". | see: 입술을 옆으로 당겨요. she: 입술을 앞으로 내밀어요, "쉬"처럼. | see：口を横に引きます。she：唇を前に出します。「しーっ」のように。 | see: labios en sonrisa. she: labios hacia delante, como para pedir silencio. | -
+see~👀/she~👩 | melihat/dia (perempuan) | nhìn thấy/cô ấy | - | makita/siya (babae) | makakita/siya (babaye) | 보다/그녀 | 見る/彼女 | ver/ella | -
+sip~🧃/ship~🚢 | menyeruput/kapal | nhấp một ngụm/tàu thuỷ | - | humigop/barko | mohigop/barko | 홀짝이다/배 | すする/船 | sorber/barco | -
+sort~🗂️/short~📏 | memilah/pendek | phân loại/ngắn | - | pagbukud-bukurin/maikli | lainon/mubo | 분류하다/짧다 | 分ける/短い | clasificar/corto | -
+= sound 0 back / bag | bag, bed, eyes: vokal lebih panjang, akhirnya bergetar. back, bet, ice: pendek. | bag, bed, eyes: nguyên âm dài hơn, âm cuối rung. back, bet, ice: ngắn. | bag、bed、eyes：元音更长，结尾声带振动。back、bet、ice：短。 | bag, bed, eyes: mas mahaba ang patinig, may ugong ang dulo. back, bet, ice: maikli. | bag, bed, eyes: mas taas ang vowel, naay dahunog ang tumoy. back, bet, ice: mubo. | bag, bed, eyes: 모음이 더 길고 끝소리가 울려요. back, bet, ice: 짧아요. | - | bag, bed, eyes: vocal más larga y el final vibra. back, bet, ice: cortas. | -
+back~🔙/bag~👜 | belakang/tas | phía sau/túi | 后面/包 | likod/bag | likod/bag | 뒤/가방 | - | atrás/bolso | -
+ice~🧊/eyes~👀 | es/mata | đá lạnh/mắt | 冰/眼睛 | yelo/mga mata | yelo/mga mata | 얼음/눈 | - | hielo/ojos | -
+bet~🎲/bed~🛏️ | bertaruh/tempat tidur | cá cược/giường | 打赌/床 | pusta/kama | pusta/katre | 내기하다/침대 | - | apostar/cama | -
+= sound 0 light / like | - | Đừng nuốt âm cuối: light có t, like có k, five có v, fine có n, white có t, wife có f. | - | - | - | - | - | - | -
+light~💡/like~👍 | - | đèn/thích | - | - | - | - | - | - | -
+five~5️⃣/fine~🙂 | - | năm (số)/ổn | - | - | - | - | - | - | -
+white~⬜/wife~👰 | - | trắng/vợ | - | - | - | - | - | - | -
+= sound 0 p / b | - | pig: bật hơi mạnh. big: không bật hơi, dây thanh rung. | - | - | - | - | - | - | -
+pig~🐷/big~🐘 | - | con lợn/to | - | - | - | - | - | - | -
+pear~🍐/bear~🐻 | - | quả lê/con gấu | - | - | - | - | - | - | -
+pay~💳/bay~🏖️ | - | trả tiền/vịnh | - | - | - | - | - | - | -
+= sound 0 h / - | - | - | - | - | - | - | - | - | hair : on souffle, comme sur une vitre. air : rien avant la voyelle.
+hair~💇/air~🌬️ | - | - | - | - | - | - | - | - | cheveux/air
+heart~❤️/art~🎨 | - | - | - | - | - | - | - | - | cœur/art
+hold~🤲/old~👴 | - | - | - | - | - | - | - | - | tenir/vieux
+= sound 0 y / j | - | - | - | - | - | - | - | yes, yet: como una i rápida, suave. jet: la lengua golpea detrás de los dientes. | -
+yet~⏳/jet~✈️ | - | - | - | - | - | - | - | todavía/avión a reacción | -
+yolk~🍳/joke~😂 | - | - | - | - | - | - | - | yema/broma | -
+yes~✅/chess~♟️ | - | - | - | - | - | - | - | sí/ajedrez | -

@@ -60,7 +60,7 @@ function cebBig(n) {
   if (t) p.push(cebNum(t));
   return p.length > 1 ? p.slice(0, -1).join(' ') + ' ug ' + p[p.length - 1] : p[0];
 }
-const BIG = { id: idBig, vi: viBig, zh: zhBig, tl: tlBig, ceb: cebBig }; ENK.forEach(k => { BIG[k] = enNum; });
+const BIG = { id: idBig, vi: viBig, zh: zhBig, tl: tlBig, ceb: cebBig, ko: koNum, ja: jaNum, es: esNum, fr: frNum }; ENK.forEach(k => { BIG[k] = enNum; });
 
 // ---- saved lines: starred phrases and your own; they come back in the daily review ----
 const cardsOf = () => ((P.cards = P.cards || {})[lang] = P.cards[lang] || []);
@@ -73,7 +73,7 @@ function toggleCard(r) {
 function addCard() {
   const w = $('#cw').value.trim(), en = $('#ce').value.trim(), py = $('#cp') ? $('#cp').value.trim() : '';
   if (!w || !en) return;
-  if (!isSaved(w)) { cardsOf().push({ w, en, py, b: 0, d: today() + 1 }); save(); }
+  if (!isSaved(w)) { cardsOf().push({ w, en, py: py || rdg(w, ''), b: 0, d: today() + 1 }); save(); }
   fillTr();
 }
 function myCardsHtml() {
@@ -86,28 +86,28 @@ function myCardsHtml() {
       <input class="pin wide" id="ce" placeholder="In English" autocomplete="off"><div class="row"><button class="btn primary" id="cadd">Save card</button></div></details>`;
 }
 // ---- show card: listen, record yourself, and let the other person answer by tapping ----
-const REPLY = [ // [English, id, vi, zh, pinyin, tl, ceb]; written by Claude, like the phrasebook: worth a native check
- ['Yes','Ya','Vâng','是的','shì de','Oo','Oo'],
- ['No','Tidak','Không','不是','bú shì','Hindi','Dili'],
- ['I do not know','Saya tidak tahu','Tôi không biết','我不知道','wǒ bù zhī dào','Hindi ko alam','Wala ko kabalo'],
- ['Wait a moment','Tunggu sebentar','Đợi một chút','请等一下','qǐng děng yí xià','Sandali lang po','Hulat sa'],
- ['Possible','Bisa','Được','可以','kě yǐ','Pwede','Pwede'],
- ['Not possible','Tidak bisa','Không được','不行','bù xíng','Hindi pwede','Dili pwede'],
- ['Left','Kiri','Bên trái','左边','zuǒ bian','Kaliwa','Wala'],
- ['Right','Kanan','Bên phải','右边','yòu bian','Kanan','Tuo'],
- ['Straight','Lurus','Đi thẳng','一直走','yì zhí zǒu','Diretso','Diretso'],
- ['Go back','Kembali','Quay lại','往回走','wǎng huí zǒu','Bumalik','Balik'],
- ['Near','Dekat','Gần','近','jìn','Malapit','Duol'],
- ['Far','Jauh','Xa','远','yuǎn','Malayo','Layo'],
- ['Please type the number','Tolong ketik angkanya','Xin nhập số','请输入数字','qǐng shū rù shù zì','Pakitype po ang numero','Palihug i-type ang numero'],
+const REPLY = [ // [English, id, vi, zh, pinyin, tl, ceb, ko, ja, es, fr]; written by Claude, like the phrasebook: worth a native check
+ ['Yes','Ya','Vâng','是的','shì de','Oo','Oo','네','はい','Sí','Oui'],
+ ['No','Tidak','Không','不是','bú shì','Hindi','Dili','아니요','いいえ','No','Non'],
+ ['I do not know','Saya tidak tahu','Tôi không biết','我不知道','wǒ bù zhī dào','Hindi ko alam','Wala ko kabalo','몰라요','わかりません','No lo sé','Je ne sais pas'],
+ ['Wait a moment','Tunggu sebentar','Đợi một chút','请等一下','qǐng děng yí xià','Sandali lang po','Hulat sa','잠깐만요','ちょっと 待って ください','Un momento','Un moment'],
+ ['Possible','Bisa','Được','可以','kě yǐ','Pwede','Pwede','돼요','できます','Se puede',"C'est possible"],
+ ['Not possible','Tidak bisa','Không được','不行','bù xíng','Hindi pwede','Dili pwede','안 돼요','できません','No se puede',"Ce n'est pas possible"],
+ ['Left','Kiri','Bên trái','左边','zuǒ bian','Kaliwa','Wala','왼쪽','左','A la izquierda','À gauche'],
+ ['Right','Kanan','Bên phải','右边','yòu bian','Kanan','Tuo','오른쪽','右','A la derecha','À droite'],
+ ['Straight','Lurus','Đi thẳng','一直走','yì zhí zǒu','Diretso','Diretso','직진','まっすぐ','Todo recto','Tout droit'],
+ ['Go back','Kembali','Quay lại','往回走','wǎng huí zǒu','Bumalik','Balik','돌아가세요','戻って ください','Vuelva atrás','Faites demi-tour'],
+ ['Near','Dekat','Gần','近','jìn','Malapit','Duol','가까워요','近い です','Cerca','Près'],
+ ['Far','Jauh','Xa','远','yuǎn','Malayo','Layo','멀어요','遠い です','Lejos','Loin'],
+ ['Please type the number','Tolong ketik angkanya','Xin nhập số','请输入数字','qǐng shū rù shù zì','Pakitype po ang numero','Palihug i-type ang numero','숫자를 눌러 주세요','数字を 押して ください','Escriba el número, por favor',"Tapez le nombre, s'il vous plaît"],
 ];
 const RTABS = { ans: ['Answer', ['Yes', 'No', 'I do not know', 'Wait a moment', 'Possible', 'Not possible']], dir: ['Directions', ['Left', 'Right', 'Straight', 'Go back', 'Near', 'Far']], num: ['Number'] };
-const rep = en => REPLY.find(r => r[0] === en), rtext = en => { const r = rep(en); return { w: r[TCOL[lang]], py: X.han ? r[4] : '' }; };
+const rep = en => REPLY.find(r => r[0] === en), rtext = en => { const r = rep(en); return { w: r[TCOL[lang]], py: rdg(r[TCOL[lang]], r[4]) }; };
 let LASTSHOW = null, RN = '', RTAB = 'ans';
 function showBig(r) {
   LASTSHOW = r;
   const o = $('#show');
-  o.innerHTML = `<div class="in"><p class="en">${esc(r.en)}</p><div class="tx${X.han ? ' han' : ''}">${X.han && r.py ? ruby(r.w, r.py) : esc(r.w)}</div>
+  o.innerHTML = `<div class="in"><p class="en">${esc(r.en)}</p><div class="tx${X.han ? ' han' : ''}">${X.han && r.py ? ruby(r.w, r.py) : X.rom ? txt(r.w) : esc(r.w)}</div>
     <div class="row"><button class="btn" data-say="${esc(r.w)}">Listen</button><button class="btn" data-rec>Record me</button><button class="btn quiet" data-playme hidden>Play mine</button></div>
     <div class="row"><button class="btn primary" data-reply>They answer</button><button class="btn quiet" data-close>Close</button></div><p class="say" id="recmsg"></p></div>`;
   o.hidden = false;

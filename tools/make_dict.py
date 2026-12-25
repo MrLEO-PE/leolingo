@@ -1,5 +1,5 @@
 """Builds the Translate dictionaries.
-  data/core.txt  (hand-written: en|id|vi|zh|tl|ceb, alternatives split by /)  ->  data/core.tsv (same + zh pinyin column)
+  data/core.txt  (hand-written: en|id|vi|zh|tl|ceb|ko|ja|es|fr, alternatives split by /)  ->  data/core.tsv (same + zh pinyin column)
   CC-CEDICT words, ranked by jieba word frequency  ->  added as "w" to data/zhpack.b64
 Get the inputs:  npm pack cc-cedict (package/data/dictionary.json)  and  pip download jieba --no-deps (jieba/dict.txt)
 Run: python3 tools/make_dict.py <dictionary.json> <jieba dict.txt>"""
@@ -43,7 +43,7 @@ def zpy(w):
 out = []
 for l in open(R / 'data/core.txt', encoding='utf8'):
     c = l.rstrip('\n').split('|')
-    assert len(c) == 6, l
+    assert len(c) == 10, l
     c.insert(4, '/'.join(zpy(w) for w in c[3].split('/')))
     out.append('|'.join(c))
 (R / 'data/core.tsv').write_text('\n'.join(out) + '\n', encoding='utf8')

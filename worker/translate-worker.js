@@ -1,7 +1,8 @@
 // Cloudflare Worker: AI translator for Leolingo's website. Free: Gemini (secret GEMINI_API_KEY, key from aistudio.google.com).
 // Optional: if ANTHROPIC_API_KEY is also set, Claude is tried first. Keys live only here, never in the website.
 // The worker builds the prompt itself, so it cannot be used as a general Claude proxy. Only the Leolingo site may call it.
-const NAMES = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)' };
+const NAMES = { id: 'Bahasa Indonesia (everyday spoken Indonesian)', vi: 'Vietnamese (northern, Hanoi speech)', zh: 'Mandarin Chinese (Simplified characters, as spoken in mainland China)', tl: 'Tagalog (Filipino)', ceb: 'Bisaya (Cebuano, as spoken in Cebu)',
+  ko: 'Korean (polite 해요 style)', ja: 'Japanese (polite です/ます style)', es: 'Spanish (Spain, easy to understand everywhere)', fr: 'French (France)' };
 const ALLOWED = ['https://mrleo-pe.github.io']; // shortcut: add a domain here if the site moves
 const CLAUDE = 'claude-sonnet-5-5';
 // shortcut: Google's -latest aliases so a retired model name cannot break it; the first one that answers wins. Override with the variable GEMINI_MODELS (comma separated).
