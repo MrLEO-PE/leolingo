@@ -10,3 +10,5 @@ Backup: add a secret GROQ_API_KEY (console.groq.com > API Keys, free, no card). 
 Optional: add a secret ANTHROPIC_API_KEY and Claude is tried before Gemini (paid).
 
 Speed (Dec 2026): Groq runs gpt-oss-120b, and gpt-oss-20b joins after 0.9 s; the first good answer wins. The app shows Google's answer meanwhile.
+
+Visitor counter (Dec 2026): Cloudflare > Storage and databases > D1 SQL database > Create, name leolingo. Then the worker > Bindings > Add binding > D1 database, variable name DB, database leolingo. Paste translate-worker.js and Deploy. Numbers: worker address + /?stats. Until this is done the phones keep their days and send them later. Test: node worker/check.mjs (npm i --no-save miniflare@4 first).

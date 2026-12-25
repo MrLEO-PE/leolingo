@@ -85,7 +85,7 @@ o = sub(o, '<link rel="preconnect" href="https://fonts.googleapis.com">\n', '')
 o = re.sub(r'<link href="https://fonts.googleapis.com/[^>]*>\n', '', o)
 o = sub(o, '<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>', '<script>' + hwp.read_text() + '</script>')
 o = sub(o, '<meta name="theme-color" content="#eef4ec">', '<meta name="theme-color" content="#eef4ec">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">')
-reg = "\nP.t ? render() : langPage();\ninApp();\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
+reg = "\nP.t ? render() : langPage();\ninApp();\ncountDay('o');\nif ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>"
 o = sub(o, '\nP.t ? render() : langPage();\n</script>', reg)
 (R / 'dist/Leolingo-offline-single.html').write_text(inject(o, True))
 # the website only: the picture and text people see when someone sends them the link

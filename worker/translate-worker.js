@@ -11,6 +11,29 @@ const GEMINI = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
 // twice as fast one starts too, and the first valid answer wins. Override with GROQ_MODELS. (Groq shut llama-3.3-70b down in August 2026.)
 const GROQ = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'], HEDGE = 900;
 
+// Visitor counter: needs a D1 database bound to this worker as DB. A phone sends [day, 'o' opened or 'p' practised, how many such days so far];
+// only totals are kept, nothing that points to a person. See the numbers at <worker address>/?stats (open to anyone who has the address).
+// shortcut: the Origin check can be faked, so someone could send false counts; add a rate limit if the numbers look wrong.
+const DAY = 864e5, MAKE = 'CREATE TABLE IF NOT EXISTS days (day INTEGER, kind TEXT, k INTEGER, n INTEGER, PRIMARY KEY (day, kind, k))';
+async function count(req, db) {
+  const L = await req.json(), t = Math.floor(Date.now() / DAY), int = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+  if (!Array.isArray(L) || L.length > 40 || !L.every(x => Array.isArray(x) && int(x[0], t - 90, t + 1) && (x[1] === 'o' || x[1] === 'p') && int(x[2], 1, 9999))) throw new Error('bad count');
+  await db.batch([db.prepare(MAKE), ...L.map(x => db.prepare('INSERT INTO days VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1').bind(x[0], x[1], x[2]))]);
+}
+async function stats(db) {
+  await db.prepare(MAKE).run();
+  const { results: R } = await db.prepare('SELECT day, kind, k, n FROM days').all(), t = Math.floor((Date.now() + 8 * 36e5) / DAY); // today in China
+  const sum = f => R.reduce((s, r) => s + (f(r) ? r.n : 0), 0), all = sum(r => r.kind === 'o' && r.k === 1), reach = (kind, k) => sum(r => r.kind === kind && r.k === k);
+  const pct = n => all ? Math.round(100 * n / all) + '%' : '', row = (a, ...b) => `<tr><th>${a}</th>${b.map(x => `<td>${x}</td>`).join('')}</tr>`;
+  const stay = [['Opened the app', all], ['Came back another day', reach('o', 2)], ['Practised', reach('p', 1)], ...[2, 3, 7, 14, 30].map(k => [`Practised on ${k} days or more`, reach('p', k)])];
+  const days = Array.from({ length: 14 }, (_, i) => t - i).map(d => { const o = sum(r => r.day === d && r.kind === 'o'), fresh = sum(r => r.day === d && r.kind === 'o' && r.k === 1);
+    return row(new Date(d * DAY).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }), o, fresh, o - fresh, sum(r => r.day === d && r.kind === 'p')); });
+  return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Leolingo visitors</title>
+<style>body{font:17px/1.4 system-ui,sans-serif;max-width:560px;margin:auto;padding:16px;background:#eef4ec;color:#1d2a3a}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 8px;border-bottom:1px solid #c9dfcf;text-align:right}th:first-child{text-align:left;font-weight:500}p{color:#566a60}</style>
+<h1>Leolingo visitors</h1><h2>Do people stay?</h2><table>${stay.map(([a, n]) => row(a, n, pct(n))).join('')}</table><p>One phone counts once per line. The percentage is out of all phones that opened the app.</p>
+<h2>Last 14 days</h2><table>${row('Day', 'Phones', 'New', 'Back', 'Practised')}${days.join('')}</table><p>A phone counts once a day. Days that had no signal arrive later.</p></html>`;
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get('Origin') || '';
@@ -28,7 +51,9 @@ export default {
       if (!r.ok || !/audio/.test(r.headers.get('Content-Type') || '')) return new Response('tts ' + r.status, { status: 502 });
       return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=2592000', 'Access-Control-Allow-Origin': '*' } });
     }
+    if (req.method === 'GET' && u.searchParams.has('stats')) return env.DB ? new Response(await stats(env.DB), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }) : new Response('The counter has no database yet: add a D1 binding named DB.', { status: 503 });
     if (req.method !== 'POST' || !ALLOWED.includes(origin)) return out({ error: 'not allowed' }, 403);
+    if (u.searchParams.has('count')) { if (!env.DB) return out({ error: 'no database' }, 503); try { await count(req, env.DB); return out({ ok: true }); } catch (e) { return out({ error: 'bad count' }, 400); } }
     let b; try { b = await req.json(); } catch (e) { return out({ error: 'bad request' }, 400); }
     const L = NAMES[b.lang], src = String(b.src || '').trim().slice(0, 600);
     if (!L || !src) return out({ error: 'bad request' }, 400);

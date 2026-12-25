@@ -1778,7 +1778,7 @@ function render() { BACK = null; chrome(); (({ survival, translate, practice })[
 const nextStop = () => X.lessons.findIndex((L, i) => !S.done.includes(i));
 const dueN = () => dueAll().reduce((n, a) => n + a.length, 0);
 const planOf = () => S.plan && S.plan.d === today() ? S.plan : (S.plan = { d: today() });
-function planMark(k) { const p = planOf(); p[k] = (p[k] || 0) + 1; save(); }
+function planMark(k) { countDay('p'); const p = planOf(); p[k] = (p[k] || 0) + 1; save(); }
 // reviews come first: when more than 10 cards would still wait after two rounds, today has no new stop (the route still lets you start one)
 const holdNew = () => !planOf().n && dueN() - 30 * Math.max(0, 2 - (planOf().r || 0)) > 10;
 // three steps a day: review, a new stop, then a few minutes of listening or speaking (a different one each day)
@@ -2370,7 +2370,7 @@ function speed() {
     if (left > 0) return;
     clearInterval(timer);
     const best = score > S.best; if (best) S.best = score;
-    bumpStreak(S, today()); save(); view = 'end';
+    bumpStreak(S, today()); countDay('p'); save(); view = 'end';
     app.innerHTML = `<div class="stack"><h1>${best ? 'New best' : 'Time'}</h1><p class="score">${score}</p><p>right in 60 seconds. Your best is ${S.best}.</p>
       <div class="row"><button class="btn primary" data-act="speed">Go again</button><button class="btn" data-act="home">Done</button></div></div>`;
   }, 1000);

@@ -175,12 +175,24 @@ function inApp(ua = navigator.userAgent) {
     <div class="row">${can ? `<a class="btn primary" href="intent:${esc(location.origin + location.pathname)}#Intent;end">Open in my browser</a>` : ''}<button class="btn quiet" aria-label="Close">✕</button></div>`;
   el.querySelector('button').onclick = () => el.remove(); $('#app').before(el);
 }
+// ---- visitor counter, website only: each phone counts its own days, opened (o) and practised (p), and sends only "this is my 3rd day" ----
+// No id, no name: the worker adds up totals and cannot tell who sent them. Days without signal wait on the phone and go out at the next visit.
+const COUNT = 'leolingo-days', ONSITE = location.hostname === 'mrleo-pe.github.io'; let counting = false;
+const countGet = () => { try { return JSON.parse(localStorage.getItem(COUNT)) || { q: [] }; } catch (e) { return { q: [] }; } }, countSet = c => { try { localStorage.setItem(COUNT, JSON.stringify(c)); return true; } catch (e) { return false; } };
+function countDay(kind) {
+  if (!ONSITE || !WORKER) return; const c = countGet(), d = today(), [n, last] = c[kind] || [0, 0];
+  if (last < d) { c[kind] = [n + 1, d]; c.q = [...c.q, [d, kind, n + 1]].slice(-60); if (!countSet(c)) return; } // storage blocked: this phone would be new every time
+  if (counting || !c.q.length || !navigator.onLine) return; counting = true; const part = c.q.slice(0, 40);
+  tfetch(WORKER + '?count', 10000, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(part) })
+    .then(() => { const now = countGet(); now.q = now.q.slice(part.length); countSet(now); }).catch(() => {}).finally(() => { counting = false; });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) countDay('o'); }); // an app left open overnight
 // ---- backup ----
 let PENDING = null;
 const backupData = () => JSON.stringify({ ...P, log: getLog() });
 const backupName = () => 'leolingo-backup-' + new Date().toISOString().slice(0, 10) + '.json';
 const backupHtml = () => `<h2>Your progress</h2>
-  <p class="say">${window.claude && claude.use ? 'Progress follows your Claude account when you are signed in.' : 'Progress lives on this phone only.'} Save a copy now and then, or use one to move your progress between the website and the Claude copy.</p>
+  <p class="say">${window.claude && claude.use ? 'Progress follows your Claude account when you are signed in.' : 'Progress lives on this phone only.'} Save a copy now and then, or use one to move your progress between the website and the Claude copy.${ONSITE ? ' The website counts visits and practice days, nothing about who you are.' : ''}</p>
   <div class="row"><button class="btn" data-act="export">Save backup</button><label class="btn quiet" for="imp">Restore backup</label><input id="imp" type="file" accept="application/json,.json" hidden></div><p class="say" id="bmsg"></p>`;
 document.addEventListener('change', e => {
   if (e.target.id !== 'imp' || !e.target.files[0]) return;
