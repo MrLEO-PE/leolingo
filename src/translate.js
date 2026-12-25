@@ -653,8 +653,9 @@ function gtSay(t, en, o) {
     const tl = en ? GT_ME() : GT_TL[lang] || 'en';
     // the Cloudflare worker fetches Google's voice for us; each clip is kept on the phone so it plays again with no signal
     const cap = slTimer(12000, () => fin(false));
-    (async () => { const b = 'caches' in window ? await ttsClip(tl, t) : null; await pauseGate(); if (done) return;
-      if (SL.blob) URL.revokeObjectURL(SL.blob); SL.blob = b; a.src = b || ttsUrl(tl, t);
+    const own = !en && person(t); // a word we have from a real speaker
+    (async () => { const b = !own && 'caches' in window ? await ttsClip(tl, t) : null; await pauseGate(); if (done) return;
+      if (SL.blob) URL.revokeObjectURL(SL.blob); SL.blob = b; a.src = own || b || ttsUrl(tl, t);
       a.playbackRate = Math.max(0.5, Math.min(1.2, (o.rate || 0.8) / 0.85)); a.preservesPitch = true; a.volume = o.vol == null ? 1 : o.vol;
       musDuck(true); SL.talk = true; a.play().catch(e => { if (e.name !== 'AbortError') fin(false); }); })(); // AbortError: paused before the first sound
   });
@@ -677,6 +678,7 @@ async function sleepSay(t, en, o = {}) { // one line, resolved when spoken; a ph
   do { await pauseGate(); if (!SL.on) return; SL.cut = false; await sleepLine(t, en, o); } while (SL.cut);
 }
 async function sleepLine(t, en, o) {
+  if (!en && person(t) && !o.pitch) { if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('native speaker'); } if (!SL.on || SL.cut) return; }
   const useGt = !SL.gtBad && (SL.md !== 'bed' || SL.synthBad) && !o.pitch;
   if (useGt) { if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } if (!SL.on) return; SL.gtFail = (SL.gtFail || 0) + 1; if (SL.gtFail >= 3) SL.gtBad = true; }
   if (await synthSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('phone voice'); }
@@ -684,7 +686,7 @@ async function sleepLine(t, en, o) {
   if (!en && !SL.gtBad && !useGt) { SL.synthBad = true; if (await gtSay(t, en, o)) { SL.n = (SL.n || 0) + 1; return voiceTag('Google voice'); } }
   voiceTag('⚠ no voice played');
 }
-function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken' + (SL.cached ? ' · ' + SL.cached + ' saved on the phone' : '') + (v === 'phone voice' && SL.md !== 'bed' ? ' · ⚠ the phone voice stops when the screen is off' : v === 'Google voice' ? ' · keeps playing with the screen off' : ''); }
+function voiceTag(v) { const e = $('#slvoice'); if (e) e.textContent = v + ' · ' + (SL.n || 0) + ' lines spoken' + (SL.cached ? ' · ' + SL.cached + ' saved on the phone' : '') + (v === 'phone voice' && SL.md !== 'bed' ? ' · ⚠ the phone voice stops when the screen is off' : v === 'Google voice' || v === 'native speaker' ? ' · keeps playing with the screen off' : ''); }
 async function sleepRun(st, minutes, md = 'bed') {
   planMark('t');
   const M = AMODE[md]; SL.paused = SL.talk = SL.syn = SL.cut = false; SL.held = 0; SL.on = true; SL.md = md; SL.n = 0; SL.cached = 0; SL.wFail = 0; SL.viaWorker = undefined; SL.gtFail = 0; SL.gtBad = false; SL.synthBad = false; const t0 = slClock(), end = minutes ? t0 + minutes * 60000 : Infinity;

@@ -13,6 +13,7 @@ Live site (GitHub Pages): https://mrleo-pe.github.io/leolingo/ . Open it once wi
 - `index.html`, `zhdata.js`, `sw.js`, `manifest.webmanifest`, icons: the published site (built, do not edit by hand).
 - `src/`: `base.html` (the app), `travel.js` (phrasebook), `translate.js`, `extras.js`, `zhtools.js`.
 - `src/more.js`: Korean, Japanese, Spanish and French: numbers, sound training, Latin letters for Korean (by rule) and Japanese (`data/ja-read.txt`).
+- `data/zhvoice.json`: 89 Mandarin lesson words spoken by a native speaker (Audio-CMN by Yue Tan, Nicolas Vion and Hugo Pierre Lopez, 2015, https://github.com/hugolpz/audio-cmn, CC BY-SA 4.0; shortened and levelled here, same licence). `tools/make_zhvoice.py` rebuilds it; put your own recordings in `data/voice-zh/<word>.mp3`.
 - `data/zhpack.b64`: Mandarin character data. `tools/make_zhpack.py` rebuilds it from Make Me a Hanzi.
 - `tools/build.py`: builds the site and `dist/` (Claude artifact version and one-file offline version).
 - `docs/phrasebook-check.csv`: every phrase in the first five languages, for native speakers to correct.

@@ -348,7 +348,7 @@ const ZH_LESSONS = [
  { city:'Beijing', native:'北京 Běijīng', topic:'Hello, and the four tones',
    items:[
     ['马','mǎ','horse','🐴','Your voice dips low and comes back up. This shape lends its sound to the next two words.'],
-    ['妈妈','mā ma','mum','👩','女 (woman) + 马 (lends the sound). High and flat, like calling her from far away.'],
+    ['妈妈','mā ma','mum','👩','女 (woman) + 马 (lends the sound). Say MA-ma: the first is high and flat, the second is only an echo.'],
     ['吗','ma','yes/no question word','❓','口 (mouth) + 马 (sound). Add it at the end and the sentence becomes a question. No tone: light and short.'],
     ['你','nǐ','you','👉','The left part 亻 is a standing person. You will see it in most words for people.'],
     ['好','hǎo','good','👍','女 (woman) + 子 (child). A mother with her child: good.'],
@@ -1552,6 +1552,7 @@ const CEB_TABS = [
  ['When you are lost',[['Wala ko kasabot',"I don't understand"],['Hinay-hinay lang','Slowly, please'],['Balika daw','Say it again, please'],['Unsay buot ipasabot sa ...?','What does ... mean?'],['Unsaon pag-ingon ... sa Bisaya?','How do you say ... in Bisaya?'],['Sakto ba?','Is that right?'],['Nagtuon ko og Bisaya',"I'm learning Bisaya"],['Kahibalo ka mo-Ingles?','Can you speak English?']]]]],
 ];
 
+/*ZHVOICE*/
 /*MORE*/
 // ================= languages =================
 const LANGS = {
@@ -1573,6 +1574,7 @@ const LANGS = {
 LANGS.vi.note = 'Northern (Hà Nội) pronunciation.';
 LANGS.ceb.note = 'Phones have no Bisaya voice yet, so a Filipino voice reads it.';
 LANGS.es.note = 'Words of Spain, understood everywhere. Big differences in Latin America are in the notes.';
+LANGS.zh.note = 'Mandarin words with a real voice: <a href="https://github.com/hugolpz/audio-cmn">Audio-CMN</a> by Yue Tan, Nicolas Vion and Hugo Pierre Lopez, 2015, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, shortened and levelled. Sentences use your phone’s voice.';
 LANGS.zh.rd = LANGS.ko.rd = LANGS.ja.rd = true; // another script: the sound is shown in Latin letters
 const ORDER = ['id', 'vi', 'zh', 'tl', 'ceb', 'ko', 'ja', 'es', 'fr'], FULL = ['ko', 'ja', 'es', 'fr']; // FULL: all 36 stops come from data/route/
 // stops 18 and up: one plan for every language (data/route/, built by tools/make_route.py)
@@ -1629,7 +1631,7 @@ let P = blankAll();
 try { P = merge(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (!P.t && OWN) P.lang = 'en-' + OWN;
 let lang = P.lang, X = LANGS[lang], S = P.p[lang], IT = ITEMS[lang];
-function setLang(k) { lang = P.lang = k; X = LANGS[k]; S = P.p[k]; IT = ITEMS[k]; loadVoices(); }
+function setLang(k) { lang = P.lang = k; X = LANGS[k]; S = P.p[k]; IT = ITEMS[k]; loadVoices(); loadPerson(); }
 
 let cloud = null, cloudTimer = 0, cloudBusy = false;
 function save() {
@@ -1682,11 +1684,28 @@ function showWho(sp) {
   if (!el) { el = document.createElement('div'); el.id = 'who'; el.setAttribute('aria-live', 'polite'); document.body.append(el); }
   el.textContent = sp.e + ' ' + sp.n; el.hidden = false; clearTimeout(whoT); whoT = setTimeout(() => el.hidden = true, 1800);
 }
+// Mandarin words spoken by a person (data/zhvoice.json, credit in Settings): machine voices make a light syllable as long as a full one, 妈妈 came out as mā mā.
+// shortcut: whole sentences still use the phone voice; record them and add them the same way when a native speaker has time.
+let personA; const person = t => lang === 'zh' && self.ZHVOICE && ZHVOICE[t] ? 'data:audio/mpeg;base64,' + ZHVOICE[t] : '';
+function loadPerson() { // the website keeps the recordings in their own file, only for people who learn Mandarin
+  if (self.ZHVOICE || lang !== 'zh' || document.getElementById('zhv')) return;
+  document.head.append(Object.assign(document.createElement('script'), { id: 'zhv', src: 'zhvoice.js', onerror: e => e.target.remove() }));
+}
 // The original single voice (Leo prefers it: it sounds more authentic than mixed speakers).
 // who === true varies the voice for tone training; a { r } object only changes the speed (ear training, Slower).
 function say(text, who) {
   const lines = [].concat(text).map(t => noGap(spoken(t))), vary = who === true, fixed = who && typeof who === 'object' && who.r ? who.r : 0;
   if (!voices.length) loadVoices();
+  if (personA) personA.pause();
+  const real = !vary && lines.length === 1 && person(lines[0]);
+  if (real) { // no sound (blocked, broken file): the phone voice says it
+    if (hasSynth) speechSynthesis.cancel();
+    const a = personA = new Audio(real); a.playbackRate = fixed || 1;
+    return void a.play().catch(e => { if (e.name !== 'AbortError' && personA === a) sayVoice(lines, vary, fixed); });
+  }
+  sayVoice(lines, vary, fixed);
+}
+function sayVoice(lines, vary, fixed) {
   if (hasSynth && (voices.length || !ctts)) {
     // shortcut: with no listed voice we still speak, letting the phone pick its default voice for this language
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); // cancelling when idle swallows the next line on iPhone
@@ -1713,6 +1732,12 @@ function knownChars() {
   if (lang !== 'zh' || P.pyfade === false) return null;
   const k = new Set(); for (const w in S.items) if ((S.items[w].b || 0) >= 3) for (const ch of w) k.add(ch);
   return k;
+}
+// how the two parts of a Mandarin word sit together: a light end, or two dipping tones
+function rhythm(it) {
+  if (!X.han) return ''; const t = sylList(it).map(s => parseSyl(s).tone), n = t.length;
+  if (n < 2) return ''; if (!t[n - 1]) return '<p class="hook">The last part is light: short, soft and without its own tone, like the end of "sofa".</p>';
+  return n === 2 && t[0] === 3 && t[1] === 3 && !/ rises|Said /.test(it.hook) ? '<p class="hook">Two dipping tones together: the first one rises when you say it.</p>' : '';
 }
 function ruby(hz, py, full) {
   const syl = py.split(' '), kc = full ? null : knownChars(); let k = 0, out = '';
@@ -2036,7 +2061,7 @@ const STEP = {
       <div class="card intro">${X.han ? cellsHtml(it.w, it.w.length > 2 ? 92 : 124) : ''}
         <div class="stack"><div class="row"><span class="big">${it.pic}</span><div>${txt(it.w, it.py)}</div></div>
           ${X.tones ? `<div class="row">${sylList(it).map(s => { const t = X.han ? parseSyl(s).tone : viTone(s); return `<span class="row ${X.tones.cls}${t}">${contour(t)}<small>${s}: ${X.han && !t ? '' : 'tone ' + t + ', '}${X.tones.names[t]}</small></span>`; }).join('')}</div>` : ''}
-          ${it.hook ? `<p class="hook">${it.hook}</p>` : ''}</div></div>
+          ${it.hook ? `<p class="hook">${it.hook}</p>` : ''}${rhythm(it)}</div></div>
       <p class="say">Say it aloud twice${X.tones ? ' and trace the tone in the air with your hand' : ''}.</p>
       <div class="row">${listenBtn(it.w, 'Listen')}<button class="btn primary" data-act="next">I said it</button></div>`;
     say(it.w);
@@ -2270,7 +2295,7 @@ function pairPool() {
     const syl = (py || '').trim().split(/\s+/);
     if ([...w].length !== 2 || syl.length !== 2 || seen.has(w) || /[不一]/.test(w)) return;
     const t = syl.map(x => parseSyl(x).tone);
-    if (t.includes(0) || (t[0] === 3 && t[1] === 3)) return; // skip light tones and 3+3 (said as 2+3)
+    if (!t[0] || (t[0] === 3 && t[1] === 3) || (!t[1] && !person(w))) return; // skip 3+3 (said as 2+3), and a light tone without a recording: machine voices say it too long
     seen.add(w); out.push({ w, py, en, t });
   };
   Object.values(ITEMS.zh).forEach(it => add(it.w, it.py, it.en));
@@ -2281,26 +2306,26 @@ function pairs() {
   view = 'gym'; document.body.classList.add('focus'); fb.hidden = true;
   S.pairs = S.pairs || { n: 0, ok: 0 };
   const pool = pairPool(), missed = []; let n = 0, ok = 0;
-  const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1]}</small>`;
+  const lab = t => `${contour(t[0])}${contour(t[1])}<small>${t[0]} + ${t[1] || 'light'}</small>`;
   const trial = () => {
     if (n === 15) {
       bumpStreak(S, today()); S.pairs.n += 15; S.pairs.ok += ok; planMark('t');
       app.innerHTML = `<div class="stack"><h1>Tone pairs done</h1><p class="score">${ok} / 15</p>
-        ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}" data-vary="1">${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
+        ${missed.length ? `<div class="card">${[...new Set(missed)].map(it => `<p><button class="zc sr shown" data-say="${esc(it.w)}"${it.t[1] ? ' data-vary="1"' : ''}>${txt(it.w, it.py)}</button> ${esc(it.en)}</p>`).join('')}</div>
         <p>Tap each one, say it three times tracing both tones with your hand. They will come back more often until you get them.</p>` : '<p>A clean round.</p>'}
         ${nextHtml('<button class="btn" data-act="pairs">Another 15</button>')}</div>`;
       return;
     }
-    const it = pairPick(pool), key = it.t.join('');
-    const all = []; for (let a = 1; a <= 4; a++) for (let b = 1; b <= 4; b++) if (!(a === 3 && b === 3) && '' + a + b !== key) all.push([a, b]);
+    const it = pairPick(pool), key = it.t.join(''), vr = it.t[1] > 0; // a light tone: always the recording
+    const all = []; for (let a = 1; a <= 4; a++) for (let b = 0; b <= 4; b++) if (!(a === 3 && b === 3) && '' + a + b !== key) all.push([a, b]);
     // distractors: one that changes the first tone, one the second, one random
     const d1 = all.filter(x => x[1] === it.t[1]), d2 = all.filter(x => x[0] === it.t[0]);
     const opts = shuffle([...new Map([it.t, pick(d1), pick(d2), pick(all)].map(x => [x.join(''), x])).values()].slice(0, 4));
     while (opts.length < 4) { const x = pick(all); if (!opts.some(o => o.join('') === x.join(''))) opts.push(x); }
     n++;
     app.innerHTML = `<div class="top"><button class="btn quiet" data-act="home">Leave</button><div class="progress"><i style="width:${100 * (n - 1) / 15}%"></i></div></div>
-      <div class="stack" id="st"><p class="prompt">Which two tones?</p><div class="row"><button class="btn" data-say="${esc(it.w)}" data-vary="1">Listen again</button><span id="res"></span></div></div>`;
-    say(it.w, true);
+      <div class="stack" id="st"><p class="prompt">Which two tones?</p><div class="row"><button class="btn" data-say="${esc(it.w)}"${vr ? ' data-vary="1"' : ''}>Listen again</button><span id="res"></span></div></div>`;
+    say(it.w, vr);
     choices($('#st'), opts.map(lab), k => opts[k].join('') === key, good => {
       if (good) ok++; else missed.push(it); pairMark(it.w, good); save();
       $('#res').innerHTML = `<b>${good ? '✓' : '✗'}</b> ${txt(it.w, it.py)} <span class="muted">${esc(it.en)}</span>`;

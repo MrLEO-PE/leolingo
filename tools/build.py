@@ -75,7 +75,9 @@ s = sub(s, '/*ROUTE*/null', rd('data/route.json'))
 s = sub(s, '/*CHARS*/null', rd('data/chars.json'))
 s = sub(s, '/*MORE*/', J('JA_R', 'data/ja-read.txt') + rd('src/more.js'))
 s = sub(s, '/*ENGLISH*/', J('ENSRC', 'data/english.txt') + rd('src/english.js'))
+zv = rd('data/zhvoice.json')
 def inject(base, zdata_inline):
+    base = sub(base, '/*ZHVOICE*/', 'self.ZHVOICE = ' + zv + ';' if zdata_inline else '')
     pre = ('const ZH_INLINE = true;\nconst ZHDATA = "' + b64 + '";\n') if zdata_inline else 'const ZH_INLINE = false;\n'
     return sub(base, '// ================= sessions (a lesson', code + pre + zt + '\n// ================= sessions (a lesson')
 (R / 'dist').mkdir(exist_ok=True)
@@ -93,6 +95,7 @@ SITE, TXT = 'https://mrleo-pe.github.io/leolingo/', 'Free app, no sign-up. Learn
 og = f'<meta name="description" content="{TXT}">\n' + ''.join(f'<meta property="og:{k}" content="{v}">\n' for k, v in [('type', 'website'), ('site_name', 'Leolingo'), ('title', 'Leolingo: talk to people, not to horses'), ('description', TXT), ('url', SITE), ('image', SITE + 'share.jpg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Leo and his horse')]) + '<meta name="twitter:card" content="summary_large_image">\n'
 o = sub(o, '<link rel="manifest" href="manifest.webmanifest">', og + '<link rel="manifest" href="manifest.webmanifest">')
 (R / 'index.html').write_text(inject(o, False))
+(R / 'zhvoice.js').write_text('self.ZHVOICE=' + zv + ';\n')
 (R / 'zhdata.js').write_text('self.ZHDATA="' + b64 + '";\n')
 import hashlib  # the service worker keeps zhdata.js between updates while its content stays the same
 sw = R / 'sw.js'; sw.write_text(re.sub(r"leolingo-zh-[0-9a-f]+", 'leolingo-zh-' + hashlib.sha256((R / 'zhdata.js').read_bytes()).hexdigest()[:16], sw.read_text(), count=1))
