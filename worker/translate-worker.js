@@ -29,7 +29,7 @@ async function stats(db) {
   const days = Array.from({ length: 14 }, (_, i) => t - i).map(d => { const o = sum(r => r.day === d && r.kind === 'o'), fresh = sum(r => r.day === d && r.kind === 'o' && r.k === 1);
     return row(new Date(d * DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), o, fresh, o - fresh, sum(r => r.day === d && r.kind === 'p')); });
   return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Leolingo visitors</title>
-<style>body{font:17px/1.4 system-ui,sans-serif;max-width:560px;margin:auto;padding:16px;background:#eef4ec;color:#1d2a3a}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 8px;border-bottom:1px solid #c9dfcf;text-align:right}th:first-child{text-align:left;min-width:3.6em;font-weight:500}p{color:#566a60}</style>
+<style>body{font:16px/1.4 system-ui,sans-serif;max-width:560px;margin:auto;padding:16px;background:#eef4ec;color:#1d2a3a}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 5px;border-bottom:1px solid #c9dfcf;text-align:right}th:first-child{text-align:left;white-space:nowrap;font-weight:500}p{color:#566a60}</style>
 <h1>Leolingo visitors</h1><h2>Do people stay?</h2><table>${stay.map(([a, n]) => row(a, n, pct(n))).join('')}</table><p>One phone counts once per line. The percentage is out of all phones that opened the app.</p>
 <h2>Last 14 days</h2><table>${row('Day', 'Phones', 'New', 'Back', 'Practised')}${days.join('')}</table><p>A phone counts once a day. Days that had no signal arrive later.</p></html>`;
 }
